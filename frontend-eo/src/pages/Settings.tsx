@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { useAuth } from "@/hooks/useAuth";
 import { useCancelSubscription, useMySubscription, useMyWallet } from "@/hooks/useBilling";
-import { useChangePassword, useMyFullProfile, useUpdateMyAvatar, useUpdateMyProfile } from "@/hooks/useProfile";
+import { useChangePassword, useMyFullProfile, useUpdateMyAvatar, useUpdateMyBanner, useUpdateMyProfile } from "@/hooks/useProfile";
 import { useSavedPosts, useUnsaveArticle } from "@/hooks/useTools";
 import { articleUrl } from "@/lib/format";
 import type { ProfileVisibility } from "@/types/profile";
@@ -89,21 +89,32 @@ export default function Settings() {
 
 // ─── Perfil (nome, bio, avatar) ─────────────────────────────────────────────
 
-function SecaoPerfil({ profile }: { profile: { name: string; bio: string | null; avatar: string | null } }) {
+function SecaoPerfil({ profile }: { profile: { name: string; bio: string | null; avatar: string | null; banner: string | null } }) {
   const [name, setName] = useState(profile.name);
   const [bio, setBio] = useState(profile.bio ?? "");
   const atualizar = useUpdateMyProfile();
   const enviarAvatar = useUpdateMyAvatar();
+  const enviarBanner = useUpdateMyBanner();
   const inputRef = useRef<HTMLInputElement>(null);
+  const bannerInputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(profile.avatar);
+  const [bannerPreview, setBannerPreview] = useState<string | null>(profile.banner);
 
   useEffect(() => { setPreview(profile.avatar); }, [profile.avatar]);
+  useEffect(() => { setBannerPreview(profile.banner); }, [profile.banner]);
 
   function handleAvatar(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     setPreview(URL.createObjectURL(file));
     enviarAvatar.mutate(file, { onError: () => setPreview(profile.avatar) });
+  }
+
+  function handleBanner(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setBannerPreview(URL.createObjectURL(file));
+    enviarBanner.mutate(file, { onError: () => setBannerPreview(profile.banner) });
   }
 
   function handleSave(e: React.FormEvent) {
@@ -118,6 +129,19 @@ function SecaoPerfil({ profile }: { profile: { name: string; bio: string | null;
         <h2 className="font-serif text-lg font-bold text-stone-900">Informações do Perfil</h2>
         <p className="mt-0.5 text-xs text-stone-400">Como você aparece no site para outros leitores.</p>
       </div>
+
+      <div
+        className="group relative h-28 cursor-pointer overflow-hidden bg-gradient-to-br from-stone-800 to-stone-900"
+        onClick={() => bannerInputRef.current?.click()}
+      >
+        {bannerPreview && <img src={bannerPreview} alt="" className="h-full w-full object-cover" />}
+        <div className="absolute inset-0 flex items-center justify-center gap-1.5 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+          <Camera className="h-4 w-4 text-white" />
+          <span className="text-xs font-semibold text-white">{enviarBanner.isPending ? "Enviando..." : "Alterar capa"}</span>
+        </div>
+        <input ref={bannerInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handleBanner} />
+      </div>
+
       <div className="space-y-5 p-6">
         <div className="flex items-center gap-4">
           <div

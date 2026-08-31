@@ -1,23 +1,26 @@
 import { clsx } from "clsx";
 import { useState } from "react";
 
+import { AssinaturasTab } from "@/pages/admin/loja/AssinaturasTab";
 import { EconomiaTab } from "@/pages/admin/loja/EconomiaTab";
 import { PedidosTab } from "@/pages/admin/loja/PedidosTab";
 import { ProdutosTab } from "@/pages/admin/loja/ProdutosTab";
 
-type Aba = "produtos" | "pedidos" | "economia";
+type Aba = "produtos" | "pedidos" | "economia" | "assinaturas";
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: "produtos", label: "Produtos" },
   { id: "pedidos", label: "Pedidos" },
   { id: "economia", label: "Economia" },
+  { id: "assinaturas", label: "Assinaturas" },
 ];
 
 /**
- * Loja & Economia — CRUD de produtos, listagem de pedidos (Tackle e Stripe)
- * e extrato/ajuste manual de Tackle. Backend já era staff-write completo
- * (`StoreProductViewSet`, `MyOrdersViewSet`, `MyTackleTransactionsViewSet`,
- * `AdminAdjustTackleView`) — só faltava esta tela consumir.
+ * Loja & Economia — CRUD de produtos, listagem de pedidos (Tackle e Stripe),
+ * extrato/ajuste manual de Tackle e concessão manual de Premium. Backend já
+ * era staff-write completo (`StoreProductViewSet`, `MyOrdersViewSet`,
+ * `MyTackleTransactionsViewSet`, `AdminAdjustTackleView`) — só faltava esta
+ * tela consumir; `AdminGrantPremiumView` (Assinaturas) é novo.
  */
 export default function AdminLoja() {
   const [aba, setAba] = useState<Aba>("produtos");
@@ -26,7 +29,7 @@ export default function AdminLoja() {
     <div>
       <div className="mb-6">
         <h2 className="font-serif text-2xl font-bold text-stone-900">Loja & Economia</h2>
-        <p className="text-sm text-stone-500">Produtos, pedidos e saldo de Tackle dos usuários.</p>
+        <p className="text-sm text-stone-500">Produtos, pedidos, saldo de Tackle e assinatura Premium dos usuários.</p>
       </div>
 
       <div className="mb-6 flex gap-1 border-b border-stone-200">
@@ -47,6 +50,7 @@ export default function AdminLoja() {
       {aba === "produtos" && <ProdutosTab />}
       {aba === "pedidos" && <PedidosTab />}
       {aba === "economia" && <EconomiaTab />}
+      {aba === "assinaturas" && <AssinaturasTab />}
     </div>
   );
 }

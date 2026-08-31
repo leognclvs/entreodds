@@ -12,6 +12,7 @@ from . import stripe_service
 from .models import Plan, StoreOrder, StoreProduct, Subscription, TackleTransaction
 from .serializers import (
     AdminAdjustTackleSerializer,
+    AdminGrantPremiumSerializer,
     CheckoutSessionSerializer,
     PlanSerializer,
     PurchaseProductSerializer,
@@ -21,7 +22,7 @@ from .serializers import (
     TackleTransactionSerializer,
     UserTackleSerializer,
 )
-from .services import admin_adjust_tackle, ensure_tackle_row, purchase_product
+from .services import admin_adjust_tackle, ensure_tackle_row, grant_premium_days, purchase_product
 
 
 class PlanViewSet(ReadOnlyModelViewSet):
@@ -206,3 +207,24 @@ class AdminAdjustTackleView(APIView):
             description=serializer.validated_data.get("description"),
         )
         return Response(UserTackleSerializer(wallet).data)
+
+
+class AdminGrantPremiumView(APIView):
+    """POST /api/billing/admin/grant-premium/ — só staff. Concede/estende Premium por N dias (ver `services.grant_premium_days`)."""
+
+    permission_classes = [IsStaffOnly]
+    serializer_class = AdminGrantPremiumSerializer
+
+    def post(self, request):
+        from apps.accounts.models import User
+
+        serializer = AdminGrantPremiumSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = User.objects.filter(pk=serializer.validated_data["user_id"]).first()
+        if user is None:
+            raise DRFValidationError("Usuário não encontrado.")
+        try:
+            sub = grant_premium_days(user=user, days=serializer.validated_data["days"])
+        except DjangoValidationError as exc:
+            raise DRFValidationError(exc.message) from exc
+        return Response(SubscriptionSerializer(sub).data)

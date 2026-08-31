@@ -92,6 +92,34 @@ def has_feature(user, feature_key: str) -> tuple[bool, int | None]:
 
 
 @transaction.atomic
+def grant_premium_days(*, user, days: int) -> Subscription:
+    """
+    Concede/estende Premium por `days` dias. Se o usuário já tem uma
+    assinatura Premium ativa/trial não vencida, os dias são SOMADOS ao fim
+    dela (em vez de sobrescrever) — conceder 30 dias duas vezes seguidas dá
+    60 dias de Premium, não reseta o contador. Reaproveitada pelo benefício
+    automático de produto da loja (`grant_store_product_access`) e pela
+    concessão manual de staff (`views.AdminGrantPremiumView`).
+    """
+    premium_plan = Plan.objects.filter(slug="premium").first()
+    if premium_plan is None:
+        raise ValidationError("Plano Premium não está cadastrado.")
+
+    sub = Subscription.objects.filter(
+        user=user, plan=premium_plan, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL],
+    ).first()
+    base = sub.expires_at if (sub and sub.expires_at and sub.expires_at > timezone.now()) else timezone.now()
+    nova_expiracao = base + timezone.timedelta(days=days)
+
+    if sub:
+        sub.expires_at = nova_expiracao
+        sub.status = SubscriptionStatus.ACTIVE
+        sub.save(update_fields=["expires_at", "status", "updated_at"])
+        return sub
+    return Subscription.objects.create(user=user, plan=premium_plan, status=SubscriptionStatus.ACTIVE, expires_at=nova_expiracao)
+
+
+@transaction.atomic
 def grant_store_product_access(*, user, product: StoreProduct) -> None:
     """
     Concede o benefício automático de um produto (se houver) logo após uma
@@ -105,19 +133,10 @@ def grant_store_product_access(*, user, product: StoreProduct) -> None:
         join_bolao(user=user, bolao=product.access_grant_bolao)
 
     elif product.access_grant_type == AccessGrantType.PREMIUM and product.access_grant_premium_days:
-        premium_plan = Plan.objects.filter(slug="premium").first()
-        if premium_plan is None:
-            return
-        sub = Subscription.objects.filter(
-            user=user, plan=premium_plan, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL],
-        ).first()
-        base = sub.expires_at if (sub and sub.expires_at and sub.expires_at > timezone.now()) else timezone.now()
-        nova_expiracao = base + timezone.timedelta(days=product.access_grant_premium_days)
-        if sub:
-            sub.expires_at = nova_expiracao
-            sub.save(update_fields=["expires_at"])
-        else:
-            Subscription.objects.create(user=user, plan=premium_plan, status=SubscriptionStatus.ACTIVE, expires_at=nova_expiracao)
+        try:
+            grant_premium_days(user=user, days=product.access_grant_premium_days)
+        except ValidationError:
+            return  # plano Premium não cadastrado — produto mal configurado, não trava a compra
 
 
 @transaction.atomic

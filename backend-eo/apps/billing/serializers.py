@@ -74,6 +74,13 @@ class AdminAdjustTackleSerializer(serializers.Serializer):
     description = serializers.CharField(required=False, allow_blank=True, allow_null=True)
 
 
+class AdminGrantPremiumSerializer(serializers.Serializer):
+    """Entrada de `views.AdminGrantPremiumView` — só staff (ver `services.grant_premium_days`)."""
+
+    user_id = serializers.UUIDField()
+    days = serializers.IntegerField(min_value=1, max_value=3650)
+
+
 class PurchaseProductSerializer(serializers.Serializer):
     product_id = serializers.PrimaryKeyRelatedField(queryset=StoreProduct.objects.all())
 

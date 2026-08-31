@@ -169,3 +169,11 @@ export function useAdjustTackle() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-tackle-transactions"] }),
   });
 }
+
+/** Concede/estende Premium por N dias — some ao prazo já existente se o usuário já for Premium, em vez de resetar (ver `apps.billing.services.grant_premium_days`). */
+export function useGrantPremium() {
+  return useMutation({
+    mutationFn: async (input: { user_id: string; days: number }) =>
+      (await api.post<Subscription>("/billing/admin/grant-premium/", input)).data,
+  });
+}

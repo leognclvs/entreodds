@@ -3,6 +3,7 @@ from rest_framework.routers import DefaultRouter
 
 from .views import (
     AdminAdjustTackleView,
+    AdminGrantPremiumView,
     CancelSubscriptionView,
     MyOrdersViewSet,
     MySubscriptionView,
@@ -31,6 +32,7 @@ urlpatterns = [
     path("store/purchase/", PurchaseProductView.as_view(), name="store-purchase"),
     path("my-wallet/", MyWalletView.as_view(), name="my-wallet"),
     path("admin/adjust-tackle/", AdminAdjustTackleView.as_view(), name="admin-adjust-tackle"),
+    path("admin/grant-premium/", AdminGrantPremiumView.as_view(), name="admin-grant-premium"),
     path("webhooks/stripe/subscription/", subscription_webhook, name="webhook-subscription"),
     path("webhooks/stripe/store/", store_webhook, name="webhook-store"),
     *router.urls,
