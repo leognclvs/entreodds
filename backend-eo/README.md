@@ -1,8 +1,8 @@
 # Backend EntreOdds
 
 API completa da plataforma EntreOdds, construída em **Django + Django REST
-Framework**, com **SQLite** como banco de dados (por enquanto — veja
-[Migrando para PostgreSQL](#migrando-para-postgresql) no final).
+Framework**, com **SQLite** em desenvolvimento e **PostgreSQL** em produção
+(veja [Deploy (Railway)](#9-deploy-railway) no final).
 
 Este documento é a porta de entrada: explica o que o projeto é, como rodar,
 como cada parte encaixa, e a matemática por trás das calculadoras e do motor
@@ -473,24 +473,67 @@ onde se aplicam:
 
 ---
 
-## 9. Migrando para PostgreSQL
+## 9. Deploy (Railway)
 
-O projeto usa SQLite por simplicidade em desenvolvimento. Para produção,
-troque só o dicionário `DATABASES` em `config/settings.py`:
+Este backend é um servidor Django "de verdade" (SQLite/Postgres, Django
+Admin, upload de mídia, autenticação por token) — **não** é adequado a
+hospedagem 100% serverless (Vercel, Netlify Functions...), que roda funções
+sem estado nem disco persistente entre execuções. Um PaaS com processo de
+longa duração e banco gerenciado (Railway, Render, Fly.io, um VPS) é o
+caminho certo. As instruções abaixo são para **Railway**, mas o mesmo
+`Procfile`/`config/settings.py` funcionam em qualquer plataforma parecida.
 
-```python
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": env("DB_NAME"),
-        "USER": env("DB_USER"),
-        "PASSWORD": env("DB_PASSWORD"),
-        "HOST": env("DB_HOST"),
-        "PORT": env("DB_PORT", default="5432"),
-    }
-}
-```
+### 9.1 O que já está pronto no código
 
-Instale o driver (`pip install psycopg[binary]`), rode `python manage.py
-migrate` contra o banco novo, e pronto — nenhum model.py ou view.py precisa
-mudar, o Django ORM já abstrai a diferença entre os bancos.
+- **`Procfile`** — roda migrations + `collectstatic` a cada deploy, depois
+  sobe o Gunicorn (servidor WSGI de produção; `runserver` é só para dev).
+- **`DATABASES`** troca sozinho para Postgres quando a variável de ambiente
+  `DATABASE_URL` existe (via `dj_database_url.parse`), e cai de volta para
+  SQLite quando não existe (dev local) — nenhum model.py/view.py muda entre
+  os dois, o Django ORM abstrai a diferença.
+- **WhiteNoise** serve os arquivos estáticos (CSS/JS do Django Admin/Unfold)
+  direto do processo Django, com hash de versão e cache agressivo — sem
+  precisar de um servidor de arquivos estático separado.
+- `SECURE_SSL_REDIRECT`/cookies seguros se ativam sozinhos quando
+  `DEBUG=False`, e `SECURE_PROXY_SSL_HEADER` já está configurado para
+  funcionar atrás do proxy HTTPS do Railway.
+
+### 9.2 Passo a passo
+
+1. **Criar o projeto**: no Railway, "New Project" → "Deploy from GitHub repo"
+   → escolha este repositório → em "Root Directory", aponte para
+   `backend-eo/` (o monorepo tem 3 subprojetos, o Railway precisa saber qual
+   deles é este serviço).
+2. **Adicionar um Postgres**: dentro do mesmo projeto Railway, "New" →
+   "Database" → "PostgreSQL". A variável `DATABASE_URL` é injetada
+   automaticamente no serviço do backend — não precisa copiar/colar nada.
+3. **Configurar as variáveis de ambiente** do serviço backend (aba
+   "Variables"), espelhando `.env.example`:
+   - `EO_SECRET_KEY` — gere uma com
+     `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`
+   - `DEBUG=False`
+   - `ALLOWED_HOSTS` — o domínio que o Railway atribuir ao serviço (ex.:
+     `entreodds-backend.up.railway.app`), sem `https://` na frente.
+   - `CORS_ALLOWED_ORIGINS` — a URL do frontend implantado (ex.:
+     `https://entreodds.vercel.app`), **com** `https://`.
+   - `STRIPE_SECRET_KEY`/`STRIPE_PUBLISHABLE_KEY`/`STRIPE_STORE_WEBHOOK_SECRET`/`STRIPE_SUBSCRIPTION_WEBHOOK_SECRET` — se for usar cobrança de verdade.
+4. **Deploy** — o Railway builda e roda o `Procfile` sozinho a cada push na
+   branch conectada.
+5. **Criar um superusuário** (não existe ainda no banco novo): na aba
+   "Shell" do serviço (ou `railway run python manage.py createsuperuser`
+   com o Railway CLI), rode `python manage.py createsuperuser` uma vez.
+6. **Apontar o frontend** para esta URL — defina `VITE_API_BASE_URL` (no
+   projeto Vercel do `frontend-eo/`) para `https://<seu-dominio-railway>`.
+
+### 9.3 Limitação conhecida: mídia enviada por usuário
+
+`MEDIA_ROOT` (avatares, logos de time, fotos de jogador, imagens de
+artigo...) continua sendo o disco local do container por padrão — em
+Railway (como na maioria dos PaaS), esse disco **não é persistente entre
+deploys**: um novo deploy substitui o container inteiro, e qualquer arquivo
+enviado por um usuário desde o último deploy some. Para produção de
+verdade, o caminho é trocar o `default` em `STORAGES` (`config/settings.py`)
+por um backend de armazenamento em nuvem (`django-storages` + S3/R2/GCS) ou
+anexar um **Volume** persistente do Railway em `/app/media` — nenhum dos
+dois foi configurado aqui ainda, fica como próximo passo quando o site
+começar a receber uploads de verdade.

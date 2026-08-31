@@ -2,6 +2,7 @@ asgiref==3.12.1
 attrs==26.1.0
 certifi==2026.7.22
 charset-normalizer==3.5.1
+dj-database-url==2.3.0
 Django==6.1
 django-cors-headers==4.9.0
 django-environ==0.14.0
@@ -10,11 +11,13 @@ django-unfold==0.104.1
 djangorestframework==3.18.0
 djangorestframework_simplejwt==5.5.1
 drf-spectacular==0.30.0
+gunicorn==23.0.0
 idna==3.19
 inflection==0.5.1
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 pillow==12.3.0
+psycopg[binary]==3.3.4
 PyJWT==2.13.0
 PyYAML==6.0.3
 referencing==0.37.0
@@ -26,3 +29,4 @@ typing_extensions==4.16.0
 tzdata==2026.3
 uritemplate==4.2.0
 urllib3==2.7.0
+whitenoise==6.8.2

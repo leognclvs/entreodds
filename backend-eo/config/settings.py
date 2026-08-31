@@ -27,6 +27,7 @@ Boas práticas seguidas aqui, e o porquê:
 from datetime import timedelta
 from pathlib import Path
 
+import dj_database_url
 import environ
 
 from config.admin_nav import SIDEBAR_NAVIGATION
@@ -74,6 +75,16 @@ DEBUG = env.bool("DEBUG", default=True)
 # um atacante poderia manipular o cabeçalho Host da requisição para envenenar
 # links de reset de senha, por exemplo.
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
+
+# Railway (e a maioria dos PaaS) termina HTTPS na borda/proxy deles e repassa
+# a requisição pro container por HTTP puro — sem este header, o Django
+# achava que TODA requisição era insegura (mesmo as que chegaram por HTTPS
+# de verdade) e entrava em loop de redirecionamento com `SECURE_SSL_REDIRECT`.
+# Os dois só têm efeito com DEBUG=False, pra não atrapalhar o dev local.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # ─── Apps instalados ────────────────────────────────────────────────────────
@@ -134,6 +145,12 @@ MIDDLEWARE = [
     # cabeçalhos CORS sejam adicionados mesmo em respostas de erro/redirect).
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    # Serve os arquivos de STATIC_ROOT diretamente do processo Django, com
+    # cache/compressão — sem isso, um host sem servidor de arquivos estático
+    # separado (Railway, Render...) deixaria o CSS/JS do Django Admin/Unfold
+    # quebrado em produção (só funciona com DEBUG=True, que serve estático
+    # via `django.contrib.staticfiles` de um jeito não recomendado pra prod).
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -174,15 +191,21 @@ WSGI_APPLICATION = "config.wsgi.application"
 # em escritas concorrentes, então não é recomendado para produção com muitos
 # usuários simultâneos escrevendo ao mesmo tempo.
 #
-# Migração futura para PostgreSQL: como o Django ORM abstrai o banco, isso
-# vira apenas trocar o ENGINE/NAME/USER/HOST abaixo (e instalar `psycopg`) —
-# nenhum model.py ou view.py precisa mudar.
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+# Em produção (Railway, Render, etc.), a plataforma injeta `DATABASE_URL`
+# (ex.: postgres://usuario:senha@host:5432/banco) automaticamente quando um
+# Postgres é anexado ao projeto — `dj_database_url.parse` lê essa string e
+# monta o dicionário que o Django espera. Sem essa variável definida (dev
+# local), cai de volta pro SQLite de sempre. Nenhum model.py/view.py precisa
+# mudar entre os dois — o Django ORM abstrai o banco por trás.
+if env("DATABASE_URL", default=""):
+    DATABASES = {"default": dj_database_url.parse(env("DATABASE_URL"), conn_max_age=600)}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
     }
-}
 
 # Tipo de chave primária automática para models que NÃO definem uma PK
 # explícita. Os models de domínio deste projeto definem UUID manualmente
@@ -235,6 +258,15 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+# `CompressedManifestStaticFilesStorage` (via WhiteNoise) versiona cada
+# arquivo estático pelo hash do conteúdo (ex.: `admin.a1b2c3.css`) e serve
+# com cache-control agressivo — o navegador nunca baixa de novo um arquivo
+# que não mudou, e nunca serve uma versão velha em cache depois de um deploy.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
 
 
 # ─── Django REST Framework ──────────────────────────────────────────────────
