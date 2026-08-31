@@ -1,0 +1,15 @@
+# Cada subprojeto (backend-eo/, frontend-eo/, scraper/) já tem seu próprio
+# .gitignore para o que é específico dele (venv, node_modules, .env, banco
+# local, cache...). Este arquivo cobre só lixo de sistema operacional/editor
+# que pode aparecer em qualquer pasta do monorepo.
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo

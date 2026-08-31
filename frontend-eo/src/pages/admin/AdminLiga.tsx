@@ -1,0 +1,53 @@
+import { clsx } from "clsx";
+import { useState } from "react";
+
+import { BotsTab } from "@/pages/admin/liga/BotsTab";
+import { GeografiaTab } from "@/pages/admin/liga/GeografiaTab";
+import { TemporadasTab } from "@/pages/admin/liga/TemporadasTab";
+
+type Aba = "temporadas" | "bots" | "geografia";
+
+const ABAS: { id: Aba; label: string }[] = [
+  { id: "temporadas", label: "Temporadas" },
+  { id: "bots", label: "Bots" },
+  { id: "geografia", label: "Geografia" },
+];
+
+/**
+ * Liga — operação das temporadas (formar grupos/processar fim), bots pra
+ * preencher grupos vazios, e criação controlada da hierarquia geográfica.
+ * Divisões/config global/recompensas continuam só no Django Admin (decisão
+ * já tomada — ver auditoria de portação), essas três eram as únicas ações
+ * de verdade sem lugar nenhum pra staff executar.
+ */
+export default function AdminLiga() {
+  const [aba, setAba] = useState<Aba>("temporadas");
+
+  return (
+    <div>
+      <div className="mb-6">
+        <h2 className="font-serif text-2xl font-bold text-stone-900">Liga</h2>
+        <p className="text-sm text-stone-500">Temporadas, bots e hierarquia geográfica.</p>
+      </div>
+
+      <div className="mb-6 flex gap-1 border-b border-stone-200">
+        {ABAS.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => setAba(item.id)}
+            className={clsx(
+              "px-3 py-2 text-xs font-semibold uppercase",
+              aba === item.id ? "border-b-2 border-stone-900 text-stone-900" : "text-stone-400 hover:text-stone-700",
+            )}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {aba === "temporadas" && <TemporadasTab />}
+      {aba === "bots" && <BotsTab />}
+      {aba === "geografia" && <GeografiaTab />}
+    </div>
+  );
+}

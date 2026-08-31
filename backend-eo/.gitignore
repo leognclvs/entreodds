@@ -1,0 +1,21 @@
+# Ambiente virtual Python (recriado com `python -m venv venv` + `pip install -r requirements.txt`)
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Segredos locais (nunca commitar) — use .env.example como modelo
+.env
+
+# Banco de dados SQLite local
+db.sqlite3
+
+# Arquivos enviados por usuários (avatares, logos, fotos...)
+media/
+
+# Arquivos estáticos coletados (gerados por `collectstatic`, não são código-fonte)
+staticfiles/
+
+# Configurações de IDE
+.vscode/
+.idea/

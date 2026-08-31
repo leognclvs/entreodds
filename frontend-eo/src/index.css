@@ -1,0 +1,64 @@
+/*
+ * Ponto de entrada do Tailwind CSS v4. Diferente do Tailwind v3 (que usava
+ * um `tailwind.config.js` em JavaScript), a v4 configura tema direto aqui,
+ * em CSS, através do bloco `@theme` — o plugin `@tailwindcss/vite` (ver
+ * vite.config.ts) lê este arquivo e gera as classes utilitárias na hora do
+ * build, sem precisar de um arquivo de configuração separado.
+ *
+ * A paleta e a tipografia abaixo replicam de propósito o "visual de jornal"
+ * do site original do EntreOdds: fundo levemente bege ("papel"), títulos em
+ * serif (Georgia), corpo em sans do sistema, números/relógio em monoespaçada.
+ * Não há cor de marca em azul/verde/vermelho — a escala neutra `stone`
+ * (nativa do Tailwind) já cobre praticamente tudo; só usamos a cor "paper"
+ * customizada abaixo para o fundo geral.
+ */
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Fundo "papel" — usado no body e em qualquer superfície que deva parecer
+     o fundo da página (header, navbar), não um cartão "flutuando" por cima. */
+  --color-paper: #fcfaf3;
+
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Ticker de jogos ao vivo na Home: quando os chips não cabem na largura
+     da tela, a faixa inteira desliza infinitamente para a esquerda. */
+  --animate-marquee: marquee 30s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  --animate-fade-in: fade-in 0.18s ease-out both;
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Some navegadores baseados em WebKit escondem a barra de rolagem só com
+     esta propriedade não-padrão — usado no ticker de jogos ao vivo e no
+     menu mobile, onde uma barra de rolagem visível quebraria o visual. */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}

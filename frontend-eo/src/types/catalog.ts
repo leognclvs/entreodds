@@ -1,0 +1,363 @@
+/** Espelha os serializers de `apps/catalog` no backend — models de verdade (Competition/Team/Player/Season/Match) e as estruturas CALCULADAS (TeamStanding/TopScorer/TeamInsight/PlayerStats), que não são uma tabela, vêm de `apps.catalog.standings`. */
+
+export interface Competition {
+  id: string;
+  name: string;
+  short_name: string;
+  country: string;
+  logo: string | null;
+  format: "liga" | "copa" | "misto";
+  level: number;
+  format_config: FormatConfig | null;
+}
+
+export interface Team {
+  id: string;
+  name: string;
+  short_name: string;
+  country: string;
+  logo: string | null;
+  history: string;
+  founded_year: number | null;
+  stadium: string;
+  colors: string;
+}
+
+export interface Player {
+  id: string;
+  name: string;
+  team: string | null;
+  position: string;
+  nationality: string;
+  age: number | null;
+  number: number | null;
+  photo: string | null;
+}
+
+export interface Season {
+  id: string;
+  name: string;
+  year_start: number;
+  year_end: number;
+  is_current: boolean;
+  competition: string | null;
+  status: "upcoming" | "active" | "finished";
+  format: "liga" | "copa" | "misto" | null;
+  format_config: FormatConfig | null;
+}
+
+/**
+ * `Competition.format_config`/`Season.format_config` — JSON livre (ver
+ * docstring do model no backend), estrutura replicada de `MistoConfig` do
+ * projeto original. Preenchido só quando `format` é `misto` (fase de grupos
+ * + mata-mata) ou `copa` com fase de grupos; para `liga` fica `{}`/`null`.
+ * Quando a temporada tem seu próprio `format_config`, ele deve ser
+ * MESCLADO por cima do da competição (a temporada tem prioridade campo a
+ * campo, não substitui o objeto inteiro) — ver `getEffectiveFormatConfig`
+ * em `lib/standings.ts`.
+ */
+export interface FormatConfig {
+  qualifiers_per_group?: number;
+  best_thirds?: number;
+  best_thirds_tiebreakers?: string[];
+  tiebreak_criteria?: string[];
+  knockout_bracket?: BracketRoundDef[];
+}
+
+export type SlotSourceType = "group_position" | "best_third" | "match_winner" | "match_loser" | "draw" | "custom";
+
+/** Réplica de `SlotSource` (`entityAdminService.ts`) — de onde vem o time de uma vaga do chaveamento. */
+export interface SlotSource {
+  type: SlotSourceType;
+  group?: string;
+  position?: number;
+  round_id?: string;
+  match_idx?: number;
+  label?: string;
+}
+
+export interface BracketMatchDef {
+  home: SlotSource;
+  away: SlotSource;
+}
+
+export interface BracketRoundDef {
+  id: string;
+  name: string;
+  leg_format?: "single_leg" | "two_legs";
+  matches: BracketMatchDef[];
+}
+
+export interface MatchListItem {
+  id: string;
+  competition: string | null;
+  competition_name: string;
+  season: string | null;
+  home_team: string | null;
+  away_team: string | null;
+  home_team_name: string;
+  away_team_name: string;
+  home_score: number;
+  away_score: number;
+  date: string;
+  matchday: number;
+  status: "scheduled" | "live" | "finished";
+  group_name: string | null;
+}
+
+/** Uma linha da tabela de classificação — ver `apps.catalog.standings.TeamStanding`. Campos como `xg`/`possession`/`shots` são MÉDIA por jogo; `points`/`goals_for`/`played` são SOMA da temporada (ver docstring do backend). Os campos abaixo de `pass_accuracy` são derivados de `PlayerMatchStat` (ver `standings.CAMPOS_JOGADOR_SOMA`) — também média por jogo. */
+export interface TeamStanding {
+  team_id: string | null;
+  team_name: string;
+  played: number;
+  wins: number;
+  draws: number;
+  losses: number;
+  goals_for: number;
+  goals_against: number;
+  goal_diff: number;
+  points: number;
+  xg: number;
+  xga: number;
+  shots: number;
+  shots_on_target: number;
+  possession: number;
+  corners: number;
+  fouls: number;
+  yellow_cards: number;
+  red_cards: number;
+  passes: number;
+  pass_accuracy: number;
+
+  big_chances: number;
+  big_chances_scored: number;
+  big_chances_missed: number;
+  touches_in_box: number;
+  offsides: number;
+  dribbles: number;
+  dribbles_won: number;
+  duels_won: number;
+  accurate_crosses: number;
+  passes_final_third: number;
+  accurate_passes: number;
+  accurate_long_balls: number;
+  tackles: number;
+  interceptions: number;
+  clearances: number;
+  ball_losses: number;
+  fouls_suffered: number;
+  saves: number;
+  goals_conceded: number;
+  goals_prevented: number;
+  big_saves: number;
+  punches: number;
+
+  zone_color: string | null;
+  zone_description: string | null;
+}
+
+/** Espelha `GroupStandingsSerializer` (`GET /catalog/competitions/{id}/group-standings/`). */
+export interface GroupStandings {
+  name: string;
+  standings: TeamStanding[];
+}
+
+export interface GroupStandingsResponse {
+  groups: GroupStandings[];
+  best_thirds: TeamStanding[];
+}
+
+export interface TeamCareerStanding extends TeamStanding {
+  competition_name: string;
+}
+
+export interface TopScorer {
+  player_name: string;
+  team_name: string;
+  goals: number;
+  assists: number;
+  participacoes: number;
+}
+
+export interface TeamInsight {
+  resumo: string;
+  tendencia: "subindo" | "estavel" | "caindo";
+  pontos_fortes: string[];
+  fragilidades: string[];
+  gerado_em: string;
+}
+
+/** Estatísticas de um jogador agregadas por competição+temporada — soma de tudo, exceto os campos de percentual (`pass_accuracy`/`duels_won_pct`/`aerial_duels_won_pct`) e `rating` (média). Ver `apps.catalog.views.PlayerStatsView`. */
+export interface PlayerCompetitionStats {
+  competition_name: string;
+  season_name: string;
+  matches_played: number;
+  minutes_played: number;
+
+  goals: number;
+  assists: number;
+  shots: number;
+  shots_on_target: number;
+  xg: number;
+  xa: number;
+  big_chances: number;
+  big_chances_scored: number;
+  big_chances_missed: number;
+  touches_in_box: number;
+  offsides: number;
+
+  key_passes: number;
+  passes: number;
+  accurate_passes: number;
+  pass_accuracy: number;
+  accurate_crosses: number;
+  accurate_long_balls: number;
+  passes_final_third: number;
+  dribbles: number;
+  dribbles_won: number;
+  duels_won: number;
+  duels_won_pct: number;
+  aerial_duels_won_pct: number;
+
+  tackles: number;
+  interceptions: number;
+  clearances: number;
+  ball_losses: number;
+  fouls_committed: number;
+  fouls_suffered: number;
+
+  saves: number;
+  goals_conceded: number;
+  goals_prevented: number;
+  big_saves: number;
+  punches: number;
+
+  yellow_cards: number;
+  red_cards: number;
+  rating: number;
+}
+
+export interface PlayerRecentMatch {
+  match_id: string;
+  date: string;
+  competition: string;
+  home_team: string;
+  away_team: string;
+  home_score: number;
+  away_score: number;
+  team: "home" | "away";
+  goals: number;
+  assists: number;
+  rating: number;
+  minutes_played: number;
+  shots: number;
+  shots_on_target: number;
+  xg: number;
+  xa: number;
+  yellow_cards: number;
+}
+
+export interface PlayerStats {
+  geral: PlayerCompetitionStats;
+  por_competicao: PlayerCompetitionStats[];
+  partidas_recentes: PlayerRecentMatch[];
+}
+
+/** Detalhe completo de uma partida — `MatchDetailSerializer` (`fields = "__all__"`), só o subconjunto que a página de partida usa. */
+export interface MatchDetail {
+  id: string;
+  competition: string | null;
+  competition_name: string;
+  season: string | null;
+  group_name: string | null;
+  home_team: string | null;
+  away_team: string | null;
+  home_team_name: string;
+  away_team_name: string;
+  home_score: number;
+  away_score: number;
+  home_penalties: number | null;
+  away_penalties: number | null;
+  date: string;
+  matchday: number;
+  status: "scheduled" | "live" | "finished";
+  home_formation: string | null;
+  away_formation: string | null;
+  referee_name: string | null;
+  venue_name: string | null;
+  venue_city: string | null;
+  home_coach: string | null;
+  away_coach: string | null;
+  odds_home: string | null;
+  odds_draw: string | null;
+  odds_away: string | null;
+}
+
+/** Comparação casa × fora de todas as estatísticas de UMA partida — mesma forma de `TeamStanding`, com `played` sempre 1. Ver `views.MatchStatsView`. */
+export interface MatchStatsComparison {
+  home: TeamStanding;
+  away: TeamStanding;
+}
+
+export interface MatchEvent {
+  id: string;
+  match: string;
+  type: "goal" | "own_goal" | "yellow_card" | "red_card" | "substitution" | "penalty";
+  minute: number;
+  team: "home" | "away";
+  player_name: string;
+  player: string | null;
+  assist_player_name: string | null;
+  description: string | null;
+}
+
+/** Uma linha de `PlayerMatchStat` — desempenho de UM jogador em UMA partida (escalação/estatísticas individuais). */
+export interface PlayerMatchStatRow {
+  id: string;
+  match: string;
+  player: string | null;
+  player_name: string;
+  position: string;
+  jersey_number: number | null;
+  team: "home" | "away";
+  team_name: string;
+  is_starter: boolean;
+  is_captain: boolean;
+  minutes_played: number;
+  rating: number;
+  goals: number;
+  assists: number;
+  shots: number;
+  shots_on_target: number;
+  xg: number;
+  xa: number;
+  key_passes: number;
+  passes: number;
+  pass_accuracy: number;
+  dribbles: number;
+  dribbles_won: number;
+  duels_won: number;
+  big_chances: number;
+  big_chances_scored: number;
+  big_chances_missed: number;
+  touches_in_box: number;
+  offsides: number;
+  saves: number;
+  goals_conceded: number;
+  goals_prevented: number;
+  big_saves: number;
+  tackles: number;
+  interceptions: number;
+  clearances: number;
+  yellow_cards: number;
+  red_cards: number;
+}
+
+export interface HeadToHead {
+  retrospecto: {
+    pontos: Record<string, number>;
+    saldo: Record<string, number>;
+    gols: Record<string, number>;
+  };
+  partidas: MatchListItem[];
+}

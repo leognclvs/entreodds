@@ -1,0 +1,127 @@
+import { ArrowRight, Coins, MapPin, Shield, ShieldCheck, Trophy } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import { SectionTitle } from "@/components/ui/SectionTitle";
+
+export default function Regulamento() {
+  return (
+    <div className="mx-auto max-w-3xl">
+      <SectionTitle title="Regulamento" subtitle="Como funcionam os bolões e a Liga EntreOdds" />
+
+      <section className="mb-6 border border-stone-200 bg-paper p-5">
+        <div className="mb-3 flex items-center gap-2">
+          <Coins className="h-4 w-4 text-amber-600" />
+          <h2 className="font-serif text-lg font-bold text-stone-900">Bolões</h2>
+        </div>
+        <div className="space-y-3 text-sm leading-relaxed text-stone-600">
+          <p>
+            Cada bolão tem sua própria competição de palpites, com um conjunto de partidas definido pelo admin. Ao
+            entrar num bolão (automático no primeiro palpite), você recebe uma quantidade inicial de{" "}
+            <strong className="text-stone-800">fichas</strong> — moeda virtual válida só dentro daquele bolão, sem
+            custo nem valor real.
+          </p>
+          <p>
+            <strong className="text-stone-800">Como apostar:</strong> em cada partida do bolão, escolha mandante,
+            empate ou visitante e informe quantas fichas quer arriscar. A odd usada é a que estava configurada no
+            momento em que você fez o palpite — dá pra trocar o palpite quantas vezes quiser até a partida começar
+            (o valor antigo é estornado e o novo é descontado). Depois que a partida começa, o palpite fica travado.
+          </p>
+          <p>
+            <strong className="text-stone-800">Pontuação:</strong> acertando, você ganha{" "}
+            <code className="mx-1 bg-stone-100 px-1.5 py-0.5 text-xs">fichas apostadas × odd</code> de volta — tanto
+            em fichas (pra continuar apostando no bolão) quanto em pontos (pro ranking daquele bolão). Errando, as
+            fichas apostadas são perdidas e você não ganha pontos.
+          </p>
+          <p>
+            <strong className="text-stone-800">Premiação:</strong> ao final, o admin encerra o bolão e distribui
+            Tackle (a moeda de verdade da plataforma, trocável na Loja) pras melhores posições, conforme a tabela de
+            prêmios definida na criação do bolão. Em caso de empate em pontos, quem entrou primeiro no bolão fica na
+            posição melhor.
+          </p>
+        </div>
+      </section>
+
+      <section className="mb-6 border border-stone-200 bg-paper p-5">
+        <div className="mb-3 flex items-center gap-2">
+          <Trophy className="h-4 w-4 text-stone-700" />
+          <h2 className="font-serif text-lg font-bold text-stone-900">Ranking de Bolões</h2>
+        </div>
+        <p className="text-sm leading-relaxed text-stone-600">
+          Cada bolão tem seu próprio ranking, visível em{" "}
+          <Link to="/comunidade" className="text-stone-800 underline underline-offset-2">
+            Comunidade → Ranking
+          </Link>
+          . A posição é só a soma de pontos ganhos dentro daquele bolão específico — não tem relação com o
+          desempenho em outros bolões nem com a Liga EntreOdds descrita abaixo, e reseta do zero a cada novo bolão.
+        </p>
+      </section>
+
+      <section className="mb-6 border border-stone-200 bg-paper p-5">
+        <div className="mb-3 flex items-center gap-2">
+          <Shield className="h-4 w-4 text-blue-600" />
+          <h2 className="font-serif text-lg font-bold text-stone-900">Liga EntreOdds</h2>
+        </div>
+        <div className="space-y-3 text-sm leading-relaxed text-stone-600">
+          <p>
+            Diferente dos bolões, a Liga é uma <strong className="text-stone-800">carreira permanente</strong>, sem
+            fichas nem data de fim. Ela mede o mesmo tipo de <strong className="text-stone-800">palpite público</strong>{" "}
+            descrito acima (previsões livres, fora da economia de qualquer bolão) — mas em vez de um ranking único,
+            você disputa divisões organizadas geograficamente, como num sistema de campeonato de futebol com acesso
+            e rebaixamento.
+          </p>
+          <p className="flex items-start gap-2">
+            <MapPin className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-stone-400" />
+            <span>
+              <strong className="text-stone-800">Origem permanente:</strong> ao entrar na Liga, você escolhe seu
+              país, estado, regional, cidade e bairro de origem — uma única vez. Essa escolha nunca muda depois,
+              nem por você nem automaticamente, e é usada em toda promoção e rebaixamento pra sempre.
+            </span>
+          </p>
+          <p>
+            <strong className="text-stone-800">A pirâmide:</strong> Bairro → Municipal → Regional → Estadual →
+            Nacional. Todo jogador começa na divisão Bairro do seu próprio bairro de origem — a única sem
+            rebaixamento (é o piso da pirâmide).
+          </p>
+          <p>
+            <strong className="text-stone-800">Pontuação:</strong> suas previsões públicas resolvidas durante a
+            temporada somam pontos no grupo em que você está — o mesmo acerto que já alimenta sua{" "}
+            <Link to="/reputacao" className="inline-flex items-center gap-1 text-stone-800 underline underline-offset-2">
+              reputação e seu XP <ArrowRight className="h-3 w-3" />
+            </Link>
+            .
+          </p>
+          <p>
+            <strong className="text-stone-800">Promoção e rebaixamento:</strong> ao fim de cada temporada, os
+            melhores colocados de cada grupo sobem de divisão e os piores descem — as quantidades são definidas
+            pela administração. Subir no topo do Bairro leva à Municipal; subir no topo da Nacional não leva a
+            lugar nenhum, é o topo da pirâmide. Já descer de Municipal, Regional, Estadual ou Nacional não tem uma
+            "divisão de baixo" única — uma cidade tem vários bairros — então o rebaixado volta direto para o{" "}
+            <strong className="text-stone-800">Bairro da sua origem permanente</strong>, nunca para um bairro
+            genérico ou de outra pessoa.
+          </p>
+          <p>
+            <strong className="text-stone-800">Temporadas:</strong> duram um período definido pela administração
+            (inicialmente 7 dias). O retorno dos últimos colocados ao bairro de origem acontece só no encerramento
+            da temporada.
+          </p>
+          <p>
+            <strong className="text-stone-800">Recompensas:</strong> os primeiros colocados da Nacional recebem
+            Tackle ao final da temporada, conforme valores definidos pela administração.
+          </p>
+          <p>
+            Sua divisão atual, títulos e linha do tempo de promoções/rebaixamentos ficam permanentemente no seu{" "}
+            <Link to="/configuracoes" className="text-stone-800 underline underline-offset-2">
+              perfil público
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <div className="flex items-center gap-2 text-xs text-stone-400">
+        <ShieldCheck className="h-3.5 w-3.5" />
+        Dúvidas ou suspeita de comportamento indevido? Entre em contato com a administração do site.
+      </div>
+    </div>
+  );
+}

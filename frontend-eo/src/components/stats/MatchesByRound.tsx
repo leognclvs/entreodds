@@ -1,0 +1,86 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+
+import { TeamLogo } from "@/components/ui/TeamLogo";
+import type { MatchListItem } from "@/types/catalog";
+
+const STATUS_LABEL: Record<MatchListItem["status"], string> = {
+  scheduled: "Agendada",
+  live: "Ao vivo",
+  finished: "Encerrada",
+};
+
+/** Aba "Partidas": navegação por rodada (matchday), réplica do padrão do site original — em vez de uma lista corrida de todas as partidas da temporada de uma vez. */
+export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
+  const rodadas = useMemo(() => Array.from(new Set(matches.map((m) => m.matchday))).sort((a, b) => a - b), [matches]);
+
+  const rodadaPadrao = useMemo(() => {
+    const hoje = new Date().toISOString();
+    const proxima = matches.find((m) => m.status !== "finished" && m.date >= hoje);
+    return proxima?.matchday ?? rodadas[rodadas.length - 1] ?? 1;
+  }, [matches, rodadas]);
+
+  const [rodada, setRodada] = useState<number | null>(null);
+  const rodadaAtual = rodada ?? rodadaPadrao;
+  const indice = rodadas.indexOf(rodadaAtual);
+
+  const partidasDaRodada = matches
+    .filter((m) => m.matchday === rodadaAtual)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  if (rodadas.length === 0) return <p className="py-8 text-center text-stone-400">Nenhuma partida cadastrada.</p>;
+
+  return (
+    <div>
+      <div className="mb-6 flex items-center justify-center gap-3">
+        <button
+          onClick={() => setRodada(rodadas[Math.max(0, indice - 1)])}
+          disabled={indice <= 0}
+          className="text-stone-400 hover:text-stone-900 disabled:opacity-30"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <span className="text-sm font-semibold tracking-wider text-stone-700 uppercase">Rodada {rodadaAtual}</span>
+        <button
+          onClick={() => setRodada(rodadas[Math.min(rodadas.length - 1, indice + 1)])}
+          disabled={indice >= rodadas.length - 1}
+          className="text-stone-400 hover:text-stone-900 disabled:opacity-30"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+      </div>
+
+      <div className="space-y-2">
+        {partidasDaRodada.map((m) => (
+          <Link
+            key={m.id}
+            to={`/partidas/${m.id}`}
+            className="flex items-center justify-between border border-stone-200 px-4 py-3 transition-colors hover:border-stone-900 hover:bg-stone-50"
+          >
+            <span className="flex flex-1 items-center justify-end gap-2 text-right text-sm font-semibold text-stone-800">
+              {m.home_team_name}
+              <TeamLogo name={m.home_team_name} size={22} />
+            </span>
+            <span className="mx-4 flex flex-col items-center">
+              {m.status === "finished" || m.status === "live" ? (
+                <span className="font-mono text-lg font-bold text-stone-900">
+                  {m.home_score} - {m.away_score}
+                </span>
+              ) : (
+                <span className="text-xs text-stone-400">
+                  {new Date(m.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
+                </span>
+              )}
+              <span className="text-[10px] tracking-wider text-stone-400 uppercase">{STATUS_LABEL[m.status]}</span>
+            </span>
+            <span className="flex flex-1 items-center gap-2 text-sm font-semibold text-stone-800">
+              <TeamLogo name={m.away_team_name} size={22} />
+              {m.away_team_name}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,196 @@
+import { useQuery } from "@tanstack/react-query";
+
+import { api } from "@/lib/api";
+import type {
+  Competition,
+  GroupStandingsResponse,
+  HeadToHead,
+  MatchDetail,
+  MatchEvent,
+  MatchListItem,
+  MatchStatsComparison,
+  Player,
+  PlayerMatchStatRow,
+  PlayerStats,
+  Season,
+  Team,
+  TeamCareerStanding,
+  TeamInsight,
+  TeamStanding,
+  TopScorer,
+} from "@/types/catalog";
+
+interface Pagina<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+}
+
+async function listarTudo<T>(url: string, params: Record<string, unknown> = {}): Promise<T[]> {
+  const { data } = await api.get<Pagina<T>>(url, { params });
+  return data.results;
+}
+
+export function useCompetitions() {
+  return useQuery({
+    queryKey: ["competitions"],
+    queryFn: () => listarTudo<Competition>("/catalog/competitions/"),
+  });
+}
+
+export function useCompetition(id: string | undefined) {
+  return useQuery({
+    queryKey: ["competition", id],
+    queryFn: async () => (await api.get<Competition>(`/catalog/competitions/${id}/`)).data,
+    enabled: Boolean(id),
+  });
+}
+
+export function useCompetitionSeasons(competitionId: string | undefined) {
+  return useQuery({
+    queryKey: ["seasons", competitionId],
+    queryFn: () => listarTudo<Season>("/catalog/seasons/", { competition: competitionId }),
+    enabled: Boolean(competitionId),
+  });
+}
+
+export function useStandings(competitionId: string | undefined, seasonId: string | undefined) {
+  return useQuery({
+    queryKey: ["standings", competitionId, seasonId],
+    queryFn: async () =>
+      (await api.get<TeamStanding[]>(`/catalog/competitions/${competitionId}/standings/`, { params: { season: seasonId } })).data,
+    enabled: Boolean(competitionId && seasonId),
+  });
+}
+
+export function useGroupStandings(competitionId: string | undefined, seasonId: string | undefined) {
+  return useQuery({
+    queryKey: ["group-standings", competitionId, seasonId],
+    queryFn: async () =>
+      (await api.get<GroupStandingsResponse>(`/catalog/competitions/${competitionId}/group-standings/`, { params: { season: seasonId } })).data,
+    enabled: Boolean(competitionId && seasonId),
+  });
+}
+
+export function useTopScorers(competitionId: string | undefined, seasonId: string | undefined) {
+  return useQuery({
+    queryKey: ["top-scorers", competitionId, seasonId],
+    queryFn: async () =>
+      (await api.get<TopScorer[]>(`/catalog/competitions/${competitionId}/top-scorers/`, { params: { season: seasonId } })).data,
+    enabled: Boolean(competitionId && seasonId),
+  });
+}
+
+export function useCompetitionMatches(competitionId: string | undefined, seasonId: string | undefined) {
+  return useQuery({
+    queryKey: ["competition-matches", competitionId, seasonId],
+    queryFn: () => listarTudo<MatchListItem>("/catalog/matches/", { competition: competitionId, season: seasonId }),
+    enabled: Boolean(competitionId && seasonId),
+  });
+}
+
+export function useTeam(id: string | undefined) {
+  return useQuery({
+    queryKey: ["team", id],
+    queryFn: async () => (await api.get<Team>(`/catalog/teams/${id}/`)).data,
+    enabled: Boolean(id),
+  });
+}
+
+export function useTeamCareerStandings(teamId: string | undefined) {
+  return useQuery({
+    queryKey: ["team-career-standings", teamId],
+    queryFn: async () => (await api.get<TeamCareerStanding[]>(`/catalog/teams/${teamId}/career-standings/`)).data,
+    enabled: Boolean(teamId),
+  });
+}
+
+export function useTeamInsight(teamId: string | undefined, competitionId?: string) {
+  return useQuery({
+    queryKey: ["team-insight", teamId, competitionId],
+    queryFn: async () =>
+      (await api.get<TeamInsight>(`/catalog/teams/${teamId}/insight/`, { params: { competition: competitionId } })).data,
+    enabled: Boolean(teamId),
+    retry: false, // 404 é uma resposta válida (time sem partidas suficientes) — não faz sentido tentar de novo
+  });
+}
+
+export function useTeamSquad(teamId: string | undefined) {
+  return useQuery({
+    queryKey: ["team-squad", teamId],
+    queryFn: () => listarTudo<Player>("/catalog/players/", { team: teamId }),
+    enabled: Boolean(teamId),
+  });
+}
+
+export function useTeamMatches(teamId: string | undefined) {
+  return useQuery({
+    queryKey: ["team-matches", teamId],
+    queryFn: async () => {
+      const [comoMandante, comoVisitante] = await Promise.all([
+        listarTudo<MatchListItem>("/catalog/matches/", { home_team: teamId }),
+        listarTudo<MatchListItem>("/catalog/matches/", { away_team: teamId }),
+      ]);
+      return [...comoMandante, ...comoVisitante].sort((a, b) => b.date.localeCompare(a.date));
+    },
+    enabled: Boolean(teamId),
+  });
+}
+
+export function usePlayer(id: string | undefined) {
+  return useQuery({
+    queryKey: ["player", id],
+    queryFn: async () => (await api.get<Player>(`/catalog/players/${id}/`)).data,
+    enabled: Boolean(id),
+  });
+}
+
+export function usePlayerStats(id: string | undefined) {
+  return useQuery({
+    queryKey: ["player-stats", id],
+    queryFn: async () => (await api.get<PlayerStats>(`/catalog/players/${id}/stats/`)).data,
+    enabled: Boolean(id),
+  });
+}
+
+export function useMatch(id: string | undefined) {
+  return useQuery({
+    queryKey: ["match", id],
+    queryFn: async () => (await api.get<MatchDetail>(`/catalog/matches/${id}/`)).data,
+    enabled: Boolean(id),
+  });
+}
+
+export function useMatchStats(id: string | undefined) {
+  return useQuery({
+    queryKey: ["match-stats", id],
+    queryFn: async () => (await api.get<MatchStatsComparison>(`/catalog/matches/${id}/stats/`)).data,
+    enabled: Boolean(id),
+    retry: false, // 404 é válido: partida ainda sem placar/estatísticas coletadas
+  });
+}
+
+export function useMatchHeadToHead(id: string | undefined) {
+  return useQuery({
+    queryKey: ["match-head-to-head", id],
+    queryFn: async () => (await api.get<HeadToHead>(`/catalog/matches/${id}/head-to-head/`)).data,
+    enabled: Boolean(id),
+  });
+}
+
+export function useMatchEvents(id: string | undefined) {
+  return useQuery({
+    queryKey: ["match-events", id],
+    queryFn: () => listarTudo<MatchEvent>("/catalog/match-events/", { match: id }),
+    enabled: Boolean(id),
+  });
+}
+
+export function useMatchLineups(id: string | undefined) {
+  return useQuery({
+    queryKey: ["match-lineups", id],
+    queryFn: () => listarTudo<PlayerMatchStatRow>("/catalog/player-match-stats/", { match: id }),
+    enabled: Boolean(id),
+  });
+}

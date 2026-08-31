@@ -1,0 +1,152 @@
+"""
+Camada de serviço do app `billing` — tradução das funções SQL
+`ensure_tackle_row`, `admin_adjust_tackle`, `purchase_product`,
+`grant_store_product_access`, `is_user_premium` e `can_create_bolao` do
+projeto original.
+"""
+
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.utils import timezone
+
+from .models import (
+    AccessGrantType,
+    Plan,
+    StoreOrder,
+    StoreProduct,
+    Subscription,
+    SubscriptionStatus,
+    TackleTransaction,
+    TackleTransactionType,
+    UserTackle,
+)
+
+
+def ensure_tackle_row(user) -> UserTackle:
+    """Garante que o usuário tem uma linha de carteira Tackle (saldo 0), criando-a se ainda não existir."""
+    wallet, _created = UserTackle.objects.get_or_create(user=user)
+    return wallet
+
+
+@transaction.atomic
+def admin_adjust_tackle(*, user, amount: int, type: str, description: str | None = None, reference_id=None) -> UserTackle:
+    """
+    Ajusta o saldo de Tackle de um usuário (positivo credita, negativo
+    debita) e grava a linha correspondente no ledger, atomicamente. Chamado
+    tanto por ações administrativas diretas quanto por outras rotinas deste
+    módulo (compra na loja, prêmio de bolão) — a checagem de "quem tem
+    permissão de chamar isso com `type=admin_grant/admin_remove`" é
+    responsabilidade da VIEW, não deste serviço (ver `views.py`).
+
+    `GREATEST(0, ...)`: o saldo nunca fica negativo, mesmo que um débito
+    peça mais do que o usuário tem — o excesso é simplesmente descartado
+    (mesmo comportamento do SQL original).
+    """
+    wallet = ensure_tackle_row(user)
+    wallet.balance = max(0, wallet.balance + amount)
+    wallet.save(update_fields=["balance", "updated_at"])
+
+    TackleTransaction.objects.create(
+        user=user, amount=amount, balance_after=wallet.balance, type=type,
+        description=description, reference_id=reference_id,
+    )
+    return wallet
+
+
+def is_user_premium(user) -> bool:
+    """Réplica de `is_user_premium()`: existe assinatura ativa/trial para o plano `slug='premium'`?"""
+    return Subscription.objects.filter(
+        user=user, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL], plan__slug="premium",
+    ).exists()
+
+
+def can_create_bolao(user) -> bool:
+    """
+    Réplica de `can_create_bolao()`: gate por FEATURE (`plan_features.feature_key='create_bolao'`),
+    não por "é premium?" hardcoded — se um dia quiserem revogar só essa
+    permissão sem mexer no resto do Premium, é uma linha de dado, não uma
+    mudança de código (ver docstring de `models.PlanFeature`).
+    """
+    return Subscription.objects.filter(
+        user=user, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL],
+        plan__features__feature_key="create_bolao", plan__features__enabled=True,
+    ).exists()
+
+
+def has_feature(user, feature_key: str) -> tuple[bool, int | None]:
+    """
+    Checagem genérica de feature flag: devolve `(liberado?, limite_ou_None)`.
+    Usuário sem assinatura ativa cai automaticamente no plano `free`
+    (mesma convenção de "ausência de assinatura = Gratuito implícito").
+    """
+    sub = Subscription.objects.filter(
+        user=user, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL],
+    ).select_related("plan").first()
+    plan = sub.plan if sub else Plan.objects.filter(slug="free").first()
+    if plan is None:
+        return False, None
+    feature = plan.features.filter(feature_key=feature_key).first()
+    if feature is None:
+        return False, None
+    return feature.enabled, feature.limit_value
+
+
+@transaction.atomic
+def grant_store_product_access(*, user, product: StoreProduct) -> None:
+    """
+    Concede o benefício automático de um produto (se houver) logo após uma
+    compra ser confirmada — chamada tanto por `purchase_product` (compra em
+    Tackle, síncrona) quanto pelo webhook de pagamento com cartão (compra
+    em dinheiro real, assíncrona), nunca exposta direto ao cliente.
+    """
+    if product.access_grant_type == AccessGrantType.BOLAO and product.access_grant_bolao_id:
+        from apps.boloes.services import join_bolao
+
+        join_bolao(user=user, bolao=product.access_grant_bolao)
+
+    elif product.access_grant_type == AccessGrantType.PREMIUM and product.access_grant_premium_days:
+        premium_plan = Plan.objects.filter(slug="premium").first()
+        if premium_plan is None:
+            return
+        sub = Subscription.objects.filter(
+            user=user, plan=premium_plan, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL],
+        ).first()
+        base = sub.expires_at if (sub and sub.expires_at and sub.expires_at > timezone.now()) else timezone.now()
+        nova_expiracao = base + timezone.timedelta(days=product.access_grant_premium_days)
+        if sub:
+            sub.expires_at = nova_expiracao
+            sub.save(update_fields=["expires_at"])
+        else:
+            Subscription.objects.create(user=user, plan=premium_plan, status=SubscriptionStatus.ACTIVE, expires_at=nova_expiracao)
+
+
+@transaction.atomic
+def purchase_product(*, user, product: StoreProduct) -> StoreOrder:
+    """
+    Compra um produto pagando em Tackle (síncrona — nunca envolve o Stripe).
+    Compra com dinheiro real segue outro caminho, via
+    `stripe_service.criar_checkout_loja` + webhook.
+    """
+    if product.status != "ativo":
+        raise ValidationError("Produto não encontrado.")
+    if not product.tackle_price:
+        raise ValidationError("Produto sem preço em Tackle configurado.")
+    if product.stock == 0:
+        raise ValidationError("Produto sem estoque.")
+
+    wallet = ensure_tackle_row(user)
+    if wallet.balance < product.tackle_price:
+        raise ValidationError("Tackle insuficiente.")
+
+    order = StoreOrder.objects.create(user=user, product=product, product_name=product.name, tackle_spent=product.tackle_price)
+
+    admin_adjust_tackle(
+        user=user, amount=-product.tackle_price, type=TackleTransactionType.STORE_PURCHASE,
+        description=f"Compra: {product.name}", reference_id=product.id,
+    )
+
+    if product.stock > 0:
+        StoreProduct.objects.filter(pk=product.pk).update(stock=product.stock - 1)
+
+    grant_store_product_access(user=user, product=product)
+    return order

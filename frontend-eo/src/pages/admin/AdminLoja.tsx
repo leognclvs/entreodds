@@ -1,0 +1,52 @@
+import { clsx } from "clsx";
+import { useState } from "react";
+
+import { EconomiaTab } from "@/pages/admin/loja/EconomiaTab";
+import { PedidosTab } from "@/pages/admin/loja/PedidosTab";
+import { ProdutosTab } from "@/pages/admin/loja/ProdutosTab";
+
+type Aba = "produtos" | "pedidos" | "economia";
+
+const ABAS: { id: Aba; label: string }[] = [
+  { id: "produtos", label: "Produtos" },
+  { id: "pedidos", label: "Pedidos" },
+  { id: "economia", label: "Economia" },
+];
+
+/**
+ * Loja & Economia — CRUD de produtos, listagem de pedidos (Tackle e Stripe)
+ * e extrato/ajuste manual de Tackle. Backend já era staff-write completo
+ * (`StoreProductViewSet`, `MyOrdersViewSet`, `MyTackleTransactionsViewSet`,
+ * `AdminAdjustTackleView`) — só faltava esta tela consumir.
+ */
+export default function AdminLoja() {
+  const [aba, setAba] = useState<Aba>("produtos");
+
+  return (
+    <div>
+      <div className="mb-6">
+        <h2 className="font-serif text-2xl font-bold text-stone-900">Loja & Economia</h2>
+        <p className="text-sm text-stone-500">Produtos, pedidos e saldo de Tackle dos usuários.</p>
+      </div>
+
+      <div className="mb-6 flex gap-1 border-b border-stone-200">
+        {ABAS.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => setAba(item.id)}
+            className={clsx(
+              "px-3 py-2 text-xs font-semibold uppercase",
+              aba === item.id ? "border-b-2 border-stone-900 text-stone-900" : "text-stone-400 hover:text-stone-700",
+            )}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {aba === "produtos" && <ProdutosTab />}
+      {aba === "pedidos" && <PedidosTab />}
+      {aba === "economia" && <EconomiaTab />}
+    </div>
+  );
+}
