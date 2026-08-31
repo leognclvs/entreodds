@@ -53,7 +53,29 @@ export interface Author {
   role: string;
   bio: string;
   avatar: string | null;
+  twitter: string | null;
+  linkedin: string | null;
+  instagram: string | null;
+  github: string | null;
+  website: string | null;
+  email: string | null;
   status: "ativo" | "inativo";
+  created_at: string;
+}
+
+/** Campos editáveis do formulário admin de autor — mesmo padrão de `TeamFormInput` (`types/catalogAdmin.ts`): `image` é `File | null`, enviada à parte. */
+export interface AuthorFormInput {
+  name: string;
+  role: string;
+  bio: string;
+  twitter: string;
+  linkedin: string;
+  instagram: string;
+  github: string;
+  website: string;
+  email: string;
+  status: "ativo" | "inativo";
+  image?: File | null;
 }
 
 /**

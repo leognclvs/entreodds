@@ -8,9 +8,18 @@ import { LoadingState } from "@/components/ui/LoadingState";
 import { useDeleteArticle } from "@/hooks/useAdminArticles";
 import { useArticles } from "@/hooks/useArticles";
 import { formatShortDate } from "@/lib/format";
+import { AutoresTab } from "@/pages/admin/conteudo/AutoresTab";
 import type { ArticleStatus } from "@/types/article";
 
-const STATUS_TABS: { id: ArticleStatus | "todos"; label: string }[] = [
+type Secao = "artigos" | "autores";
+type ArticleTab = ArticleStatus | "todos";
+
+const SECOES: { id: Secao; label: string }[] = [
+  { id: "artigos", label: "Artigos" },
+  { id: "autores", label: "Autores" },
+];
+
+const STATUS_TABS: { id: ArticleTab; label: string }[] = [
   { id: "todos", label: "Todos" },
   { id: "publicado", label: "Publicados" },
   { id: "rascunho", label: "Rascunhos" },
@@ -23,9 +32,51 @@ const STATUS_BADGE: Record<ArticleStatus, string> = {
   arquivado: "bg-stone-200 text-stone-600",
 };
 
-/** Lista de artigos do painel administrativo — filtro por status, exclusão com confirmação, atalho para criar/editar. */
+/** Conteúdo Editorial: artigos (lista, filtro por status, exclusão) e autores (CRUD, aba "Autores" — novo, `AuthorViewSet` já era staff-write, só faltava o frontend). */
 export default function AdminArticles() {
-  const [aba, setAba] = useState<ArticleStatus | "todos">("todos");
+  const [secao, setSecao] = useState<Secao>("artigos");
+
+  return (
+    <div>
+      <div className="mb-6 flex items-center justify-between">
+        <div>
+          <h2 className="font-serif text-2xl font-bold text-stone-900">Conteúdo Editorial</h2>
+          <p className="text-sm text-stone-500">Artigos, notícias, análises e autores do site.</p>
+        </div>
+        {secao === "artigos" && (
+          <Link
+            to="/admin/conteudo/novo"
+            className="flex items-center gap-1.5 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Novo Artigo
+          </Link>
+        )}
+      </div>
+
+      <div className="mb-6 flex gap-1 border-b border-stone-200">
+        {SECOES.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => setSecao(item.id)}
+            className={clsx(
+              "px-3 py-2 text-xs font-semibold uppercase",
+              secao === item.id ? "border-b-2 border-stone-900 text-stone-900" : "text-stone-400 hover:text-stone-700",
+            )}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {secao === "artigos" && <ArtigosTab />}
+      {secao === "autores" && <AutoresTab />}
+    </div>
+  );
+}
+
+function ArtigosTab() {
+  const [aba, setAba] = useState<ArticleTab>("todos");
   const { data: artigos, isLoading } = useArticles(aba === "todos" ? {} : { status: aba });
   const excluir = useDeleteArticle();
 
@@ -36,20 +87,6 @@ export default function AdminArticles() {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h2 className="font-serif text-2xl font-bold text-stone-900">Conteúdo Editorial</h2>
-          <p className="text-sm text-stone-500">Artigos, notícias e análises do site.</p>
-        </div>
-        <Link
-          to="/admin/conteudo/novo"
-          className="flex items-center gap-1.5 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          Novo Artigo
-        </Link>
-      </div>
-
       <div className="mb-6 flex gap-1 border-b border-stone-200">
         {STATUS_TABS.map((tab) => (
           <button

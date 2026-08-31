@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { api } from "@/lib/api";
-import type { Article, ArticleFormInput, Author } from "@/types/article";
+import type { Article, ArticleFormInput, Author, AuthorFormInput } from "@/types/article";
 
 interface Pagina<T> {
   count: number;
@@ -15,6 +15,48 @@ export function useAuthors() {
   return useQuery({
     queryKey: ["authors"],
     queryFn: async () => (await api.get<Pagina<Author>>("/content/authors/")).data.results,
+  });
+}
+
+/** Imagem SEMPRE numa requisição multipart separada dos demais campos — mesmo padrão de `useAdminCatalog.ts`. */
+async function enviarAvatarAutor(id: string, image: File): Promise<Author> {
+  const formData = new FormData();
+  formData.append("avatar", image);
+  const { data } = await api.patch<Author>(`/content/authors/${id}/`, formData);
+  return data;
+}
+
+export function useCreateAuthor() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: AuthorFormInput) => {
+      const { image, ...campos } = input;
+      const { data } = await api.post<Author>("/content/authors/", campos);
+      return image ? enviarAvatarAutor(data.id, image) : data;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["authors"] }),
+  });
+}
+
+export function useUpdateAuthor() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, input }: { id: string; input: AuthorFormInput }) => {
+      const { image, ...campos } = input;
+      const { data } = await api.patch<Author>(`/content/authors/${id}/`, campos);
+      return image ? enviarAvatarAutor(data.id, image) : data;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["authors"] }),
+  });
+}
+
+export function useDeleteAuthor() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await api.delete(`/content/authors/${id}/`);
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["authors"] }),
   });
 }
 
