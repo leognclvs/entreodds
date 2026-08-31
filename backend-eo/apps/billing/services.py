@@ -92,7 +92,7 @@ def has_feature(user, feature_key: str) -> tuple[bool, int | None]:
 
 
 @transaction.atomic
-def grant_premium_days(*, user, days: int) -> Subscription:
+def grant_premium_days(*, user, days: int | None) -> Subscription:
     """
     Concede/estende Premium por `days` dias. Se o usuário já tem uma
     assinatura Premium ativa/trial não vencida, os dias são SOMADOS ao fim
@@ -100,6 +100,13 @@ def grant_premium_days(*, user, days: int) -> Subscription:
     60 dias de Premium, não reseta o contador. Reaproveitada pelo benefício
     automático de produto da loja (`grant_store_product_access`) e pela
     concessão manual de staff (`views.AdminGrantPremiumView`).
+
+    `days=None` concede Premium SEM data de expiração (`expires_at` fica
+    nulo) — "para sempre". Nenhuma rotina do site expira uma assinatura por
+    tempo hoje (isso só acontece via webhook do Stripe, que só existe pra
+    assinatura de verdade); combinado com `status=active`, o efeito prático
+    é permanente até alguém cancelar manualmente. Sobrescreve qualquer prazo
+    anterior (não faz sentido "somar dias" a algo que já não teria fim).
     """
     premium_plan = Plan.objects.filter(slug="premium").first()
     if premium_plan is None:
@@ -108,8 +115,12 @@ def grant_premium_days(*, user, days: int) -> Subscription:
     sub = Subscription.objects.filter(
         user=user, plan=premium_plan, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL],
     ).first()
-    base = sub.expires_at if (sub and sub.expires_at and sub.expires_at > timezone.now()) else timezone.now()
-    nova_expiracao = base + timezone.timedelta(days=days)
+
+    if days is None:
+        nova_expiracao = None
+    else:
+        base = sub.expires_at if (sub and sub.expires_at and sub.expires_at > timezone.now()) else timezone.now()
+        nova_expiracao = base + timezone.timedelta(days=days)
 
     if sub:
         sub.expires_at = nova_expiracao

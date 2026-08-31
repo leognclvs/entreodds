@@ -75,10 +75,10 @@ class AdminAdjustTackleSerializer(serializers.Serializer):
 
 
 class AdminGrantPremiumSerializer(serializers.Serializer):
-    """Entrada de `views.AdminGrantPremiumView` — só staff (ver `services.grant_premium_days`)."""
+    """Entrada de `views.AdminGrantPremiumView` — só staff (ver `services.grant_premium_days`). `days` ausente/nulo = Premium sem data de expiração ("para sempre")."""
 
     user_id = serializers.UUIDField()
-    days = serializers.IntegerField(min_value=1, max_value=3650)
+    days = serializers.IntegerField(min_value=1, max_value=3650, required=False, allow_null=True, default=None)
 
 
 class PurchaseProductSerializer(serializers.Serializer):

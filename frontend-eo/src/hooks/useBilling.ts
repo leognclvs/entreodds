@@ -170,10 +170,10 @@ export function useAdjustTackle() {
   });
 }
 
-/** Concede/estende Premium por N dias — some ao prazo já existente se o usuário já for Premium, em vez de resetar (ver `apps.billing.services.grant_premium_days`). */
+/** Concede/estende Premium por N dias (soma ao prazo já existente) ou, com `days: null`, concede SEM data de expiração — "para sempre" (ver `apps.billing.services.grant_premium_days`). */
 export function useGrantPremium() {
   return useMutation({
-    mutationFn: async (input: { user_id: string; days: number }) =>
+    mutationFn: async (input: { user_id: string; days: number | null }) =>
       (await api.post<Subscription>("/billing/admin/grant-premium/", input)).data,
   });
 }

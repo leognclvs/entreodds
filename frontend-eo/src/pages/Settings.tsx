@@ -443,6 +443,12 @@ function SecaoAssinatura() {
             <span className="font-semibold text-stone-900">{new Date(assinatura.renewal_at).toLocaleDateString("pt-BR")}</span>
           </div>
         )}
+        {!assinatura.renewal_at && !assinatura.expires_at && assinatura.status === "active" && (
+          <div className="flex justify-between border-b border-stone-100 pb-2">
+            <span className="text-stone-400">Validade</span>
+            <span className="font-semibold text-emerald-700">Para sempre</span>
+          </div>
+        )}
         {assinatura.cancel_at_period_end && (
           <p className="text-xs text-amber-700">Cancelamento agendado — ativa até {assinatura.expires_at ? new Date(assinatura.expires_at).toLocaleDateString("pt-BR") : "o fim do período"}.</p>
         )}
