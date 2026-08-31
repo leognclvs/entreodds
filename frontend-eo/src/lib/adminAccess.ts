@@ -6,13 +6,12 @@
  *
  * Este painel é sobre outra coisa: uma área de gestão dentro do PRÓPRIO
  * site React, pensada para quem edita conteúdo/dados no dia a dia sem
- * precisar abrir o Django Admin. Por enquanto, só a conta de teste
- * (`teste@entreodds.com.br`, staff + Premium, já criada) tem acesso —
- * a lista é hardcoded de propósito nesta fase inicial; se crescer, vira
- * um campo de configuração no backend (`apps.accounts.SiteConfig` já
+ * precisar abrir o Django Admin. A lista é hardcoded de propósito nesta
+ * fase inicial (site com um único administrador de verdade); se crescer,
+ * vira um campo de configuração no backend (`apps.accounts.SiteConfig` já
  * existe e seria o lugar natural).
  */
-const ADMIN_EMAILS = ["teste@entreodds.com.br"];
+const ADMIN_EMAILS = ["leonardogdfonseca@gmail.com"];
 
 export function isAdminEmail(email: string | null | undefined): boolean {
   return email != null && ADMIN_EMAILS.includes(email.toLowerCase());
