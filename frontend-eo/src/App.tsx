@@ -4,6 +4,7 @@ import { AdminLayout } from "@/layouts/AdminLayout";
 import { MainLayout } from "@/layouts/MainLayout";
 import Analises from "@/pages/Analises";
 import ArticleDetail from "@/pages/ArticleDetail";
+import ArticleDetailByPath from "@/pages/ArticleDetailByPath";
 import BolaoPage from "@/pages/BolaoPage";
 import Comunidade from "@/pages/Comunidade";
 import CreateBolao from "@/pages/CreateBolao";
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="partidas/:matchId" element={<MatchPage />} />
         <Route path="odds" element={<Odds />} />
         <Route path="artigo/:slug" element={<ArticleDetail />} />
+        <Route path="football/:category/:competitionSlug/:number" element={<ArticleDetailByPath />} />
         <Route path="entrar" element={<Login />} />
         <Route path="cadastro" element={<Register />} />
         <Route path="convite/:code" element={<InvitePage />} />

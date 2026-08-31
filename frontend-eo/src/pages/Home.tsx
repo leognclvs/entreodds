@@ -34,7 +34,7 @@ export default function Home() {
       {mainFeatured && (
         <section className="mb-12 border-b-2 border-stone-800 pb-10">
           <div className="grid gap-8 lg:grid-cols-3">
-            <Link to={articleUrl(mainFeatured.slug)} className="group block lg:col-span-2">
+            <Link to={articleUrl(mainFeatured)} className="group block lg:col-span-2">
               <div className="mb-4 aspect-16/9 overflow-hidden bg-stone-200">
                 {mainFeatured.image && (
                   <img
@@ -119,7 +119,7 @@ function SectionHeader({ title, to }: { title: string; to: string }) {
 
 function SideFeaturedCard({ article }: { article: ArticleListItem }) {
   return (
-    <Link to={articleUrl(article.slug)} className="group block">
+    <Link to={articleUrl(article)} className="group block">
       <div className="mb-2 aspect-16/9 overflow-hidden bg-stone-200">
         {article.image && (
           <img

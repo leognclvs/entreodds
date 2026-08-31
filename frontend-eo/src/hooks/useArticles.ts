@@ -55,3 +55,23 @@ export function useArticle(slug: string | undefined) {
     enabled: Boolean(slug),
   });
 }
+
+/** Categoria em inglês (como aparece na URL `football/{categoria}/...`) → valor em português usado pela API. Só Notícia/Análise têm essa URL — ver `ArticleViewSet.by_path` no backend. */
+const CATEGORIA_URL_PARA_API: Record<string, ArticleCategory> = { news: "noticia", analysis: "analise" };
+
+async function buscarArtigoPorCaminho(categoriaUrl: string, competitionSlug: string, numero: string): Promise<Article> {
+  const category = CATEGORIA_URL_PARA_API[categoriaUrl];
+  const { data } = await api.get<Article>("/content/articles/by-path/", {
+    params: { category, competition_slug: competitionSlug, number: numero },
+  });
+  return data;
+}
+
+/** Resolve um artigo pela URL amigável `football/{news|analysis}/{competição}/{n}` (ver `lib/format.ts:articleUrl`). */
+export function useArticleByPath(categoriaUrl: string | undefined, competitionSlug: string | undefined, numero: string | undefined) {
+  return useQuery({
+    queryKey: ["article-by-path", categoriaUrl, competitionSlug, numero],
+    queryFn: () => buscarArtigoPorCaminho(categoriaUrl as string, competitionSlug as string, numero as string),
+    enabled: Boolean(categoriaUrl && CATEGORIA_URL_PARA_API[categoriaUrl] && competitionSlug && numero),
+  });
+}

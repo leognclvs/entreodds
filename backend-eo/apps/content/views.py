@@ -1,15 +1,19 @@
+from django.http import Http404
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 
 from apps.core.permissions import IsStaffOrReadOnly
 
-from .models import Article, ArticleStatus, Author, SavedPost
+from .models import Article, ArticleCategory, ArticleStatus, Author, SavedPost
 from .serializers import (
     ArticleDetailSerializer,
     ArticleListSerializer,
     AuthorSerializer,
     SavedPostSerializer,
 )
+from .utils import slug_competicao
 
 
 class AuthorViewSet(ModelViewSet):
@@ -44,6 +48,30 @@ class ArticleViewSet(ModelViewSet):
         if self.action == "list":
             return ArticleListSerializer
         return ArticleDetailSerializer
+
+    @action(detail=False, methods=["get"], url_path="by-path")
+    def by_path(self, request):
+        """
+        Resolve a URL amigável `football/{categoria}/{competicao}/{n}` (ver
+        `frontend-eo/src/hooks/useArticles.ts:useArticleByPath`). `category`
+        e `competition_slug` não são colunas de banco isoladas — filtramos
+        por `category`+`sequence_number` (estreita bastante) e comparamos o
+        slug da competição em Python, já que `competition` é texto livre.
+        """
+        category = request.query_params.get("category", "")
+        competition_slug = request.query_params.get("competition_slug", "")
+        number = request.query_params.get("number", "")
+
+        if category not in (ArticleCategory.NOTICIA, ArticleCategory.ANALISE) or not number.isdigit():
+            raise Http404
+
+        candidatos = self.get_queryset().filter(category=category, sequence_number=int(number))
+        artigo = next((a for a in candidatos if slug_competicao(a.competition) == competition_slug), None)
+        if artigo is None:
+            raise Http404
+
+        serializer = ArticleDetailSerializer(artigo, context=self.get_serializer_context())
+        return Response(serializer.data)
 
 
 class SavedPostViewSet(ModelViewSet):

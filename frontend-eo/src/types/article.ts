@@ -21,6 +21,10 @@ export interface ArticleListItem {
   author_username: string | null;
   category: ArticleCategory;
   competition: string;
+  /** Slug estável da competição (calculado no backend — `apps.content.utils.slug_competicao`), usado para montar a URL amigável `football/{categoria}/{competicao}/{n}`. */
+  competition_slug: string;
+  /** Posição sequencial dentro de (categoria, competição) — só existe (não-null) para Notícia/Análise; Estatísticas/Odds continuam só com `/artigo/{slug}`. */
+  sequence_number: number | null;
   tags: string[];
   published_at: string;
   read_time: number;

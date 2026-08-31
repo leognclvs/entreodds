@@ -29,7 +29,7 @@ type ArticleCardVariant = "default" | "featured" | "compact";
  *   futuras como uma sidebar "mais lidas").
  */
 export function ArticleCard({ article, variant = "default" }: { article: ArticleListItem; variant?: ArticleCardVariant }) {
-  const href = articleUrl(article.slug);
+  const href = articleUrl(article);
   const metaAuthor = article.author || article.author_username;
 
   if (variant === "compact") {

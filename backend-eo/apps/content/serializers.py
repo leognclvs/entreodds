@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from .models import Article, Author, SavedPost
+from .utils import slug_competicao
 
 
 class AuthorSerializer(serializers.ModelSerializer):
@@ -22,21 +23,32 @@ class ArticleListSerializer(serializers.ModelSerializer):
     """
 
     author_username = serializers.CharField(source="author_fk.name", read_only=True, default=None)
+    competition_slug = serializers.SerializerMethodField()
 
     class Meta:
         model = Article
         fields = [
             "id", "slug", "title", "subtitle", "summary", "author", "author_username",
-            "category", "competition", "tags", "published_at", "read_time",
+            "category", "competition", "competition_slug", "sequence_number", "tags", "published_at", "read_time",
             "featured", "status", "image",
         ]
 
+    def get_competition_slug(self, obj) -> str:
+        return slug_competicao(obj.competition)
+
 
 class ArticleDetailSerializer(serializers.ModelSerializer):
+    # `fields = "__all__"` inclui automaticamente campos declarados na classe
+    # (não só os do model) — ver `ModelSerializer.get_default_field_names`.
+    competition_slug = serializers.SerializerMethodField()
+
     class Meta:
         model = Article
         fields = "__all__"
-        read_only_fields = ["id", "created_at"]
+        read_only_fields = ["id", "created_at", "sequence_number"]
+
+    def get_competition_slug(self, obj) -> str:
+        return slug_competicao(obj.competition)
 
     def validate_tags(self, value):
         if not isinstance(value, list) or not all(isinstance(v, str) for v in value):

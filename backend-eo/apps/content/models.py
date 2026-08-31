@@ -18,6 +18,8 @@ import uuid
 
 from django.db import models
 
+from .utils import slug_competicao
+
 
 class AuthorStatus(models.TextChoices):
     ATIVO = "ativo", "Ativo"
@@ -124,6 +126,17 @@ class Article(models.Model):
     category = models.CharField(max_length=20, choices=ArticleCategory.choices, default=ArticleCategory.NOTICIA)
     competition = models.CharField(max_length=150, blank=True, default="", help_text="Competição relacionada, texto livre (ex.: 'Brasileirão Série A').")
 
+    # Numeração amigável usada na URL pública `football/{categoria}/
+    # {competicao}/{n}` (só Notícia/Análise — ver `save()`). Atribuída UMA
+    # vez, na criação, e nunca recalculada depois — mudar a competição de um
+    # artigo publicado não deve quebrar links já compartilhados. `None`
+    # para as demais categorias (Estatísticas/Odds continuam acessíveis só
+    # por `/artigo/{slug}`).
+    sequence_number = models.PositiveIntegerField(
+        null=True, blank=True, editable=False,
+        help_text="Número sequencial dentro de (categoria, competição) — gerado automaticamente, usado na URL amigável.",
+    )
+
     tags = models.JSONField(default=list, blank=True, help_text="Lista de strings, ex.: [\"mercado\", \"value-bet\"].")
     teams = models.JSONField(default=list, blank=True, help_text="Nomes dos times citados no artigo (lista de strings).")
 
@@ -152,6 +165,14 @@ class Article(models.Model):
         verbose_name_plural = "Artigos"
         ordering = ["-published_at"]
         indexes = [models.Index(fields=["status", "published_at"])]
+
+    def save(self, *args, **kwargs):
+        if self.sequence_number is None and self.category in (ArticleCategory.NOTICIA, ArticleCategory.ANALISE):
+            alvo = slug_competicao(self.competition)
+            existentes = Article.objects.filter(category=self.category).exclude(pk=self.pk).values_list("competition", "sequence_number")
+            maior = max((num for comp, num in existentes if num and slug_competicao(comp) == alvo), default=0)
+            self.sequence_number = maior + 1
+        super().save(*args, **kwargs)
 
     def __str__(self) -> str:
         return self.title or self.slug

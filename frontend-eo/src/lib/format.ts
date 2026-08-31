@@ -8,9 +8,33 @@ export function formatLongDate(date: Date): string {
   return date.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
 }
 
-/** URL de detalhe de um artigo a partir do slug. */
-export function articleUrl(slug: string): string {
-  return `/artigo/${slug}`;
+import type { ArticleCategory } from "@/types/article";
+
+/** Categorias que ganham a URL "bonita" `football/{categoria-en}/{competição}/{n}` — as outras (Estatísticas/Odds) continuam só em `/artigo/{slug}`. */
+const CATEGORIA_URL_EN: Partial<Record<ArticleCategory, string>> = { noticia: "news", analise: "analysis" };
+
+interface ArticleUrlInput {
+  slug: string;
+  category: ArticleCategory;
+  competition_slug?: string;
+  sequence_number?: number | null;
+}
+
+/**
+ * URL de detalhe de um artigo. Aceita um slug solto (fallback — usado onde
+ * só se tem o slug à mão, ex.: busca, "salvos") ou o artigo completo, caso
+ * em que Notícia/Análise ganham a URL hierárquica
+ * `football/{news|analysis}/{competição}/{n}`; qualquer outro caso cai no
+ * permalink por slug (`/artigo/{slug}`), que continua funcionando sempre.
+ */
+export function articleUrl(article: string | ArticleUrlInput): string {
+  if (typeof article === "string") return `/artigo/${article}`;
+
+  const categoriaEn = CATEGORIA_URL_EN[article.category];
+  if (categoriaEn && article.competition_slug && article.sequence_number) {
+    return `/football/${categoriaEn}/${article.competition_slug}/${article.sequence_number}`;
+  }
+  return `/artigo/${article.slug}`;
 }
 
 //: Faixa Unicode dos "diacritical marks" (acentos combinantes) que sobram
