@@ -1,21 +1,30 @@
 /**
- * Cliente HTTP para o servidor LOCAL do scraper (`scraper/server`, ver
- * `scraper/README.md`) — processo Node separado, sem relação com o backend
- * Django (`lib/api.ts`). Usado só pela tela Admin > Coleta > Coleta
- * Automática, para descobrir/coletar partidas.
- *
- * Autenticação própria e simples (chave compartilhada `SCRAPER_API_KEY`, ver
- * `scraper/server/auth.js`), bem diferente do JWT usado em `lib/api.ts`: o
- * scraper roda localmente, operado por um único admin — não há conceito de
- * "usuário logado" nele.
+ * Cliente HTTP para o servidor do scraper. Pode usar a URL/chave vindas do
+ * build (`VITE_*`) ou um override salvo no navegador pelo admin.
  */
 import axios from "axios";
 
-export const SCRAPER_URL = import.meta.env.VITE_SCRAPER_URL ?? "http://localhost:4310";
+export const SCRAPER_URL_STORAGE_KEY = "entreodds_scraper_url";
+export const SCRAPER_API_KEY_STORAGE_KEY = "entreodds_scraper_api_key";
+export const DEFAULT_SCRAPER_URL = import.meta.env.VITE_SCRAPER_URL ?? "http://localhost:4310";
 
-const apiKey = import.meta.env.VITE_SCRAPER_API_KEY;
+export function getScraperUrl() {
+  if (typeof window === "undefined") return DEFAULT_SCRAPER_URL;
+  return window.localStorage.getItem(SCRAPER_URL_STORAGE_KEY)?.trim() || DEFAULT_SCRAPER_URL;
+}
 
-export const scraperApi = axios.create({
-  baseURL: `${SCRAPER_URL}/api`,
-  headers: apiKey ? { Authorization: `Bearer ${apiKey}` } : undefined,
+export function getScraperApiKey() {
+  if (typeof window === "undefined") return import.meta.env.VITE_SCRAPER_API_KEY ?? "";
+  return window.localStorage.getItem(SCRAPER_API_KEY_STORAGE_KEY)?.trim() || import.meta.env.VITE_SCRAPER_API_KEY || "";
+}
+
+export const scraperApi = axios.create();
+
+scraperApi.interceptors.request.use((config) => {
+  const apiKey = getScraperApiKey();
+  config.baseURL = `${getScraperUrl().replace(/\/+$/, "")}/api`;
+  config.headers = config.headers ?? {};
+  if (apiKey) config.headers.Authorization = `Bearer ${apiKey}`;
+  else delete config.headers.Authorization;
+  return config;
 });

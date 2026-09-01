@@ -1,11 +1,11 @@
-import { Database, Plus, Radar, Trash2 } from "lucide-react";
+import { Database, LineChart, Plus, Radar, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { useAdminCompetitions } from "@/hooks/useAdminCatalog";
-import { useAdminMatches, useDeleteMatch } from "@/hooks/useAdminMatches";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
+import { useAdminCompetitions } from "@/hooks/useAdminCatalog";
+import { useDeleteMatch, useAdminMatches } from "@/hooks/useAdminMatches";
 import type { MatchStatus } from "@/types/catalogAdmin";
 
 const STATUS_LABEL: Record<MatchStatus, string> = { scheduled: "Agendada", live: "Ao vivo", finished: "Encerrada" };
@@ -15,15 +15,6 @@ const STATUS_BADGE: Record<MatchStatus, string> = {
   finished: "bg-stone-200 text-stone-600",
 };
 
-/**
- * "Coleta de Dados" — gestão de partidas (placar, estatísticas, eventos,
- * escalação com estatística por jogador). O scraper de verdade (Sofascore,
- * via um script externo Node/Playwright) roda FORA deste site e escreve
- * nestes MESMOS endpoints REST autenticado como staff — esta tela é o
- * caminho manual: cadastrar uma partida agendada, corrigir um número que
- * veio errado, ou preencher tudo à mão enquanto não há coleta automática
- * rodando.
- */
 export default function AdminColeta() {
   const [competicaoFiltro, setCompeticaoFiltro] = useState("");
   const [statusFiltro, setStatusFiltro] = useState<MatchStatus | "todos">("todos");
@@ -55,6 +46,12 @@ export default function AdminColeta() {
             <Radar className="h-3.5 w-3.5" /> Coleta Automática
           </Link>
           <Link
+            to="/admin/coleta/oddspedia"
+            className="flex items-center gap-1.5 border border-stone-300 px-4 py-2 text-xs font-bold tracking-wide text-stone-700 uppercase hover:bg-stone-100"
+          >
+            <LineChart className="h-3.5 w-3.5" /> Odds Oddspedia
+          </Link>
+          <Link
             to="/admin/coleta/nova"
             className="flex items-center gap-1.5 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700"
           >
@@ -66,9 +63,8 @@ export default function AdminColeta() {
       <div className="mb-6 flex items-start gap-3 border border-stone-200 bg-stone-50 p-3">
         <Database className="mt-0.5 h-4 w-4 shrink-0 text-stone-400" />
         <p className="text-xs leading-relaxed text-stone-500">
-          A coleta automática (Sofascore) roda como um processo separado e escreve direto nestes mesmos dados. Esta tela é para
-          cadastrar partidas agendadas, corrigir um número específico ou preencher manualmente enquanto não há coleta automática
-          configurada.
+          A coleta automática do Sofascore roda em um processo separado e escreve nestes mesmos dados. A coleta do Oddspedia agora
+          fica disponível no botão ao lado, usando o mesmo servidor do scraper.
         </p>
       </div>
 
@@ -116,8 +112,7 @@ export default function AdminColeta() {
                 <tr key={m.id} className="border-b border-stone-100 hover:bg-stone-50">
                   <td className="py-2.5 pr-2">
                     <Link to={`/admin/coleta/${m.id}`} className="font-semibold text-stone-900 hover:underline">
-                      {m.home_team_name || "?"} {m.status === "scheduled" ? "vs" : `${m.home_score} - ${m.away_score}`}{" "}
-                      {m.away_team_name || "?"}
+                      {m.home_team_name || "?"} {m.status === "scheduled" ? "vs" : `${m.home_score} - ${m.away_score}`} {m.away_team_name || "?"}
                     </Link>
                   </td>
                   <td className="py-2.5 text-stone-500">{m.competition_name || "—"}</td>

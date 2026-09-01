@@ -33,6 +33,7 @@ import AdminArticles from "@/pages/admin/AdminArticles";
 import AdminCatalog from "@/pages/admin/AdminCatalog";
 import AdminColeta from "@/pages/admin/AdminColeta";
 import AdminColetaAutomatica from "@/pages/admin/AdminColetaAutomatica";
+import AdminOddspedia from "@/pages/admin/AdminOddspedia";
 import AdminBoloes from "@/pages/admin/AdminBoloes";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminLiga from "@/pages/admin/AdminLiga";
@@ -84,6 +85,7 @@ export default function App() {
           <Route path="catalogo" element={<AdminCatalog />} />
           <Route path="coleta" element={<AdminColeta />} />
           <Route path="coleta/automatica" element={<AdminColetaAutomatica />} />
+          <Route path="coleta/oddspedia" element={<AdminOddspedia />} />
           <Route path="coleta/nova" element={<AdminMatchForm />} />
           <Route path="coleta/:id" element={<AdminMatchForm />} />
           <Route path="previsoes" element={<AdminPredictions />} />
