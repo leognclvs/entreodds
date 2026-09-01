@@ -9,22 +9,30 @@ import { findMatchByTeamNames, findMatchByTeamAliases } from './sync.js';
 // certa da descoberta inteira assim que o returno era jogado — silencioso, sem warning nenhum.
 const MATCH_URL_PATTERN = /^https:\/\/oddspedia\.com\/br\/futebol\/[a-z0-9-]+-\d+\/?(?:\?m=\d+)?$/;
 
-// A página do campeonato tem um seletor "Jornada"/"Semana" (radio) + navegação de rodada — por
-// padrão mostra só a rodada atual (~10 partidas). Não existe nenhuma API de "todas as partidas
-// da temporada" (testado sistematicamente: getMatches/getFixtures/getSchedule/getResults/
-// getLeagueEvents/getRoundMatches e variações, todas 404, exceto getMatchList que existe mas
-// devolve 400 sem eu conseguir descobrir os parâmetros certos).
+// A página do campeonato tem um seletor "Jornada"/"Semana" (radio) + um dropdown de rodada — por
+// padrão mostra só a rodada atual (~10 partidas).
 //
-// IMPORTANTE — dropdown de rodadas (".old-dropdown__list-item") é decorativo, não usar: mesmo
-// clicando um item específico (com scroll real, confirmando que o texto do seletor mudou pro
-// esperado), a lista de partidas embaixo NUNCA atualizava de verdade — ficava sempre mostrando a
-// rodada atual, disfarçada sob o rótulo certo (confirmado comparando contra o banco: o "Rodada 1"
-// selecionado pelo dropdown devolvia os mesmos times da Rodada 23 real). Os botões de navegação
-// ANTERIOR/PRÓXIMA (".ml-pagination__btn--prev/--next") são os únicos que de fato disparam uma
-// atualização real de conteúdo — e cada clique ACUMULA (soma) o conteúdo da rodada nova ao que já
-// estava na tela, em vez de substituir, então nem precisa "resetar" nada entre cliques.
+// [Revisado 01/09/2026, investigação ao vivo com o usuário] A troca de rodada MUDOU de mecanismo
+// desde a versão original deste módulo: não é mais um botão "anterior/próxima"
+// (".ml-pagination__btn--prev/--next") que acumulava conteúdo — hoje é o dropdown
+// (".old-dropdown__toggle" abre uma lista de ".old-dropdown__list-item", um por rodada, ex.:
+// "Round 2") que SUBSTITUI o conteúdo (não acumula) ao clicar um item. A versão original tinha
+// rejeitado esse mesmo dropdown como "decorativo" (clicar um item não trocava a lista de
+// partidas de verdade) — confirmado ao vivo que ele funciona corretamente agora, e que o botão
+// anterior/próxima que foi usado no lugar dele passou a só trocar o RÓTULO exibido, sem trocar a
+// lista de partidas (regressão real do próprio Oddspedia, não bug deste código — documentado
+// aqui porque é o tipo de coisa que pode voltar a mudar: se as funções abaixo voltarem a devolver
+// sempre a MESMA rodada independente do rótulo pedido, é sinal de que o mecanismo mudou de novo).
+//
+// Não existe API própria usável de fora do navegador: `getMatchList` existe e devolve o formato
+// certo (confirmado ao vivo, resposta real capturada durante a mesma investigação — tem até os
+// nomes/slugs dos times e `league_round_name` por partida), mas só funciona dentro da sessão do
+// próprio navegador com o desafio do Cloudflare já resolvido; chamada de fora (mesmo com os
+// parâmetros certos) não funciona. Por isso a descoberta continua 100% por interação real na
+// página, nunca por fetch direto à API — nem mesmo via `page.evaluate(() => fetch(...))`.
 const DROPDOWN_SCOPE = '.match-list-league-subnav__list';
-const PREV_BUTTON = '.ml-pagination__btn--prev';
+const ROUND_TOGGLE_SELECTOR = `${DROPDOWN_SCOPE} .old-dropdown__toggle`;
+const ROUND_ITEM_SELECTOR = `${DROPDOWN_SCOPE} .old-dropdown__list-item`;
 
 // O toggle "Jornada"/"Semana" EXISTE de verdade nessa página (`span.old-radio__label`) — achado
 // tarde: uma busca anterior procurou no dropdown errado (o de ANO) e concluiu, errado, que esse
@@ -64,7 +72,7 @@ async function ensureJornadaMode(page) {
 
 async function currentRoundLabel(page) {
   return page
-    .locator(`${DROPDOWN_SCOPE} .old-dropdown__toggle`)
+    .locator(ROUND_TOGGLE_SELECTOR)
     .first()
     .innerText()
     .then((t) => t.trim())
@@ -74,9 +82,8 @@ async function currentRoundLabel(page) {
 // A página tem OUTROS widgets fora da lista de partidas (ex.: ".league-betting-stats-tab",
 // um bloco de texto SEO "estatísticas da liga") que reaparecem com os MESMOS links de partida
 // sempre, independente da rodada selecionada — confirmado ao vivo: sem excluir isso, esses
-// links "fixos" contaminavam toda leitura, mascarando a troca real de rodada (parecia que
-// clicar em rodadas diferentes sempre devolvia o mesmo conjunto). Só aceita `a.match-url` que
-// não esteja dentro de um desses widgets.
+// links "fixos" contaminavam toda leitura, mascarando a troca real de rodada. Só aceita
+// `a.match-url` que não esteja dentro de um desses widgets.
 async function collectMatchLinksOnPage(page) {
   return page.evaluate((pattern) => {
     const re = new RegExp(pattern);
@@ -87,126 +94,113 @@ async function collectMatchLinksOnPage(page) {
   }, MATCH_URL_PATTERN.source);
 }
 
-// Parte da rodada atual (o padrão ao carregar a página) e clica "anterior" repetidamente,
-// acumulando os links de partida a cada passo (o próprio site já acumula o conteúdo na tela em
-// vez de substituir — confirmado ao vivo). Pára quando o rótulo da rodada para de mudar (chegou
-// no início da temporada) ou depois de `maxSteps` cliques, o que vier primeiro — 38 rodadas é o
-// máximo real do Brasileirão, então uma margem de segurança cobre qualquer campeonato com menos
-// ou mais rodadas sem precisar saber o total de antemão.
-export async function discoverAllSeasonMatchUrls(page, competitionUrl, onRoundProgress, { maxSteps = 45 } = {}) {
+// Abre o dropdown de rodada (idempotente: se algum item já estiver visível, não clica de novo —
+// evitaria fechar o que acabou de abrir).
+async function openRoundDropdown(page) {
+  const jaAberto = await page.locator(ROUND_ITEM_SELECTOR).first().isVisible().catch(() => false);
+  if (jaAberto) return;
+  await page.locator(ROUND_TOGGLE_SELECTOR).first().click({ timeout: 5000 });
+  await randomDelay(300, 700);
+}
+
+// Todos os rótulos de rodada disponíveis no dropdown, na ordem em que aparecem na lista (visto
+// ao vivo: mais recente primeiro, ex.: "Round 8, Round 7, ..., Round 1") — usado só por
+// discoverAllSeasonMatchUrls, pra iterar sem precisar adivinhar quantas rodadas a temporada tem.
+async function listAvailableRoundLabels(page) {
+  await openRoundDropdown(page);
+  const items = page.locator(ROUND_ITEM_SELECTOR);
+  const count = await items.count();
+  const labels = [];
+  for (let i = 0; i < count; i += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    const text = (await items.nth(i).innerText().catch(() => '')).trim();
+    if (text) labels.push(text);
+  }
+  return labels;
+}
+
+// Abre o dropdown e clica no item cujo texto bate com `targetRoundLabel` (comparação
+// case-insensitive, texto exatamente como aparece no site — "Round 24" ou "Rodada 24" conforme a
+// sessão, ver ROUND_LABEL_PATTERN). Devolve `false` sem lançar se não achar (rodada inexistente,
+// ou rótulo digitado diferente do que o site mostra) — quem chama decide o que fazer.
+async function selectRoundFromDropdown(page, targetRoundLabel) {
+  const target = targetRoundLabel.trim().toUpperCase();
+  await openRoundDropdown(page);
+  const items = page.locator(ROUND_ITEM_SELECTOR);
+  const count = await items.count();
+  for (let i = 0; i < count; i += 1) {
+    const item = items.nth(i);
+    // eslint-disable-next-line no-await-in-loop
+    const text = (await item.innerText().catch(() => '')).trim().toUpperCase();
+    if (text === target) {
+      // eslint-disable-next-line no-await-in-loop
+      await item.click({ timeout: 3000 });
+      return true;
+    }
+  }
+  return false;
+}
+
+// Ao contrário do botão antigo, o dropdown SUBSTITUI o conteúdo (não acumula) — espera duas
+// leituras seguidas devolverem o MESMO conjunto não-vazio antes de aceitar como estável (o
+// conteúdo às vezes ainda está renderizando quando a primeira leitura acontece logo após o
+// clique).
+async function waitForMatchListToSettle(page, { maxAttempts = 10 } = {}) {
+  let last = await collectMatchLinksOnPage(page);
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    await randomDelay(attempt === 0 ? 500 : 900, attempt === 0 ? 900 : 1600);
+    // eslint-disable-next-line no-await-in-loop
+    const current = await collectMatchLinksOnPage(page);
+    if (current.length > 0 && current.length === last.length && current.every((l) => last.includes(l))) {
+      return current;
+    }
+    last = current;
+  }
+  return last;
+}
+
+// Percorre TODAS as rodadas listadas no dropdown, uma de cada vez, juntando os links de partida
+// de cada uma (o conteúdo substitui a cada seleção, então cada rodada contribui só com o que é
+// dela — sem precisar calcular diferença contra a leitura anterior).
+export async function discoverAllSeasonMatchUrls(page, competitionUrl, onRoundProgress) {
   await page.goto(competitionUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await randomDelay(1500, 3000);
   await ensureJornadaMode(page);
 
-  const prevBtn = page.locator(PREV_BUTTON).first();
-  if ((await prevBtn.count()) === 0) {
-    logger.warn(`Não encontrei o botão de rodada anterior em ${competitionUrl} — devolvendo só o que já está na tela.`);
+  const labels = await listAvailableRoundLabels(page);
+  if (labels.length === 0) {
+    logger.warn(`Não encontrei o menu de rodadas em ${competitionUrl} — devolvendo só o que já está na tela.`);
     return collectMatchLinksOnPage(page);
   }
+  logger.debug(`[Oddspedia] ${labels.length} rodada(s) disponível(is) no menu: ${labels.join(', ')}.`);
 
-  const all = new Set(await collectMatchLinksOnPage(page));
-  let lastLabel = await currentRoundLabel(page);
-  logger.debug(`[Oddspedia] rodada inicial (${lastLabel}): ${all.size} partida(s).`);
-
-  // A página ACUMULA o conteúdo de cada rodada visitada em vez de substituir (times, odds,
-  // widgets inteiros ficam todos no DOM ao mesmo tempo) — confirmado ao vivo (usuário): depois de
-  // ~20 rodadas acumuladas a aba trava de verdade e precisa recarregar manualmente pra
-  // continuar. O botão "desabilitado"/rótulo "parou de mudar" que a gente lia nesse ponto era só
-  // a página travada, não o início real da temporada. Recarrega periodicamente pra aliviar o DOM
-  // acumulado, depois reclica rápido (sem esperar cada rodada de novo, essas já estão no Set)
-  // até voltar pra onde parou.
-  const RELOAD_EVERY_STEPS = 8;
-
-  for (let step = 1; step <= maxSteps; step += 1) {
-    if (step > 1 && (step - 1) % RELOAD_EVERY_STEPS === 0) {
-      logger.debug(`[Oddspedia] recarregando a página pra evitar travamento por acúmulo (parada em "${lastLabel}", ${all.size} partida(s) até agora).`);
-      // eslint-disable-next-line no-await-in-loop
-      await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
-      // eslint-disable-next-line no-await-in-loop
-      await randomDelay(1500, 2500);
-      // eslint-disable-next-line no-await-in-loop
-      await ensureJornadaMode(page);
-      let resyncLabel = await currentRoundLabel(page);
-      let resyncSteps = 0;
-      while (resyncLabel !== lastLabel && resyncSteps < maxSteps) {
-        // eslint-disable-next-line no-await-in-loop
-        const resyncDisabled = await prevBtn.evaluate((el) => el.classList.contains('disabled')).catch(() => false);
-        if (resyncDisabled) break;
-        // eslint-disable-next-line no-await-in-loop
-        await prevBtn.click({ timeout: 3000 }).catch(() => {});
-        // eslint-disable-next-line no-await-in-loop
-        await randomDelay(500, 900);
-        // eslint-disable-next-line no-await-in-loop
-        resyncLabel = await currentRoundLabel(page);
-        resyncSteps += 1;
-      }
-      logger.debug(`[Oddspedia] de volta em "${resyncLabel}" depois de recarregar (${resyncSteps} clique(s) de resync).`);
-    }
-
+  const all = new Set();
+  for (let i = 0; i < labels.length; i += 1) {
+    const label = labels[i];
     // eslint-disable-next-line no-await-in-loop
-    const disabled = await prevBtn.evaluate((el) => el.classList.contains('disabled')).catch(() => false);
-    if (disabled) {
-      logger.debug(`[Oddspedia] botão "anterior" desabilitado (parou em "${lastLabel}") — início real da temporada.`);
-      break;
+    const selecionou = await selectRoundFromDropdown(page, label);
+    if (!selecionou) {
+      logger.warn(`[Oddspedia] não consegui selecionar "${label}" no menu — pulando.`);
+      continue;
     }
-    try {
-      await prevBtn.click({ timeout: 3000 });
-      // Confirmado ao vivo: um humano clicando manualmente pela mesma seta chega até o início
-      // da temporada sem problema — só a versão automatizada, rápida (~3,5s por rodada), parava
-      // de trazer conteúdo novo depois de ~18 passos seguidos. Ritmo bem mais espaçado (pausa
-      // real de alguns segundos aqui, não só nas tentativas extras abaixo) pra não parecer um
-      // volume de requisições possível só pra automação.
-      await randomDelay(2500, 4000);
-      const label = await currentRoundLabel(page);
-      if (!label || label === lastLabel) {
-        logger.debug(`[Oddspedia] rodada não mudou mais (parou em "${lastLabel}") — chegou no início da temporada.`);
-        break;
-      }
-      lastLabel = label;
-
-      // O rótulo muda mas o conteúdo renderiza aos poucos (visto ao vivo: numa rodada de 10
-      // partidas, a primeira leitura às vezes só pega 2-3 links, o resto aparece nas leituras
-      // seguintes). Parar assim que o total CRESCESSE uma vez (comportamento antigo) avançava pra
-      // próxima rodada com a maioria das partidas daquela semana ainda faltando — confirmado ao
-      // vivo comparando a média real (10 partidas/rodada, 20 times) contra o que a descoberta
-      // capturava (~7,2/rodada). Agora só considera a rodada completa depois de uma leitura EXTRA
-      // que não traga nada novo, confirmando que o crescimento parou de verdade — não no primeiro
-      // sinal de crescimento.
-      let lastSize = all.size;
-      let grewAtLeastOnce = false;
-      let stableAfterGrowth = false;
-      let attempts = 0;
-      const maxAttempts = 8;
-      while (!stableAfterGrowth && attempts < maxAttempts) {
-        attempts += 1;
-        // eslint-disable-next-line no-await-in-loop
-        await randomDelay(attempts === 1 ? 300 : 1200, attempts === 1 ? 700 : 2200);
-        // eslint-disable-next-line no-await-in-loop
-        const links = await collectMatchLinksOnPage(page);
-        links.forEach((l) => all.add(l));
-        if (all.size > lastSize) {
-          grewAtLeastOnce = true;
-          lastSize = all.size;
-        } else if (grewAtLeastOnce) {
-          stableAfterGrowth = true;
-        }
-      }
-      logger.debug(
-        `[Oddspedia] ${label}: ${all.size} partida(s) acumulada(s) até agora (${attempts} leitura(s) nesta rodada).`,
-      );
-    } catch (err) {
-      logger.warn(`[Oddspedia] Falha navegando pra rodada anterior (passo ${step}) em ${competitionUrl}: ${err.message}`);
-      break;
+    // eslint-disable-next-line no-await-in-loop
+    const links = await waitForMatchListToSettle(page);
+    links.forEach((l) => all.add(l));
+    logger.debug(`[Oddspedia] ${label}: ${links.length} partida(s) (${all.size} no total até agora).`);
+    if (onRoundProgress) onRoundProgress(i + 1, labels.length);
+    if (i < labels.length - 1) {
+      // eslint-disable-next-line no-await-in-loop
+      await randomDelay(1200, 2200);
     }
-    if (onRoundProgress) onRoundProgress(step, maxSteps);
   }
   return [...all];
 }
 
-// Busca só UMA rodada específica (ex.: "Rodada 24"), em vez da temporada inteira — bem mais
-// rápido (não precisa passar por todas as rodadas anteriores) e é o jeito recomendado pra uso
-// contínuo: depois da carga inicial da temporada, só a rodada mais nova precisa ser buscada a
-// cada semana. `targetRoundLabel` vazio/nulo devolve a rodada atual (a que já aparece ao abrir a
+// Busca só UMA rodada específica (ex.: "Round 24"), em vez da temporada inteira — bem mais
+// rápido (não precisa passar por todas as outras) e é o jeito recomendado pra uso contínuo:
+// depois da carga inicial da temporada, só a rodada mais nova precisa ser buscada a cada semana.
+// `targetRoundLabel` vazio/nulo devolve a rodada atual (a que já aparece ao abrir a
 // página, sem nenhum clique) — o caminho mais rápido e seguro de todos. Rodadas anteriores à
 // atual são alcançadas clicando "anterior" até achar o rótulo pedido, mesma técnica (e mesmas
 // esperas/novas tentativas) de discoverAllSeasonMatchUrls, só que parando assim que encontra o
@@ -216,75 +210,22 @@ export async function discoverRoundMatchUrls(page, competitionUrl, targetRoundLa
   await randomDelay(1500, 3000);
   await ensureJornadaMode(page);
 
-  let label = await currentRoundLabel(page);
-  let seenBefore = new Set(await collectMatchLinksOnPage(page));
-
+  const label = await currentRoundLabel(page);
   const target = targetRoundLabel?.trim().toUpperCase();
   if (!target || label.toUpperCase() === target) {
-    logger.debug(`[Oddspedia] rodada atual (${label}): ${seenBefore.size} partida(s).`);
-    return [...seenBefore];
+    const links = await collectMatchLinksOnPage(page);
+    logger.debug(`[Oddspedia] rodada atual (${label}): ${links.length} partida(s).`);
+    return links;
   }
 
-  const prevBtn = page.locator(PREV_BUTTON).first();
-  if ((await prevBtn.count()) === 0) {
-    logger.warn(`Não encontrei o botão de rodada anterior em ${competitionUrl}.`);
+  const selecionou = await selectRoundFromDropdown(page, targetRoundLabel);
+  if (!selecionou) {
+    logger.warn(`[Oddspedia] não achei "${targetRoundLabel}" no menu de rodadas em ${competitionUrl}.`);
     return [];
   }
-
-  const maxSteps = 45;
-  for (let step = 1; step <= maxSteps; step += 1) {
-    // eslint-disable-next-line no-await-in-loop
-    const disabled = await prevBtn.evaluate((el) => el.classList.contains('disabled')).catch(() => false);
-    if (disabled) {
-      logger.warn(`[Oddspedia] chegou no início da temporada (parou em "${label}") sem achar "${targetRoundLabel}".`);
-      return [];
-    }
-    // eslint-disable-next-line no-await-in-loop
-    await prevBtn.click({ timeout: 3000 });
-    // eslint-disable-next-line no-await-in-loop
-    await randomDelay(2500, 4000);
-    // eslint-disable-next-line no-await-in-loop
-    const newLabel = await currentRoundLabel(page);
-    if (!newLabel || newLabel === label) {
-      logger.warn(`[Oddspedia] rótulo parou de mudar em "${label}" — não achei "${targetRoundLabel}".`);
-      return [];
-    }
-    label = newLabel;
-
-    // Mesma correção de discoverAllSeasonMatchUrls: só considera estável depois de uma leitura
-    // extra sem crescimento, não no primeiro sinal de crescimento (ver comentário lá).
-    // eslint-disable-next-line no-await-in-loop
-    let allNow = new Set(await collectMatchLinksOnPage(page));
-    let lastSize = allNow.size;
-    let grewAtLeastOnce = allNow.size > seenBefore.size;
-    let stableAfterGrowth = false;
-    let attempts = 0;
-    const maxAttempts = 8;
-    while (!stableAfterGrowth && attempts < maxAttempts) {
-      attempts += 1;
-      // eslint-disable-next-line no-await-in-loop
-      await randomDelay(attempts === 1 ? 300 : 1200, attempts === 1 ? 700 : 2200);
-      // eslint-disable-next-line no-await-in-loop
-      allNow = new Set(await collectMatchLinksOnPage(page));
-      if (allNow.size > lastSize) {
-        grewAtLeastOnce = true;
-        lastSize = allNow.size;
-      } else if (grewAtLeastOnce) {
-        stableAfterGrowth = true;
-      }
-    }
-    // Só as partidas NOVAS desde antes desse clique pertencem a essa rodada — o site acumula
-    // conteúdo em vez de substituir (ver discoverAllSeasonMatchUrls), então precisa da diferença.
-    const thisRoundLinks = [...allNow].filter((l) => !seenBefore.has(l));
-    seenBefore = allNow;
-
-    if (label.toUpperCase() === target) {
-      logger.debug(`[Oddspedia] achou "${label}": ${thisRoundLinks.length} partida(s).`);
-      return thisRoundLinks;
-    }
-  }
-  logger.warn(`[Oddspedia] não achei "${targetRoundLabel}" depois de ${maxSteps} passo(s).`);
-  return [];
+  const links = await waitForMatchListToSettle(page);
+  logger.debug(`[Oddspedia] achou "${targetRoundLabel}": ${links.length} partida(s).`);
+  return links;
 }
 
 // O <title> da página de partida vem no formato "TimeA x TimeB Placar ao Vivo, ..." pra partidas
