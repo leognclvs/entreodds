@@ -131,7 +131,7 @@ function SecaoPerfil({ profile }: { profile: { name: string; bio: string | null;
       </div>
 
       <div
-        className="group relative h-28 cursor-pointer overflow-hidden bg-gradient-to-br from-stone-800 to-stone-900"
+        className="group relative aspect-[3/1] cursor-pointer overflow-hidden bg-gradient-to-br from-stone-800 to-stone-900"
         onClick={() => bannerInputRef.current?.click()}
       >
         {bannerPreview && <img src={bannerPreview} alt="" className="h-full w-full object-cover" />}

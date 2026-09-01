@@ -5,6 +5,8 @@
  * campos que as páginas PÚBLICAS do site precisam exibir.
  */
 
+import type { FormatConfig, TiebreakCriterion } from "@/types/catalog";
+
 export type CompetitionFormat = "liga" | "copa" | "misto";
 
 export interface CompetitionAdmin {
@@ -15,6 +17,7 @@ export interface CompetitionAdmin {
   season_label: string;
   logo: string | null;
   format: CompetitionFormat;
+  format_config: FormatConfig | null;
   level: number;
   oddspedia_url: string | null;
   oddspedia_league_id: number | null;
@@ -28,9 +31,108 @@ export interface CompetitionFormInput {
   country: string;
   season_label: string;
   format: CompetitionFormat;
+  format_config: FormatConfig;
   level: number;
   oddspedia_url: string;
   image?: File | null;
+}
+
+// ─── Critérios de desempate (`format_config.tiebreak_criteria`/
+// `best_thirds_tiebreakers` — ver `apps.catalog.standings.sort_standings`)
+// ────────────────────────────────────────────────────────────────────────
+
+export type { TiebreakCriterion };
+
+/** Ordem em que aparecem no seletor — mesma ordem de `CRITERIOS_PADRAO` no backend, o padrão mais comum (FIFA/CBF: confronto direto antes de saldo). */
+export const TIEBREAK_CRITERIA: { id: TiebreakCriterion; label: string }[] = [
+  { id: "points", label: "Pontos" },
+  { id: "wins", label: "Número de vitórias" },
+  { id: "h2h_points", label: "Pontos no confronto direto" },
+  { id: "h2h_goal_diff", label: "Saldo de gols no confronto direto" },
+  { id: "h2h_goals_for", label: "Gols marcados no confronto direto" },
+  { id: "goal_diff", label: "Saldo de gols (geral)" },
+  { id: "goals_for", label: "Gols marcados (geral)" },
+  { id: "goals_against", label: "Menos gols sofridos (geral)" },
+];
+
+// ─── Regras de classificação, campeões e ajustes de tabela — "regras do
+// campeonato" (rebaixamento, acesso, vagas continentais, repescagens,
+// pontuação manual) que antes só existiam pelo Django Admin.
+// ────────────────────────────────────────────────────────────────────────
+
+export type CompetitionRuleType =
+  | "classification" | "qualification" | "relegation" | "relegation_playoff"
+  | "promotion" | "promotion_playoff" | "cup_winner";
+
+/** Espelha `apps.catalog.models.CompetitionRuleType` — rótulos e exemplos reais usados como referência (ver docstring do model no backend). */
+export const COMPETITION_RULE_TYPES: { id: CompetitionRuleType; label: string; exemplo: string }[] = [
+  { id: "classification", label: "Classificação (vaga continental/nacional)", exemplo: "Ex.: Brasileirão 1º-4º → Libertadores; Premier League 1º-4º → Champions League" },
+  { id: "qualification", label: "Classifica para a fase seguinte (mesma competição)", exemplo: "Ex.: 1º-2º de cada grupo da Champions/Libertadores → mata-mata" },
+  { id: "relegation", label: "Rebaixamento direto", exemplo: "Ex.: Brasileirão 17º-20º; La Liga/Serie A 18º-20º" },
+  { id: "relegation_playoff", label: "Repescagem de rebaixamento", exemplo: "Ex.: Bundesliga 16º; Ligue 1 16º (disputa ida/volta contra time da divisão de baixo)" },
+  { id: "promotion", label: "Acesso direto (promoção)", exemplo: "Ex.: Championship (Inglaterra) 1º-2º; Série B 1º-4º → Série A" },
+  { id: "promotion_playoff", label: "Repescagem de acesso", exemplo: "Ex.: Championship (Inglaterra) 3º-6º disputam a 3ª vaga de acesso" },
+  { id: "cup_winner", label: "Campeão de outra competição", exemplo: "Ex.: campeão da Copa do Brasil garante vaga na Libertadores" },
+];
+
+export interface CompetitionRuleAdmin {
+  id: string;
+  competition: string;
+  season: string | null;
+  position_from: number | null;
+  position_to: number | null;
+  rule_type: CompetitionRuleType;
+  target_competition: string | null;
+  source_competition: string | null;
+  description: string;
+  color: string;
+  sort_order: number;
+  created_at: string;
+}
+
+export interface CompetitionRuleFormInput {
+  competition: string;
+  season: string | null;
+  position_from: number | null;
+  position_to: number | null;
+  rule_type: CompetitionRuleType;
+  target_competition: string | null;
+  source_competition: string | null;
+  description: string;
+  color: string;
+  sort_order: number;
+}
+
+export interface CompetitionChampionAdmin {
+  id: string;
+  competition: string;
+  season: string;
+  team_name: string;
+  created_at: string;
+}
+
+export interface CompetitionChampionFormInput {
+  competition: string;
+  season: string;
+  team_name: string;
+}
+
+export interface StandingsAdjustmentAdmin {
+  id: string;
+  competition: string;
+  season: string;
+  team: string;
+  points_delta: number;
+  reason: string | null;
+  created_at: string;
+}
+
+export interface StandingsAdjustmentFormInput {
+  competition: string;
+  season: string;
+  team: string;
+  points_delta: number;
+  reason: string;
 }
 
 export interface TeamAdmin {

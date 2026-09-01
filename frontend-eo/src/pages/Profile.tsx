@@ -109,7 +109,7 @@ export default function Profile() {
     <div className="mx-auto max-w-4xl">
       {/* ── Cabeçalho ── */}
       <div className="mb-6 overflow-hidden border border-stone-200 bg-paper">
-        <div className="relative h-32 bg-gradient-to-br from-stone-800 to-stone-900">
+        <div className="relative aspect-[3/1] bg-gradient-to-br from-stone-800 to-stone-900">
           {p.banner && <img src={p.banner} alt="" className="h-full w-full object-cover" />}
         </div>
         <div className="px-6 pb-6">

@@ -11,8 +11,11 @@ export interface DiscoveredMatch {
   homeTeam: string;
   awayTeam: string;
   kickoff: string | null;
+  /** `type` normalizado pelo scraper (ver `discovery/normalizers.js#normalizeStatus`): `not_started`/`in_progress`/`finished`/`postponed`/`canceled`/`interrupted`/`suspended`/`abandoned`/`delayed`/`unknown`. */
   status: { code: number; description: string; type: string };
   round: number | null;
+  /** Fase, quando distinta do nome do campeonato (ex.: "Quarterfinals", "Group A") — `null` em rodadas normais de liga, onde `round` já basta. */
+  stage: string | null;
   /** Presente quando esta partida já existe no catálogo (ver server/discoveryService.js#annotateAlreadyImported). */
   alreadyImported: {
     status: "scheduled" | "live" | "finished";

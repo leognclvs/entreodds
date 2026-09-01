@@ -292,12 +292,11 @@ def sort_standings(standings: list[TeamStanding], matches, criterios: list[str] 
     `sortStandingsWithCriteria`/`compareByTiebreaker`). Empate em tudo cai
     para ordem alfabética.
 
-    Nota: o schema novo ainda não tem um equivalente a
-    `format_config.tiebreak_criteria` configurável por competição/temporada
-    (ver `apps.catalog.Competition.format_config`, hoje só usado para
-    contagem de grupos/mata-mata) — por enquanto todo mundo usa
-    `CRITERIOS_PADRAO`. Adicionar essa configuração fica como extensão
-    natural quando/se algum campeonato precisar de um critério diferente.
+    `criterios` vem de `format_config.tiebreak_criteria` (competição +
+    override da temporada — ver `CompetitionStandingsView`/
+    `CompetitionGroupStandingsView` em `views.py`), configurável por
+    competição no admin (`RegrasTab.tsx`); `None`/lista vazia cai no
+    `CRITERIOS_PADRAO` abaixo.
     """
     criterios = criterios or CRITERIOS_PADRAO
     h2h_cache: dict[tuple[str, str], dict] = {}

@@ -3,11 +3,17 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import type {
   CompetitionAdmin,
+  CompetitionChampionAdmin,
+  CompetitionChampionFormInput,
   CompetitionFormInput,
+  CompetitionRuleAdmin,
+  CompetitionRuleFormInput,
   PlayerAdmin,
   PlayerFormInput,
   SeasonAdmin,
   SeasonFormInput,
+  StandingsAdjustmentAdmin,
+  StandingsAdjustmentFormInput,
   TeamAdmin,
   TeamFormInput,
 } from "@/types/catalogAdmin";
@@ -193,5 +199,98 @@ export function useDeleteSeason() {
       await api.delete(`/catalog/seasons/${id}/`);
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-seasons"] }),
+  });
+}
+
+// ─── Regras de classificação, campeões e ajustes de tabela ("Regras", ver
+// `pages/admin/catalog/RegrasTab.tsx`) — todas escopadas a UMA competição
+// por vez (`?competition=`), igual ao padrão de filtro já usado no resto do
+// catálogo (`PlayerSeason` por `player`, etc.).
+// ────────────────────────────────────────────────────────────────────────
+
+export function useAdminCompetitionRules(competitionId: string | undefined) {
+  return useQuery({
+    queryKey: ["admin-competition-rules", competitionId],
+    queryFn: () => listarTudo<CompetitionRuleAdmin>(`/catalog/competition-rules/?competition=${competitionId}`),
+    enabled: Boolean(competitionId),
+  });
+}
+
+export function useCreateCompetitionRule() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: CompetitionRuleFormInput) => (await api.post<CompetitionRuleAdmin>("/catalog/competition-rules/", input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-competition-rules"] }),
+  });
+}
+
+export function useUpdateCompetitionRule() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, input }: { id: string; input: CompetitionRuleFormInput }) =>
+      (await api.patch<CompetitionRuleAdmin>(`/catalog/competition-rules/${id}/`, input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-competition-rules"] }),
+  });
+}
+
+export function useDeleteCompetitionRule() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await api.delete(`/catalog/competition-rules/${id}/`);
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-competition-rules"] }),
+  });
+}
+
+export function useAdminCompetitionChampions(competitionId: string | undefined) {
+  return useQuery({
+    queryKey: ["admin-competition-champions", competitionId],
+    queryFn: () => listarTudo<CompetitionChampionAdmin>(`/catalog/competition-champions/?competition=${competitionId}`),
+    enabled: Boolean(competitionId),
+  });
+}
+
+export function useCreateCompetitionChampion() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: CompetitionChampionFormInput) => (await api.post<CompetitionChampionAdmin>("/catalog/competition-champions/", input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-competition-champions"] }),
+  });
+}
+
+export function useDeleteCompetitionChampion() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await api.delete(`/catalog/competition-champions/${id}/`);
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-competition-champions"] }),
+  });
+}
+
+export function useAdminStandingsAdjustments(competitionId: string | undefined) {
+  return useQuery({
+    queryKey: ["admin-standings-adjustments", competitionId],
+    queryFn: () => listarTudo<StandingsAdjustmentAdmin>(`/catalog/standings-adjustments/?competition=${competitionId}`),
+    enabled: Boolean(competitionId),
+  });
+}
+
+export function useCreateStandingsAdjustment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: StandingsAdjustmentFormInput) => (await api.post<StandingsAdjustmentAdmin>("/catalog/standings-adjustments/", input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-standings-adjustments"] }),
+  });
+}
+
+export function useDeleteStandingsAdjustment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await api.delete(`/catalog/standings-adjustments/${id}/`);
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-standings-adjustments"] }),
   });
 }

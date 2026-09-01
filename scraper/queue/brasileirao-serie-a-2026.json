@@ -10426,22 +10426,34 @@
     "awayTeam": "Vitória",
     "kickoff": "2026-08-29T21:30:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "atletico-mineiro-vitoria",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 2,
+        "display": 2,
+        "period1": 1,
+        "period2": 1,
+        "normaltime": 2
+      },
+      "awayScore": {
+        "current": 1,
+        "display": 1,
+        "period1": 0,
+        "period2": 1,
+        "normaltime": 1
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 1
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:45:36.792Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -10457,22 +10469,34 @@
     "awayTeam": "Red Bull Bragantino",
     "kickoff": "2026-08-29T23:00:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "red-bull-bragantino-sao-paulo",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 2,
+        "display": 2,
+        "period1": 2,
+        "period2": 0,
+        "normaltime": 2
+      },
+      "awayScore": {
+        "current": 1,
+        "display": 1,
+        "period1": 0,
+        "period2": 1,
+        "normaltime": 1
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 1
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:45:41.273Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -10488,22 +10512,34 @@
     "awayTeam": "Cruzeiro",
     "kickoff": "2026-08-30T00:20:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "vasco-da-gama-cruzeiro",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 3,
+        "display": 3,
+        "period1": 1,
+        "period2": 2,
+        "normaltime": 3
+      },
+      "awayScore": {
+        "current": 1,
+        "display": 1,
+        "period1": 0,
+        "period2": 1,
+        "normaltime": 1
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 1
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:47:02.449Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -10519,22 +10555,34 @@
     "awayTeam": "Fluminense",
     "kickoff": "2026-08-30T14:00:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "athletico-fluminense",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 3,
+        "display": 3,
+        "period1": 1,
+        "period2": 2,
+        "normaltime": 3
+      },
+      "awayScore": {
+        "current": 3,
+        "display": 3,
+        "period1": 1,
+        "period2": 2,
+        "normaltime": 3
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 3
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:47:03.093Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -10550,22 +10598,34 @@
     "awayTeam": "Santos",
     "kickoff": "2026-08-30T19:00:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "santos-corinthians",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 0,
+        "display": 0,
+        "period1": 0,
+        "period2": 0,
+        "normaltime": 0
+      },
+      "awayScore": {
+        "current": 1,
+        "display": 1,
+        "period1": 1,
+        "period2": 0,
+        "normaltime": 1
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 2
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:48:29.219Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -10581,22 +10641,34 @@
     "awayTeam": "Botafogo",
     "kickoff": "2026-08-30T19:00:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "flamengo-botafogo",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 3,
+        "display": 3,
+        "period1": 1,
+        "period2": 2,
+        "normaltime": 3
+      },
+      "awayScore": {
+        "current": 0,
+        "display": 0,
+        "period1": 0,
+        "period2": 0,
+        "normaltime": 0
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 1
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:48:27.526Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -10612,22 +10684,34 @@
     "awayTeam": "Chapecoense",
     "kickoff": "2026-08-30T21:30:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "chapecoense-gremio",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 3,
+        "display": 3,
+        "period1": 2,
+        "period2": 1,
+        "normaltime": 3
+      },
+      "awayScore": {
+        "current": 1,
+        "display": 1,
+        "period1": 1,
+        "period2": 0,
+        "normaltime": 1
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 1
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:49:51.107Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -10643,22 +10727,34 @@
     "awayTeam": "Palmeiras",
     "kickoff": "2026-08-30T21:30:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "mirassol-palmeiras",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 1,
+        "display": 1,
+        "period1": 0,
+        "period2": 1,
+        "normaltime": 1
+      },
+      "awayScore": {
+        "current": 1,
+        "display": 1,
+        "period1": 0,
+        "period2": 1,
+        "normaltime": 1
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 3
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:49:48.136Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -10674,22 +10770,34 @@
     "awayTeam": "Internacional",
     "kickoff": "2026-08-30T22:30:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "internacional-bahia",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 3,
+        "display": 3,
+        "period1": 3,
+        "period2": 0,
+        "normaltime": 3
+      },
+      "awayScore": {
+        "current": 2,
+        "display": 2,
+        "period1": 1,
+        "period2": 1,
+        "normaltime": 2
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 1
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:51:08.364Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -10705,22 +10813,34 @@
     "awayTeam": "Coritiba",
     "kickoff": "2026-08-31T23:00:00.000Z",
     "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
+      "code": 100,
+      "description": "Ended",
+      "type": "finished"
     },
     "slug": "remo-coritiba",
     "extra": {
-      "homeScore": {},
-      "awayScore": {},
+      "homeScore": {
+        "current": 2,
+        "display": 2,
+        "period1": 0,
+        "period2": 2,
+        "normaltime": 2
+      },
+      "awayScore": {
+        "current": 3,
+        "display": 3,
+        "period1": 0,
+        "period2": 3,
+        "normaltime": 3
+      },
       "venue": null,
       "referee": null,
-      "winnerCode": null
+      "winnerCode": 2
     },
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:51:12.905Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11044,7 +11164,7 @@
     "stage": null,
     "homeTeam": "Atlético Mineiro",
     "awayTeam": "Fluminense",
-    "kickoff": "2026-09-13T18:00:00.000Z",
+    "kickoff": "2026-09-12T19:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11061,27 +11181,27 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:59:16.938Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15235475,
-    "url": "https://www.sofascore.com/football/match/remo-bahia/fOsmP#id:15235475",
+    "eventId": 15235479,
+    "url": "https://www.sofascore.com/football/match/gremio-vasco-da-gama/zOsBtc#id:15235479",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
     "round": 27,
     "stage": null,
-    "homeTeam": "Bahia",
-    "awayTeam": "Remo",
-    "kickoff": "2026-09-13T18:00:00.000Z",
+    "homeTeam": "Grêmio",
+    "awayTeam": "Vasco da Gama",
+    "kickoff": "2026-09-12T19:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "remo-bahia",
+    "slug": "gremio-vasco-da-gama",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -11092,38 +11212,7 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T11:59:27.164Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15235470,
-    "url": "https://www.sofascore.com/football/match/red-bull-bragantino-botafogo/iOsZO#id:15235470",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 27,
-    "stage": null,
-    "homeTeam": "Botafogo",
-    "awayTeam": "Red Bull Bragantino",
-    "kickoff": "2026-09-13T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "red-bull-bragantino-botafogo",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:00:34.592Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11137,7 +11226,7 @@
     "stage": null,
     "homeTeam": "Chapecoense",
     "awayTeam": "Internacional",
-    "kickoff": "2026-09-13T18:00:00.000Z",
+    "kickoff": "2026-09-12T20:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11154,7 +11243,100 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:00:48.532Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15235472,
+    "url": "https://www.sofascore.com/football/match/sao-paulo-palmeiras/nOsGO#id:15235472",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 27,
+    "stage": null,
+    "homeTeam": "Palmeiras",
+    "awayTeam": "São Paulo",
+    "kickoff": "2026-09-12T21:30:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "sao-paulo-palmeiras",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15235470,
+    "url": "https://www.sofascore.com/football/match/red-bull-bragantino-botafogo/iOsZO#id:15235470",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 27,
+    "stage": null,
+    "homeTeam": "Botafogo",
+    "awayTeam": "Red Bull Bragantino",
+    "kickoff": "2026-09-12T23:30:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "red-bull-bragantino-botafogo",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15235471,
+    "url": "https://www.sofascore.com/football/match/santos-cruzeiro/eOstO#id:15235471",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 27,
+    "stage": null,
+    "homeTeam": "Santos",
+    "awayTeam": "Cruzeiro",
+    "kickoff": "2026-09-13T00:00:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "santos-cruzeiro",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11190,68 +11372,6 @@
     "lastError": null
   },
   {
-    "eventId": 15235467,
-    "url": "https://www.sofascore.com/football/match/flamengo-corinthians/hOsGuc#id:15235467",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 27,
-    "stage": null,
-    "homeTeam": "Flamengo",
-    "awayTeam": "Corinthians",
-    "kickoff": "2026-09-13T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "flamengo-corinthians",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:02:13.708Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15235479,
-    "url": "https://www.sofascore.com/football/match/gremio-vasco-da-gama/zOsBtc#id:15235479",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 27,
-    "stage": null,
-    "homeTeam": "Grêmio",
-    "awayTeam": "Vasco da Gama",
-    "kickoff": "2026-09-13T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "gremio-vasco-da-gama",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:03:20.120Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
     "eventId": 15235485,
     "url": "https://www.sofascore.com/football/match/mirassol-vitoria/mOsHOi#id:15235485",
     "tournament": "Brasileirão Betano",
@@ -11261,7 +11381,7 @@
     "stage": null,
     "homeTeam": "Mirassol",
     "awayTeam": "Vitória",
-    "kickoff": "2026-09-13T18:00:00.000Z",
+    "kickoff": "2026-09-13T19:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11278,27 +11398,27 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:03:36.263Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15235472,
-    "url": "https://www.sofascore.com/football/match/sao-paulo-palmeiras/nOsGO#id:15235472",
+    "eventId": 15235467,
+    "url": "https://www.sofascore.com/football/match/flamengo-corinthians/hOsGuc#id:15235467",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
     "round": 27,
     "stage": null,
-    "homeTeam": "Palmeiras",
-    "awayTeam": "São Paulo",
-    "kickoff": "2026-09-13T18:00:00.000Z",
+    "homeTeam": "Flamengo",
+    "awayTeam": "Corinthians",
+    "kickoff": "2026-09-13T20:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "sao-paulo-palmeiras",
+    "slug": "flamengo-corinthians",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -11309,27 +11429,27 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:04:42.455Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15235471,
-    "url": "https://www.sofascore.com/football/match/santos-cruzeiro/eOstO#id:15235471",
+    "eventId": 15235475,
+    "url": "https://www.sofascore.com/football/match/remo-bahia/fOsmP#id:15235475",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
     "round": 27,
     "stage": null,
-    "homeTeam": "Santos",
-    "awayTeam": "Cruzeiro",
-    "kickoff": "2026-09-13T18:00:00.000Z",
+    "homeTeam": "Bahia",
+    "awayTeam": "Remo",
+    "kickoff": "2026-09-14T23:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "santos-cruzeiro",
+    "slug": "remo-bahia",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -11340,38 +11460,7 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:04:55.806Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15237987,
-    "url": "https://www.sofascore.com/football/match/athletico-bahia/fOsrO#id:15237987",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 28,
-    "stage": null,
-    "homeTeam": "Athletico",
-    "awayTeam": "Bahia",
-    "kickoff": "2026-09-20T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "athletico-bahia",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:06:07.594Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11385,7 +11474,7 @@
     "stage": null,
     "homeTeam": "Atlético Mineiro",
     "awayTeam": "Chapecoense",
-    "kickoff": "2026-09-20T18:00:00.000Z",
+    "kickoff": "2026-09-19T19:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11402,100 +11491,7 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:06:19.800Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15235484,
-    "url": "https://www.sofascore.com/football/match/fluminense-corinthians/hOslO#id:15235484",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 28,
-    "stage": null,
-    "homeTeam": "Corinthians",
-    "awayTeam": "Fluminense",
-    "kickoff": "2026-09-20T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "fluminense-corinthians",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:07:31.223Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15235478,
-    "url": "https://www.sofascore.com/football/match/flamengo-red-bull-bragantino/ZOsGuc#id:15235478",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 28,
-    "stage": null,
-    "homeTeam": "Flamengo",
-    "awayTeam": "Red Bull Bragantino",
-    "kickoff": "2026-09-20T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "flamengo-red-bull-bragantino",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:07:50.396Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15235483,
-    "url": "https://www.sofascore.com/football/match/gremio-palmeiras/nOsBtc#id:15235483",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 28,
-    "stage": null,
-    "homeTeam": "Grêmio",
-    "awayTeam": "Palmeiras",
-    "kickoff": "2026-09-20T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "gremio-palmeiras",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:08:52.779Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11509,7 +11505,7 @@
     "stage": null,
     "homeTeam": "Mirassol",
     "awayTeam": "Botafogo",
-    "kickoff": "2026-09-20T18:00:00.000Z",
+    "kickoff": "2026-09-19T20:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11526,7 +11522,7 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:09:16.062Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11540,7 +11536,7 @@
     "stage": null,
     "homeTeam": "Remo",
     "awayTeam": "Santos",
-    "kickoff": "2026-09-20T18:00:00.000Z",
+    "kickoff": "2026-09-19T21:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11557,38 +11553,7 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:10:24.592Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15235482,
-    "url": "https://www.sofascore.com/football/match/sao-paulo-internacional/qOsGO#id:15235482",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 28,
-    "stage": null,
-    "homeTeam": "São Paulo",
-    "awayTeam": "Internacional",
-    "kickoff": "2026-09-20T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "sao-paulo-internacional",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:10:46.534Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11602,7 +11567,7 @@
     "stage": null,
     "homeTeam": "Vasco da Gama",
     "awayTeam": "Coritiba",
-    "kickoff": "2026-09-20T18:00:00.000Z",
+    "kickoff": "2026-09-19T23:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11619,7 +11584,100 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:11:48.145Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15235482,
+    "url": "https://www.sofascore.com/football/match/sao-paulo-internacional/qOsGO#id:15235482",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 28,
+    "stage": null,
+    "homeTeam": "São Paulo",
+    "awayTeam": "Internacional",
+    "kickoff": "2026-09-20T00:00:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "sao-paulo-internacional",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15235483,
+    "url": "https://www.sofascore.com/football/match/gremio-palmeiras/nOsBtc#id:15235483",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 28,
+    "stage": null,
+    "homeTeam": "Grêmio",
+    "awayTeam": "Palmeiras",
+    "kickoff": "2026-09-20T14:00:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "gremio-palmeiras",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15235484,
+    "url": "https://www.sofascore.com/football/match/fluminense-corinthians/hOslO#id:15235484",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 28,
+    "stage": null,
+    "homeTeam": "Corinthians",
+    "awayTeam": "Fluminense",
+    "kickoff": "2026-09-20T19:00:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "fluminense-corinthians",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11633,7 +11691,7 @@
     "stage": null,
     "homeTeam": "Vitória",
     "awayTeam": "Cruzeiro",
-    "kickoff": "2026-09-20T18:00:00.000Z",
+    "kickoff": "2026-09-20T19:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11650,27 +11708,58 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:12:10.825Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15237997,
-    "url": "https://www.sofascore.com/football/match/atletico-mineiro-athletico/rOsCO#id:15237997",
+    "eventId": 15235478,
+    "url": "https://www.sofascore.com/football/match/flamengo-red-bull-bragantino/ZOsGuc#id:15235478",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
-    "round": 29,
+    "round": 28,
+    "stage": null,
+    "homeTeam": "Flamengo",
+    "awayTeam": "Red Bull Bragantino",
+    "kickoff": "2026-09-20T21:30:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "flamengo-red-bull-bragantino",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15237987,
+    "url": "https://www.sofascore.com/football/match/athletico-bahia/fOsrO#id:15237987",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 28,
     "stage": null,
     "homeTeam": "Athletico",
-    "awayTeam": "Atlético Mineiro",
-    "kickoff": "2026-10-07T18:00:00.000Z",
+    "awayTeam": "Bahia",
+    "kickoff": "2026-09-20T22:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "atletico-mineiro-athletico",
+    "slug": "athletico-bahia",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -11681,100 +11770,7 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:13:21.267Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15237991,
-    "url": "https://www.sofascore.com/football/match/vasco-da-gama-botafogo/iOszO#id:15237991",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 29,
-    "stage": null,
-    "homeTeam": "Botafogo",
-    "awayTeam": "Vasco da Gama",
-    "kickoff": "2026-10-07T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "vasco-da-gama-botafogo",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:13:33.777Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15237995,
-    "url": "https://www.sofascore.com/football/match/sao-paulo-cruzeiro/eOsGO#id:15237995",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 29,
-    "stage": null,
-    "homeTeam": "Cruzeiro",
-    "awayTeam": "São Paulo",
-    "kickoff": "2026-10-07T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "sao-paulo-cruzeiro",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:14:45.209Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15237990,
-    "url": "https://www.sofascore.com/football/match/coritiba-fluminense/lOsHO#id:15237990",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 29,
-    "stage": null,
-    "homeTeam": "Fluminense",
-    "awayTeam": "Coritiba",
-    "kickoff": "2026-10-07T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "coritiba-fluminense",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:14:59.434Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11788,7 +11784,7 @@
     "stage": null,
     "homeTeam": "Internacional",
     "awayTeam": "Corinthians",
-    "kickoff": "2026-10-07T18:00:00.000Z",
+    "kickoff": "2026-10-07T22:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11805,38 +11801,7 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:16:10.913Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15237993,
-    "url": "https://www.sofascore.com/football/match/palmeiras-bahia/fOsnO#id:15237993",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 29,
-    "stage": null,
-    "homeTeam": "Palmeiras",
-    "awayTeam": "Bahia",
-    "kickoff": "2026-10-07T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "palmeiras-bahia",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:16:19.325Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11850,7 +11815,7 @@
     "stage": null,
     "homeTeam": "Red Bull Bragantino",
     "awayTeam": "Mirassol",
-    "kickoff": "2026-10-07T18:00:00.000Z",
+    "kickoff": "2026-10-07T22:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11867,7 +11832,7 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:17:31.484Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11881,7 +11846,7 @@
     "stage": null,
     "homeTeam": "Remo",
     "awayTeam": "Grêmio",
-    "kickoff": "2026-10-07T18:00:00.000Z",
+    "kickoff": "2026-10-07T22:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11898,38 +11863,7 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:17:48.963Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15237992,
-    "url": "https://www.sofascore.com/football/match/flamengo-santos/tOsGuc#id:15237992",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 29,
-    "stage": null,
-    "homeTeam": "Santos",
-    "awayTeam": "Flamengo",
-    "kickoff": "2026-10-07T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "flamengo-santos",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "COMPLETED",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:19:02.213Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -11943,7 +11877,7 @@
     "stage": null,
     "homeTeam": "Vitória",
     "awayTeam": "Chapecoense",
-    "kickoff": "2026-10-07T18:00:00.000Z",
+    "kickoff": "2026-10-07T23:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -11960,27 +11894,27 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:19:12.166Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15238005,
-    "url": "https://www.sofascore.com/football/match/atletico-mineiro-santos/tOsCO#id:15238005",
+    "eventId": 15237991,
+    "url": "https://www.sofascore.com/football/match/vasco-da-gama-botafogo/iOszO#id:15237991",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
-    "round": 30,
+    "round": 29,
     "stage": null,
-    "homeTeam": "Atlético Mineiro",
-    "awayTeam": "Santos",
-    "kickoff": "2026-10-11T18:00:00.000Z",
+    "homeTeam": "Botafogo",
+    "awayTeam": "Vasco da Gama",
+    "kickoff": "2026-10-07T23:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "atletico-mineiro-santos",
+    "slug": "vasco-da-gama-botafogo",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -11991,27 +11925,27 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:20:30.752Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15238201,
-    "url": "https://www.sofascore.com/football/match/mirassol-bahia/fOsHOi#id:15238201",
+    "eventId": 15237995,
+    "url": "https://www.sofascore.com/football/match/sao-paulo-cruzeiro/eOsGO#id:15237995",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
-    "round": 30,
+    "round": 29,
     "stage": null,
-    "homeTeam": "Bahia",
-    "awayTeam": "Mirassol",
-    "kickoff": "2026-10-11T18:00:00.000Z",
+    "homeTeam": "Cruzeiro",
+    "awayTeam": "São Paulo",
+    "kickoff": "2026-10-08T00:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "mirassol-bahia",
+    "slug": "sao-paulo-cruzeiro",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -12022,27 +11956,27 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:20:33.709Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15238207,
-    "url": "https://www.sofascore.com/football/match/chapecoense-athletico/rOsVLi#id:15238207",
+    "eventId": 15237992,
+    "url": "https://www.sofascore.com/football/match/flamengo-santos/tOsGuc#id:15237992",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
-    "round": 30,
+    "round": 29,
     "stage": null,
-    "homeTeam": "Chapecoense",
-    "awayTeam": "Athletico",
-    "kickoff": "2026-10-11T18:00:00.000Z",
+    "homeTeam": "Santos",
+    "awayTeam": "Flamengo",
+    "kickoff": "2026-10-08T22:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "chapecoense-athletico",
+    "slug": "flamengo-santos",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -12053,27 +11987,27 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:21:54.898Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15238221,
-    "url": "https://www.sofascore.com/football/match/coritiba-botafogo/iOsHO#id:15238221",
+    "eventId": 15237997,
+    "url": "https://www.sofascore.com/football/match/atletico-mineiro-athletico/rOsCO#id:15237997",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
-    "round": 30,
+    "round": 29,
     "stage": null,
-    "homeTeam": "Coritiba",
-    "awayTeam": "Botafogo",
-    "kickoff": "2026-10-11T18:00:00.000Z",
+    "homeTeam": "Athletico",
+    "awayTeam": "Atlético Mineiro",
+    "kickoff": "2026-10-08T23:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "coritiba-botafogo",
+    "slug": "atletico-mineiro-athletico",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -12084,27 +12018,27 @@
     "urlIsFallback": false,
     "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-27T12:21:58.564Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15238000,
-    "url": "https://www.sofascore.com/football/match/flamengo-fluminense/lOsGuc#id:15238000",
+    "eventId": 15237990,
+    "url": "https://www.sofascore.com/football/match/coritiba-fluminense/lOsHO#id:15237990",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
-    "round": 30,
+    "round": 29,
     "stage": null,
-    "homeTeam": "Flamengo",
-    "awayTeam": "Fluminense",
-    "kickoff": "2026-10-11T18:00:00.000Z",
+    "homeTeam": "Fluminense",
+    "awayTeam": "Coritiba",
+    "kickoff": "2026-10-09T00:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "flamengo-fluminense",
+    "slug": "coritiba-fluminense",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -12113,60 +12047,29 @@
       "winnerCode": null
     },
     "urlIsFallback": false,
-    "state": "PENDING",
+    "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
   {
-    "eventId": 15238197,
-    "url": "https://www.sofascore.com/football/match/gremio-internacional/qOsBtc#id:15238197",
+    "eventId": 15237993,
+    "url": "https://www.sofascore.com/football/match/palmeiras-bahia/fOsnO#id:15237993",
     "tournament": "Brasileirão Betano",
     "country": "Brazil",
     "season": "Brasileiro Serie A 2026",
-    "round": 30,
-    "stage": null,
-    "homeTeam": "Grêmio",
-    "awayTeam": "Internacional",
-    "kickoff": "2026-10-11T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "gremio-internacional",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "PENDING",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-26T12:59:04.105Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15238003,
-    "url": "https://www.sofascore.com/football/match/palmeiras-corinthians/hOsnO#id:15238003",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 30,
+    "round": 29,
     "stage": null,
     "homeTeam": "Palmeiras",
-    "awayTeam": "Corinthians",
-    "kickoff": "2026-10-11T18:00:00.000Z",
+    "awayTeam": "Bahia",
+    "kickoff": "2026-10-09T00:30:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
       "type": "not_started"
     },
-    "slug": "palmeiras-corinthians",
+    "slug": "palmeiras-bahia",
     "extra": {
       "homeScore": {},
       "awayScore": {},
@@ -12175,71 +12078,9 @@
       "winnerCode": null
     },
     "urlIsFallback": false,
-    "state": "PENDING",
+    "state": "COMPLETED",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-26T12:59:04.105Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15238004,
-    "url": "https://www.sofascore.com/football/match/red-bull-bragantino-cruzeiro/eOsZO#id:15238004",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 30,
-    "stage": null,
-    "homeTeam": "Red Bull Bragantino",
-    "awayTeam": "Cruzeiro",
-    "kickoff": "2026-10-11T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "red-bull-bragantino-cruzeiro",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "PENDING",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-26T12:59:04.105Z",
-    "attempts": 0,
-    "lastError": null
-  },
-  {
-    "eventId": 15238002,
-    "url": "https://www.sofascore.com/football/match/sao-paulo-vitoria/mOsGO#id:15238002",
-    "tournament": "Brasileirão Betano",
-    "country": "Brazil",
-    "season": "Brasileiro Serie A 2026",
-    "round": 30,
-    "stage": null,
-    "homeTeam": "São Paulo",
-    "awayTeam": "Vitória",
-    "kickoff": "2026-10-11T18:00:00.000Z",
-    "status": {
-      "code": 0,
-      "description": "Not started",
-      "type": "not_started"
-    },
-    "slug": "sao-paulo-vitoria",
-    "extra": {
-      "homeScore": {},
-      "awayScore": {},
-      "venue": null,
-      "referee": null,
-      "winnerCode": null
-    },
-    "urlIsFallback": false,
-    "state": "PENDING",
-    "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },
@@ -12253,7 +12094,7 @@
     "stage": null,
     "homeTeam": "Vasco da Gama",
     "awayTeam": "Remo",
-    "kickoff": "2026-10-11T18:00:00.000Z",
+    "kickoff": "2026-10-10T20:00:00.000Z",
     "status": {
       "code": 0,
       "description": "Not started",
@@ -12270,7 +12111,286 @@
     "urlIsFallback": false,
     "state": "PENDING",
     "discoveredAt": "2026-08-26T12:59:04.105Z",
-    "updatedAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15238002,
+    "url": "https://www.sofascore.com/football/match/sao-paulo-vitoria/mOsGO#id:15238002",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 30,
+    "stage": null,
+    "homeTeam": "São Paulo",
+    "awayTeam": "Vitória",
+    "kickoff": "2026-10-11T00:00:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "sao-paulo-vitoria",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "PENDING",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15238005,
+    "url": "https://www.sofascore.com/football/match/atletico-mineiro-santos/tOsCO#id:15238005",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 30,
+    "stage": null,
+    "homeTeam": "Atlético Mineiro",
+    "awayTeam": "Santos",
+    "kickoff": "2026-10-11T19:00:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "atletico-mineiro-santos",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15238000,
+    "url": "https://www.sofascore.com/football/match/flamengo-fluminense/lOsGuc#id:15238000",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 30,
+    "stage": null,
+    "homeTeam": "Flamengo",
+    "awayTeam": "Fluminense",
+    "kickoff": "2026-10-11T20:30:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "flamengo-fluminense",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "PENDING",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15238197,
+    "url": "https://www.sofascore.com/football/match/gremio-internacional/qOsBtc#id:15238197",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 30,
+    "stage": null,
+    "homeTeam": "Grêmio",
+    "awayTeam": "Internacional",
+    "kickoff": "2026-10-11T20:30:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "gremio-internacional",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "PENDING",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15238003,
+    "url": "https://www.sofascore.com/football/match/palmeiras-corinthians/hOsnO#id:15238003",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 30,
+    "stage": null,
+    "homeTeam": "Palmeiras",
+    "awayTeam": "Corinthians",
+    "kickoff": "2026-10-11T20:30:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "palmeiras-corinthians",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "PENDING",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15238201,
+    "url": "https://www.sofascore.com/football/match/mirassol-bahia/fOsHOi#id:15238201",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 30,
+    "stage": null,
+    "homeTeam": "Bahia",
+    "awayTeam": "Mirassol",
+    "kickoff": "2026-10-11T22:30:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "mirassol-bahia",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15238221,
+    "url": "https://www.sofascore.com/football/match/coritiba-botafogo/iOsHO#id:15238221",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 30,
+    "stage": null,
+    "homeTeam": "Coritiba",
+    "awayTeam": "Botafogo",
+    "kickoff": "2026-10-11T22:30:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "coritiba-botafogo",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15238207,
+    "url": "https://www.sofascore.com/football/match/chapecoense-athletico/rOsVLi#id:15238207",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 30,
+    "stage": null,
+    "homeTeam": "Chapecoense",
+    "awayTeam": "Athletico",
+    "kickoff": "2026-10-12T22:30:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "chapecoense-athletico",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "COMPLETED",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
+    "attempts": 0,
+    "lastError": null
+  },
+  {
+    "eventId": 15238004,
+    "url": "https://www.sofascore.com/football/match/red-bull-bragantino-cruzeiro/eOsZO#id:15238004",
+    "tournament": "Brasileirão Betano",
+    "country": "Brazil",
+    "season": "Brasileiro Serie A 2026",
+    "round": 30,
+    "stage": null,
+    "homeTeam": "Red Bull Bragantino",
+    "awayTeam": "Cruzeiro",
+    "kickoff": "2026-10-13T00:00:00.000Z",
+    "status": {
+      "code": 0,
+      "description": "Not started",
+      "type": "not_started"
+    },
+    "slug": "red-bull-bragantino-cruzeiro",
+    "extra": {
+      "homeScore": {},
+      "awayScore": {},
+      "venue": null,
+      "referee": null,
+      "winnerCode": null
+    },
+    "urlIsFallback": false,
+    "state": "PENDING",
+    "discoveredAt": "2026-08-26T12:59:04.105Z",
+    "updatedAt": "2026-09-01T11:54:14.682Z",
     "attempts": 0,
     "lastError": null
   },

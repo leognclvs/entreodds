@@ -281,12 +281,25 @@ class CompetitionStandingsView(APIView):
             .select_related("season")
             .order_by("-season__year_start")
         )
+
+        # `format_config.tiebreak_criteria` (competição + override da
+        # temporada, temporada tem prioridade) — mesma mescla usada em
+        # `CompetitionGroupStandingsView`. Antes esta view ignorava
+        # `tiebreak_criteria` e sempre usava `CRITERIOS_PADRAO`, mesmo
+        # quando a competição configurava outra ordem (ver
+        # `standings_lib.sort_standings`).
+        format_config = dict(competition.format_config or {})
+        if season_id:
+            season_obj = Season.objects.filter(pk=season_id).first()
+            if season_obj and season_obj.format_config:
+                format_config.update(season_obj.format_config)
+
         # ORDEM IMPORTA: `assign_zones` decide a zona de cada time contando
         # posição a posição (1º, 2º, 3º...) — precisa rodar sobre a tabela
         # JÁ ORDENADA por pontos/desempate, senão a zona cai no time errado
         # (a ordem "natural" de `aggregate_standings` é só a ordem de
         # inserção no dicionário interno, não a classificação real).
-        table = standings_lib.sort_standings(table, matches)
+        table = standings_lib.sort_standings(table, matches, format_config.get("tiebreak_criteria"))
         standings_lib.assign_zones(table, rules, champions)
 
         data = [standings_lib.standing_to_dict(s) for s in table]

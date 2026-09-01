@@ -329,9 +329,42 @@ class PlayerSeason(models.Model):
 # ═══════════════════════════════════════════════════════════════════════════
 
 class CompetitionRuleType(models.TextChoices):
-    CLASSIFICATION = "classification", "Classificação (ex.: libertadores/sul-americana)"
-    RELEGATION = "relegation", "Rebaixamento"
-    QUALIFICATION = "qualification", "Classificação para fase seguinte"
+    """
+    Categoria semântica de uma zona da tabela — não muda o CÁLCULO em
+    `apps.catalog.standings.assign_zones` (toda zona por faixa de posição é
+    tratada igual, seja qual for o tipo; só `cup_winner` tem comportamento
+    próprio, ver docstring de `CompetitionRule`), serve para o admin
+    escolher o rótulo certo sem precisar inventar uma descrição do zero e
+    para telas que algum dia quiserem filtrar/agrupar regras por tipo.
+    Coberta com base numa pesquisa das ligas sul-americanas e europeias mais
+    relevantes (ver `RegrasTab.tsx` no frontend para os exemplos usados como
+    referência de cada categoria):
+
+    - Times como Brasileirão/Premier League/La Liga têm zona de
+      classificação (`classification`, vaga em copa continental) e
+      rebaixamento DIRETO (`relegation`).
+    - Bundesliga (16º lugar) e Ligue 1 (16º) decidem o último rebaixado
+      numa repescagem de ida e volta contra um time da 2ª divisão —
+      `relegation_playoff`, diferente de simplesmente cair.
+    - A 2ª divisão inglesa (Championship) promove os 2 primeiros direto e
+      decide a 3ª vaga numa repescagem entre 3º-6º colocados —
+      `promotion`/`promotion_playoff`, a mesma dualidade do rebaixamento,
+      espelhada do lado de cima da tabela (comum em divisões de acesso na
+      Europa e América do Sul).
+    - Fase de grupos (Champions/Europa/Conference League, Libertadores,
+      Sul-Americana) usa `qualification` pra "avança para o mata-mata da
+      mesma competição" — diferente de `classification`, que é vaga para
+      OUTRA competição.
+    - Copa do Brasil/Copa Libertadores/Copa Sul-Americana dão vaga por
+      TÍTULO, não por posição — `cup_winner` (via `CompetitionChampion`).
+    """
+
+    CLASSIFICATION = "classification", "Classificação (vaga em competição continental/nacional)"
+    QUALIFICATION = "qualification", "Classificação para a fase seguinte (mesma competição)"
+    RELEGATION = "relegation", "Rebaixamento direto"
+    RELEGATION_PLAYOFF = "relegation_playoff", "Repescagem de rebaixamento"
+    PROMOTION = "promotion", "Acesso direto (promoção)"
+    PROMOTION_PLAYOFF = "promotion_playoff", "Repescagem de acesso"
     CUP_WINNER = "cup_winner", "Campeão de outra competição"
 
 

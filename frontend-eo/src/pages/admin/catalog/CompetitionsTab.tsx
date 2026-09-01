@@ -2,11 +2,12 @@ import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import { AdminModal } from "@/components/admin/AdminModal";
+import { TiebreakCriteriaPicker } from "@/components/admin/TiebreakCriteriaPicker";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { useAdminCompetitions, useCreateCompetition, useDeleteCompetition, useUpdateCompetition } from "@/hooks/useAdminCatalog";
 import { classeInput, classeLabel } from "@/pages/admin/adminFormStyles";
-import type { CompetitionAdmin, CompetitionFormInput, CompetitionFormat } from "@/types/catalogAdmin";
+import type { CompetitionAdmin, CompetitionFormInput, CompetitionFormat, TiebreakCriterion } from "@/types/catalogAdmin";
 
 const FORMATOS: { id: CompetitionFormat; label: string }[] = [
   { id: "liga", label: "Liga (pontos corridos)" },
@@ -15,7 +16,7 @@ const FORMATOS: { id: CompetitionFormat; label: string }[] = [
 ];
 
 function valorInicial(): CompetitionFormInput {
-  return { name: "", short_name: "", country: "", season_label: "", format: "liga", level: 1, oddspedia_url: "" };
+  return { name: "", short_name: "", country: "", season_label: "", format: "liga", format_config: {}, level: 1, oddspedia_url: "" };
 }
 
 function paraFormInput(c: CompetitionAdmin): CompetitionFormInput {
@@ -25,6 +26,7 @@ function paraFormInput(c: CompetitionAdmin): CompetitionFormInput {
     country: c.country,
     season_label: c.season_label,
     format: c.format,
+    format_config: c.format_config ?? {},
     level: c.level,
     oddspedia_url: c.oddspedia_url ?? "",
   };
@@ -57,6 +59,13 @@ export function CompetitionsTab() {
 
   function atualizarCampo<K extends keyof CompetitionFormInput>(campo: K, valor: CompetitionFormInput[K]) {
     setForm((f) => ({ ...f, [campo]: valor }));
+  }
+
+  function atualizarFormatConfig<K extends "tiebreak_criteria" | "qualifiers_per_group" | "best_thirds" | "best_thirds_tiebreakers">(
+    campo: K,
+    valor: NonNullable<CompetitionFormInput["format_config"]>[K],
+  ) {
+    setForm((f) => ({ ...f, format_config: { ...f.format_config, [campo]: valor } }));
   }
 
   async function aoSubmeter(e: React.FormEvent) {
@@ -170,6 +179,60 @@ export function CompetitionsTab() {
               <label className={classeLabel}>Rótulo de temporada (legado, ex.: "2024/25")</label>
               <input className={classeInput} value={form.season_label} onChange={(e) => atualizarCampo("season_label", e.target.value)} />
             </div>
+
+            <div className="border border-stone-200 p-3">
+              <p className="mb-1 text-xs font-bold tracking-wide text-stone-700 uppercase">Critérios de desempate da tabela</p>
+              <p className="mb-3 text-xs text-stone-400">
+                Em branco usa o padrão (pontos → confronto direto → saldo de gols). Times como a Argentina e o Chile priorizam vitórias antes do saldo; ajuste aqui se esta competição usar outra ordem.
+              </p>
+              <TiebreakCriteriaPicker
+                value={form.format_config.tiebreak_criteria ?? []}
+                onChange={(v) => atualizarFormatConfig("tiebreak_criteria", v)}
+              />
+            </div>
+
+            {(form.format === "misto" || form.format === "copa") && (
+              <div className="border border-stone-200 p-3">
+                <p className="mb-1 text-xs font-bold tracking-wide text-stone-700 uppercase">Fase de grupos</p>
+                <p className="mb-3 text-xs text-stone-400">
+                  Preencha só se esta competição tiver fase de grupos (Champions/Libertadores/Sul-Americana...) — controla quantos avançam de cada grupo e quantos "melhores terceiros" entram no mata-mata.
+                </p>
+                <div className="mb-3 grid grid-cols-2 gap-3">
+                  <div>
+                    <label className={classeLabel}>Classificados por grupo</label>
+                    <input
+                      type="number"
+                      min={0}
+                      className={classeInput}
+                      value={form.format_config.qualifiers_per_group ?? ""}
+                      placeholder="Ex.: 2"
+                      onChange={(e) => atualizarFormatConfig("qualifiers_per_group", e.target.value === "" ? undefined : Number(e.target.value))}
+                    />
+                  </div>
+                  <div>
+                    <label className={classeLabel}>Melhores terceiros (opcional)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      className={classeInput}
+                      value={form.format_config.best_thirds ?? ""}
+                      placeholder="Ex.: 8"
+                      onChange={(e) => atualizarFormatConfig("best_thirds", e.target.value === "" ? undefined : Number(e.target.value))}
+                    />
+                  </div>
+                </div>
+                {(form.format_config.best_thirds ?? 0) > 0 && (
+                  <div>
+                    <label className={classeLabel}>Critérios de desempate entre melhores terceiros</label>
+                    <TiebreakCriteriaPicker
+                      value={form.format_config.best_thirds_tiebreakers ?? []}
+                      onChange={(v: TiebreakCriterion[]) => atualizarFormatConfig("best_thirds_tiebreakers", v)}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+
             <div>
               <label className={classeLabel}>Logo</label>
               <input

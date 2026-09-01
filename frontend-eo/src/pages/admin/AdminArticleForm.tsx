@@ -78,6 +78,9 @@ export default function AdminArticleForm() {
   const [form, setForm] = useState<ArticleFormInput>(valorInicial);
   const [slugEditadoManualmente, setSlugEditadoManualmente] = useState(false);
   const [avancadoAberto, setAvancadoAberto] = useState(false);
+
+  /** Notícia/Análise têm a URL nova `football/{categoria}/{competição}/{nº}` — só elas; Estatísticas/Odds continuam só com `/artigo/{slug}` (ver `apps.content.models.Article.save`). */
+  const usaUrlNova = form.category === "noticia" || form.category === "analise";
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
@@ -181,22 +184,43 @@ export default function AdminArticleForm() {
         <div>
           <label className={classeLabel}>Título</label>
           <input required className={classeInput} value={form.title} onChange={(e) => aoMudarTitulo(e.target.value)} />
+          {!editando && (
+            <p className="mt-1.5 text-xs text-stone-400">
+              {usaUrlNova ? (
+                <>
+                  URL: <span className="font-mono text-stone-600">/football/{form.category === "noticia" ? "news" : "analysis"}/{form.competition ? slugify(form.competition) : "{competição}"}/nº</span>
+                  {" — o nº é atribuído automaticamente ao salvar"}
+                </>
+              ) : (
+                <>
+                  URL: <span className="font-mono text-stone-600">/artigo/{form.slug || "— digite o título acima —"}</span>
+                </>
+              )}
+              {!slugEditadoManualmente && (
+                <>
+                  {" · "}
+                  <button type="button" onClick={() => setSlugEditadoManualmente(true)} className="underline hover:text-stone-700">
+                    editar slug
+                  </button>
+                </>
+              )}
+            </p>
+          )}
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label className={classeLabel}>Slug (URL)</label>
-            <input
-              required
-              className={classeInput}
-              value={form.slug}
-              disabled={editando}
-              onChange={(e) => {
-                setSlugEditadoManualmente(true);
-                atualizarCampo("slug", slugify(e.target.value));
-              }}
-            />
-          </div>
+          {(editando || slugEditadoManualmente) && (
+            <div>
+              <label className={classeLabel}>{usaUrlNova ? "Slug (identificador interno)" : "Slug (URL do artigo)"}</label>
+              <input
+                required
+                className={classeInput}
+                value={form.slug}
+                disabled={editando}
+                onChange={(e) => atualizarCampo("slug", slugify(e.target.value))}
+              />
+            </div>
+          )}
           <div>
             <label className={classeLabel}>Autor cadastrado (opcional)</label>
             <select className={classeInput} value={form.author_fk ?? ""} onChange={(e) => aoSelecionarAutor(e.target.value)}>

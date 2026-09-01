@@ -14,7 +14,7 @@ import {
   useScraperStatus,
 } from "@/hooks/useScraper";
 import { classeInput, classeLabel } from "@/pages/admin/adminFormStyles";
-import type { RunState } from "@/types/scraper";
+import type { DiscoveredMatch, RunState } from "@/types/scraper";
 
 const RUN_STATE_LABEL: Record<RunState, string> = {
   waiting: "Na fila",
@@ -33,6 +33,33 @@ const RUN_STATE_BADGE: Record<RunState, string> = {
   skipped: "bg-stone-200 text-stone-600",
 };
 const CANCELABLE_STATES: RunState[] = ["waiting", "running", "syncing"];
+
+/** `status.type` normalizado pelo scraper (ver `discovery/normalizers.js#normalizeStatus`) → rótulo em pt-BR. */
+const MATCH_STATUS_LABEL: Record<string, string> = {
+  not_started: "Agendada",
+  in_progress: "Ao vivo",
+  finished: "Finalizada",
+  postponed: "Adiada",
+  canceled: "Cancelada/Anulada",
+  interrupted: "Interrompida",
+  suspended: "Suspensa",
+  abandoned: "Abandonada",
+  delayed: "Atrasada",
+  unknown: "—",
+};
+/** Status que merecem destaque visual (algo fora do fluxo normal agendada→finalizada) — mesmos que o admin quer identificar rápido antes de mandar coletar. */
+const MATCH_STATUS_ALERTA = new Set(["postponed", "canceled", "interrupted", "suspended", "abandoned"]);
+
+/** Agrupa por fase (`stage`, ex.: "Quarterfinals"/"Group A" — competições de mata-mata/grupos) ou, na ausência dela, por rodada numérica (ligas de pontos corridos). Preserva a ordem de chegada da Sofascore (já vem cronológica), sem reordenar. */
+function agruparPartidas(matches: DiscoveredMatch[]): { titulo: string; matches: DiscoveredMatch[] }[] {
+  const mapa = new Map<string, DiscoveredMatch[]>();
+  for (const m of matches) {
+    const chave = m.stage ?? (m.round != null ? `Rodada ${m.round}` : "Sem rodada/fase definida");
+    if (!mapa.has(chave)) mapa.set(chave, []);
+    mapa.get(chave)!.push(m);
+  }
+  return [...mapa.entries()].map(([titulo, matches]) => ({ titulo, matches }));
+}
 
 /**
  * "Coleta Automática" — opera o servidor LOCAL do scraper (scraper/server,
@@ -69,6 +96,7 @@ export default function AdminColetaAutomatica() {
     () => (temporadas ?? []).filter((s) => !competitionId || s.competition === competitionId),
     [temporadas, competitionId],
   );
+  const grupos = useMemo(() => agruparPartidas(discover.data?.matches ?? []), [discover.data]);
 
   function handleBuscar() {
     if (!tournament.trim() || !season.trim()) return;
@@ -81,6 +109,19 @@ export default function AdminColetaAutomatica() {
       const next = new Set(prev);
       if (next.has(eventId)) next.delete(eventId);
       else next.add(eventId);
+      return next;
+    });
+  }
+
+  /** Marca/desmarca um conjunto de partidas de uma vez (seleção geral ou de um grupo) — pula as já importadas, não há motivo pra recoletá-las. */
+  function alternarConjunto(matches: DiscoveredMatch[], marcar: boolean) {
+    setSelectedEventIds((prev) => {
+      const next = new Set(prev);
+      for (const m of matches) {
+        if (m.alreadyImported) continue;
+        if (marcar) next.add(m.eventId);
+        else next.delete(m.eventId);
+      }
       return next;
     });
   }
@@ -188,40 +229,85 @@ export default function AdminColetaAutomatica() {
               {discover.data.tournament.name} — {discover.data.season.name ?? discover.data.season.year} ·{" "}
               {discover.data.matches.length} partida(s) encontrada(s)
             </p>
-            <button
-              onClick={handleColetarSelecionadas}
-              disabled={!podeColetar || selectedEventIds.size === 0 || collectBatch.isPending}
-              className="bg-stone-900 px-3 py-1.5 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-40"
-              title={podeColetar ? undefined : "Selecione a competição de destino acima"}
-            >
-              {collectBatch.isPending ? "Enfileirando..." : `Coletar selecionadas (${selectedEventIds.size})`}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => alternarConjunto(discover.data!.matches, selectedEventIds.size === 0)}
+                className="text-xs font-semibold text-stone-500 underline underline-offset-2 hover:text-stone-900"
+              >
+                {selectedEventIds.size === 0 ? "Selecionar tudo" : "Limpar seleção"}
+              </button>
+              <button
+                onClick={handleColetarSelecionadas}
+                disabled={!podeColetar || selectedEventIds.size === 0 || collectBatch.isPending}
+                className="bg-stone-900 px-3 py-1.5 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-40"
+                title={podeColetar ? undefined : "Selecione a competição de destino acima"}
+              >
+                {collectBatch.isPending ? "Enfileirando..." : `Coletar selecionadas (${selectedEventIds.size})`}
+              </button>
+            </div>
           </div>
-          <div className="max-h-96 overflow-y-auto">
-            <table className="w-full text-sm">
-              <tbody>
-                {discover.data.matches.map((m) => (
-                  <tr key={m.eventId} className="border-b border-stone-100 hover:bg-stone-50">
-                    <td className="w-8 py-2 pl-3">
-                      <input type="checkbox" checked={selectedEventIds.has(m.eventId)} onChange={() => toggleSelecionada(m.eventId)} />
-                    </td>
-                    <td className="py-2 pr-2 font-medium text-stone-900">
-                      {m.homeTeam} vs {m.awayTeam}
-                    </td>
-                    <td className="py-2 pr-2 text-stone-500">{m.kickoff ? new Date(m.kickoff).toLocaleDateString("pt-BR") : "—"}</td>
-                    <td className="py-2 pr-3 text-right">
-                      {m.alreadyImported ? (
-                        <span className="bg-stone-200 px-1.5 py-0.5 text-[10px] font-bold text-stone-600 uppercase">
-                          Já importada{m.alreadyImported.missingStats ? " · sem stats" : ""}
-                        </span>
-                      ) : (
-                        <span className="text-[10px] font-bold text-stone-400 uppercase">Nova</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="max-h-[32rem] overflow-y-auto">
+            {grupos.map((grupo) => {
+              const selecionaveis = grupo.matches.filter((m) => !m.alreadyImported);
+              const todasSelecionadas = selecionaveis.length > 0 && selecionaveis.every((m) => selectedEventIds.has(m.eventId));
+              return (
+                <div key={grupo.titulo}>
+                  <div className="sticky top-0 z-10 flex items-center gap-2 border-y border-stone-200 bg-stone-100 px-3 py-1.5">
+                    <input
+                      type="checkbox"
+                      checked={todasSelecionadas}
+                      disabled={selecionaveis.length === 0}
+                      onChange={() => alternarConjunto(grupo.matches, !todasSelecionadas)}
+                      title="Selecionar/desmarcar todas desta rodada/fase"
+                    />
+                    <p className="text-xs font-bold tracking-wide text-stone-600 uppercase">{grupo.titulo}</p>
+                    <p className="text-[10px] text-stone-400">{grupo.matches.length} partida(s)</p>
+                  </div>
+                  <table className="w-full text-sm">
+                    <tbody>
+                      {grupo.matches.map((m) => {
+                        const alerta = MATCH_STATUS_ALERTA.has(m.status.type);
+                        return (
+                          <tr key={m.eventId} className="border-b border-stone-100 hover:bg-stone-50">
+                            <td className="w-8 py-2 pl-3">
+                              <input
+                                type="checkbox"
+                                checked={selectedEventIds.has(m.eventId)}
+                                disabled={Boolean(m.alreadyImported)}
+                                onChange={() => toggleSelecionada(m.eventId)}
+                              />
+                            </td>
+                            <td className="py-2 pr-2 font-medium text-stone-900">
+                              {m.homeTeam} vs {m.awayTeam}
+                            </td>
+                            <td className="py-2 pr-2 text-stone-500">{m.kickoff ? new Date(m.kickoff).toLocaleDateString("pt-BR") : "—"}</td>
+                            <td className="py-2 pr-2 text-right">
+                              <span
+                                className={`px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                                  alerta ? "bg-amber-100 text-amber-800" : "bg-stone-100 text-stone-500"
+                                }`}
+                                title={m.status.description ?? undefined}
+                              >
+                                {MATCH_STATUS_LABEL[m.status.type] ?? m.status.description ?? "—"}
+                              </span>
+                            </td>
+                            <td className="py-2 pr-3 text-right">
+                              {m.alreadyImported ? (
+                                <span className="bg-stone-200 px-1.5 py-0.5 text-[10px] font-bold text-stone-600 uppercase">
+                                  Já importada{m.alreadyImported.missingStats ? " · sem stats" : ""}
+                                </span>
+                              ) : (
+                                <span className="text-[10px] font-bold text-stone-400 uppercase">Nova</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
