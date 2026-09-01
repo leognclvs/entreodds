@@ -67,7 +67,16 @@ async function refreshAccessToken(): Promise<string | null> {
     refreshPromise = axios
       .post(`${API_BASE_URL}/api/auth/token/refresh/`, { refresh })
       .then((res) => {
-        tokenStorage.setAccess(res.data.access);
+        // `SIMPLE_JWT.ROTATE_REFRESH_TOKENS=True` (backend) + `BLACKLIST_AFTER_ROTATION=True`:
+        // toda renovação invalida o refresh token antigo e devolve um NOVO
+        // junto do access token — se não salvarmos esse novo refresh aqui,
+        // a PRÓXIMA renovação tenta usar o token já invalidado e falha,
+        // deslogando o usuário (mesmo com o refresh token original ainda
+        // dentro do prazo de 7 dias). Sem isso, o usuário ficava deslogado
+        // sempre que voltava ao site depois de mais de ~30min (tempo do
+        // access token) mas menos de 7 dias.
+        if (res.data.refresh) tokenStorage.set(res.data.access, res.data.refresh);
+        else tokenStorage.setAccess(res.data.access);
         return res.data.access as string;
       })
       .catch(() => {
