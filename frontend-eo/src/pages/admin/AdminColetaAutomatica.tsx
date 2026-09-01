@@ -14,7 +14,7 @@ import {
   useScraperStatus,
 } from "@/hooks/useScraper";
 import { classeInput, classeLabel } from "@/pages/admin/adminFormStyles";
-import type { DiscoveredMatch, RunState } from "@/types/scraper";
+import type { DiscoveredMatch, RunState, ScraperRun } from "@/types/scraper";
 
 const RUN_STATE_LABEL: Record<RunState, string> = {
   waiting: "Na fila",
@@ -333,7 +333,16 @@ export default function AdminColetaAutomatica() {
 
       {/* ── Runs (coletas em andamento/recentes) ────────────────────────── */}
       <div>
-        <p className="mb-3 text-xs font-bold tracking-wide text-stone-500 uppercase">Coletas {batchId ? "deste lote" : "recentes"}</p>
+        <div className="mb-3 flex items-center justify-between">
+          <p className="text-xs font-bold tracking-wide text-stone-500 uppercase">Coletas {batchId ? "deste lote" : "recentes"}</p>
+          {status.data && (
+            <p className="flex items-center gap-1.5 text-xs text-stone-400">
+              <span className={`h-1.5 w-1.5 rounded-full ${status.data.engine.running ? "animate-pulse bg-emerald-500" : "bg-stone-300"}`} />
+              {status.data.engine.running ? `Coletando agora · ${status.data.queue.running} em paralelo` : "Ocioso"}
+            </p>
+          )}
+        </div>
+        {runs.data && runs.data.length > 0 && <ProgressoRuns runs={runs.data} />}
         {runs.isLoading ? (
           <LoadingState />
         ) : !runs.data || runs.data.length === 0 ? (
@@ -375,6 +384,52 @@ export default function AdminColetaAutomatica() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+const PROGRESSO_ORDEM: RunState[] = ["completed", "skipped", "failed", "running", "syncing", "waiting"];
+const PROGRESSO_COR: Record<RunState, string> = {
+  completed: "bg-green-500",
+  skipped: "bg-stone-300",
+  failed: "bg-red-500",
+  running: "bg-blue-500",
+  syncing: "bg-blue-400",
+  waiting: "bg-stone-200",
+};
+
+/**
+ * Resumo agregado das runs — sem isso, "está coletando?" só dá pra
+ * responder rolando uma lista que pode ter centenas de linhas (um lote
+ * grande, ex.: uma temporada inteira, facilmente passa de 300 partidas).
+ * Concluídas+puladas+falhadas contam como "terminadas" pra barra de
+ * progresso (`running`/`syncing`/`waiting` ainda faltam processar).
+ */
+function ProgressoRuns({ runs }: { runs: ScraperRun[] }) {
+  const contagem = runs.reduce<Record<RunState, number>>(
+    (acc, r) => ({ ...acc, [r.state]: (acc[r.state] ?? 0) + 1 }),
+    { waiting: 0, running: 0, syncing: 0, completed: 0, failed: 0, skipped: 0 },
+  );
+  const total = runs.length;
+  const terminadas = contagem.completed + contagem.skipped + contagem.failed;
+
+  return (
+    <div className="mb-4 border border-stone-200 bg-stone-50 p-3">
+      <div className="mb-2 flex h-2.5 w-full overflow-hidden bg-stone-200">
+        {PROGRESSO_ORDEM.map((estado) =>
+          contagem[estado] > 0 ? (
+            <div key={estado} className={PROGRESSO_COR[estado]} style={{ width: `${(contagem[estado] / total) * 100}%` }} title={`${RUN_STATE_LABEL[estado]}: ${contagem[estado]}`} />
+          ) : null,
+        )}
+      </div>
+      <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span className="font-bold text-stone-900">{terminadas}/{total} processadas</span>
+        {contagem.running + contagem.syncing > 0 && <span className="text-blue-700">{contagem.running + contagem.syncing} em andamento</span>}
+        {contagem.waiting > 0 && <span>{contagem.waiting} na fila</span>}
+        {contagem.completed > 0 && <span className="text-emerald-700">{contagem.completed} concluídas</span>}
+        {contagem.failed > 0 && <span className="text-red-600">{contagem.failed} falharam</span>}
+        {contagem.skipped > 0 && <span>{contagem.skipped} puladas</span>}
+      </p>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
+import { useTeamLogoMap } from "@/hooks/useCatalog";
 import type { TeamStanding } from "@/types/catalog";
 
 /**
@@ -22,6 +23,7 @@ import type { TeamStanding } from "@/types/catalog";
  * classifica", réplica de `groupPositionColor` do original.
  */
 export function StandingsTable({ standings, qualifyingCount }: { standings: TeamStanding[]; qualifyingCount?: number }) {
+  const logos = useTeamLogoMap();
   const zonas = Array.from(
     new Map(standings.filter((s) => s.zone_description).map((s) => [s.zone_description, s.zone_color])).entries(),
   );
@@ -61,12 +63,12 @@ export function StandingsTable({ standings, qualifyingCount }: { standings: Team
                 <td className="py-2">
                   {s.team_id ? (
                     <Link to={`/times/${s.team_id}`} className="flex items-center gap-2 hover:underline">
-                      <TeamLogo name={s.team_name} size={20} />
+                      <TeamLogo name={s.team_name} logoUrl={logos.get(s.team_name)} size={20} />
                       <span className="font-semibold text-stone-900">{s.team_name}</span>
                     </Link>
                   ) : (
                     <span className="flex items-center gap-2">
-                      <TeamLogo name={s.team_name} size={20} />
+                      <TeamLogo name={s.team_name} logoUrl={logos.get(s.team_name)} size={20} />
                       <span className="font-semibold text-stone-900">{s.team_name}</span>
                     </span>
                   )}

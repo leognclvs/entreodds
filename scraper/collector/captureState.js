@@ -69,9 +69,17 @@ function mergePlayerStatistics(state, playerId, data) {
 }
 
 function ingestLineups(state, lineups) {
+  // ORDEM DO SPREAD IMPORTA: `existing` primeiro, `data` (a captura FRESCA de lineups, com
+  // `substitute`/`captain`/`jerseyNumber`/`position`) por cima — nunca o contrário. Como estava
+  // (`{...data, ...existing}`), se `mergePlayerStatistics` (endpoint por jogador) já tivesse
+  // rodado antes pra este `playerId`, uma SEGUNDA chamada a `ingestLineups` (ex.: o endpoint de
+  // lineups sendo recapturado depois de confirmado — comum: `confirmed:false` só com titulares
+  // previstos, depois `confirmed:true` com titulares+banco de verdade) faria `existing` (a
+  // captura ANTERIOR, potencialmente incompleta) sobrescrever `data` (a nova, completa) inteira
+  // — perdendo justamente os campos que só a captura mais recente de lineups tem.
   for (const { playerId, data } of extractPlayersFromLineups(lineups)) {
     const existing = state.players.get(playerId) || {};
-    state.players.set(playerId, { ...data, ...existing });
+    state.players.set(playerId, { ...existing, ...data });
   }
 }
 

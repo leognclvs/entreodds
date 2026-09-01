@@ -10,6 +10,7 @@ import { MatchPredictionsPanel } from "@/components/match/MatchPredictionsPanel"
 import { MatchStatsPanel } from "@/components/match/MatchStatsPanel";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useTeamLogoMap } from "@/hooks/useCatalog";
 import { LoadingState } from "@/components/ui/LoadingState";
 import {
   useMatch,
@@ -186,9 +187,10 @@ export default function MatchPage() {
 }
 
 function TimeDoJogo({ id, nome }: { id: string | null; nome: string }) {
+  const logos = useTeamLogoMap();
   const conteudo = (
     <div className="flex flex-col items-center gap-2 text-center">
-      <TeamLogo name={nome} size={48} />
+      <TeamLogo name={nome} logoUrl={logos.get(nome)} size={48} />
       <span className="max-w-28 text-sm font-bold text-stone-900 sm:max-w-40 sm:text-base">{nome}</span>
     </div>
   );

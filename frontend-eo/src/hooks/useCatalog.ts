@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
 
 import { api } from "@/lib/api";
 import type {
@@ -30,6 +31,38 @@ interface Pagina<T> {
 async function listarTudo<T>(url: string, params: Record<string, unknown> = {}): Promise<T[]> {
   const { data } = await api.get<Pagina<T>>(url, { params });
   return data.results;
+}
+
+/** Segue `next` até esgotar a paginação — diferente de `listarTudo` (só a 1ª página, ~25 itens), necessário aqui porque times facilmente passam de 25 no total (só o Brasileirão A+B já são 40). */
+async function listarTudoPaginado<T>(url: string): Promise<T[]> {
+  let proxima: string | null = url;
+  let acumulado: T[] = [];
+  while (proxima) {
+    const { data }: { data: Pagina<T> } = await api.get<Pagina<T>>(proxima);
+    acumulado = acumulado.concat(data.results);
+    proxima = data.next;
+  }
+  return acumulado;
+}
+
+/** Lista completa de times — usada só para montar o mapa nome→logo (`useTeamLogoMap`); nenhuma tela lista "todos os times do site" soltos. */
+export function useTeams() {
+  return useQuery({
+    queryKey: ["teams"],
+    queryFn: () => listarTudoPaginado<Team>("/catalog/teams/"),
+    staleTime: 5 * 60_000,
+  });
+}
+
+/**
+ * `Team.name` → `Team.logo`, para os MUITOS lugares do site que só têm o
+ * NOME do time em mãos (`Match.home_team_name`, `TeamStanding.team_name`
+ * — texto congelado no momento da coleta, sem FK garantida) e precisam
+ * mostrar o escudo mesmo assim, via `<TeamLogo logoUrl={mapa.get(nome)} />`.
+ */
+export function useTeamLogoMap() {
+  const { data: teams } = useTeams();
+  return useMemo(() => new Map((teams ?? []).map((t) => [t.name, t.logo])), [teams]);
 }
 
 export function useCompetitions() {

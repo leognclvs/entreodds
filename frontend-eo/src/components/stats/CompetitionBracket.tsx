@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
+import { useTeamLogoMap } from "@/hooks/useCatalog";
 import type { BracketRoundDef, GroupStandings, SlotSource, TeamStanding } from "@/types/catalog";
 
 const ORDINAIS_PT = ["1º", "2º", "3º", "4º", "5º", "6º", "7º", "8º"];
@@ -55,17 +56,18 @@ function SlotDisplay({
 }) {
   const resolvido = resolveSlotTeam(source, groupData, bestThirds);
   const label = slotDescription(source, bracket);
+  const logos = useTeamLogoMap();
   if (resolvido) {
     return (
       <span className="inline-flex items-center gap-1.5 font-semibold text-stone-900">
         {resolvido.team_id ? (
           <Link to={`/times/${resolvido.team_id}`} className="inline-flex items-center gap-1.5 hover:underline">
-            <TeamLogo name={resolvido.team_name} size={18} />
+            <TeamLogo name={resolvido.team_name} logoUrl={logos.get(resolvido.team_name)} size={18} />
             {resolvido.team_name}
           </Link>
         ) : (
           <>
-            <TeamLogo name={resolvido.team_name} size={18} />
+            <TeamLogo name={resolvido.team_name} logoUrl={logos.get(resolvido.team_name)} size={18} />
             {resolvido.team_name}
           </>
         )}

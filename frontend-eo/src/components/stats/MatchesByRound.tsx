@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
+import { useTeamLogoMap } from "@/hooks/useCatalog";
 import type { MatchListItem } from "@/types/catalog";
 
 const STATUS_LABEL: Record<MatchListItem["status"], string> = {
@@ -24,6 +25,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
   const [rodada, setRodada] = useState<number | null>(null);
   const rodadaAtual = rodada ?? rodadaPadrao;
   const indice = rodadas.indexOf(rodadaAtual);
+  const logos = useTeamLogoMap();
 
   const partidasDaRodada = matches
     .filter((m) => m.matchday === rodadaAtual)
@@ -60,7 +62,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
           >
             <span className="flex flex-1 items-center justify-end gap-2 text-right text-sm font-semibold text-stone-800">
               {m.home_team_name}
-              <TeamLogo name={m.home_team_name} size={22} />
+              <TeamLogo name={m.home_team_name} logoUrl={logos.get(m.home_team_name)} size={22} />
             </span>
             <span className="mx-4 flex flex-col items-center">
               {m.status === "finished" || m.status === "live" ? (
@@ -75,7 +77,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
               <span className="text-[10px] tracking-wider text-stone-400 uppercase">{STATUS_LABEL[m.status]}</span>
             </span>
             <span className="flex flex-1 items-center gap-2 text-sm font-semibold text-stone-800">
-              <TeamLogo name={m.away_team_name} size={22} />
+              <TeamLogo name={m.away_team_name} logoUrl={logos.get(m.away_team_name)} size={22} />
               {m.away_team_name}
             </span>
           </Link>

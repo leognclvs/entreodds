@@ -1,5 +1,6 @@
 import { useLiveMatches } from "@/hooks/useLiveMatches";
 import { TeamLogo } from "@/components/ui/TeamLogo";
+import { useTeamLogoMap } from "@/hooks/useCatalog";
 
 /**
  * Faixa fina de partidas ao vivo, no topo da Home. Só existe (renderiza
@@ -12,6 +13,7 @@ import { TeamLogo } from "@/components/ui/TeamLogo";
  */
 export function LiveGamesSection() {
   const { data: matches } = useLiveMatches();
+  const logos = useTeamLogoMap();
 
   if (!matches || matches.length === 0) return null;
 
@@ -20,13 +22,13 @@ export function LiveGamesSection() {
       key={match.id}
       className="flex shrink-0 items-center gap-2 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs"
     >
-      <TeamLogo name={match.home_team_name} size={16} />
+      <TeamLogo name={match.home_team_name} logoUrl={logos.get(match.home_team_name)} size={16} />
       <span className="font-medium text-stone-700">{match.home_team_name}</span>
       <span className="font-mono font-bold tabular-nums text-stone-900">
         {match.home_score} - {match.away_score}
       </span>
       <span className="font-medium text-stone-700">{match.away_team_name}</span>
-      <TeamLogo name={match.away_team_name} size={16} />
+      <TeamLogo name={match.away_team_name} logoUrl={logos.get(match.away_team_name)} size={16} />
     </div>
   ));
 

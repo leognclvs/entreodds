@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ColumnSelector } from "@/components/stats/ColumnSelector";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { DEFAULT_STAT_KEYS, STAT_CATALOG } from "@/config/statCatalog";
+import { useTeamLogoMap } from "@/hooks/useCatalog";
 import type { TeamStanding } from "@/types/catalog";
 
 const CHAVE_STORAGE = "eo:colunas-estatisticas-time";
@@ -20,6 +21,7 @@ function carregarColunasSalvas(): Set<string> {
 /** Aba "Estatísticas": médias por jogo de cada time na competição, com colunas escolhidas pelo usuário (botão "Colunas") — reaproveita os campos já calculados em `TeamStanding` (todos MÉDIA por jogo, ver `apps.catalog.standings`). A escolha de colunas fica salva no navegador entre visitas. */
 export function TeamStatsTable({ standings }: { standings: TeamStanding[] }) {
   const [colunas, setColunas] = useState<Set<string>>(carregarColunasSalvas);
+  const logos = useTeamLogoMap();
 
   useEffect(() => {
     try {
@@ -57,7 +59,7 @@ export function TeamStatsTable({ standings }: { standings: TeamStanding[] }) {
               <tr key={linha.team_id ?? linha.team_name} className="group border-b border-stone-100 hover:bg-stone-50">
                 <td className="sticky left-0 z-10 min-w-40 bg-paper py-2 pr-2 group-hover:bg-stone-50 after:absolute after:inset-y-0 after:-right-px after:w-px after:bg-stone-200 after:content-['']">
                   <span className="flex items-center gap-2 font-semibold text-stone-900">
-                    <TeamLogo name={linha.team_name} size={20} />
+                    <TeamLogo name={linha.team_name} logoUrl={logos.get(linha.team_name)} size={20} />
                     {linha.team_name}
                   </span>
                 </td>
