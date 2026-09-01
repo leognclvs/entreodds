@@ -151,7 +151,7 @@ class MatchListSerializer(serializers.ModelSerializer):
         fields = [
             "id", "competition", "competition_name", "season", "home_team", "away_team",
             "home_team_name", "away_team_name", "home_score", "away_score", "date",
-            "matchday", "status", "group_name",
+            "matchday", "status", "group_name", "oddspedia_url",
         ]
 
 

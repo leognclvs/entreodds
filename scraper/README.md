@@ -17,17 +17,21 @@ autenticado como um usuario staff — os MESMOS endpoints que o admin do site (`
 - `discovery/tournamentCache.js` (cache permanente de campeonatos) virou um arquivo JSON local
   (`cache/discovery/tournaments.json`) em vez de uma tabela Postgres — o Discovery Engine
   continua sem depender de nenhuma credencial de banco.
+- `oddspedia/sync.js` + `server/oddspediaRoutes.js` — sincronizacao de odds do Oddspedia. Grava
+  via `apps.odds` no Django (`Bookmaker`/`Market`/`MarketSelection`/`MatchMarketOdds`) e
+  `Match.oddspedia_url`/`Team.oddspedia_team_id`/`oddspedia_team_name` em `apps.catalog` — mesmo
+  `djangoClient.js` usado pelo Sofascore. O catalogo novo nao tem `market_key`/`selection_key`
+  (slug tecnico do schema antigo) — o nome/label em si ja e o identificador, entao esse passo do
+  schema antigo simplesmente nao existe mais aqui.
 
 **Ainda nao migrado** (continua falando SQL direto com Postgres via `sync/db.js`,
 `DATABASE_URL`):
 
-- `oddspedia/` + `server/oddspediaRoutes.js` — sincronizacao de odds do Oddspedia. O schema novo
-  de odds (`apps.odds` no Django: `Bookmaker`/`Market`/`MarketSelection`/`MatchMarketOdds`) e
-  bem diferente do schema antigo que este modulo escreve — fica para uma proxima rodada.
 - `repair_missing_stats.js`, `backfill_player_ids.js` — scripts avulsos de manutencao que fazem
   consultas SQL proprias, alem do que `sync/teamsPlayers.js`/`sync/matchWrites.js` expoem.
 
-Se voce nao usa nenhum desses dois, `DATABASE_URL`/Postgres nem precisa estar configurado.
+Se voce nao usa nenhum desses dois scripts, `DATABASE_URL`/Postgres nem precisa estar configurado
+— nem para rodar o Sofascore, nem o Oddspedia.
 
 ## Rodando localmente
 

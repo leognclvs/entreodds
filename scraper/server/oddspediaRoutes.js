@@ -2,13 +2,14 @@ import { checkStatus, withPage } from '../oddspedia/cdpSession.js';
 import { enqueueDiscoverJob, enqueueCollectJob, listImportJobs, getImportJob, cancelImportJob } from '../oddspedia/importJob.js';
 import { listEntreOddsTeamsForCompetition, linkTeamToOddspedia, listMatchesForRound } from '../oddspedia/sync.js';
 import { discoverLeagueAndSeasonIds, buildLeagueStandingsUrl, flattenStandingsTeams, fetchJsonFromPage } from '../oddspedia/client.js';
-import { query, queryOneOrThrow } from '../sync/db.js';
+import { get, patch, listAll } from '../sync/djangoClient.js';
 
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 // Coleta de odds do Oddspedia (scraper/oddspedia/) — sempre controlada manualmente, nunca
 // automática; exige um Chrome real conectado via CDP (ver GET /status). Montado sob o mesmo
-// requireApiKey de /api/* em app.js.
+// requireApiKey de /api/* em app.js. Persistência via API REST do Django (djangoClient/sync.js),
+// não mais SQL cru contra o Postgres antigo — ver docstring de oddspedia/sync.js.
 export function registerOddspediaRoutes(app) {
   app.get(
     '/api/oddspedia/status',
@@ -21,15 +22,17 @@ export function registerOddspediaRoutes(app) {
   app.get(
     '/api/oddspedia/competitions',
     wrap(async (req, res) => {
-      const { rows } = await query(
-        'SELECT id, name, country, oddspedia_url FROM competitions ORDER BY name',
+      const competitions = await listAll('/catalog/competitions/');
+      res.json(
+        [...competitions]
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map((c) => ({ id: c.id, name: c.name, country: c.country, oddspedia_url: c.oddspedia_url })),
       );
-      res.json(rows);
     }),
   );
 
   // Partidas já cadastradas de uma rodada específica desse campeonato — não toca o Chrome/
-  // Oddspedia nenhum, é só consulta direta ao banco. Base do fluxo "coleta manual por rodada".
+  // Oddspedia nenhum, é só consulta ao backend. Base do fluxo "coleta manual por rodada".
   app.get(
     '/api/oddspedia/competitions/:id/matches',
     wrap(async (req, res) => {
@@ -40,7 +43,7 @@ export function registerOddspediaRoutes(app) {
       if (!hasMatchday && !hasDateRange) {
         return res.status(400).json({ error: 'Informe ?matchday=N ou ?dateFrom=...&dateTo=....' });
       }
-      const comp = await queryOneOrThrow('SELECT name FROM competitions WHERE id = $1', [req.params.id]);
+      const comp = await get(`/catalog/competitions/${req.params.id}/`);
       const matches = await listMatchesForRound(comp.name, hasMatchday ? { matchday: matchdayNum } : { dateFrom, dateTo });
       res.json(matches);
     }),
@@ -51,7 +54,7 @@ export function registerOddspediaRoutes(app) {
     wrap(async (req, res) => {
       const { url } = req.body ?? {};
       if (typeof url !== 'string') return res.status(400).json({ error: 'Informe a URL do campeonato no Oddspedia.' });
-      await query('UPDATE competitions SET oddspedia_url = $1 WHERE id = $2', [url.trim() || null, req.params.id]);
+      await patch(`/catalog/competitions/${req.params.id}/`, { oddspedia_url: url.trim() || null });
       res.json({ ok: true });
     }),
   );
@@ -63,7 +66,7 @@ export function registerOddspediaRoutes(app) {
   app.get(
     '/api/oddspedia/competitions/:id/teams',
     wrap(async (req, res) => {
-      const comp = await queryOneOrThrow('SELECT * FROM competitions WHERE id = $1', [req.params.id]);
+      const comp = await get(`/catalog/competitions/${req.params.id}/`);
       if (!comp.oddspedia_url) {
         return res.status(400).json({ error: 'Salve a URL do campeonato no Oddspedia antes de vincular times.' });
       }
@@ -81,11 +84,7 @@ export function registerOddspediaRoutes(app) {
           if (ids) {
             leagueId = ids.leagueId;
             seasonId = ids.seasonId;
-            await query('UPDATE competitions SET oddspedia_league_id = $1, oddspedia_season_id = $2 WHERE id = $3', [
-              leagueId,
-              seasonId,
-              comp.id,
-            ]);
+            await patch(`/catalog/competitions/${comp.id}/`, { oddspedia_league_id: leagueId, oddspedia_season_id: seasonId });
           }
         } else {
           await page.goto(comp.oddspedia_url, { waitUntil: 'domcontentloaded', timeout: 30000 });

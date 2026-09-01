@@ -2,12 +2,13 @@ import { clsx } from "clsx";
 import { useState } from "react";
 
 import { CompetitionsTab } from "@/pages/admin/catalog/CompetitionsTab";
+import { MatchesTab } from "@/pages/admin/catalog/MatchesTab";
 import { PlayersTab } from "@/pages/admin/catalog/PlayersTab";
 import { RegrasTab } from "@/pages/admin/catalog/RegrasTab";
 import { SeasonsTab } from "@/pages/admin/catalog/SeasonsTab";
 import { TeamsTab } from "@/pages/admin/catalog/TeamsTab";
 
-type Aba = "competicoes" | "times" | "jogadores" | "temporadas" | "regras";
+type Aba = "competicoes" | "times" | "jogadores" | "temporadas" | "regras" | "partidas";
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: "competicoes", label: "Competições" },
@@ -15,6 +16,7 @@ const ABAS: { id: Aba; label: string }[] = [
   { id: "jogadores", label: "Jogadores" },
   { id: "temporadas", label: "Temporadas" },
   { id: "regras", label: "Regras" },
+  { id: "partidas", label: "Partidas" },
 ];
 
 /**
@@ -28,12 +30,16 @@ const ABAS: { id: Aba; label: string }[] = [
  * pelo Django Admin (`/admin/`); os três ViewSets já eram staff-write
  * completos, só faltava a tela.
  *
- * Deliberadamente FORA desta primeira versão: Partidas (`Match` tem ~40
- * campos — estatísticas completas de posse/finalizações/xG/etc. — melhor
- * como sua própria tela, possivelmente integrada com "Coleta de Dados" já
- * que é de lá que a maioria desses números viria de verdade) e as tabelas
- * de junção N:N (`CompetitionSeason`/`TeamSeason`/`PlayerSeason`) e
- * transferências de jogador — essas continuam só pelo Django Admin.
+ * A aba "Partidas" (`MatchesTab.tsx`) lista as partidas de UMA
+ * competição+temporada por vez (o total geral facilmente passa de uma
+ * centena) e permite apagar tudo de uma vez — útil quando uma recoleta
+ * inteira de uma competição/temporada é necessária. Criação/edição campo a
+ * campo continua em "Coleta de Dados" (`AdminColeta.tsx`/
+ * `AdminMatchForm.tsx`), inclusive o link de cada linha aqui.
+ *
+ * Deliberadamente FORA desta versão: as tabelas de junção N:N
+ * (`CompetitionSeason`/`TeamSeason`/`PlayerSeason`) e transferências de
+ * jogador — essas continuam só pelo Django Admin.
  */
 export default function AdminCatalog() {
   const [aba, setAba] = useState<Aba>("competicoes");
@@ -42,7 +48,7 @@ export default function AdminCatalog() {
     <div>
       <div className="mb-6">
         <h2 className="font-serif text-2xl font-bold text-stone-900">Catálogo Esportivo</h2>
-        <p className="text-sm text-stone-500">Competições, times, jogadores e temporadas.</p>
+        <p className="text-sm text-stone-500">Competições, times, jogadores, temporadas e partidas.</p>
       </div>
 
       <div className="mb-6 flex gap-1 border-b border-stone-200">
@@ -65,6 +71,7 @@ export default function AdminCatalog() {
       {aba === "jogadores" && <PlayersTab />}
       {aba === "temporadas" && <SeasonsTab />}
       {aba === "regras" && <RegrasTab />}
+      {aba === "partidas" && <MatchesTab />}
     </div>
   );
 }

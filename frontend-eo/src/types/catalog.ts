@@ -109,6 +109,7 @@ export interface MatchListItem {
   matchday: number;
   status: "scheduled" | "live" | "finished";
   group_name: string | null;
+  oddspedia_url: string | null;
 }
 
 /** Uma linha da tabela de classificação — ver `apps.catalog.standings.TeamStanding`. Campos como `xg`/`possession`/`shots` são MÉDIA por jogo; `points`/`goals_for`/`played` são SOMA da temporada (ver docstring do backend). Os campos abaixo de `pass_accuracy` são derivados de `PlayerMatchStat` (ver `standings.CAMPOS_JOGADOR_SOMA`) — também média por jogo. */

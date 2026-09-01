@@ -200,6 +200,28 @@ class MatchViewSet(ModelViewSet):
             return MatchListSerializer
         return MatchDetailSerializer
 
+    @action(detail=False, methods=["delete"], url_path="bulk-delete")
+    def bulk_delete(self, request):
+        """
+        `DELETE /api/catalog/matches/bulk-delete/?competition=<id>[&season=<id>]` — apaga de uma
+        vez todas as partidas de uma competição (opcionalmente restrito a uma temporada). Usado
+        pela tela "Partidas" do admin (`pages/admin/catalog/MatchesTab.tsx`) para limpar uma
+        recoleta de uma competição/temporada inteira sem excluir partida por partida.
+        `MatchEvent`/`PlayerMatchStat` têm `on_delete=CASCADE` em `match` — somem junto, sem
+        precisar apagar à parte.
+        """
+        competition_id = request.query_params.get("competition")
+        if not competition_id:
+            return Response({"competition": ["Obrigatório — informe ?competition=<id>."]}, status=400)
+
+        qs = Match.objects.filter(competition_id=competition_id)
+        season_id = request.query_params.get("season")
+        if season_id:
+            qs = qs.filter(season_id=season_id)
+
+        total, _ = qs.delete()
+        return Response({"deleted": total})
+
 
 class MatchEventViewSet(ModelViewSet):
     queryset = MatchEvent.objects.select_related("match", "player").all()

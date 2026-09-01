@@ -118,7 +118,12 @@ export function useTopScorers(competitionId: string | undefined, seasonId: strin
 export function useCompetitionMatches(competitionId: string | undefined, seasonId: string | undefined) {
   return useQuery({
     queryKey: ["competition-matches", competitionId, seasonId],
-    queryFn: () => listarTudo<MatchListItem>("/catalog/matches/", { competition: competitionId, season: seasonId }),
+    // `listarTudoPaginado` (segue `next`), não `listarTudo` (só a 1ª página, ~25 itens): uma
+    // temporada inteira facilmente passa de 25 partidas, e `Match` é ordenado por `-date` (mais
+    // recente/futura primeiro) — rodadas mais ANTIGAS (as primeiras a terminar) são justamente
+    // as que ficariam de fora, escondendo partidas já encerradas da aba "Partidas" mesmo com a
+    // Classificação (endpoint dedicado, sem paginação) mostrando tudo certo.
+    queryFn: () => listarTudoPaginado<MatchListItem>(`/catalog/matches/?competition=${competitionId}&season=${seasonId}`),
     enabled: Boolean(competitionId && seasonId),
   });
 }
@@ -152,7 +157,9 @@ export function useTeamInsight(teamId: string | undefined, competitionId?: strin
 export function useTeamSquad(teamId: string | undefined) {
   return useQuery({
     queryKey: ["team-squad", teamId],
-    queryFn: () => listarTudo<Player>("/catalog/players/", { team: teamId }),
+    // Um elenco completo (titulares + reservas de todas as posições) facilmente passa de 25
+    // jogadores — `listarTudoPaginado`, não `listarTudo`, senão o fim do elenco some da tela.
+    queryFn: () => listarTudoPaginado<Player>(`/catalog/players/?team=${teamId}`),
     enabled: Boolean(teamId),
   });
 }
@@ -161,9 +168,11 @@ export function useTeamMatches(teamId: string | undefined) {
   return useQuery({
     queryKey: ["team-matches", teamId],
     queryFn: async () => {
+      // Uma temporada de liga sozinha já são ~38 partidas (mandante+visitante somados) — bem
+      // acima do limite de uma página (`listarTudoPaginado`, segue `next`).
       const [comoMandante, comoVisitante] = await Promise.all([
-        listarTudo<MatchListItem>("/catalog/matches/", { home_team: teamId }),
-        listarTudo<MatchListItem>("/catalog/matches/", { away_team: teamId }),
+        listarTudoPaginado<MatchListItem>(`/catalog/matches/?home_team=${teamId}`),
+        listarTudoPaginado<MatchListItem>(`/catalog/matches/?away_team=${teamId}`),
       ]);
       return [...comoMandante, ...comoVisitante].sort((a, b) => b.date.localeCompare(a.date));
     },
@@ -215,7 +224,7 @@ export function useMatchHeadToHead(id: string | undefined) {
 export function useMatchEvents(id: string | undefined) {
   return useQuery({
     queryKey: ["match-events", id],
-    queryFn: () => listarTudo<MatchEvent>("/catalog/match-events/", { match: id }),
+    queryFn: () => listarTudoPaginado<MatchEvent>(`/catalog/match-events/?match=${id}`),
     enabled: Boolean(id),
   });
 }
@@ -223,7 +232,10 @@ export function useMatchEvents(id: string | undefined) {
 export function useMatchLineups(id: string | undefined) {
   return useQuery({
     queryKey: ["match-lineups", id],
-    queryFn: () => listarTudo<PlayerMatchStatRow>("/catalog/player-match-stats/", { match: id }),
+    // Escalação completa (titulares + banco dos dois times) passa de 25 tranquilamente — já
+    // vimos partida real com 46 linhas aqui. `listarTudoPaginado` (segue `next`), não
+    // `listarTudo` (só a 1ª página) — senão a tela de "Escalação" mostra só uma fração do time.
+    queryFn: () => listarTudoPaginado<PlayerMatchStatRow>(`/catalog/player-match-stats/?match=${id}`),
     enabled: Boolean(id),
   });
 }

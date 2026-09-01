@@ -24,12 +24,40 @@ async function listarTudo<T>(url: string, params?: Record<string, unknown>): Pro
   return data.results;
 }
 
+/** Segue `next` até esgotar a paginação — uma temporada inteira facilmente passa das ~25 partidas de uma única página (ver mesmo ajuste em `hooks/useCatalog.ts`). */
+async function listarTudoPaginado<T>(url: string, params?: Record<string, unknown>): Promise<T[]> {
+  let proxima: string | null = url;
+  let proximosParams: Record<string, unknown> | undefined = params;
+  let acumulado: T[] = [];
+  while (proxima) {
+    const { data }: { data: Pagina<T> } = await api.get<Pagina<T>>(proxima, { params: proximosParams });
+    acumulado = acumulado.concat(data.results);
+    proxima = data.next;
+    proximosParams = undefined; // `next` já vem com os query params embutidos na URL
+  }
+  return acumulado;
+}
+
 // ─── Partida ────────────────────────────────────────────────────────────────
 
-export function useAdminMatches(filtros: { competition?: string; status?: string } = {}) {
+export function useAdminMatches(filtros: { competition?: string; season?: string; status?: string } = {}) {
   return useQuery({
     queryKey: ["admin-matches", filtros],
-    queryFn: () => listarTudo<MatchAdminFull>("/catalog/matches/", filtros),
+    queryFn: () => listarTudoPaginado<MatchAdminFull>("/catalog/matches/", filtros),
+  });
+}
+
+/** Apaga TODAS as partidas de uma competição (opcionalmente restrito a uma temporada) numa tacada só — ver `MatchViewSet.bulk_delete` no backend. Eventos/estatísticas de jogador somem junto via CASCADE. */
+export function useBulkDeleteMatches() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ competitionId, seasonId }: { competitionId: string; seasonId?: string }) => {
+      const params: Record<string, string> = { competition: competitionId };
+      if (seasonId) params.season = seasonId;
+      const { data } = await api.delete<{ deleted: number }>("/catalog/matches/bulk-delete/", { params });
+      return data;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-matches"] }),
   });
 }
 
