@@ -33,6 +33,14 @@ const PREV_BUTTON = '.ml-pagination__btn--prev';
 // (sempre 10 partidas, 20 times). Clicar no <span> nem sempre reflete no rótulo (visto ao vivo:
 // virava "SEMANA" mesmo depois do clique, provavelmente por um timing de hidratação do
 // componente) — por isso confirma lendo o rótulo depois do clique e tenta de novo se não pegou.
+// O rótulo da rodada no dropdown vem em "RODADA N" (locale pt-BR, `/br/` sempre na URL — o que a
+// investigação original testou) OU "ROUND N" (visto ao vivo depois: mesma URL `/br/`, mesmo
+// toggle "Jornada"/"Semana" em português, mas o texto DENTRO do dropdown de rodada em inglês —
+// inconsistência real do próprio Oddspedia, não algo que dependa de configuração nossa). Aceita
+// os dois, e qualquer outro que comece com um "R" seguido de dígito eventualmente cobre variações
+// futuras sem travar a detecção inteira por causa de um texto.
+const ROUND_LABEL_PATTERN = /^(RODADA|ROUND)\b/i;
+
 async function ensureJornadaMode(page) {
   try {
     const label = page.locator('span.old-radio__label', { hasText: 'Jornada' }).first();
@@ -44,7 +52,7 @@ async function ensureJornadaMode(page) {
       await randomDelay(500, 900);
       // eslint-disable-next-line no-await-in-loop
       const current = await currentRoundLabel(page);
-      if (/^RODADA\b/i.test(current)) return true;
+      if (ROUND_LABEL_PATTERN.test(current)) return true;
       logger.debug(`[Oddspedia] modo "Jornada" não confirmado (rótulo ainda "${current}", tentativa ${attempt}/3).`);
     }
     return false;

@@ -489,7 +489,7 @@ export default function AdminOddspedia() {
                 value={oddspediaRoundLabel}
                 onChange={(e) => setOddspediaRoundLabel(e.target.value)}
                 disabled={temporadaInteira}
-                placeholder='Ex.: "Rodada 24" — em branco = rodada que já aparece na página'
+                placeholder='Não é uma URL — copie o texto exato do seletor de rodada no Oddspedia (ex.: "Round 24" ou "Rodada 24"). Em branco = usa a rodada que já está aberta na página.'
               />
             </div>
             <label className="flex items-center gap-1.5 pb-2 text-xs font-semibold text-stone-600">
