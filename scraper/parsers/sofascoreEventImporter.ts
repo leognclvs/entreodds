@@ -92,7 +92,14 @@ export function parseSofascoreEvents(input: string | object): EventImportResult 
     }
 
     const team: 'home' | 'away' = inc.isHome !== false ? 'home' : 'away';
-    const minute = inc.time ?? 0;
+    // `Math.max(0, ...)`: a Sofascore ocasionalmente manda `time` negativo em
+    // incidentes ligados a período pré-jogo/checagem de VAR antes do apito
+    // inicial — não existe "minuto negativo" de partida de verdade, e
+    // `MatchEvent.minute` é `PositiveSmallIntegerField` no Django: sem o
+    // clamp, esse UM evento com valor negativo rejeitava (400) a gravação
+    // de TODOS os eventos da partida (gravados em lote, `Promise.all` — ver
+    // `sync/matchWrites.js#replaceMatchEvents`), não só o evento inválido.
+    const minute = Math.max(0, inc.time ?? 0);
     const addedTime = inc.addedTime;
 
     // ── Goals ──────────────────────────────────────────────────────────────────

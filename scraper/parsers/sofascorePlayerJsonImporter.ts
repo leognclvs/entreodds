@@ -387,6 +387,24 @@ export function buildPlayerEntryFromRaw(
 
 // ─── Stat extraction ──────────────────────────────────────────────────────────
 
+/**
+ * Arredonda pra N casas decimais — a Sofascore às vezes manda valores com
+ * precisão de ponto flutuante bem maior do que qualquer stat de verdade
+ * precisa (ex.: `goals_prevented: 0.20730000000000004`, artefato clássico
+ * de aritmética float). Sem isso, o Django REJEITA o registro inteiro
+ * (400: "não haja mais de N casas decimais"/"não haja mais de N dígitos no
+ * total" — `DecimalField` valida a string recebida, não um valor
+ * arredondado) — e como jogadores são gravados em lote (`Promise.all`, ver
+ * `sync/matchWrites.js#replacePlayerMatchStats`), UM registro assim
+ * derrubava a coleta INTEIRA da escalação da partida, não só aquele
+ * jogador (causa raiz de partidas aparecerem com zero jogadores no banco
+ * apesar de capturadas corretamente).
+ */
+function roundTo(val: number, decimals: number): number {
+  const fator = 10 ** decimals;
+  return Math.round(val * fator) / fator;
+}
+
 interface ExtractedStats { stats: Partial<PlayerMatchStat>; extra: Record<string, number>; }
 
 function extractStats(raw: SofascorePlayerRaw): ExtractedStats {
@@ -398,7 +416,9 @@ function extractStats(raw: SofascorePlayerRaw): ExtractedStats {
   const rating =
     ratingVersions?.original ??
     (typeof rawStats.rating === 'number' ? rawStats.rating : undefined);
-  if (rating !== undefined) stats.rating = rating;
+  // `PlayerMatchStat.rating` é `DecimalField(max_digits=3, decimal_places=1)` — só ele usa 1
+  // casa (os demais campos decimais do model usam 2, ver `roundTo` na chamada abaixo).
+  if (rating !== undefined) stats.rating = roundTo(rating, 1);
 
   const alreadySet = new Set<StatKey>();
   for (const [sofaKey, statKey] of Object.entries(STAT_FIELD_MAP)) {
@@ -406,7 +426,11 @@ function extractStats(raw: SofascorePlayerRaw): ExtractedStats {
     const val = rawStats[sofaKey];
     if (typeof val !== 'number') continue;
     if (HIGH_PRIORITY_TARGETS.has(statKey) && alreadySet.has(statKey)) continue;
-    (stats as Record<string, number>)[statKey as string] = val;
+    // Campos de contagem (gols, finalizações...) já vêm inteiros da fonte — arredondar pra 2
+    // casas não muda o valor. Só os decimais (xg, xa, pass_accuracy, goals_prevented...)
+    // realmente precisam disso, pra bater com `decimal_places=2` do model (ver docstring de
+    // `roundTo`).
+    (stats as Record<string, number>)[statKey as string] = roundTo(val, 2);
     alreadySet.add(statKey);
   }
 
