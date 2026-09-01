@@ -402,6 +402,15 @@ class CompetitionRule(models.Model):
         Competition, on_delete=models.SET_NULL, null=True, blank=True, related_name="regras_de_origem",
         help_text="Para qual competição esta zona dá vaga (só informativo/exibição).",
     )
+    target_stage = models.CharField(
+        max_length=100, blank=True, default="",
+        help_text=(
+            "Fase específica de `target_competition`, quando a vaga não é direto pra fase de "
+            "grupos (ex.: 'Qualificação 3', 'Playoff') — comum em zonas de Libertadores/"
+            "Sul-Americana, onde posições diferentes do mesmo campeonato entram em fases "
+            "diferentes da competição continental. Só informativo, igual a `target_competition`."
+        ),
+    )
     source_competition = models.ForeignKey(
         Competition, on_delete=models.CASCADE, null=True, blank=True, related_name="regras_de_campeonato",
         help_text="Obrigatório quando rule_type=cup_winner: a competição cujo campeão dispara esta regra.",

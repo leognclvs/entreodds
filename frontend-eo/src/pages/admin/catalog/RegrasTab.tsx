@@ -22,6 +22,7 @@ import {
 import { classeInput, classeLabel } from "@/pages/admin/adminFormStyles";
 import {
   COMPETITION_RULE_TYPES,
+  TARGET_STAGE_SUGESTOES,
   type CompetitionChampionFormInput,
   type CompetitionRuleAdmin,
   type CompetitionRuleFormInput,
@@ -37,6 +38,7 @@ function valorInicialRegra(competitionId: string): CompetitionRuleFormInput {
     position_to: 1,
     rule_type: "classification",
     target_competition: null,
+    target_stage: "",
     source_competition: null,
     description: "",
     color: "#10b981",
@@ -52,6 +54,7 @@ function paraFormInputRegra(r: CompetitionRuleAdmin): CompetitionRuleFormInput {
     position_to: r.position_to,
     rule_type: r.rule_type,
     target_competition: r.target_competition,
+    target_stage: r.target_stage,
     source_competition: r.source_competition,
     description: r.description,
     color: r.color,
@@ -290,6 +293,27 @@ function ZonasSection({ competitionId }: { competitionId: string }) {
                 ))}
               </select>
             </div>
+
+            {form.target_competition && (
+              <div>
+                <label className={classeLabel}>Fase específica (opcional)</label>
+                <input
+                  className={classeInput}
+                  list="target-stage-sugestoes"
+                  placeholder='Ex.: "Qualificação 3" — em branco = fase de grupos direto'
+                  value={form.target_stage}
+                  onChange={(e) => atualizarCampo("target_stage", e.target.value)}
+                />
+                <datalist id="target-stage-sugestoes">
+                  {TARGET_STAGE_SUGESTOES.map((s) => (
+                    <option key={s} value={s} />
+                  ))}
+                </datalist>
+                <p className="mt-1 text-[11px] text-stone-400">
+                  Quando posições diferentes do mesmo campeonato entram em fases diferentes da competição-alvo — ex.: Brasileirão 1º-4º → Libertadores (fase de grupos), 5º-6º → Libertadores (Qualificação 3).
+                </p>
+              </div>
+            )}
 
             {erro && <p className="border border-red-300 bg-red-50 p-2 text-xs text-red-700">{erro}</p>}
 

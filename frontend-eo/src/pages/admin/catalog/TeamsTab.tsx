@@ -2,6 +2,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import { AdminModal } from "@/components/admin/AdminModal";
+import { ImageUrlField } from "@/components/admin/ImageUrlField";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { useAdminTeams, useCreateTeam, useDeleteTeam, useUpdateTeam } from "@/hooks/useAdminCatalog";
@@ -169,6 +170,7 @@ export function TeamsTab() {
                 className="text-sm text-stone-600"
                 onChange={(e) => atualizarCampo("image", e.target.files?.[0] ?? null)}
               />
+              <ImageUrlField value={form.image_url ?? ""} onChange={(v) => atualizarCampo("image_url", v)} currentImage={editando?.logo} />
             </div>
 
             {erro && <p className="border border-red-300 bg-red-50 p-2 text-xs text-red-700">{erro}</p>}

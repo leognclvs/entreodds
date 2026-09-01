@@ -49,7 +49,8 @@ export interface Season {
 /** Espelha `apps.catalog.standings.sort_standings` — critérios aceitos, na ordem em que o primeiro que diferenciar dois times decide. Editável por competição na aba Regras do admin (`TiebreakCriteriaPicker`). */
 export type TiebreakCriterion =
   | "points" | "wins" | "goal_diff" | "goals_for" | "goals_against"
-  | "h2h_points" | "h2h_goal_diff" | "h2h_goals_for";
+  | "h2h_points" | "h2h_goal_diff" | "h2h_goals_for"
+  | "fewer_yellow_cards" | "fewer_red_cards" | "draw";
 
 /**
  * `Competition.format_config`/`Season.format_config` — JSON livre (ver

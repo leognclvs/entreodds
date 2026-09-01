@@ -327,6 +327,32 @@ def sort_standings(standings: list[TeamStanding], matches, criterios: list[str] 
                     diff = dados["saldo"][b.team_name] - dados["saldo"][a.team_name]
                 else:
                     diff = dados["gols"][b.team_name] - dados["gols"][a.team_name]
+            elif criterio in ("fewer_yellow_cards", "fewer_red_cards"):
+                # `yellow_cards`/`red_cards` em `TeamStanding` são MÉDIA por
+                # jogo (ver `CAMPOS_MEDIA_PARTIDA`, `aggregate_standings`),
+                # não soma da temporada — comparar médias dá a MESMA ordem
+                # que comparar somas quando os dois times têm o mesmo número
+                # de jogos, o caso comum de um desempate (mesma
+                # `competição`/`temporada`, calendário em dia). Times com
+                # `played` bem diferente (jogos adiados) podem, em teoria,
+                # inverter a ordem "correta" por soma — aceitável pelo mesmo
+                # motivo já documentado para `compute_best_thirds`: critério
+                # raro o bastante pra a perda de precisão não compensar
+                # guardar totais à parte.
+                campo = "yellow_cards" if criterio == "fewer_yellow_cards" else "red_cards"
+                diff = getattr(a, campo) - getattr(b, campo)
+            elif criterio == "draw":
+                # "Sorteio" — último recurso previsto no regulamento de
+                # muitas competições, quase nunca de fato necessário (os
+                # critérios anteriores já resolvem a esmagadora maioria dos
+                # empates). Não HÁ como o sistema simular um sorteio de
+                # verdade de forma determinística; incluído na lista só para
+                # o admin poder DOCUMENTAR que esta competição prevê
+                # sorteio como última etapa — na prática funciona como um
+                # marcador (`diff = 0`, segue pro desempate alfabético final
+                # abaixo, o mesmo que já acontece hoje se todo o resto
+                # empatar).
+                diff = 0
             else:
                 diff = 0
             if diff != 0:

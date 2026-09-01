@@ -1,10 +1,12 @@
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404
+from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
+from rest_framework.views import APIView
 
+from apps.core.image_urls import ImagemUrlInvalida, baixar_imagem_de_url
 from apps.core.permissions import IsStaffOrReadOnly
 
 from . import standings as standings_lib
@@ -38,6 +40,7 @@ from .serializers import (
     PlayerMatchStatSerializer,
     PlayerSeasonSerializer,
     GroupStandingsSerializer,
+    ImageUrlSerializer,
     PlayerSerializer,
     PlayerTransferSerializer,
     SeasonSerializer,
@@ -56,6 +59,31 @@ from .serializers import (
 # INSERT/UPDATE/DELETE dessas tabelas só a `is_admin()`.
 
 
+class ImageFromUrlMixin:
+    """
+    `POST /{id}/{url_path}/` com `{"url": "..."}` — alternativa a subir um
+    arquivo: baixa a imagem de uma URL externa (logo/escudo/foto oficial de
+    outro site) e grava no campo indicado por `image_field_name`. Ver
+    `apps.core.image_urls` pro porquê de o download ser feito aqui no
+    backend (CORS) e não no navegador do admin.
+    """
+
+    image_field_name = "logo"
+
+    def _salvar_imagem_de_url(self, request):
+        serializer = ImageUrlSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            arquivo = baixar_imagem_de_url(serializer.validated_data["url"])
+        except ImagemUrlInvalida as exc:
+            return Response({"url": [str(exc)]}, status=400)
+
+        obj = self.get_object()
+        campo = getattr(obj, self.image_field_name)
+        campo.save(arquivo.name, arquivo, save=True)
+        return Response(self.get_serializer(obj).data)
+
+
 class CountryViewSet(ModelViewSet):
     queryset = Country.objects.all()
     serializer_class = CountrySerializer
@@ -63,28 +91,43 @@ class CountryViewSet(ModelViewSet):
     search_fields = ["name"]
 
 
-class CompetitionViewSet(ModelViewSet):
+class CompetitionViewSet(ImageFromUrlMixin, ModelViewSet):
     queryset = Competition.objects.all()
     serializer_class = CompetitionSerializer
     permission_classes = [IsStaffOrReadOnly]
     search_fields = ["name", "short_name", "country"]
     filterset_fields = ["format", "country", "level"]
+    image_field_name = "logo"
+
+    @action(detail=True, methods=["post"], url_path="logo-from-url")
+    def logo_from_url(self, request, pk=None):
+        return self._salvar_imagem_de_url(request)
 
 
-class TeamViewSet(ModelViewSet):
+class TeamViewSet(ImageFromUrlMixin, ModelViewSet):
     queryset = Team.objects.all()
     serializer_class = TeamSerializer
     permission_classes = [IsStaffOrReadOnly]
     search_fields = ["name", "short_name", "country"]
     filterset_fields = ["country", "sofascore_id"]
+    image_field_name = "logo"
+
+    @action(detail=True, methods=["post"], url_path="logo-from-url")
+    def logo_from_url(self, request, pk=None):
+        return self._salvar_imagem_de_url(request)
 
 
-class PlayerViewSet(ModelViewSet):
+class PlayerViewSet(ImageFromUrlMixin, ModelViewSet):
     queryset = Player.objects.select_related("team").all()
     serializer_class = PlayerSerializer
     permission_classes = [IsStaffOrReadOnly]
     search_fields = ["name", "nationality"]
     filterset_fields = ["team", "position", "nationality", "sofascore_id"]
+    image_field_name = "photo"
+
+    @action(detail=True, methods=["post"], url_path="photo-from-url")
+    def photo_from_url(self, request, pk=None):
+        return self._salvar_imagem_de_url(request)
 
 
 class PlayerTransferViewSet(ModelViewSet):

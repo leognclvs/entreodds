@@ -34,7 +34,9 @@ export interface CompetitionFormInput {
   format_config: FormatConfig;
   level: number;
   oddspedia_url: string;
+  /** `File`: sobe um arquivo (multipart). `image_url`: baixa de uma URL externa (o backend busca — ver `logo-from-url` em `apps.catalog.views.ImageFromUrlMixin`, evita problema de CORS que dar `fetch()` no navegador teria). Só um dos dois é usado por vez, o `File` tem prioridade. */
   image?: File | null;
+  image_url?: string;
 }
 
 // ─── Critérios de desempate (`format_config.tiebreak_criteria`/
@@ -53,6 +55,9 @@ export const TIEBREAK_CRITERIA: { id: TiebreakCriterion; label: string }[] = [
   { id: "goal_diff", label: "Saldo de gols (geral)" },
   { id: "goals_for", label: "Gols marcados (geral)" },
   { id: "goals_against", label: "Menos gols sofridos (geral)" },
+  { id: "fewer_yellow_cards", label: "Menos cartões amarelos" },
+  { id: "fewer_red_cards", label: "Menos cartões vermelhos" },
+  { id: "draw", label: "Sorteio" },
 ];
 
 // ─── Regras de classificação, campeões e ajustes de tabela — "regras do
@@ -75,6 +80,11 @@ export const COMPETITION_RULE_TYPES: { id: CompetitionRuleType; label: string; e
   { id: "cup_winner", label: "Campeão de outra competição", exemplo: "Ex.: campeão da Copa do Brasil garante vaga na Libertadores" },
 ];
 
+/** Fases comuns de uma competição-alvo (`target_stage`) — sugestões no `<datalist>`, campo continua livre pra qualquer texto (ex.: "Qualificação 3" varia de nome ano a ano/fonte a fonte). */
+export const TARGET_STAGE_SUGESTOES = [
+  "Fase de Grupos", "Playoff", "Qualificação 1", "Qualificação 2", "Qualificação 3", "Qualificação 4", "Repescagem",
+];
+
 export interface CompetitionRuleAdmin {
   id: string;
   competition: string;
@@ -83,6 +93,8 @@ export interface CompetitionRuleAdmin {
   position_to: number | null;
   rule_type: CompetitionRuleType;
   target_competition: string | null;
+  /** Fase específica de `target_competition` (ex.: "Qualificação 3") — só informativo, igual a `target_competition`. Ver docstring do model no backend. */
+  target_stage: string;
   source_competition: string | null;
   description: string;
   color: string;
@@ -97,6 +109,7 @@ export interface CompetitionRuleFormInput {
   position_to: number | null;
   rule_type: CompetitionRuleType;
   target_competition: string | null;
+  target_stage: string;
   source_competition: string | null;
   description: string;
   color: string;
@@ -158,6 +171,7 @@ export interface TeamFormInput {
   stadium: string;
   colors: string;
   image?: File | null;
+  image_url?: string;
 }
 
 export interface PlayerAdmin {
@@ -182,6 +196,7 @@ export interface PlayerFormInput {
   age: number | null;
   number: number | null;
   image?: File | null;
+  image_url?: string;
 }
 
 export type SeasonStatus = "upcoming" | "active" | "finished";

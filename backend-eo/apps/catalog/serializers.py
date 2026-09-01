@@ -29,6 +29,12 @@ from .models import (
 )
 
 
+class ImageUrlSerializer(serializers.Serializer):
+    """Payload de `{logo,photo}-from-url` (ver `apps.catalog.views.ImageFromUrlMixin`) — só valida a FORMA da URL; se ela aponta pra uma imagem de verdade é checado depois, ao baixar (ver `apps.core.image_urls`)."""
+
+    url = serializers.URLField()
+
+
 class CountrySerializer(serializers.ModelSerializer):
     class Meta:
         model = Country

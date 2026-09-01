@@ -65,15 +65,28 @@ async function enviarArquivo<T>(url: string, campo: string, arquivo: File): Prom
   return data;
 }
 
+/**
+ * Alternativa a `enviarArquivo`: manda uma URL externa pro backend BAIXAR
+ * (evita CORS de fazer `fetch()` da imagem direto no navegador — ver
+ * `apps.core.image_urls`). `image` (arquivo) tem prioridade sobre
+ * `image_url` quando os dois vêm preenchidos por engano.
+ */
+async function enviarImagemDeUrl<T>(url: string, imageUrl: string): Promise<T> {
+  const { data } = await api.post<T>(url, { url: imageUrl });
+  return data;
+}
+
 // ─── Competições ────────────────────────────────────────────────────────────
 
 export function useCreateCompetition() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: CompetitionFormInput) => {
-      const { image, ...campos } = input;
+      const { image, image_url, ...campos } = input;
       const { data } = await api.post<CompetitionAdmin>("/catalog/competitions/", campos);
-      return image ? enviarArquivo<CompetitionAdmin>(`/catalog/competitions/${data.id}/`, "logo", image) : data;
+      if (image) return enviarArquivo<CompetitionAdmin>(`/catalog/competitions/${data.id}/`, "logo", image);
+      if (image_url?.trim()) return enviarImagemDeUrl<CompetitionAdmin>(`/catalog/competitions/${data.id}/logo-from-url/`, image_url.trim());
+      return data;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-competitions"] }),
   });
@@ -83,9 +96,11 @@ export function useUpdateCompetition() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, input }: { id: string; input: CompetitionFormInput }) => {
-      const { image, ...campos } = input;
+      const { image, image_url, ...campos } = input;
       const { data } = await api.patch<CompetitionAdmin>(`/catalog/competitions/${id}/`, campos);
-      return image ? enviarArquivo<CompetitionAdmin>(`/catalog/competitions/${id}/`, "logo", image) : data;
+      if (image) return enviarArquivo<CompetitionAdmin>(`/catalog/competitions/${id}/`, "logo", image);
+      if (image_url?.trim()) return enviarImagemDeUrl<CompetitionAdmin>(`/catalog/competitions/${id}/logo-from-url/`, image_url.trim());
+      return data;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-competitions"] }),
   });
@@ -107,9 +122,11 @@ export function useCreateTeam() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: TeamFormInput) => {
-      const { image, ...campos } = input;
+      const { image, image_url, ...campos } = input;
       const { data } = await api.post<TeamAdmin>("/catalog/teams/", campos);
-      return image ? enviarArquivo<TeamAdmin>(`/catalog/teams/${data.id}/`, "logo", image) : data;
+      if (image) return enviarArquivo<TeamAdmin>(`/catalog/teams/${data.id}/`, "logo", image);
+      if (image_url?.trim()) return enviarImagemDeUrl<TeamAdmin>(`/catalog/teams/${data.id}/logo-from-url/`, image_url.trim());
+      return data;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-teams"] }),
   });
@@ -119,9 +136,11 @@ export function useUpdateTeam() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, input }: { id: string; input: TeamFormInput }) => {
-      const { image, ...campos } = input;
+      const { image, image_url, ...campos } = input;
       const { data } = await api.patch<TeamAdmin>(`/catalog/teams/${id}/`, campos);
-      return image ? enviarArquivo<TeamAdmin>(`/catalog/teams/${id}/`, "logo", image) : data;
+      if (image) return enviarArquivo<TeamAdmin>(`/catalog/teams/${id}/`, "logo", image);
+      if (image_url?.trim()) return enviarImagemDeUrl<TeamAdmin>(`/catalog/teams/${id}/logo-from-url/`, image_url.trim());
+      return data;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-teams"] }),
   });
@@ -143,9 +162,11 @@ export function useCreatePlayer() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: PlayerFormInput) => {
-      const { image, ...campos } = input;
+      const { image, image_url, ...campos } = input;
       const { data } = await api.post<PlayerAdmin>("/catalog/players/", campos);
-      return image ? enviarArquivo<PlayerAdmin>(`/catalog/players/${data.id}/`, "photo", image) : data;
+      if (image) return enviarArquivo<PlayerAdmin>(`/catalog/players/${data.id}/`, "photo", image);
+      if (image_url?.trim()) return enviarImagemDeUrl<PlayerAdmin>(`/catalog/players/${data.id}/photo-from-url/`, image_url.trim());
+      return data;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-players"] }),
   });
@@ -155,9 +176,11 @@ export function useUpdatePlayer() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, input }: { id: string; input: PlayerFormInput }) => {
-      const { image, ...campos } = input;
+      const { image, image_url, ...campos } = input;
       const { data } = await api.patch<PlayerAdmin>(`/catalog/players/${id}/`, campos);
-      return image ? enviarArquivo<PlayerAdmin>(`/catalog/players/${id}/`, "photo", image) : data;
+      if (image) return enviarArquivo<PlayerAdmin>(`/catalog/players/${id}/`, "photo", image);
+      if (image_url?.trim()) return enviarImagemDeUrl<PlayerAdmin>(`/catalog/players/${id}/photo-from-url/`, image_url.trim());
+      return data;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-players"] }),
   });
