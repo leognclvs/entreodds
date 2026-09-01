@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, CheckCircle2, ExternalLink, Link2, RefreshCw, Save, Search, Users } from "lucide-react";
+import { AlertTriangle, ArrowLeft, CheckCircle2, ExternalLink, Link2, Radar, RefreshCw, Save, Search, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -41,14 +41,32 @@ interface RoundMatch {
   oddspedia_url: string | null;
 }
 
+/** Uma URL de partida encontrada no Oddspedia, casada (ou não) contra uma partida do EntreOdds por nome dos times — ver `oddspedia/discovery.js#linkCompetitionMatches`. Nunca casamento aproximado: `matchedMatchId` só vem preenchido quando os dois nomes bateram exatamente (via vínculo de time confirmado ou texto estrito). */
+interface DiscoverResultRow {
+  oddspediaUrl: string;
+  oddspediaMatchKey: string | null;
+  homeTeamGuess: string | null;
+  awayTeamGuess: string | null;
+  matchedMatchId: string | null;
+  matchedHomeTeamName: string | null;
+  matchedAwayTeamName: string | null;
+}
+
 interface ImportJob {
   id: string;
   kind: "discover" | "collect";
   state: "running" | "completed" | "failed" | "cancelled";
   error: string | null;
+  progress?: { phase?: "rounds" | "matches"; done: number; total: number } | null;
+  results?: DiscoverResultRow[] | null;
   summary?: { matchesCollected: number; matchesFailed: number; oddsWritten: number } | null;
   createdAt: string;
 }
+
+const DISCOVER_PHASE_LABEL: Record<string, string> = {
+  rounds: "Listando rodadas",
+  matches: "Abrindo cada partida",
+};
 
 const JOB_LABEL: Record<ImportJob["state"], string> = {
   running: "Em andamento",
@@ -87,6 +105,10 @@ export default function AdminOddspedia() {
   const [jobs, setJobs] = useState<ImportJob[]>([]);
   const [busyTeamId, setBusyTeamId] = useState("");
   const [error, setError] = useState("");
+  const [oddspediaRoundLabel, setOddspediaRoundLabel] = useState("");
+  const [temporadaInteira, setTemporadaInteira] = useState(false);
+  const [discoverJobId, setDiscoverJobId] = useState<string | null>(null);
+  const [unmatchedResults, setUnmatchedResults] = useState<DiscoverResultRow[]>([]);
 
   useEffect(() => {
     window.localStorage.setItem(SCRAPER_URL_STORAGE_KEY, scraperUrl.trim() || DEFAULT_SCRAPER_URL);
@@ -141,6 +163,70 @@ export default function AdminOddspedia() {
     return () => window.clearInterval(timer);
   }, []);
 
+  // Enquanto uma busca automática de URLs está rodando, some a espera de 15s por um poll bem
+  // mais curto — é uma ação que o admin disparou agora e está esperando ver o resultado, não uma
+  // atualização passiva de fundo (mesmo espírito do `refetchInterval: 3_000` de
+  // `AdminColetaAutomatica.tsx`).
+  useEffect(() => {
+    if (!discoverJobId) return;
+    loadJobs();
+    const timer = window.setInterval(loadJobs, 3000);
+    return () => window.clearInterval(timer);
+  }, [discoverJobId]);
+
+  // Quando o job de descoberta em andamento termina, aplica os pares casados automaticamente
+  // (`matchedMatchId` preenchido) nos rascunhos de URL da rodada carregada — nunca sobrescreve
+  // uma URL que o admin já tinha colado à mão. As não-casadas ficam à parte, só pra referência
+  // (nomes "adivinhados" pelo título da página do Oddspedia, nunca gravados sem confirmação).
+  useEffect(() => {
+    if (!discoverJobId) return;
+    const job = jobs.find((j) => j.id === discoverJobId);
+    if (!job || job.state === "running") return;
+
+    if (job.state === "completed" && job.results) {
+      const casadas = job.results.filter((r) => r.matchedMatchId);
+      const naoCasadas = job.results.filter((r) => !r.matchedMatchId);
+      setMatchUrlDrafts((prev) => {
+        const next = { ...prev };
+        for (const r of casadas) {
+          if (r.matchedMatchId && !next[r.matchedMatchId]?.trim()) next[r.matchedMatchId] = r.oddspediaUrl;
+        }
+        return next;
+      });
+      setSelectedMatches((prev) => {
+        const next = new Set(prev);
+        for (const r of casadas) if (r.matchedMatchId) next.add(r.matchedMatchId);
+        return next;
+      });
+      setUnmatchedResults(naoCasadas);
+    } else if (job.state === "failed") {
+      setError(job.error ?? "Falha ao buscar URLs no Oddspedia.");
+    }
+    setDiscoverJobId(null);
+  }, [jobs, discoverJobId]);
+
+  async function handleDiscoverUrls() {
+    if (!selectedCompetitionId || !competitionUrl.trim()) {
+      setError("Salve a URL do campeonato no Oddspedia antes de buscar automaticamente.");
+      return;
+    }
+    setError("");
+    setUnmatchedResults([]);
+    try {
+      const competitionName = competitions.find((c) => c.id === selectedCompetitionId)?.name ?? "";
+      const { data } = await scraperApi.post<ImportJob>("/oddspedia/discover", {
+        competitionId: selectedCompetitionId,
+        competitionName,
+        competitionUrl: competitionUrl.trim(),
+        roundLabel: temporadaInteira ? "all" : oddspediaRoundLabel.trim() || undefined,
+      });
+      setDiscoverJobId(data.id);
+      loadJobs();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Falha ao iniciar a busca automática.");
+    }
+  }
+
   function handleSelectCompetition(id: string) {
     setSelectedCompetitionId(id);
     const competition = competitions.find((item) => item.id === id);
@@ -150,6 +236,8 @@ export default function AdminOddspedia() {
     setMatches([]);
     setMatchUrlDrafts({});
     setSelectedMatches(new Set());
+    setUnmatchedResults([]);
+    setDiscoverJobId(null);
     setError("");
   }
 
@@ -385,6 +473,65 @@ export default function AdminOddspedia() {
           <button onClick={handleCollect} disabled={selectedMatches.size === 0 || !status?.connected} className="flex items-center gap-1.5 border border-stone-300 px-4 py-2 text-xs font-bold tracking-wide text-stone-700 uppercase hover:bg-stone-100 disabled:opacity-40">
             <Link2 className="h-3.5 w-3.5" /> Coletar selecionadas
           </button>
+        </div>
+
+        {/* ── Buscar URLs automaticamente ── Preenche `matchUrlDrafts` sozinho, navegando o
+            Oddspedia via CDP e casando cada partida encontrada por nome dos times (nunca
+            aproximado — ver docstring de `linkCompetitionMatches` no scraper). Não sobrescreve
+            uma URL já colada à mão. */}
+        <div className="mt-4 border-t border-stone-200 pt-4">
+          <p className="mb-2 text-xs font-bold tracking-wide text-stone-500 uppercase">Buscar URLs automaticamente no Oddspedia</p>
+          <div className="flex flex-wrap items-end gap-3">
+            <div className="min-w-[16rem] flex-1">
+              <label className={classeLabel}>Rodada no Oddspedia (opcional)</label>
+              <input
+                className={classeInput}
+                value={oddspediaRoundLabel}
+                onChange={(e) => setOddspediaRoundLabel(e.target.value)}
+                disabled={temporadaInteira}
+                placeholder='Ex.: "Rodada 24" — em branco = rodada que já aparece na página'
+              />
+            </div>
+            <label className="flex items-center gap-1.5 pb-2 text-xs font-semibold text-stone-600">
+              <input type="checkbox" checked={temporadaInteira} onChange={(e) => setTemporadaInteira(e.target.checked)} />
+              Temporada inteira (mais lento — 1 navegação por partida)
+            </label>
+            <button
+              onClick={handleDiscoverUrls}
+              disabled={!selectedCompetitionId || !competitionUrl.trim() || !status?.connected || Boolean(discoverJobId)}
+              className="flex items-center gap-1.5 border border-stone-300 px-4 py-2 text-xs font-bold tracking-wide text-stone-700 uppercase hover:bg-stone-100 disabled:opacity-40"
+              title={status?.connected ? undefined : "Conecte o Chrome primeiro"}
+            >
+              <Radar className="h-3.5 w-3.5" /> {discoverJobId ? "Buscando..." : "Buscar URLs"}
+            </button>
+          </div>
+
+          {discoverJobId && (() => {
+            const job = jobs.find((j) => j.id === discoverJobId);
+            const progresso = job?.progress;
+            return (
+              <p className="mt-2 text-xs text-stone-500">
+                {progresso
+                  ? `${DISCOVER_PHASE_LABEL[progresso.phase ?? ""] ?? "Buscando"}: ${progresso.done}/${progresso.total}`
+                  : "Iniciando..."}
+              </p>
+            );
+          })()}
+
+          {unmatchedResults.length > 0 && (
+            <div className="mt-3 border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+              <p className="mb-1.5 font-bold uppercase tracking-wide">{unmatchedResults.length} partida(s) do Oddspedia não casaram automaticamente</p>
+              <p className="mb-2 text-amber-700">Nomes divergem demais entre as duas fontes, ou a partida ainda não existe no catálogo. Cole a URL manualmente na tabela abaixo, se for uma delas:</p>
+              <ul className="space-y-0.5">
+                {unmatchedResults.map((r) => (
+                  <li key={r.oddspediaUrl} className="flex items-center gap-2">
+                    <span className="font-medium">{r.homeTeamGuess ?? "?"} vs {r.awayTeamGuess ?? "?"}</span>
+                    <a href={r.oddspediaUrl} target="_blank" rel="noreferrer" className="text-amber-700 underline hover:text-amber-900">abrir</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {matches.length > 0 && (
