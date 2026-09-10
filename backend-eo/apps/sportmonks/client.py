@@ -180,7 +180,7 @@ def load_standings(season_id: int) -> list:
 def load_fixtures(season_id: int) -> list:
     return _request_paginated(
         "/football/fixtures",
-        {"filters": f"fixtureSeasons:{season_id}", "include": "participants;scores;state;round;stage;group"},
+        {"filters": f"fixtureSeasons:{season_id}", "include": "participants;scores;state;round;stage.type;group"},
     )
 
 

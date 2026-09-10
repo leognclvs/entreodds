@@ -37,7 +37,6 @@ import AdminLiga from "@/pages/admin/AdminLiga";
 import AdminLoja from "@/pages/admin/AdminLoja";
 import AdminOdds from "@/pages/admin/AdminOdds";
 import AdminOddsForm from "@/pages/admin/AdminOddsForm";
-import AdminPredictions from "@/pages/admin/AdminPredictions";
 import AdminRanking from "@/pages/admin/AdminRanking";
 import AdminSportmonks from "@/pages/admin/AdminSportmonks";
 
@@ -81,7 +80,6 @@ export default function App() {
           <Route path="odds/:id" element={<AdminOddsForm />} />
           <Route path="catalogo" element={<AdminCatalog />} />
           <Route path="sportmonks" element={<AdminSportmonks />} />
-          <Route path="previsoes" element={<AdminPredictions />} />
           <Route path="analises" element={<AdminAnalytics />} />
           <Route path="loja" element={<AdminLoja />} />
           <Route path="boloes" element={<AdminBoloes />} />

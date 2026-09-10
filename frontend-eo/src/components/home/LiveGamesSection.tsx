@@ -17,6 +17,10 @@ export function LiveGamesSection() {
 
   if (!matches || matches.length === 0) return null;
 
+  // Só faz o loop infinito (duplicando os chips) quando há jogos suficientes
+  // para transbordar a largura — com poucos jogos, duplicar parecia bug.
+  const animar = matches.length >= 5;
+
   const chips = matches.map((match) => (
     <div
       key={match.id}
@@ -43,10 +47,14 @@ export function LiveGamesSection() {
           Ao vivo
         </div>
         <div className="no-scrollbar flex gap-3 overflow-x-auto">
-          <div className="flex shrink-0 animate-marquee gap-3 hover:[animation-play-state:paused]">
-            {chips}
-            {chips}
-          </div>
+          {animar ? (
+            <div className="flex shrink-0 animate-marquee gap-3 hover:[animation-play-state:paused]">
+              {chips}
+              {chips}
+            </div>
+          ) : (
+            <div className="flex gap-3">{chips}</div>
+          )}
         </div>
       </div>
     </div>

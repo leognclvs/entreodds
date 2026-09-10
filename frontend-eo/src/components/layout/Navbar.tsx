@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { ChevronDown, Crown, LayoutDashboard, LogOut, Menu, Rss, Search, Settings, ShoppingBag, Sliders, User, Users, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import { SearchModal } from "@/components/layout/SearchModal";
@@ -27,6 +27,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
   const { isAuthenticated, profile, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -41,7 +42,23 @@ export function Navbar() {
   // própria Home (lá, clicar no título "Entre Odds" já cumpre esse papel).
   const showHomeLink = location.pathname !== "/";
 
-  useEffect(() => setMobileOpen(false), [location.pathname]);
+  useEffect(() => {
+    setMobileOpen(false);
+    setUserMenuOpen(false);
+  }, [location.pathname]);
+
+  // Fecha o menu de usuário ao clicar fora (substitui um `onBlur` com
+  // setTimeout que às vezes fechava o menu ANTES do clique no link registrar).
+  useEffect(() => {
+    if (!userMenuOpen) return;
+    function onPointerDown(e: PointerEvent) {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setUserMenuOpen(false);
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [userMenuOpen]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -105,10 +122,9 @@ export function Navbar() {
                 </Link>
               </div>
             ) : (
-              <div className="relative">
+              <div className="relative" ref={userMenuRef}>
                 <button
                   onClick={() => setUserMenuOpen((v) => !v)}
-                  onBlur={() => setTimeout(() => setUserMenuOpen(false), 150)}
                   className="flex items-center gap-2 text-sm text-stone-700"
                 >
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-stone-800 text-xs font-bold text-paper">

@@ -75,37 +75,44 @@ export default function TeamPage() {
         <div className="space-y-8">
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <h3 className="mb-3 font-serif text-lg font-bold text-stone-900">Últimos Resultados</h3>
-              {passadas.length === 0 && <p className="text-sm text-stone-400">Sem partidas encerradas registradas.</p>}
+              <h3 className="mb-3 font-serif text-lg font-bold text-stone-900">Últimos resultados</h3>
+              {passadas.length === 0 && <p className="text-sm text-stone-400">Sem partidas encerradas.</p>}
               <div className="space-y-1">
                 {passadas.map((m) => {
                   const casa = m.home_team_name === team.name;
                   const golsTime = casa ? m.home_score : m.away_score;
                   const golsAdv = casa ? m.away_score : m.home_score;
-                  const resultado = golsTime > golsAdv ? "V" : golsTime < golsAdv ? "D" : "E";
-                  const cor = resultado === "V" ? "text-emerald-700" : resultado === "D" ? "text-red-600" : "text-stone-500";
+                  const r = golsTime > golsAdv ? "V" : golsTime < golsAdv ? "D" : "E";
+                  const advNome = casa ? m.away_team_name : m.home_team_name;
+                  const advLogo = casa ? m.away_team_logo : m.home_team_logo;
                   return (
-                    <div key={m.id} className="flex items-center justify-between border-b border-stone-100 py-2 text-sm">
-                      <span className="text-stone-600">{casa ? m.away_team_name : m.home_team_name}</span>
-                      <span className={clsx("font-mono font-bold", cor)}>
-                        {resultado} {m.home_score}-{m.away_score}
-                      </span>
-                    </div>
+                    <Link key={m.id} to={`/partidas/${m.id}`} className="flex items-center gap-2 border-b border-stone-100 py-2 text-sm hover:bg-stone-50">
+                      <span className={clsx("flex h-4 w-4 shrink-0 items-center justify-center text-[10px] font-bold text-white", r === "V" ? "bg-emerald-600" : r === "D" ? "bg-red-500" : "bg-stone-400")}>{r}</span>
+                      <TeamLogo name={advNome} logoUrl={advLogo} size={16} />
+                      <span className="flex-1 truncate text-stone-600">{advNome}</span>
+                      <span className="font-mono font-bold text-stone-800">{m.home_score}-{m.away_score}</span>
+                    </Link>
                   );
                 })}
               </div>
             </div>
 
             <div>
-              <h3 className="mb-3 font-serif text-lg font-bold text-stone-900">Próximas Partidas</h3>
+              <h3 className="mb-3 font-serif text-lg font-bold text-stone-900">Próximas partidas</h3>
               {proximas.length === 0 && <p className="text-sm text-stone-400">Sem partidas agendadas.</p>}
               <div className="space-y-1">
-                {proximas.map((m) => (
-                  <div key={m.id} className="flex items-center justify-between border-b border-stone-100 py-2 text-sm">
-                    <span className="text-stone-600">{m.home_team_name === team.name ? m.away_team_name : m.home_team_name}</span>
-                    <span className="text-xs text-stone-400">{formatDataBR(m.date)}</span>
-                  </div>
-                ))}
+                {proximas.map((m) => {
+                  const advNome = m.home_team_name === team.name ? m.away_team_name : m.home_team_name;
+                  const advLogo = m.home_team_name === team.name ? m.away_team_logo : m.home_team_logo;
+                  return (
+                    <Link key={m.id} to={`/partidas/${m.id}`} className="flex items-center gap-2 border-b border-stone-100 py-2 text-sm hover:bg-stone-50">
+                      <span className="text-[10px] text-stone-400">{m.home_team_name === team.name ? "casa" : "fora"}</span>
+                      <TeamLogo name={advNome} logoUrl={advLogo} size={16} />
+                      <span className="flex-1 truncate text-stone-600">{advNome}</span>
+                      <span className="text-xs text-stone-400">{formatDataBR(m.date)}</span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -119,55 +126,84 @@ export default function TeamPage() {
         </div>
       )}
 
-      {aba === "estatisticas" && (
-        <div className="space-y-4">
-          {seasonStats.length === 0 && <EmptyState title="Sem estatísticas por competição" />}
-          {seasonStats.map((s) => (
-            <div key={s.competition_name} className="border border-stone-200 p-4">
-              <p className="mb-3 text-sm font-bold text-stone-900">{s.competition_name}</p>
-              <div className="grid grid-cols-4 gap-3 text-center sm:grid-cols-8">
-                {[
-                  ["J", s.played], ["V", s.wins], ["E", s.draws], ["D", s.losses],
-                  ["GP", s.goals_for], ["GC", s.goals_against],
-                  ["Posse", `${s.possession.toFixed(0)}%`], ["SG", s.goal_diff],
-                ].map(([label, value]) => (
-                  <div key={label as string}>
-                    <p className="font-mono text-lg font-bold text-stone-900">{value}</p>
-                    <p className="text-[10px] tracking-wider text-stone-400 uppercase">{label}</p>
-                  </div>
+      {aba === "estatisticas" &&
+        (seasonStats.length === 0 ? (
+          <EmptyState title="Sem estatísticas por competição" />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b-2 border-stone-900 text-xs font-bold text-stone-900">
+                  <th className="py-2 text-left">Competição</th>
+                  <th className="w-10 py-2 text-center">J</th>
+                  <th className="w-10 py-2 text-center">V</th>
+                  <th className="w-10 py-2 text-center">E</th>
+                  <th className="w-10 py-2 text-center">D</th>
+                  <th className="w-12 py-2 text-center">GP</th>
+                  <th className="w-12 py-2 text-center">GC</th>
+                  <th className="w-12 py-2 text-center">SG</th>
+                  <th className="w-16 py-2 text-center">Posse</th>
+                </tr>
+              </thead>
+              <tbody>
+                {seasonStats.map((s) => (
+                  <tr key={s.competition_name} className="border-b border-stone-100 hover:bg-stone-50">
+                    <td className="py-2.5 font-semibold text-stone-900">{s.competition_name}</td>
+                    <td className="py-2.5 text-center text-stone-600">{s.played}</td>
+                    <td className="py-2.5 text-center text-stone-600">{s.wins}</td>
+                    <td className="py-2.5 text-center text-stone-600">{s.draws}</td>
+                    <td className="py-2.5 text-center text-stone-600">{s.losses}</td>
+                    <td className="py-2.5 text-center text-stone-600">{s.goals_for}</td>
+                    <td className="py-2.5 text-center text-stone-600">{s.goals_against}</td>
+                    <td className={clsx("py-2.5 text-center", s.goal_diff > 0 ? "text-emerald-700" : s.goal_diff < 0 ? "text-red-600" : "text-stone-500")}>
+                      {s.goal_diff > 0 ? `+${s.goal_diff}` : s.goal_diff}
+                    </td>
+                    <td className="py-2.5 text-center text-stone-600">{s.possession.toFixed(0)}%</td>
+                  </tr>
                 ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+              </tbody>
+            </table>
+          </div>
+        ))}
 
-      {aba === "elenco" && (
-        carregandoElenco ? <LoadingState /> :
-        !squad || squad.length === 0 ? <EmptyState title="Elenco não cadastrado" /> :
-        <div>{squad.map((p) => <PlayerListItem key={p.id} player={p} />)}</div>
-      )}
+      {aba === "elenco" &&
+        (carregandoElenco ? (
+          <LoadingState />
+        ) : !squad || squad.length === 0 ? (
+          <EmptyState title="Elenco indisponível" />
+        ) : (
+          <div>{squad.map((p) => <PlayerListItem key={p.id} player={p} />)}</div>
+        ))}
 
-      {aba === "partidas" && (
-        carregandoPartidas ? <LoadingState /> :
-        jogos.length === 0 ? <EmptyState title="Nenhuma partida registrada" /> :
-        <div className="space-y-1">
-          {jogos.map((m) => (
-            <Link
-              key={m.id}
-              to={`/partidas/${m.id}`}
-              className="flex items-center justify-between border-b border-stone-100 py-2 text-sm hover:bg-stone-50"
-            >
-              <span className="flex-1 text-right text-stone-700">{m.home_team_name}</span>
-              <span className="mx-4 font-mono font-bold text-stone-900">
-                {m.status === "finished" ? `${m.home_score} - ${m.away_score}` : "vs"}
-              </span>
-              <span className="flex-1 text-stone-700">{m.away_team_name}</span>
-              <span className="ml-4 w-16 text-right text-xs text-stone-400">{formatDataBR(m.date)}</span>
-            </Link>
-          ))}
-        </div>
-      )}
+      {aba === "partidas" &&
+        (carregandoPartidas ? (
+          <LoadingState />
+        ) : jogos.length === 0 ? (
+          <EmptyState title="Nenhuma partida" />
+        ) : (
+          <div className="space-y-1">
+            {jogos.map((m) => (
+              <Link
+                key={m.id}
+                to={`/partidas/${m.id}`}
+                className="flex items-center gap-2 border-b border-stone-100 py-2 text-sm hover:bg-stone-50"
+              >
+                <span className="flex flex-1 items-center justify-end gap-2 truncate text-right text-stone-700">
+                  <span className="truncate">{m.home_team_name}</span>
+                  <TeamLogo name={m.home_team_name} logoUrl={m.home_team_logo} size={16} />
+                </span>
+                <span className="w-14 shrink-0 text-center font-mono font-bold text-stone-900">
+                  {m.status === "finished" || m.status === "live" ? `${m.home_score}-${m.away_score}` : "×"}
+                </span>
+                <span className="flex flex-1 items-center gap-2 truncate text-stone-700">
+                  <TeamLogo name={m.away_team_name} logoUrl={m.away_team_logo} size={16} />
+                  <span className="truncate">{m.away_team_name}</span>
+                </span>
+                <span className="w-14 shrink-0 text-right text-xs text-stone-400">{formatDataBR(m.date)}</span>
+              </Link>
+            ))}
+          </div>
+        ))}
     </div>
   );
 }

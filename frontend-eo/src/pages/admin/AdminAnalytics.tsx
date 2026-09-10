@@ -1,65 +1,357 @@
 import { clsx } from "clsx";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
-import { BacktestTab } from "@/pages/admin/analytics/BacktestTab";
-import { ComparatorTab } from "@/pages/admin/analytics/ComparatorTab";
-import { OverviewTab } from "@/pages/admin/analytics/OverviewTab";
-import { PatternsTab } from "@/pages/admin/analytics/PatternsTab";
-import { QueryBuilderTab } from "@/pages/admin/analytics/QueryBuilderTab";
-import { StatsToolkitTab } from "@/pages/admin/analytics/StatsToolkitTab";
+import { TeamLogo } from "@/components/ui/TeamLogo";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { LoadingState } from "@/components/ui/LoadingState";
+import {
+  useSmFixtureH2H,
+  useSmFixtureOdds,
+  useSmFixturePredictions,
+  useSmFixtures,
+  useSmLeagues,
+  useSmStandings,
+  type SmOddsMarket,
+} from "@/hooks/useSportmonks";
+import { formatDataHoraBR } from "@/lib/format";
+import type { MatchPrediction } from "@/types/predictions";
 
-type Aba = "visao-geral" | "consultas" | "comparador" | "padroes" | "estatistica" | "backtest";
+/* ── helpers ──────────────────────────────────────────────────────────────── */
 
-const ABAS: { id: Aba; label: string }[] = [
-  { id: "visao-geral", label: "Visão Geral" },
-  { id: "consultas", label: "Construtor de Consultas" },
-  { id: "comparador", label: "Comparador" },
-  { id: "padroes", label: "Padrões" },
-  { id: "estatistica", label: "Ferramentas Estatísticas" },
-  { id: "backtest", label: "Backtest" },
-];
+/** Odds decimais → probabilidade implícita, já sem a margem da casa (normalizada). */
+function probsImplicitas(odds: (number | null)[]): (number | null)[] {
+  const inv = odds.map((o) => (o && o > 1 ? 1 / o : null));
+  const soma = inv.reduce<number>((s, p) => s + (p ?? 0), 0);
+  if (soma <= 0) return odds.map(() => null);
+  return inv.map((p) => (p == null ? null : p / soma));
+}
 
-/**
- * Central de Análises — BI interno sobre `apps.catalog.Match`/`MatchEvent`/
- * `PlayerMatchStat` (tradução de `src/services/analytics*.ts` e
- * `backtestService.ts` do projeto original). Cada aba é um módulo
- * independente do backend (`apps.analytics.{dataset,overview,patterns,
- * comparator,stats_engine}`, `apps.calculators.services.run_backtest`) —
- * ver a auditoria de portação para o que ficou de fora desta rodada (a
- * Central de Inteligência por partida — CLV/EV ao vivo — que depende de um
- * módulo de rastreamento de odds ainda não construído).
- */
+function selOdd(m: SmOddsMarket | undefined, re: RegExp, total?: number): number | null {
+  const s = m?.bookmakers[0]?.selections.find(
+    (x) => x.label != null && re.test(x.label) && (total == null || Number(x.total) === total),
+  );
+  const v = s?.value != null ? Number(s.value) : NaN;
+  return Number.isFinite(v) ? v : null;
+}
+
+function mercado(markets: SmOddsMarket[] | undefined, re: RegExp) {
+  return markets?.find((m) => re.test(m.name));
+}
+
+function predProb(pred: MatchPrediction | undefined, mercadoRe: RegExp, labelRe: RegExp): number | null {
+  const mk = pred?.markets.find((m) => mercadoRe.test(m.name));
+  const o = mk?.outcomes.find((x) => labelRe.test(x.label));
+  return o ? o.probability : null;
+}
+
+interface LinhaValor {
+  label: string;
+  odd: number | null;
+  implicita: number | null;
+  prevista: number | null;
+}
+
+function edge(l: LinhaValor): number | null {
+  if (l.prevista == null || l.implicita == null) return null;
+  return l.prevista - l.implicita;
+}
+
+/* ── linha de mercado ─────────────────────────────────────────────────────── */
+
+function TabelaValor({ titulo, linhas }: { titulo: string; linhas: LinhaValor[] }) {
+  if (linhas.every((l) => l.odd == null && l.prevista == null)) return null;
+  return (
+    <div className="border border-stone-200">
+      <p className="border-b border-stone-100 bg-stone-50 px-3 py-2 text-xs font-bold text-stone-900">{titulo}</p>
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-[10px] font-bold tracking-wider text-stone-400 uppercase">
+            <th className="py-1.5 pl-3 text-left">Seleção</th>
+            <th className="py-1.5 text-center">Odd bet365</th>
+            <th className="py-1.5 text-center">Prob. casa</th>
+            <th className="py-1.5 text-center">Prob. SportMonks</th>
+            <th className="py-1.5 pr-3 text-center">Edge</th>
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map((l) => {
+            const e = edge(l);
+            const valor = e != null && e >= 0.03;
+            return (
+              <tr key={l.label} className={clsx("border-t border-stone-100", valor && "bg-emerald-50")}>
+                <td className="py-2 pl-3 font-semibold text-stone-800">{l.label}</td>
+                <td className="py-2 text-center font-mono">{l.odd?.toFixed(2) ?? "–"}</td>
+                <td className="py-2 text-center text-stone-500">
+                  {l.implicita != null ? `${(l.implicita * 100).toFixed(0)}%` : "–"}
+                </td>
+                <td className="py-2 text-center text-stone-500">
+                  {l.prevista != null ? `${(l.prevista * 100).toFixed(0)}%` : "–"}
+                </td>
+                <td
+                  className={clsx(
+                    "py-2 pr-3 text-center font-mono font-bold",
+                    e == null ? "text-stone-300" : e >= 0.03 ? "text-emerald-700" : e <= -0.03 ? "text-red-600" : "text-stone-400",
+                  )}
+                >
+                  {e == null ? "–" : `${e > 0 ? "+" : ""}${(e * 100).toFixed(1)}%`}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/* ── painel de análise de uma partida ─────────────────────────────────────── */
+
+function AnalisePartida({
+  fixtureId,
+  homeName,
+  awayName,
+  formaHome,
+  formaAway,
+}: {
+  fixtureId: string;
+  homeName: string;
+  awayName: string;
+  formaHome?: string;
+  formaAway?: string;
+}) {
+  const { data: odds, isLoading: co } = useSmFixtureOdds(fixtureId);
+  const { data: pred, isLoading: cp } = useSmFixturePredictions(fixtureId);
+  const { data: h2h } = useSmFixtureH2H(fixtureId);
+
+  const markets = odds?.data.markets;
+  const prediction = pred?.data;
+
+  const resultado = useMemo<LinhaValor[]>(() => {
+    const m = mercado(markets, /^(fulltime result|match winner)$/i);
+    const oddsArr = [selOdd(m, /^(home|1|casa)$/i), selOdd(m, /^(draw|x|empate)$/i), selOdd(m, /^(away|2|fora)$/i)];
+    const [pi1, pix, pi2] = probsImplicitas(oddsArr);
+    return [
+      { label: `Vitória ${homeName}`, odd: oddsArr[0], implicita: pi1, prevista: predProb(prediction, /resultado final/i, /casa/i) },
+      { label: "Empate", odd: oddsArr[1], implicita: pix, prevista: predProb(prediction, /resultado final/i, /empate/i) },
+      { label: `Vitória ${awayName}`, odd: oddsArr[2], implicita: pi2, prevista: predProb(prediction, /resultado final/i, /fora/i) },
+    ];
+  }, [markets, prediction, homeName, awayName]);
+
+  const overUnder = useMemo<LinhaValor[]>(() => {
+    const m = mercado(markets, /^goals over\/under$/i);
+    const oddsArr = [selOdd(m, /^(over|mais|acima)$/i, 2.5), selOdd(m, /^(under|menos|abaixo)$/i, 2.5)];
+    const [po, pu] = probsImplicitas(oddsArr);
+    return [
+      { label: "Mais de 2.5 gols", odd: oddsArr[0], implicita: po, prevista: predProb(prediction, /2\.5 gols/i, /sim/i) },
+      { label: "Menos de 2.5 gols", odd: oddsArr[1], implicita: pu, prevista: predProb(prediction, /2\.5 gols/i, /n[ãa]o/i) },
+    ];
+  }, [markets, prediction]);
+
+  const btts = useMemo<LinhaValor[]>(() => {
+    const m = mercado(markets, /^both teams to score$/i);
+    const oddsArr = [selOdd(m, /^(yes|sim)$/i), selOdd(m, /^(no|n[ãa]o)$/i)];
+    const [py, pn] = probsImplicitas(oddsArr);
+    return [
+      { label: "Ambas marcam: Sim", odd: oddsArr[0], implicita: py, prevista: predProb(prediction, /ambas marcam/i, /sim/i) },
+      { label: "Ambas marcam: Não", odd: oddsArr[1], implicita: pn, prevista: predProb(prediction, /ambas marcam/i, /n[ãa]o/i) },
+    ];
+  }, [markets, prediction]);
+
+  if (co || cp) return <LoadingState />;
+
+  const semDados = !markets?.length && !prediction;
+  if (semDados) {
+    return <EmptyState title="Sem odds/previsões" description="A SportMonks ainda não publicou dados de aposta para esta partida." />;
+  }
+
+  const retro = h2h?.data.retrospecto;
+
+  return (
+    <div className="space-y-5">
+      {prediction && (
+        <div className="flex items-center justify-center gap-8 border border-stone-200 py-4 text-center">
+          <div>
+            <p className="text-xs font-bold text-stone-900">{homeName}</p>
+            <p className="font-mono text-2xl font-black">{prediction.lambda_home.toFixed(2)}</p>
+            <p className="text-[10px] tracking-wider text-stone-400 uppercase">Gols esperados</p>
+          </div>
+          <div className="text-stone-300">×</div>
+          <div>
+            <p className="text-xs font-bold text-stone-900">{awayName}</p>
+            <p className="font-mono text-2xl font-black">{prediction.lambda_away.toFixed(2)}</p>
+            <p className="text-[10px] tracking-wider text-stone-400 uppercase">Gols esperados</p>
+          </div>
+        </div>
+      )}
+
+      <p className="text-xs text-stone-500">
+        <span className="mr-1 inline-block h-2.5 w-2.5 bg-emerald-100 align-middle" /> linha verde = a probabilidade da
+        SportMonks é ao menos 3 p.p. maior que a implícita na odd da bet365 (possível valor).
+      </p>
+
+      <TabelaValor titulo="Resultado final (1X2)" linhas={resultado} />
+      <TabelaValor titulo="Total de gols (2.5)" linhas={overUnder} />
+      <TabelaValor titulo="Ambas as equipes marcam" linhas={btts} />
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="border border-stone-200 p-3">
+          <p className="mb-2 text-xs font-bold text-stone-900">Forma recente</p>
+          <FormaLinha nome={homeName} forma={formaHome} />
+          <FormaLinha nome={awayName} forma={formaAway} />
+        </div>
+        {retro && (
+          <div className="border border-stone-200 p-3">
+            <p className="mb-2 text-xs font-bold text-stone-900">Confronto direto (pontos)</p>
+            <div className="flex justify-between text-sm">
+              <span className="text-stone-600">{homeName}</span>
+              <span className="font-mono font-bold">{retro.pontos[homeName] ?? 0}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-stone-600">{awayName}</span>
+              <span className="font-mono font-bold">{retro.pontos[awayName] ?? 0}</span>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FormaLinha({ nome, forma }: { nome: string; forma?: string }) {
+  return (
+    <div className="mb-1 flex items-center justify-between gap-2 text-sm">
+      <span className="truncate text-stone-600">{nome}</span>
+      <span className="flex gap-0.5">
+        {(forma ?? "").slice(-5).split("").map((c, i) => (
+          <span
+            key={i}
+            className={clsx(
+              "flex h-4 w-4 items-center justify-center text-[10px] font-bold text-white",
+              c === "W" ? "bg-emerald-600" : c === "L" ? "bg-red-500" : "bg-stone-400",
+            )}
+          >
+            {c === "W" ? "V" : c === "L" ? "D" : "E"}
+          </span>
+        ))}
+        {!forma && <span className="text-xs text-stone-300">sem dados</span>}
+      </span>
+    </div>
+  );
+}
+
+/* ── página ───────────────────────────────────────────────────────────────── */
+
 export default function AdminAnalytics() {
-  const [aba, setAba] = useState<Aba>("visao-geral");
+  const { data: ligas } = useSmLeagues();
+  const [slug, setSlug] = useState<string>();
+  const [fixtureId, setFixtureId] = useState<string>();
+
+  const ligaAtual = ligas?.find((l) => l.slug === slug);
+  const { data: fixtures, isLoading: cf } = useSmFixtures(slug);
+  const { data: standings } = useSmStandings(slug);
+
+  const proximas = useMemo(() => {
+    const agora = Date.now();
+    return (fixtures?.data ?? [])
+      .filter((m) => m.status === "live" || (m.status === "scheduled" && new Date(m.date).getTime() >= agora - 3 * 3600_000))
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(0, 20);
+  }, [fixtures]);
+
+  const selecionada = proximas.find((m) => m.id === fixtureId);
+  const formaDe = (name?: string) => standings?.data.find((s) => s.team_name === name)?.form;
 
   return (
     <div>
       <div className="mb-6">
-        <h2 className="font-serif text-2xl font-bold text-stone-900">Central de Análises</h2>
-        <p className="text-sm text-stone-500">BI interno: KPIs, consultas, comparações, padrões e ferramentas estatísticas sobre o catálogo.</p>
+        <h2 className="font-serif text-2xl font-bold text-stone-900">Central de Análises — Apostas</h2>
+        <p className="text-sm text-stone-500">
+          Escolha um jogo e compare a probabilidade da SportMonks com a odd da bet365 para achar valor.
+        </p>
       </div>
 
-      <div className="mb-6 flex flex-wrap gap-1 border-b border-stone-200">
-        {ABAS.map((item) => (
+      <div className="mb-5 flex flex-wrap gap-2">
+        {(ligas ?? []).map((l) => (
           <button
-            key={item.id}
-            onClick={() => setAba(item.id)}
+            key={l.slug}
+            onClick={() => {
+              setSlug(l.slug);
+              setFixtureId(undefined);
+            }}
             className={clsx(
-              "px-3 py-2 text-xs font-semibold uppercase",
-              aba === item.id ? "border-b-2 border-stone-900 text-stone-900" : "text-stone-400 hover:text-stone-700",
+              "flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold",
+              slug === l.slug ? "border-stone-900 bg-stone-900 text-paper" : "border-stone-200 text-stone-600 hover:border-stone-400",
             )}
           >
-            {item.label}
+            <TeamLogo name={l.name} logoUrl={l.logo} size={16} />
+            {l.name}
           </button>
         ))}
       </div>
 
-      {aba === "visao-geral" && <OverviewTab />}
-      {aba === "consultas" && <QueryBuilderTab />}
-      {aba === "comparador" && <ComparatorTab />}
-      {aba === "padroes" && <PatternsTab />}
-      {aba === "estatistica" && <StatsToolkitTab />}
-      {aba === "backtest" && <BacktestTab />}
+      {!slug && <EmptyState title="Escolha um campeonato" />}
+
+      {slug && (
+        <div className="grid gap-6 lg:grid-cols-[20rem_1fr]">
+          <div className="min-w-0">
+            <p className="mb-2 text-xs font-bold tracking-wider text-stone-400 uppercase">
+              {ligaAtual?.name} · próximos jogos
+            </p>
+            {cf ? (
+              <LoadingState />
+            ) : proximas.length === 0 ? (
+              <p className="text-sm text-stone-400">Nenhum jogo próximo.</p>
+            ) : (
+              <div className="space-y-1">
+                {proximas.map((m) => (
+                  <button
+                    key={m.id}
+                    onClick={() => setFixtureId(m.id)}
+                    className={clsx(
+                      "flex w-full flex-col gap-0.5 border px-3 py-2 text-left text-sm",
+                      fixtureId === m.id ? "border-stone-900 bg-stone-50" : "border-stone-200 hover:border-stone-400",
+                    )}
+                  >
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="truncate font-semibold text-stone-800">
+                        {m.home_team_name} × {m.away_team_name}
+                      </span>
+                      {m.status === "live" && <span className="shrink-0 text-[10px] font-bold text-red-600">AO VIVO</span>}
+                    </span>
+                    <span className="text-[11px] text-stone-400">
+                      {m.status === "live" ? `${m.home_score} - ${m.away_score}` : formatDataHoraBR(m.date)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="min-w-0">
+            {!selecionada ? (
+              <EmptyState title="Escolha um jogo na lista" />
+            ) : (
+              <>
+                <div className="mb-4 border-b border-stone-200 pb-3">
+                  <p className="font-serif text-lg font-bold text-stone-900">
+                    {selecionada.home_team_name} × {selecionada.away_team_name}
+                  </p>
+                  <p className="text-xs text-stone-500">
+                    {selecionada.competition_name} · {formatDataHoraBR(selecionada.date)} (Brasília)
+                  </p>
+                </div>
+                <AnalisePartida
+                  fixtureId={selecionada.id}
+                  homeName={selecionada.home_team_name}
+                  awayName={selecionada.away_team_name}
+                  formaHome={formaDe(selecionada.home_team_name)}
+                  formaAway={formaDe(selecionada.away_team_name)}
+                />
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

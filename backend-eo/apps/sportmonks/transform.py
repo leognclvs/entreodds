@@ -8,6 +8,17 @@ Nada aqui chama a API — recebe o payload já cacheado (ver `client.py`).
 """
 
 import re
+from datetime import date
+
+#: Só as 3 temporadas mais recentes (é o que o plano cobre e o que interessa
+#: nas telas de time/jogador). "2024", "2024/2025" → ano 2024.
+_ANO_MIN = date.today().year - 2
+_ANO_RE = re.compile(r"(19|20)\d{2}")
+
+
+def _temporada_recente(nome: str | None) -> bool:
+    m = _ANO_RE.search(str(nome or ""))
+    return bool(m) and int(m.group(0)) >= _ANO_MIN
 
 
 def _iso_utc(starting_at: str | None) -> str | None:
@@ -41,14 +52,21 @@ def _match_status(state: dict | None) -> str:
 
 
 # ── Classificação ─────────────────────────────────────────────────────────────
-#: palavra na descrição da regra (`rule.type.name`) → cor da faixa na tabela.
-#: Bater por substring, minúsculas.
+#: palavra na descrição da regra (`rule.type.name` da SportMonks) → cor da
+#: faixa na tabela. Casa por substring (minúsculas); a ORDEM importa — o mais
+#: específico primeiro (ex.: "libertadores qualifiers" antes de "libertadores",
+#: "champions league play-off" antes de "champions league").
 _ZONE_COLORS = [
+    ("libertadores qualifiers", "#34d399"),   # pré-Libertadores (verde claro)
     ("libertadores", "#10b981"),
-    ("champions league", "#10b981"),
-    ("promotion", "#10b981"),
     ("sudamericana", "#3b82f6"),
     ("sud-americana", "#3b82f6"),
+    ("champions league play", "#f59e0b"),
+    ("champions league", "#10b981"),
+    ("8th finals", "#10b981"),                 # UCL/UEL fase de liga → oitavas direto
+    ("round of 16", "#10b981"),
+    ("knockout", "#10b981"),
+    ("promotion", "#10b981"),
     ("europa league", "#3b82f6"),
     ("conference", "#8b5cf6"),
     ("relegation", "#ef4444"),
@@ -157,15 +175,25 @@ def _score(scores: list, participant_id, current: bool = True) -> int:
     return total or 0
 
 
+def _is_qualifying(item: dict) -> bool:
+    """Fixture de fase preliminar/qualificatória (ex.: pré-Champions) — fica FORA da tela."""
+    st = item.get("stage") or {}
+    tipo = ((st.get("type") or {}).get("name") or "").lower()
+    nome = (st.get("name") or "").lower()
+    return "qualif" in tipo or "qualif" in nome or "preliminar" in nome or "preliminary" in nome
+
+
 def fixtures(payload: list, competition_name: str, season_label: str) -> list[dict]:
+    partidas = [item for item in payload or [] if not _is_qualifying(item)]
+
     ordem: dict[str, int] = {}
-    for item in payload or []:
+    for item in partidas:
         nome = str((item.get("round") or {}).get("name") or "")
         if nome and not _ROUND_NUM.search(nome) and nome not in ordem:
             ordem[nome] = len(ordem) + 1
 
     out = []
-    for item in payload or []:
+    for item in partidas:
         parts = item.get("participants", []) or []
         home = next((p for p in parts if (p.get("meta") or {}).get("location") == "home"), None)
         away = next((p for p in parts if (p.get("meta") or {}).get("location") == "away"), None)
@@ -586,6 +614,8 @@ def _team_season_stats(blocks: list) -> list[dict]:
         liga = (season.get("league") or {}).get("name")
         if not b.get("has_values") or not season.get("name") or not liga:
             continue
+        if not _temporada_recente(season.get("name")):
+            continue
         row = {k: 0 for k in _ADVANCED_KEYS}
         row.update({
             "team_id": str(b.get("team_id")) if b.get("team_id") is not None else None,
@@ -720,7 +750,10 @@ def player_bundle(p: dict, fixtures_by_id: dict | None = None) -> dict:
         "number": None,
         "photo": p.get("image_path") or None,
     }
-    blocos = [b for b in p.get("statistics", []) or [] if b.get("details")]
+    blocos = [
+        b for b in p.get("statistics", []) or []
+        if b.get("details") and _temporada_recente((b.get("season") or {}).get("name"))
+    ]
     por_competicao = [r for r in (_player_season_row(b) for b in blocos)
                       if r["matches_played"] or r["goals"] or r["assists"] or r["minutes_played"]]
     geral = {k: 0 for k in _PLAYER_ZERO_KEYS}

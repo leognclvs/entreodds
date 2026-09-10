@@ -18,9 +18,17 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
   const rodadas = useMemo(() => Array.from(new Set(matches.map((m) => m.matchday))).sort((a, b) => a - b), [matches]);
 
   const rodadaPadrao = useMemo(() => {
-    const hoje = new Date().toISOString();
-    const proxima = matches.find((m) => m.status !== "finished" && m.date >= hoje);
-    return proxima?.matchday ?? rodadas[rodadas.length - 1] ?? 1;
+    // 1. rodada com jogo AO VIVO agora
+    const aoVivo = matches.find((m) => m.status === "live");
+    if (aoVivo) return aoVivo.matchday;
+    // 2. rodada do próximo jogo agendado (o mais cedo no futuro)
+    const agora = Date.now();
+    const futuros = matches
+      .filter((m) => m.status !== "finished" && new Date(m.date).getTime() >= agora)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    if (futuros.length > 0) return futuros[0].matchday;
+    // 3. temporada encerrada → última rodada
+    return rodadas[rodadas.length - 1] ?? 1;
   }, [matches, rodadas]);
 
   const [rodada, setRodada] = useState<number | null>(null);

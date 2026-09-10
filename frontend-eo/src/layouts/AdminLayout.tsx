@@ -10,7 +10,6 @@ import {
   Percent,
   ShieldAlert,
   ShoppingBag,
-  Sparkles,
   Trophy,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -34,8 +33,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/admin/odds", label: "Odds & Oportunidades", icon: Percent },
   { to: "/admin/catalogo", label: "Catálogo Esportivo", icon: Trophy },
   { to: "/admin/sportmonks", label: "Ligas (SportMonks)", icon: Globe },
-  { to: "/admin/previsoes", label: "Motor de Previsão", icon: Sparkles },
-  { to: "/admin/analises", label: "Central de Análises", icon: BarChart3 },
+  { to: "/admin/analises", label: "Análises de Aposta", icon: BarChart3 },
   { to: "/admin/loja", label: "Loja & Economia", icon: ShoppingBag },
   { to: "/admin/boloes", label: "Bolões", icon: ListChecks },
   { to: "/admin/ranking", label: "Ranking", icon: Award },

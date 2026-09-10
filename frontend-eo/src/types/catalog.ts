@@ -119,8 +119,12 @@ export interface MatchListItem {
 export interface TeamStanding {
   team_id: string | null;
   team_name: string;
-  /** Só a fonte SportMonks (`apps.sportmonks`) preenche; o catálogo não. */
+  /** Campos abaixo só a fonte SportMonks (`apps.sportmonks`) preenche; o catálogo não. */
   team_logo?: string | null;
+  /** Sequência de resultados recentes, ex.: "WWDLW". */
+  form?: string;
+  /** Posição 1-based na tabela. */
+  position?: number;
   played: number;
   wins: number;
   draws: number;

@@ -61,26 +61,28 @@ export default function PlayerPage() {
       {carregandoStats ? (
         <LoadingState />
       ) : !geral || geral.matches_played === 0 ? (
-        <EmptyState title="Sem estatísticas registradas ainda" description="Estatísticas de partida (Sofascore) ainda não foram cadastradas para este jogador." />
+        <EmptyState title="Sem estatísticas nas últimas 3 temporadas" description="A SportMonks não tem dados de partida deste jogador no período coberto." />
       ) : (
         <div className="space-y-10">
           <section>
-            <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Resumo (toda a carreira registrada)</h3>
+            <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Resumo (últimas 3 temporadas)</h3>
             <div className="grid grid-cols-3 gap-4 sm:grid-cols-6">
               {[
-                ["Jogos", geral.matches_played], ["Minutos", geral.minutes_played],
-                ["Gols", geral.goals], ["Assistências", geral.assists],
-                ["xG", geral.xg.toFixed(2)], ["xA", geral.xa.toFixed(2)],
-                ["Finalizações", geral.shots], ["No Alvo", geral.shots_on_target],
-                ["Passes", geral.passes], ["Passe %", `${geral.pass_accuracy.toFixed(0)}%`],
-                ["Passes-Chave", geral.key_passes], ["Dribles Certos", geral.dribbles_won],
-                ["Grandes Chances", geral.big_chances], ["Duelos Vencidos", geral.duels_won],
-                ["Desarmes", geral.tackles], ["Interceptações", geral.interceptions],
-                ["Cortes", geral.clearances], ["Faltas Cometidas", geral.fouls_committed],
+                ["Jogos", geral.matches_played],
+                ["Minutos", geral.minutes_played],
+                ["Gols", geral.goals],
+                ["Assistências", geral.assists],
+                ["Finalizações", geral.shots],
+                ["No alvo", geral.shots_on_target],
+                ["xG", geral.xg.toFixed(2)],
+                ["xA", geral.xa.toFixed(2)],
+                ["Desarmes", geral.tackles],
+                ["Interceptações", geral.interceptions],
                 ...(geral.saves > 0
-                  ? [["Defesas", geral.saves], ["Gols Sofridos", geral.goals_conceded]]
+                  ? ([["Defesas", geral.saves], ["Gols sofridos", geral.goals_conceded]] as [string, number][])
                   : []),
-                ["Amarelos", geral.yellow_cards], ["Vermelhos", geral.red_cards],
+                ["Amarelos", geral.yellow_cards],
+                ["Vermelhos", geral.red_cards],
               ].map(([label, value]) => (
                 <div key={label as string} className="border border-stone-200 py-3 text-center">
                   <p className="font-mono text-xl font-bold text-stone-900">{value}</p>
@@ -91,7 +93,7 @@ export default function PlayerPage() {
           </section>
 
           <section>
-            <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Por Competição / Temporada</h3>
+            <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Por competição / temporada</h3>
             <TabelaPorCompeticaoTemporada linhas={stats?.por_competicao ?? []} />
           </section>
 
