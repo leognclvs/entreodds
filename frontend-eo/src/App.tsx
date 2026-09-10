@@ -28,6 +28,7 @@ import Reputacao from "@/pages/Reputacao";
 import Settings from "@/pages/Settings";
 import TeamPage from "@/pages/TeamPage";
 import AdminAnalytics from "@/pages/admin/AdminAnalytics";
+import AdminApiFootball from "@/pages/admin/AdminApiFootball";
 import AdminArticleForm from "@/pages/admin/AdminArticleForm";
 import AdminArticles from "@/pages/admin/AdminArticles";
 import AdminCatalog from "@/pages/admin/AdminCatalog";
@@ -83,6 +84,7 @@ export default function App() {
           <Route path="odds/nova" element={<AdminOddsForm />} />
           <Route path="odds/:id" element={<AdminOddsForm />} />
           <Route path="catalogo" element={<AdminCatalog />} />
+          <Route path="ligas-api" element={<AdminApiFootball />} />
           <Route path="coleta" element={<AdminColeta />} />
           <Route path="coleta/automatica" element={<AdminColetaAutomatica />} />
           <Route path="coleta/oddspedia" element={<AdminOddspedia />} />

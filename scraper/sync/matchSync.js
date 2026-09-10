@@ -70,6 +70,34 @@ function penaltiesOf(raw) {
   return typeof value === 'number' ? value : null;
 }
 
+/**
+ * A Sofascore às vezes não manda `goalsConceded` nas estatísticas do goleiro (visto ao vivo:
+ * o bloco `statistics` do jogador simplesmente não tem essa chave, mesmo tendo `saves`/
+ * `goalsPrevented` normalmente preenchidos) — sem ela, `PlayerMatchStat.goals_conceded` fica no
+ * default do model (0), indistinguível de um goleiro que realmente não sofreu gol nenhum (ex.:
+ * confirmado ao vivo — Internacional 0x1 Athletico: o goleiro do Internacional, que jogou os 90
+ * minutos inteiros, aparecia com `goals_conceded: 0` mesmo tendo sofrido o gol do jogo).
+ *
+ * Corrige isso pro caso simples e confiável: um goleiro que jogou a partida INTEIRA (nunca foi
+ * substituído — minutos jogados batendo com a duração real da partida, o maior valor de
+ * `minutes_played` entre todos os jogadores) sofreu exatamente os gols que o time ADVERSÁRIO
+ * marcou no placar final — deriva daí, sempre (mesmo quando a Sofascore já mandou o valor certo,
+ * já que o placar final é uma fonte mais confiável do que um campo que às vezes falta).
+ * Goleiros substituídos no meio do jogo ficam com o que a Sofascore mandou (ou 0, se também
+ * faltar) — atribuir os gols certos a cada um exigiria cruzar o minuto de cada gol com o minuto
+ * da substituição, fora do escopo deste ajuste pontual.
+ */
+function preencherGolsSofridosDeGoleiro(playerStats, homeScore, awayScore) {
+  if (playerStats.length === 0) return;
+  const duracaoTotal = Math.max(...playerStats.map((s) => s.minutes_played ?? 0));
+  if (duracaoTotal === 0) return;
+  for (const s of playerStats) {
+    if (s.position !== 'G') continue;
+    if ((s.minutes_played ?? 0) < duracaoTotal) continue;
+    s.goals_conceded = s.team === 'home' ? awayScore : homeScore;
+  }
+}
+
 function livePeriodOf(event) {
   return event.status?.type === 'inprogress' ? (event.status.description ?? null) : null;
 }
@@ -354,6 +382,7 @@ export async function syncMatchToDb(collectorResult, options) {
       awayTeamRaw.name,
     );
     playerStats = applyImportResult(importResult, []).map(({ id, ...rest }) => rest);
+    preencherGolsSofridosDeGoleiro(playerStats, payload.home_score, payload.away_score);
   } else {
     warnings.push('Categoria "lineups" não capturada — estatísticas de jogador não foram atualizadas.');
   }

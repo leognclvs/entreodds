@@ -2,21 +2,15 @@ import { clsx } from "clsx";
 import { useState } from "react";
 
 import { CompetitionsTab } from "@/pages/admin/catalog/CompetitionsTab";
-import { MatchesTab } from "@/pages/admin/catalog/MatchesTab";
-import { PlayersTab } from "@/pages/admin/catalog/PlayersTab";
 import { RegrasTab } from "@/pages/admin/catalog/RegrasTab";
 import { SeasonsTab } from "@/pages/admin/catalog/SeasonsTab";
-import { TeamsTab } from "@/pages/admin/catalog/TeamsTab";
 
-type Aba = "competicoes" | "times" | "jogadores" | "temporadas" | "regras" | "partidas";
+type Aba = "competicoes" | "temporadas" | "regras";
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: "competicoes", label: "Competições" },
-  { id: "times", label: "Times" },
-  { id: "jogadores", label: "Jogadores" },
   { id: "temporadas", label: "Temporadas" },
   { id: "regras", label: "Regras" },
-  { id: "partidas", label: "Partidas" },
 ];
 
 /**
@@ -30,12 +24,11 @@ const ABAS: { id: Aba; label: string }[] = [
  * pelo Django Admin (`/admin/`); os três ViewSets já eram staff-write
  * completos, só faltava a tela.
  *
- * A aba "Partidas" (`MatchesTab.tsx`) lista as partidas de UMA
- * competição+temporada por vez (o total geral facilmente passa de uma
- * centena) e permite apagar tudo de uma vez — útil quando uma recoleta
- * inteira de uma competição/temporada é necessária. Criação/edição campo a
- * campo continua em "Coleta de Dados" (`AdminColeta.tsx`/
- * `AdminMatchForm.tsx`), inclusive o link de cada linha aqui.
+ * As abas Times/Jogadores/Partidas foram removidas: classificação,
+ * partidas e artilheiros agora vêm da api-football (ver `apps.apifootball`
+ * e "Ligas (api-football)" no admin), não mais do catálogo editável nem do
+ * scraper. Competições/Temporadas/Regras seguem aqui porque outras telas
+ * (bolões, calculadoras) ainda dependem delas.
  *
  * Deliberadamente FORA desta versão: as tabelas de junção N:N
  * (`CompetitionSeason`/`TeamSeason`/`PlayerSeason`) e transferências de
@@ -67,11 +60,8 @@ export default function AdminCatalog() {
       </div>
 
       {aba === "competicoes" && <CompetitionsTab />}
-      {aba === "times" && <TeamsTab />}
-      {aba === "jogadores" && <PlayersTab />}
       {aba === "temporadas" && <SeasonsTab />}
       {aba === "regras" && <RegrasTab />}
-      {aba === "partidas" && <MatchesTab />}
     </div>
   );
 }

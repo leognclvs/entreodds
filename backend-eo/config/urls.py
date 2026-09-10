@@ -62,6 +62,7 @@ urlpatterns = [
     path("api/billing/", include("apps.billing.urls")),
     path("api/liga/", include("apps.liga.urls")),
     path("api/analytics/", include("apps.analytics.urls")),
+    path("api/apifootball/", include("apps.apifootball.urls")),
 ]
 
 # Serve os arquivos de MEDIA_ROOT (logos de time/competição, fotos de jogador...) em

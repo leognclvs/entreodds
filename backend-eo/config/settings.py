@@ -131,6 +131,7 @@ INSTALLED_APPS = [
     "apps.billing",
     "apps.liga",
     "apps.analytics",
+    "apps.apifootball",
 ]
 
 # Diz ao Django "não use o model de usuário padrão (django.contrib.auth.User),
@@ -430,3 +431,9 @@ STRIPE_PUBLISHABLE_KEY = env("STRIPE_PUBLISHABLE_KEY", default="")
 # projeto original de não misturar os dois fluxos de pagamento.
 STRIPE_STORE_WEBHOOK_SECRET = env("STRIPE_STORE_WEBHOOK_SECRET", default="")
 STRIPE_SUBSCRIPTION_WEBHOOK_SECRET = env("STRIPE_SUBSCRIPTION_WEBHOOK_SECRET", default="")
+
+# Chave da api-football (https://dashboard.api-football.com) — fonte de
+# classificação/partidas/artilheiros da tela de Estatísticas (ver
+# `apps.apifootball`). Fica só no servidor; nunca vai pro frontend. Sem ela,
+# os endpoints de `apps.apifootball` respondem com erro claro.
+APIFOOTBALL_KEY = env("APIFOOTBALL_KEY", default="")
