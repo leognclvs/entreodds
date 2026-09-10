@@ -1,33 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { api } from "@/lib/api";
-import type { MatchListItem } from "@/types/match";
+import type { MatchListItem } from "@/types/catalog";
 
-interface Pagina<T> {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: T[];
-}
-
-async function listarPartidasAoVivo(): Promise<MatchListItem[]> {
-  const { data } = await api.get<Pagina<MatchListItem>>("/catalog/matches/", {
-    params: { status: "live" },
-  });
-  return data.results;
+interface Cacheado<T> {
+  data: T;
+  fetched_at: string | null;
+  stale: boolean;
 }
 
 /**
- * Partidas em andamento agora, para a faixa "AO VIVO" no topo da Home (ver
- * `components/home/LiveGamesSection.tsx`). `refetchInterval` faz o React
- * Query buscar de novo automaticamente a cada 30s, sem precisar de nenhum
- * WebSocket — placar e status ficam "quase" em tempo real com o mínimo de
- * complexidade possível.
+ * Partidas em andamento agora (faixa "AO VIVO" no topo da Home), da
+ * SportMonks via `apps.sportmonks` (`/livescores/inplay`, filtrado pelas
+ * ligas rastreadas, cache de 45s no backend). O `refetchInterval` de 30s
+ * mantém placar e status quase em tempo real sem WebSocket.
+ *
+ * A coleta em si (refresh do detalhe de cada jogo vivo) é feita pelo cron
+ * `manage.py sync_live` no backend — ver docstring do comando.
  */
 export function useLiveMatches() {
   return useQuery({
-    queryKey: ["matches", "live"],
-    queryFn: listarPartidasAoVivo,
+    queryKey: ["sportmonks", "livescores"],
+    queryFn: async () =>
+      (await api.get<Cacheado<MatchListItem[]>>("/sportmonks/livescores/")).data.data,
     refetchInterval: 30_000,
   });
 }

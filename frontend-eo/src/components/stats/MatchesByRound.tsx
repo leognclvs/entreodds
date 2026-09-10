@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { useTeamLogoMap } from "@/hooks/useCatalog";
+import { formatDataBR } from "@/lib/format";
 import type { MatchListItem } from "@/types/catalog";
 
 const STATUS_LABEL: Record<MatchListItem["status"], string> = {
@@ -70,9 +71,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
                   {m.home_score} - {m.away_score}
                 </span>
               ) : (
-                <span className="text-xs text-stone-400">
-                  {new Date(m.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
-                </span>
+                <span className="text-xs text-stone-400">{formatDataBR(m.date)}</span>
               )}
               <span className="text-[10px] tracking-wider text-stone-400 uppercase">{STATUS_LABEL[m.status]}</span>
             </span>

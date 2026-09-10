@@ -32,6 +32,7 @@ TTL = {
     "topscorers": timedelta(hours=12),
     "odds": timedelta(hours=2),
     "predictions": timedelta(hours=6),
+    "livescores": timedelta(seconds=45),
     "fixture": timedelta(minutes=30),
     "team": timedelta(days=3),
     "player": timedelta(days=3),
@@ -192,6 +193,14 @@ def load_topscorers(season_id: int) -> list:
             "filters": f"seasonTopscorerTypes:{TOPSCORER_GOALS_TYPE},{TOPSCORER_ASSISTS_TYPE}",
         },
     )
+
+
+def load_livescores_inplay() -> list:
+    """`/livescores/inplay` — TODAS as partidas em andamento agora (uma chamada). Filtrar por liga rastreada é responsabilidade do transform."""
+    return _request(
+        "/football/livescores/inplay",
+        {"include": "participants;scores;state;league;round"},
+    ).get("data", []) or []
 
 
 def load_fixture_predictions(fixture_id: int) -> list:

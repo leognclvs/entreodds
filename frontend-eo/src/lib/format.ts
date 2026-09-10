@@ -3,6 +3,28 @@ export function formatShortDate(iso: string): string {
   return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", "");
 }
 
+/**
+ * Horários de partida SEMPRE no fuso de Brasília (America/Sao_Paulo),
+ * independente de onde o visitante está — a fonte (SportMonks) devolve UTC
+ * com "Z", então basta fixar `timeZone` na formatação.
+ */
+const TZ_BRASILIA = "America/Sao_Paulo";
+
+export function formatDataBR(iso: string | null | undefined): string {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("pt-BR", { timeZone: TZ_BRASILIA, day: "2-digit", month: "2-digit" });
+}
+
+export function formatHoraBR(iso: string | null | undefined): string {
+  if (!iso) return "";
+  return new Date(iso).toLocaleTimeString("pt-BR", { timeZone: TZ_BRASILIA, hour: "2-digit", minute: "2-digit" });
+}
+
+export function formatDataHoraBR(iso: string | null | undefined): string {
+  if (!iso) return "";
+  return `${formatDataBR(iso)} ${formatHoraBR(iso)}`;
+}
+
 /** Data por extenso, usada na barra fina do topo do Header (ex.: "27 de agosto de 2026"). */
 export function formatLongDate(date: Date): string {
   return date.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });

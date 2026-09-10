@@ -31,14 +31,10 @@ import AdminAnalytics from "@/pages/admin/AdminAnalytics";
 import AdminArticleForm from "@/pages/admin/AdminArticleForm";
 import AdminArticles from "@/pages/admin/AdminArticles";
 import AdminCatalog from "@/pages/admin/AdminCatalog";
-import AdminColeta from "@/pages/admin/AdminColeta";
-import AdminColetaAutomatica from "@/pages/admin/AdminColetaAutomatica";
-import AdminOddspedia from "@/pages/admin/AdminOddspedia";
 import AdminBoloes from "@/pages/admin/AdminBoloes";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminLiga from "@/pages/admin/AdminLiga";
 import AdminLoja from "@/pages/admin/AdminLoja";
-import AdminMatchForm from "@/pages/admin/AdminMatchForm";
 import AdminOdds from "@/pages/admin/AdminOdds";
 import AdminOddsForm from "@/pages/admin/AdminOddsForm";
 import AdminPredictions from "@/pages/admin/AdminPredictions";
@@ -85,11 +81,6 @@ export default function App() {
           <Route path="odds/:id" element={<AdminOddsForm />} />
           <Route path="catalogo" element={<AdminCatalog />} />
           <Route path="sportmonks" element={<AdminSportmonks />} />
-          <Route path="coleta" element={<AdminColeta />} />
-          <Route path="coleta/automatica" element={<AdminColetaAutomatica />} />
-          <Route path="coleta/oddspedia" element={<AdminOddspedia />} />
-          <Route path="coleta/nova" element={<AdminMatchForm />} />
-          <Route path="coleta/:id" element={<AdminMatchForm />} />
           <Route path="previsoes" element={<AdminPredictions />} />
           <Route path="analises" element={<AdminAnalytics />} />
           <Route path="loja" element={<AdminLoja />} />

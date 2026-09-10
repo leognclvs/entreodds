@@ -18,6 +18,7 @@ import {
   useSmFixturePredictions,
   type SmOddsMarket,
 } from "@/hooks/useSportmonks";
+import { formatDataBR, formatHoraBR } from "@/lib/format";
 
 type Aba = "estatisticas" | "previsoes" | "escalacoes" | "eventos" | "historico";
 
@@ -81,12 +82,8 @@ export default function MatchPage() {
               </span>
             ) : (
               <span className="text-center">
-                <span className="block font-mono text-xl font-bold text-stone-900">
-                  {new Date(match.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
-                </span>
-                <span className="block font-mono text-sm text-stone-500">
-                  {new Date(match.date).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
-                </span>
+                <span className="block font-mono text-xl font-bold text-stone-900">{formatDataBR(match.date)}</span>
+                <span className="block font-mono text-sm text-stone-500">{formatHoraBR(match.date)} (Brasília)</span>
               </span>
             )}
             {(match.home_penalties != null || match.away_penalties != null) && (

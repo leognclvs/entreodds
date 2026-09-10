@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { DEFAULT_PLAYER_STAT_KEYS, PLAYER_STAT_CATALOG, PLAYER_STAT_CATEGORY_LABEL } from "@/config/playerStatCatalog";
 import { useSmPlayer } from "@/hooks/useSportmonks";
-import { formatShortDate } from "@/lib/format";
+import { formatDataBR } from "@/lib/format";
 import type { PlayerCompetitionStats } from "@/types/catalog";
 
 function corNota(nota: number): string {
@@ -114,7 +114,7 @@ export default function PlayerPage() {
                 <tbody>
                   {(stats?.partidas_recentes ?? []).map((m) => (
                     <tr key={m.match_id} className="border-b border-stone-100 hover:bg-stone-50">
-                      <td className="py-2 text-stone-500">{formatShortDate(m.date)}</td>
+                      <td className="py-2 text-stone-500">{formatDataBR(m.date)}</td>
                       <td className="py-2 text-stone-700">
                         {m.home_team} {m.home_score}-{m.away_score} {m.away_team}
                       </td>

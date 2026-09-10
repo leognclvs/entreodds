@@ -2,7 +2,6 @@ import { clsx } from "clsx";
 import {
   Award,
   BarChart3,
-  Database,
   FileText,
   Globe,
   LayoutDashboard,
@@ -35,7 +34,6 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/admin/odds", label: "Odds & Oportunidades", icon: Percent },
   { to: "/admin/catalogo", label: "Catálogo Esportivo", icon: Trophy },
   { to: "/admin/sportmonks", label: "Ligas (SportMonks)", icon: Globe },
-  { to: "/admin/coleta", label: "Coleta de Dados", icon: Database },
   { to: "/admin/previsoes", label: "Motor de Previsão", icon: Sparkles },
   { to: "/admin/analises", label: "Central de Análises", icon: BarChart3 },
   { to: "/admin/loja", label: "Loja & Economia", icon: ShoppingBag },

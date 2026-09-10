@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { useTeamLogoMap } from "@/hooks/useCatalog";
-import { formatShortDate } from "@/lib/format";
+import { formatDataBR } from "@/lib/format";
 import type { HeadToHead } from "@/types/catalog";
 
 /** Aba "Histórico": retrospecto agregado (pontos/gols de cada lado nos confrontos diretos, via `standings.compute_h2h`) + lista das últimas partidas entre os dois times. */
@@ -64,7 +64,7 @@ export function MatchHeadToHeadPanel({
               <TeamLogo name={m.away_team_name} logoUrl={m.away_team_logo ?? logos.get(m.away_team_name)} size={18} />
               {m.away_team_name}
             </span>
-            <span className="ml-4 w-16 text-right text-xs text-stone-400">{formatShortDate(m.date)}</span>
+            <span className="ml-4 w-16 text-right text-xs text-stone-400">{formatDataBR(m.date)}</span>
           </Link>
         ))}
       </div>

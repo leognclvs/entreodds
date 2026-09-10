@@ -8,7 +8,7 @@ import { TeamLogo } from "@/components/ui/TeamLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { useSmTeam } from "@/hooks/useSportmonks";
-import { formatShortDate } from "@/lib/format";
+import { formatDataBR } from "@/lib/format";
 
 type Aba = "visao-geral" | "estatisticas" | "elenco" | "partidas";
 
@@ -103,7 +103,7 @@ export default function TeamPage() {
                 {proximas.map((m) => (
                   <div key={m.id} className="flex items-center justify-between border-b border-stone-100 py-2 text-sm">
                     <span className="text-stone-600">{m.home_team_name === team.name ? m.away_team_name : m.home_team_name}</span>
-                    <span className="text-xs text-stone-400">{formatShortDate(m.date)}</span>
+                    <span className="text-xs text-stone-400">{formatDataBR(m.date)}</span>
                   </div>
                 ))}
               </div>
@@ -163,7 +163,7 @@ export default function TeamPage() {
                 {m.status === "finished" ? `${m.home_score} - ${m.away_score}` : "vs"}
               </span>
               <span className="flex-1 text-stone-700">{m.away_team_name}</span>
-              <span className="ml-4 w-16 text-right text-xs text-stone-400">{formatShortDate(m.date)}</span>
+              <span className="ml-4 w-16 text-right text-xs text-stone-400">{formatDataBR(m.date)}</span>
             </Link>
           ))}
         </div>

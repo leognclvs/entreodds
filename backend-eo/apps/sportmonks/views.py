@@ -174,6 +174,22 @@ class _CachedResourceView(APIView):
         return Response(_wrap(self.transformar(payload), fetched_at, stale))
 
 
+class LiveScoresView(APIView):
+    """Partidas em andamento agora, só das ligas rastreadas — faixa "AO VIVO" da Home. Cache curto (45s)."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        ligas = set(TrackedLeague.objects.filter(is_active=True).values_list("sm_league_id", flat=True))
+        try:
+            payload, fetched_at, stale = client.get_cached(
+                "livescores", client.load_livescores_inplay, "livescores"
+            )
+        except SportmonksError as exc:
+            return Response({"detail": str(exc)}, status=502)
+        return Response(_wrap(transform.live_matches(payload, ligas or None), fetched_at, stale))
+
+
 class FixtureOddsView(_CachedResourceView):
     kind = "odds"
 

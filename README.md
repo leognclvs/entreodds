@@ -2,13 +2,12 @@
 
 **EntreOdds** é uma plataforma de conteúdo editorial e ferramentas para apostas esportivas de futebol: catálogo estatístico de times/campeonatos/partidas, comparação de odds, calculadoras de valor esperado e Kelly, um motor de previsão estatístico próprio, diário de apostas pessoal, bolões entre amigos, uma "Liga" territorial com promoção/rebaixamento geográfico, gamificação (XP, reputação, ranking), loja com moeda virtual e assinatura Premium.
 
-Este repositório é o monorepo do projeto: backend, frontend e o serviço de coleta de dados que os alimenta.
+Este repositório é o monorepo do projeto: backend e frontend. Os dados esportivos (classificação, partidas, jogadores, odds, previsões, ao vivo) vêm da **SportMonks**, consumidos pelo app `apps.sportmonks` do backend.
 
 ```
 9. EntreOdds/
 ├── backend-eo/    API em Django + Django REST Framework (SQLite)
-├── frontend-eo/   Site em React + TypeScript + Vite
-└── scraper/       Coleta de partidas/odds (Playwright), grava direto no backend via API
+└── frontend-eo/   Site em React + TypeScript + Vite
 ```
 
 ---
@@ -50,7 +49,7 @@ Moeda virtual ("Tackle") ganha por conquistas, palpites, bolões e recompensas d
 
 ### Painel administrativo
 
-Além do Django Admin nativo, o site tem seu próprio painel em `/admin` (React) para o dia a dia de quem edita/opera a plataforma: conteúdo editorial, odds e oportunidades, catálogo esportivo, coleta de dados, motor de previsão, uma central de análises (BI interno com consultas, comparador, padrões, ferramentas estatísticas e backtest), loja/economia, bolões, ranking (configuração de reputação e premiação) e operação da Liga (temporadas, bots, hierarquia geográfica).
+Além do Django Admin nativo, o site tem seu próprio painel em `/admin` (React) para o dia a dia de quem edita/opera a plataforma: conteúdo editorial, odds e oportunidades, catálogo esportivo, ligas rastreadas na SportMonks, motor de previsão, uma central de análises (BI interno com consultas, comparador, padrões, ferramentas estatísticas e backtest), loja/economia, bolões, ranking (configuração de reputação e premiação) e operação da Liga (temporadas, bots, hierarquia geográfica).
 
 ---
 
@@ -58,7 +57,7 @@ Além do Django Admin nativo, o site tem seu próprio painel em `/admin` (React)
 
 - **`backend-eo/`** — Django + DRF, SQLite, JWT (login por email). 13+ apps de domínio, comunicação entre eles via sinais do Django (não imports diretos) para manter cada app dono só da própria regra de negócio. Ver [`backend-eo/README.md`](backend-eo/README.md) para a arquitetura completa, o mapa de apps e a matemática por trás das calculadoras/motor de previsão.
 - **`frontend-eo/`** — React + TypeScript + Vite + TanStack Query + Tailwind, consumindo a API do backend.
-- **`scraper/`** — Node.js + Playwright, coleta partidas do Sofascore e odds do Oddspedia, gravando direto no backend Django pelos MESMOS endpoints REST que o admin do site usa (autenticado como usuário staff). Ver [`scraper/README.md`](scraper/README.md).
+- **Dados esportivos** — `apps.sportmonks` (backend) consome a SportMonks via cache-through (TTL). A tela de Estatísticas, páginas de partida/time/jogador, odds, previsões e a faixa "ao vivo" leem daí. Jogos ao vivo são atualizados pelo cron `python manage.py sync_live` (ver docstring do comando).
 
 ## Rodando localmente
 
@@ -76,11 +75,6 @@ python manage.py runserver
 cd frontend-eo
 npm install
 npm run dev
-
-# Scraper (opcional — só para popular dados reais automaticamente)
-cd scraper
-npm install
-npm run collect -- "<url de uma partida no Sofascore>"
 ```
 
 Detalhes de configuração, variáveis de ambiente e como cada peça se encaixa estão nos READMEs de cada pasta.

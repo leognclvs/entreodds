@@ -9,6 +9,23 @@ Nada aqui chama a API — recebe o payload já cacheado (ver `client.py`).
 
 import re
 
+
+def _iso_utc(starting_at: str | None) -> str | None:
+    """
+    `"2026-09-06 19:00:00"` (UTC, formato da SportMonks) → `"2026-09-06T19:00:00Z"`.
+    O `Z` é essencial: sem ele o `new Date()` do browser interpreta como
+    horário LOCAL. O frontend formata sempre em America/Sao_Paulo
+    (ver `lib/format.formatHoraBR`).
+    """
+    s = (starting_at or "").strip()
+    if not s:
+        return None
+    s = s.replace(" ", "T")
+    if not s.endswith("Z") and "+" not in s[10:]:
+        s += "Z"
+    return s
+
+
 # ── Status ────────────────────────────────────────────────────────────────────
 _FINISHED = {"FT", "AET", "FT_PEN", "AWARDED", "WO"}
 _LIVE = {"1H", "2H", "HT", "ET", "BREAK", "PEN_LIVE", "LIVE", "INT", "SUSP", "AWaiting_ET", "ET_BREAK"}
@@ -171,7 +188,7 @@ def fixtures(payload: list, competition_name: str, season_label: str) -> list[di
             "away_team_logo": (away or {}).get("image_path") or None,
             "home_score": _score(item.get("scores", []), hid),
             "away_score": _score(item.get("scores", []), aid),
-            "date": (item.get("starting_at") or "").replace(" ", "T") or None,
+            "date": _iso_utc(item.get("starting_at")),
             "matchday": _matchday(rnd, ordem),
             "status": _match_status(item.get("state")),
             "group_name": group_name or (stage_name if "group" in stage_name.lower() else None),
@@ -313,7 +330,7 @@ def match_bundle(item: dict) -> dict:
         "away_score": as_,
         "home_penalties": _penalties(scores, hid),
         "away_penalties": _penalties(scores, aid),
-        "date": (item.get("starting_at") or "").replace(" ", "T") or None,
+        "date": _iso_utc(item.get("starting_at")),
         "matchday": _matchday(rnd, {}),
         "status": _match_status(item.get("state")),
         "home_formation": formations.get(hid),
@@ -440,12 +457,44 @@ def head_to_head(payload: list, home_id, away_id, home_name: str, away_name: str
             "home_team_logo": (h or {}).get("image_path") or None,
             "away_team_logo": (a or {}).get("image_path") or None,
             "home_score": hs, "away_score": as_,
-            "date": (item.get("starting_at") or "").replace(" ", "T") or None,
+            "date": _iso_utc(item.get("starting_at")),
             "matchday": 0, "status": _match_status(item.get("state")),
             "group_name": None, "oddspedia_url": None,
         })
     partidas.sort(key=lambda m: m["date"] or "", reverse=True)
     return {"retrospecto": {"pontos": pontos, "saldo": saldo, "gols": gols}, "partidas": partidas}
+
+
+# ── Ao vivo ────────────────────────────────────────────────────────────────
+def live_matches(payload: list, allowed_league_ids: set | None = None) -> list[dict]:
+    """`/livescores/inplay` cru → `MatchListItem[]` (status sempre 'live'), opcionalmente só das ligas rastreadas."""
+    out = []
+    for item in payload or []:
+        if allowed_league_ids is not None and item.get("league_id") not in allowed_league_ids:
+            continue
+        h, a = _participants(item)
+        hid = (h or {}).get("id")
+        aid = (a or {}).get("id")
+        out.append({
+            "id": str(item.get("id")),
+            "competition": None,
+            "competition_name": (item.get("league") or {}).get("name") or "",
+            "season": None,
+            "home_team": str(hid) if hid is not None else None,
+            "away_team": str(aid) if aid is not None else None,
+            "home_team_name": (h or {}).get("name") or "",
+            "away_team_name": (a or {}).get("name") or "",
+            "home_team_logo": (h or {}).get("image_path") or None,
+            "away_team_logo": (a or {}).get("image_path") or None,
+            "home_score": _score(item.get("scores", []), hid),
+            "away_score": _score(item.get("scores", []), aid),
+            "date": _iso_utc(item.get("starting_at")),
+            "matchday": _matchday(item.get("round"), {}),
+            "status": "live",
+            "group_name": None,
+            "oddspedia_url": None,
+        })
+    return out
 
 
 # ── Time (header + elenco + partidas) ───────────────────────────────────────
@@ -467,7 +516,7 @@ def _fixture_list(items: list) -> list[dict]:
             "away_team_logo": (a or {}).get("image_path") or None,
             "home_score": _score(item.get("scores", []), hid),
             "away_score": _score(item.get("scores", []), aid),
-            "date": (item.get("starting_at") or "").replace(" ", "T") or None,
+            "date": _iso_utc(item.get("starting_at")),
             "matchday": _matchday(item.get("round"), {}),
             "status": _match_status(item.get("state")),
             "group_name": None, "oddspedia_url": None,
@@ -637,7 +686,7 @@ def player_recent_matches(latest_rows: list, fixtures_by_id: dict) -> list[dict]
                for x in lu.get("details", []) or []}
         linha = {
             "match_id": str(lu.get("fixture_id")),
-            "date": (fx.get("starting_at") or "").replace(" ", "T") or None,
+            "date": _iso_utc(fx.get("starting_at")),
             "competition": (fx.get("league") or {}).get("name") or "",
             "home_team": (home or {}).get("name") or "",
             "away_team": (away or {}).get("name") or "",
