@@ -40,6 +40,8 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
     .filter((m) => m.matchday === rodadaAtual)
     .sort((a, b) => a.date.localeCompare(b.date));
 
+  const rotulo = partidasDaRodada[0]?.round_label ?? `Rodada ${rodadaAtual}`;
+
   if (rodadas.length === 0) return <p className="py-8 text-center text-stone-400">Nenhuma partida cadastrada.</p>;
 
   return (
@@ -52,7 +54,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <span className="text-sm font-semibold tracking-wider text-stone-700 uppercase">Rodada {rodadaAtual}</span>
+        <span className="text-sm font-semibold tracking-wider text-stone-700 uppercase">{rotulo}</span>
         <button
           onClick={() => setRodada(rodadas[Math.min(rodadas.length - 1, indice + 1)])}
           disabled={indice >= rodadas.length - 1}

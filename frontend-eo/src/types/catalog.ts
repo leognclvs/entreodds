@@ -103,13 +103,15 @@ export interface MatchListItem {
   away_team: string | null;
   home_team_name: string;
   away_team_name: string;
-  /** Só a fonte SportMonks (`apps.sportmonks`) preenche; o catálogo não. */
+  /** Campos abaixo só a fonte SportMonks (`apps.sportmonks`) preenche; o catálogo não. */
   home_team_logo?: string | null;
   away_team_logo?: string | null;
   home_score: number;
   away_score: number;
   date: string;
   matchday: number;
+  /** Rótulo da rodada/fase: "Rodada 5", "Oitavas de final", "Final"… */
+  round_label?: string;
   status: "scheduled" | "live" | "finished";
   group_name: string | null;
   oddspedia_url: string | null;

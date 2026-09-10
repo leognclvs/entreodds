@@ -147,14 +147,54 @@ def standings(payload: list) -> list[dict]:
 
 
 # ── Partidas ─────────────────────────────────────────────────────────────────
-_ROUND_NUM = re.compile(r"(\d+)")
+_ROUND_NUM = re.compile(r"\d+")
+
+#: Fase de mata-mata (nome do `stage`) → (ordem, rótulo). A ordem entra
+#: depois da fase de liga/grupos (base 100) pra não colidir com as rodadas
+#: numeradas. Checar "semi"/"quarter" ANTES de "final" (contêm "final").
+#: Fases eliminatórias NUMERADAS ("1st Round"…) usam o próprio número (1-9),
+#: que fica antes destes.
+_KO_STAGES = [
+    ("knockout round", (10, "Playoffs")),
+    ("play-off", (10, "Playoffs")),
+    ("play off", (10, "Playoffs")),
+    ("playoff", (10, "Playoffs")),
+    ("round of 16", (11, "Oitavas de final")),
+    ("8th finals", (11, "Oitavas de final")),
+    ("last 16", (11, "Oitavas de final")),
+    ("quarter", (12, "Quartas de final")),
+    ("semi", (13, "Semifinais")),
+    ("3rd place", (14, "Disputa de 3º lugar")),
+    ("third place", (14, "Disputa de 3º lugar")),
+    ("final", (15, "Final")),
+]
 
 
-def _matchday(round_obj: dict | None, ordem: dict) -> int:
+def _knockout(item: dict):
+    """`(ordem, rótulo)` se a fixture é de mata-mata; senão `None`."""
+    st = item.get("stage") or {}
+    tipo = ((st.get("type") or {}).get("name") or "").lower()
+    nome = (st.get("name") or "").lower()
+    alvo = f"{nome} {tipo}"
+    if "knock" not in tipo and not any(k in alvo for k, _ in _KO_STAGES):
+        return None
+    for chave, val in _KO_STAGES:
+        if chave in alvo:
+            return val
+    m = _ROUND_NUM.search(nome)  # ex.: "1st Round", "2nd Round"
+    if m:
+        n = int(m.group(0))
+        return (n, st.get("name") or f"{n}ª fase")
+    return (0, st.get("name") or "Mata-mata")
+
+
+def _matchday(round_obj: dict | None, ordem: dict, ko=None) -> int:
+    if ko is not None:
+        return 100 + ko[0]
     nome = (round_obj or {}).get("name") or ""
     m = _ROUND_NUM.search(str(nome))
     if m:
-        return int(m.group(1))
+        return int(m.group(0))
     return ordem.get(str(nome), 1)
 
 
@@ -188,6 +228,8 @@ def fixtures(payload: list, competition_name: str, season_label: str) -> list[di
 
     ordem: dict[str, int] = {}
     for item in partidas:
+        if _knockout(item):
+            continue
         nome = str((item.get("round") or {}).get("name") or "")
         if nome and not _ROUND_NUM.search(nome) and nome not in ordem:
             ordem[nome] = len(ordem) + 1
@@ -201,6 +243,14 @@ def fixtures(payload: list, competition_name: str, season_label: str) -> list[di
         rnd_name = str(rnd.get("name") or "")
         stage_name = ((item.get("stage") or {}).get("name") or "")
         group_name = ((item.get("group") or {}).get("name") or "") or None
+        ko = _knockout(item)
+        matchday = _matchday(rnd, ordem, ko)
+        if ko:
+            round_label = ko[1]
+        elif _ROUND_NUM.search(rnd_name):
+            round_label = f"Rodada {matchday}"
+        else:
+            round_label = rnd_name or stage_name or f"Rodada {matchday}"
         hid = home.get("id") if home else None
         aid = away.get("id") if away else None
         out.append({
@@ -217,10 +267,10 @@ def fixtures(payload: list, competition_name: str, season_label: str) -> list[di
             "home_score": _score(item.get("scores", []), hid),
             "away_score": _score(item.get("scores", []), aid),
             "date": _iso_utc(item.get("starting_at")),
-            "matchday": _matchday(rnd, ordem),
+            "matchday": matchday,
             "status": _match_status(item.get("state")),
             "group_name": group_name or (stage_name if "group" in stage_name.lower() else None),
-            "round_label": rnd_name or stage_name,
+            "round_label": round_label,
             "oddspedia_url": None,
         })
     return out
