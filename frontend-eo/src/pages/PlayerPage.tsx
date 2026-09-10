@@ -5,7 +5,7 @@ import { ColumnSelector } from "@/components/stats/ColumnSelector";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { DEFAULT_PLAYER_STAT_KEYS, PLAYER_STAT_CATALOG, PLAYER_STAT_CATEGORY_LABEL } from "@/config/playerStatCatalog";
-import { usePlayer, usePlayerStats } from "@/hooks/useCatalog";
+import { useSmPlayer } from "@/hooks/useSportmonks";
 import { formatShortDate } from "@/lib/format";
 import type { PlayerCompetitionStats } from "@/types/catalog";
 
@@ -18,8 +18,10 @@ function corNota(nota: number): string {
 
 export default function PlayerPage() {
   const { playerId } = useParams<{ playerId: string }>();
-  const { data: player, isLoading: carregandoJogador } = usePlayer(playerId);
-  const { data: stats, isLoading: carregandoStats } = usePlayerStats(playerId);
+  const { data: bundle, isLoading: carregandoJogador } = useSmPlayer(playerId);
+  const player = bundle?.data.player;
+  const stats = bundle?.data.stats;
+  const carregandoStats = carregandoJogador;
 
   if (carregandoJogador) return <LoadingState />;
   if (!player) return <EmptyState title="Jogador não encontrado" />;
@@ -93,7 +95,7 @@ export default function PlayerPage() {
             <TabelaPorCompeticaoTemporada linhas={stats?.por_competicao ?? []} />
           </section>
 
-          <section>
+          <section hidden={(stats?.partidas_recentes ?? []).length === 0}>
             <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Últimas Partidas</h3>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">

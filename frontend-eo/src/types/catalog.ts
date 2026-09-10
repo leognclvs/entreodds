@@ -281,6 +281,9 @@ export interface MatchDetail {
   away_team: string | null;
   home_team_name: string;
   away_team_name: string;
+  /** Só preenchido pela fonte SportMonks (`apps.sportmonks`); o serializer do catálogo não traz. */
+  home_team_logo?: string | null;
+  away_team_logo?: string | null;
   home_score: number;
   away_score: number;
   home_penalties: number | null;

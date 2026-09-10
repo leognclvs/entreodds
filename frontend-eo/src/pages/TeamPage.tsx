@@ -4,17 +4,10 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { PlayerListItem } from "@/components/stats/PlayerListItem";
-import { TeamInsightCard } from "@/components/stats/TeamInsightCard";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
-import {
-  useTeam,
-  useTeamCareerStandings,
-  useTeamInsight,
-  useTeamMatches,
-  useTeamSquad,
-} from "@/hooks/useCatalog";
+import { useSmTeam } from "@/hooks/useSportmonks";
 import { formatShortDate } from "@/lib/format";
 
 type Aba = "visao-geral" | "estatisticas" | "elenco" | "partidas";
@@ -30,11 +23,13 @@ export default function TeamPage() {
   const { teamId } = useParams<{ teamId: string }>();
   const [aba, setAba] = useState<Aba>("visao-geral");
 
-  const { data: team, isLoading: carregandoTeam } = useTeam(teamId);
-  const { data: standings } = useTeamCareerStandings(teamId);
-  const { data: insight } = useTeamInsight(teamId);
-  const { data: squad, isLoading: carregandoElenco } = useTeamSquad(teamId);
-  const { data: matches, isLoading: carregandoPartidas } = useTeamMatches(teamId);
+  const { data: bundle, isLoading: carregandoTeam } = useSmTeam(teamId);
+  const team = bundle?.data.team;
+  const squad = bundle?.data.squad;
+  const matches = bundle?.data.matches;
+  const seasonStats = bundle?.data.season_stats ?? [];
+  const carregandoElenco = carregandoTeam;
+  const carregandoPartidas = carregandoTeam;
 
   if (carregandoTeam) return <LoadingState />;
   if (!team) return <EmptyState title="Time não encontrado" />;
@@ -78,8 +73,6 @@ export default function TeamPage() {
 
       {aba === "visao-geral" && (
         <div className="space-y-8">
-          {insight && <TeamInsightCard insight={insight} />}
-
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
               <h3 className="mb-3 font-serif text-lg font-bold text-stone-900">Últimos Resultados</h3>
@@ -128,14 +121,14 @@ export default function TeamPage() {
 
       {aba === "estatisticas" && (
         <div className="space-y-4">
-          {(!standings || standings.length === 0) && <EmptyState title="Sem estatísticas suficientes" />}
-          {standings?.map((s) => (
+          {seasonStats.length === 0 && <EmptyState title="Sem estatísticas por competição" />}
+          {seasonStats.map((s) => (
             <div key={s.competition_name} className="border border-stone-200 p-4">
               <p className="mb-3 text-sm font-bold text-stone-900">{s.competition_name}</p>
               <div className="grid grid-cols-4 gap-3 text-center sm:grid-cols-8">
                 {[
                   ["J", s.played], ["V", s.wins], ["E", s.draws], ["D", s.losses],
-                  ["xG", s.xg.toFixed(2)], ["xGA", s.xga.toFixed(2)],
+                  ["GP", s.goals_for], ["GC", s.goals_against],
                   ["Posse", `${s.possession.toFixed(0)}%`], ["SG", s.goal_diff],
                 ].map(([label, value]) => (
                   <div key={label as string}>

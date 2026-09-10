@@ -28,7 +28,6 @@ import Reputacao from "@/pages/Reputacao";
 import Settings from "@/pages/Settings";
 import TeamPage from "@/pages/TeamPage";
 import AdminAnalytics from "@/pages/admin/AdminAnalytics";
-import AdminApiFootball from "@/pages/admin/AdminApiFootball";
 import AdminArticleForm from "@/pages/admin/AdminArticleForm";
 import AdminArticles from "@/pages/admin/AdminArticles";
 import AdminCatalog from "@/pages/admin/AdminCatalog";
@@ -44,6 +43,7 @@ import AdminOdds from "@/pages/admin/AdminOdds";
 import AdminOddsForm from "@/pages/admin/AdminOddsForm";
 import AdminPredictions from "@/pages/admin/AdminPredictions";
 import AdminRanking from "@/pages/admin/AdminRanking";
+import AdminSportmonks from "@/pages/admin/AdminSportmonks";
 
 export default function App() {
   return (
@@ -84,7 +84,7 @@ export default function App() {
           <Route path="odds/nova" element={<AdminOddsForm />} />
           <Route path="odds/:id" element={<AdminOddsForm />} />
           <Route path="catalogo" element={<AdminCatalog />} />
-          <Route path="ligas-api" element={<AdminApiFootball />} />
+          <Route path="sportmonks" element={<AdminSportmonks />} />
           <Route path="coleta" element={<AdminColeta />} />
           <Route path="coleta/automatica" element={<AdminColetaAutomatica />} />
           <Route path="coleta/oddspedia" element={<AdminOddspedia />} />

@@ -6,14 +6,15 @@ import { AdminModal } from "@/components/admin/AdminModal";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import {
-  useAdminApiLeagues,
-  useApiFootballStatus,
-  useCreateApiLeague,
-  useDeleteApiLeague,
-  useRefreshApiLeague,
-  useUpdateApiLeague,
-  type ApiLeague,
-} from "@/hooks/useApiFootball";
+  useAdminSmLeagues,
+  useCreateSmLeague,
+  useDeleteSmLeague,
+  useRefreshSmLeague,
+  useSmLeagueSeasons,
+  useSmStatus,
+  useUpdateSmLeague,
+  type SmLeague,
+} from "@/hooks/useSportmonks";
 import { classeInput, classeLabel } from "@/pages/admin/adminFormStyles";
 
 function formatarData(iso: string | null): string {
@@ -22,50 +23,59 @@ function formatarData(iso: string | null): string {
 }
 
 /**
- * Ligas (api-football) — controla quais campeonatos+temporadas a tela de
- * Estatísticas expõe, lendo da api-football via `apps.apifootball` (cache
- * com TTL, plano free = 100 req/dia). Aqui NÃO se cadastra time/jogador/
- * partida: só se aponta o `id` da liga na api-football e a temporada; nome,
- * país e escudo vêm da própria API no cadastro.
+ * Ligas (SportMonks) — controla quais campeonatos+temporadas a tela de
+ * Estatísticas expõe, lendo da SportMonks via `apps.sportmonks` (cache com
+ * TTL). Aqui NÃO se cadastra time/jogador/partida: só se aponta o `league_id`
+ * da SportMonks e a temporada; nome, país e escudo vêm da própria API no
+ * cadastro. Só as 3 últimas temporadas estão no plano.
  */
-export default function AdminApiFootball() {
-  const { data: ligas, isLoading } = useAdminApiLeagues();
-  const { data: status } = useApiFootballStatus();
-  const criar = useCreateApiLeague();
-  const atualizar = useUpdateApiLeague();
-  const excluir = useDeleteApiLeague();
-  const refresh = useRefreshApiLeague();
+export default function AdminSportmonks() {
+  const { data: ligas, isLoading } = useAdminSmLeagues();
+  const { data: status } = useSmStatus();
+  const criar = useCreateSmLeague();
+  const atualizar = useUpdateSmLeague();
+  const excluir = useDeleteSmLeague();
+  const refresh = useRefreshSmLeague();
 
   const [modalAberto, setModalAberto] = useState(false);
-  const [novaLiga, setNovaLiga] = useState({ api_league_id: "", season: "2024", slug: "" });
+  const [leagueIdRaw, setLeagueIdRaw] = useState("");
+  const [seasonId, setSeasonId] = useState<number | "">("");
+  const [slug, setSlug] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [atualizandoTudo, setAtualizandoTudo] = useState(false);
 
+  const leagueId = /^\d+$/.test(leagueIdRaw) ? Number(leagueIdRaw) : undefined;
+  const { data: meta, isFetching: buscandoMeta, error: erroMeta } = useSmLeagueSeasons(leagueId);
+
   const ageMap = new Map((status?.leagues ?? []).map((l) => [l.slug, l.caches]));
+
+  function resetForm() {
+    setLeagueIdRaw("");
+    setSeasonId("");
+    setSlug("");
+    setErro(null);
+  }
 
   async function aoCriar(e: React.FormEvent) {
     e.preventDefault();
     setErro(null);
-    const id = Number(novaLiga.api_league_id);
-    const season = Number(novaLiga.season);
-    if (!id || !season) {
-      setErro("Informe o id da liga e a temporada.");
+    if (!leagueId || !seasonId) {
+      setErro("Informe o id da liga e escolha a temporada.");
       return;
     }
     try {
-      await criar.mutateAsync({ api_league_id: id, season, slug: novaLiga.slug || undefined });
+      await criar.mutateAsync({ sm_league_id: leagueId, sm_season_id: Number(seasonId), slug: slug || undefined });
       setModalAberto(false);
-      setNovaLiga({ api_league_id: "", season: "2024", slug: "" });
+      resetForm();
     } catch (err) {
-      const detalhe =
-        (err as { response?: { data?: Record<string, string[]> } })?.response?.data;
+      const detalhe = (err as { response?: { data?: Record<string, string[]> } })?.response?.data;
       const primeiro = detalhe && Object.values(detalhe)[0]?.[0];
-      setErro(primeiro ?? "Não foi possível cadastrar a liga (id/temporada inválidos?).");
+      setErro(primeiro ?? "Não foi possível cadastrar a liga.");
     }
   }
 
-  function handleExcluir(lg: ApiLeague) {
-    if (!window.confirm(`Remover "${lg.name}" (${lg.season}) da tela de Estatísticas?`)) return;
+  function handleExcluir(lg: SmLeague) {
+    if (!window.confirm(`Remover "${lg.name}" (${lg.season_label}) da tela de Estatísticas?`)) return;
     excluir.mutate(lg.slug);
   }
 
@@ -73,9 +83,7 @@ export default function AdminApiFootball() {
     if (!ligas) return;
     setAtualizandoTudo(true);
     try {
-      for (const lg of ligas) {
-        await refresh.mutateAsync(lg.slug);
-      }
+      for (const lg of ligas) await refresh.mutateAsync(lg.slug);
     } finally {
       setAtualizandoTudo(false);
     }
@@ -85,14 +93,14 @@ export default function AdminApiFootball() {
     <div>
       <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="font-serif text-2xl font-bold text-stone-900">Ligas (api-football)</h2>
+          <h2 className="font-serif text-2xl font-bold text-stone-900">Ligas (SportMonks)</h2>
           <p className="text-sm text-stone-500">
-            Campeonatos exibidos na tela de Estatísticas, com dados da api-football.
+            Campeonatos exibidos na tela de Estatísticas, com dados da SportMonks.
           </p>
         </div>
         <button
           onClick={() => {
-            setErro(null);
+            resetForm();
             setModalAberto(true);
           }}
           className="flex items-center gap-1.5 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700"
@@ -101,37 +109,35 @@ export default function AdminApiFootball() {
         </button>
       </div>
 
-      {/* Painel de cota */}
+      {/* Painel de cota (último rate_limit visto numa resposta) */}
       <div className="mb-6 border border-stone-200 bg-stone-50 p-4">
-        {status?.account?.error ? (
-          <p className="text-sm text-red-700">{status.account.error}</p>
-        ) : (
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm">
-            <span>
-              <span className="font-bold text-stone-900">
-                {status?.account?.requests_today ?? "—"}/{status?.account?.requests_limit ?? 100}
-              </span>{" "}
-              <span className="text-stone-500">requisições hoje</span>
-            </span>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm">
+          <span>
+            <span className="font-bold text-stone-900">{status?.rate?.remaining ?? "—"}</span>{" "}
             <span className="text-stone-500">
-              Plano: <span className="font-semibold text-stone-700">{status?.account?.plan ?? "—"}</span>
+              requisições restantes{status?.rate?.requested_entity ? ` (${status.rate.requested_entity})` : ""}
             </span>
-            <button
-              onClick={atualizarTudo}
-              disabled={atualizandoTudo || !ligas?.length}
-              className="ml-auto flex items-center gap-1.5 border border-stone-300 px-3 py-1.5 text-xs font-bold tracking-wide text-stone-700 uppercase hover:bg-white disabled:opacity-50"
-            >
-              <RefreshCw className={clsx("h-3.5 w-3.5", atualizandoTudo && "animate-spin")} />
-              {atualizandoTudo ? "Atualizando..." : "Atualizar todas"}
-            </button>
-          </div>
-        )}
+          </span>
+          {status?.rate?.resets_in_seconds != null && (
+            <span className="text-stone-500">
+              reseta em ~{Math.round(status.rate.resets_in_seconds / 60)} min
+            </span>
+          )}
+          <button
+            onClick={atualizarTudo}
+            disabled={atualizandoTudo || !ligas?.length}
+            className="ml-auto flex items-center gap-1.5 border border-stone-300 px-3 py-1.5 text-xs font-bold tracking-wide text-stone-700 uppercase hover:bg-white disabled:opacity-50"
+          >
+            <RefreshCw className={clsx("h-3.5 w-3.5", atualizandoTudo && "animate-spin")} />
+            {atualizandoTudo ? "Atualizando..." : "Atualizar todas"}
+          </button>
+        </div>
       </div>
 
       {isLoading ? (
         <LoadingState />
       ) : !ligas || ligas.length === 0 ? (
-        <EmptyState title="Nenhuma liga cadastrada" description="Adicione uma liga pelo id da api-football." />
+        <EmptyState title="Nenhuma liga cadastrada" description="Adicione uma liga pelo id da SportMonks." />
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -152,12 +158,12 @@ export default function AdminApiFootball() {
                 return (
                   <tr key={lg.id} className="border-b border-stone-100 hover:bg-stone-50">
                     <td className="py-2.5">
-                      <span className="font-semibold text-stone-900">{lg.name || `#${lg.api_league_id}`}</span>
+                      <span className="font-semibold text-stone-900">{lg.name || `#${lg.sm_league_id}`}</span>
                       <span className="ml-2 font-mono text-[11px] text-stone-400">/{lg.slug}</span>
                     </td>
                     <td className="py-2.5 text-stone-500">{lg.country || "—"}</td>
-                    <td className="py-2.5 text-center font-mono text-stone-500">{lg.api_league_id}</td>
-                    <td className="py-2.5 text-center text-stone-500">{lg.season}</td>
+                    <td className="py-2.5 text-center font-mono text-stone-500">{lg.sm_league_id}</td>
+                    <td className="py-2.5 text-center text-stone-500">{lg.season_label || lg.sm_season_id}</td>
                     <td className="py-2.5 text-xs text-stone-500">
                       {caches
                         ? `C ${formatarData(caches.standings)} · P ${formatarData(caches.fixtures)} · A ${formatarData(caches.topscorers)}`
@@ -177,9 +183,14 @@ export default function AdminApiFootball() {
                           onClick={() => refresh.mutate(lg.slug)}
                           disabled={refresh.isPending}
                           className="text-stone-400 hover:text-stone-900 disabled:opacity-40"
-                          title="Atualizar agora (gasta ~3 requisições)"
+                          title="Atualizar agora"
                         >
-                          <RefreshCw className={clsx("h-4 w-4", refresh.isPending && refresh.variables === lg.slug && "animate-spin")} />
+                          <RefreshCw
+                            className={clsx(
+                              "h-4 w-4",
+                              refresh.isPending && refresh.variables === lg.slug && "animate-spin",
+                            )}
+                          />
                         </button>
                         <button
                           onClick={() => handleExcluir(lg)}
@@ -203,39 +214,57 @@ export default function AdminApiFootball() {
         <AdminModal title="Adicionar liga" onClose={() => setModalAberto(false)}>
           <form onSubmit={aoCriar} className="space-y-4">
             <p className="text-xs text-stone-500">
-              O id é o da liga na api-football (ex.: 71 = Brasileirão Série A, 39 = Premier League,
-              2 = Champions League). O plano free só serve as temporadas 2022–2024. Nome, país e
-              escudo são buscados na API ao salvar.
+              O id é o da liga na SportMonks (ex.: 648 = Brasileirão Série A, 8 = Premier League,
+              2 = Champions League). Digite o id e escolha entre as 3 temporadas do plano.
             </p>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className={classeLabel}>ID da liga</label>
-                <input
-                  type="number"
-                  required
-                  className={classeInput}
-                  value={novaLiga.api_league_id}
-                  onChange={(e) => setNovaLiga((v) => ({ ...v, api_league_id: e.target.value }))}
-                />
-              </div>
-              <div>
-                <label className={classeLabel}>Temporada</label>
-                <input
-                  type="number"
-                  required
-                  className={classeInput}
-                  value={novaLiga.season}
-                  onChange={(e) => setNovaLiga((v) => ({ ...v, season: e.target.value }))}
-                />
-              </div>
-            </div>
             <div>
-              <label className={classeLabel}>Slug (opcional — usado na URL /estatisticas/&lt;slug&gt;)</label>
+              <label className={classeLabel}>ID da liga (SportMonks)</label>
+              <input
+                type="number"
+                required
+                className={classeInput}
+                value={leagueIdRaw}
+                onChange={(e) => {
+                  setLeagueIdRaw(e.target.value);
+                  setSeasonId("");
+                }}
+              />
+              {buscandoMeta && <p className="mt-1 text-xs text-stone-400">Buscando liga…</p>}
+              {erroMeta && <p className="mt-1 text-xs text-red-600">Liga não encontrada / fora do plano.</p>}
+              {meta && (
+                <p className="mt-1 text-xs text-stone-600">
+                  {meta.name}
+                  {meta.country ? ` — ${meta.country}` : ""}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label className={classeLabel}>Temporada</label>
+              <select
+                className={classeInput}
+                required
+                value={seasonId}
+                disabled={!meta}
+                onChange={(e) => setSeasonId(e.target.value ? Number(e.target.value) : "")}
+              >
+                <option value="">{meta ? "— Escolha —" : "digite o id da liga primeiro"}</option>
+                {(meta?.seasons ?? []).map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                    {s.is_current ? " (atual)" : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className={classeLabel}>Slug (opcional — URL /estatisticas/&lt;slug&gt;)</label>
               <input
                 className={classeInput}
                 placeholder="deixe em branco para gerar do nome"
-                value={novaLiga.slug}
-                onChange={(e) => setNovaLiga((v) => ({ ...v, slug: e.target.value }))}
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
               />
             </div>
 
@@ -244,10 +273,10 @@ export default function AdminApiFootball() {
             <div className="flex items-center gap-3 border-t border-stone-200 pt-4">
               <button
                 type="submit"
-                disabled={criar.isPending}
+                disabled={criar.isPending || !meta}
                 className="bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-50"
               >
-                {criar.isPending ? "Buscando na API..." : "Adicionar"}
+                {criar.isPending ? "Salvando..." : "Adicionar"}
               </button>
               <button
                 type="button"

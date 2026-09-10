@@ -34,7 +34,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/admin/conteudo", label: "Conteúdo Editorial", icon: FileText },
   { to: "/admin/odds", label: "Odds & Oportunidades", icon: Percent },
   { to: "/admin/catalogo", label: "Catálogo Esportivo", icon: Trophy },
-  { to: "/admin/ligas-api", label: "Ligas (api-football)", icon: Globe },
+  { to: "/admin/sportmonks", label: "Ligas (SportMonks)", icon: Globe },
   { to: "/admin/coleta", label: "Coleta de Dados", icon: Database },
   { to: "/admin/previsoes", label: "Motor de Previsão", icon: Sparkles },
   { to: "/admin/analises", label: "Central de Análises", icon: BarChart3 },

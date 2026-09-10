@@ -9,11 +9,11 @@ import { StandingsTable } from "@/components/stats/StandingsTable";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import {
-  useApiFixtures,
-  useApiLeague,
-  useApiStandings,
-  useApiTopScorers,
-} from "@/hooks/useApiFootball";
+  useSmFixtures,
+  useSmLeague,
+  useSmStandings,
+  useSmTopScorers,
+} from "@/hooks/useSportmonks";
 
 type Aba = "classificacao" | "partidas" | "artilheiros";
 
@@ -37,18 +37,18 @@ function Atualizacao({ fetchedAt, stale }: { fetchedAt: string | null; stale: bo
 /**
  * Tela de Estatísticas: sidebar de campeonatos (`CompetitionSidebar`) +
  * painel com abas Classificação / Partidas / Artilheiros. A fonte dos dados
- * é a api-football, via backend `apps.apifootball` (cache com TTL — plano
- * free = 100 req/dia). Cada campeonato aqui é uma "liga rastreada"
- * (`TrackedLeague`), com a temporada fixa definida no admin.
+ * é a SportMonks, via backend `apps.sportmonks` (cache com TTL). Cada
+ * campeonato aqui é uma "liga rastreada" (`TrackedLeague`), com a temporada
+ * fixa definida no admin.
  */
 export default function Estatisticas() {
   const { competitionId: slug } = useParams<{ competitionId: string }>();
   const [aba, setAba] = useState<Aba>("classificacao");
 
-  const league = useApiLeague(slug);
-  const { data: standings, isLoading: carregandoStandings } = useApiStandings(slug);
-  const { data: fixtures, isLoading: carregandoFixtures } = useApiFixtures(slug);
-  const { data: scorers, isLoading: carregandoScorers } = useApiTopScorers(slug);
+  const league = useSmLeague(slug);
+  const { data: standings, isLoading: carregandoStandings } = useSmStandings(slug);
+  const { data: fixtures, isLoading: carregandoFixtures } = useSmFixtures(slug);
+  const { data: scorers, isLoading: carregandoScorers } = useSmTopScorers(slug);
 
   useEffect(() => setAba("classificacao"), [slug]);
 
@@ -71,7 +71,7 @@ export default function Estatisticas() {
             <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="font-serif text-2xl font-bold text-stone-900">{league.name}</h2>
               <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                Temporada {league.season}
+                Temporada {league.season_label}
               </span>
             </div>
 

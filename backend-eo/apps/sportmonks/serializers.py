@@ -7,11 +7,12 @@ class TrackedLeagueSerializer(serializers.ModelSerializer):
     class Meta:
         model = TrackedLeague
         fields = [
-            "id", "api_league_id", "season", "name", "country", "logo",
-            "slug", "is_active", "sort_order", "created_at",
+            "id", "sm_league_id", "sm_season_id", "season_label",
+            "name", "country", "logo", "slug", "is_active", "sort_order", "created_at",
         ]
-        # name/country/logo vêm da api-football na criação (ver views.py), não do cliente.
-        read_only_fields = ["id", "name", "country", "logo", "created_at"]
+        # name/country/logo/season_label vêm da SportMonks na criação (ver views.py).
+        read_only_fields = ["id", "name", "country", "logo", "season_label", "created_at"]
+        extra_kwargs = {"slug": {"required": False}}
 
     def validate_slug(self, value):
         qs = TrackedLeague.objects.filter(slug=value)

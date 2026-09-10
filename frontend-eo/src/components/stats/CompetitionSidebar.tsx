@@ -3,18 +3,18 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
-import { useApiLeagues } from "@/hooks/useApiFootball";
+import { useSmLeagues } from "@/hooks/useSportmonks";
 
 const SEM_PAIS = "Outros";
 
 /**
- * Lista de campeonatos (ligas rastreadas na api-football) agrupada por país,
+ * Lista de campeonatos (ligas rastreadas na SportMonks) agrupada por país,
  * em ordem alfabética — réplica do comportamento da tela "Estatísticas"
  * original. Cada grupo de país é colapsável; o país do PRIMEIRO campeonato
  * da lista já começa aberto.
  */
 export function CompetitionSidebar({ selectedSlug }: { selectedSlug?: string }) {
-  const { data: leagues } = useApiLeagues();
+  const { data: leagues } = useSmLeagues();
   const [abertos, setAbertos] = useState<Set<string>>(new Set());
   const [inicializado, setInicializado] = useState(false);
 

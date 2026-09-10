@@ -131,7 +131,7 @@ INSTALLED_APPS = [
     "apps.billing",
     "apps.liga",
     "apps.analytics",
-    "apps.apifootball",
+    "apps.sportmonks",
 ]
 
 # Diz ao Django "não use o model de usuário padrão (django.contrib.auth.User),
@@ -432,8 +432,12 @@ STRIPE_PUBLISHABLE_KEY = env("STRIPE_PUBLISHABLE_KEY", default="")
 STRIPE_STORE_WEBHOOK_SECRET = env("STRIPE_STORE_WEBHOOK_SECRET", default="")
 STRIPE_SUBSCRIPTION_WEBHOOK_SECRET = env("STRIPE_SUBSCRIPTION_WEBHOOK_SECRET", default="")
 
-# Chave da api-football (https://dashboard.api-football.com) — fonte de
-# classificação/partidas/artilheiros da tela de Estatísticas (ver
-# `apps.apifootball`). Fica só no servidor; nunca vai pro frontend. Sem ela,
-# os endpoints de `apps.apifootball` respondem com erro claro.
-APIFOOTBALL_KEY = env("APIFOOTBALL_KEY", default="")
+# Chave da SportMonks (https://my.sportmonks.com) — fonte de
+# classificação/partidas/artilheiros/odds da tela de Estatísticas (ver
+# `apps.sportmonks`). Fica só no servidor; nunca vai pro frontend. Sem ela,
+# os endpoints de `apps.sportmonks` respondem com erro claro.
+SPORTMONKS_KEY = env("SPORTMONKS_KEY", default="")
+# Casas de aposta (bookmaker ids da SportMonks) que a tela de odds mostra —
+# limitar o conjunto evita baixar as ~100 casas por partida. Ver
+# `apps.sportmonks.client.SELECTED_BOOKMAKERS` para os ids.
+SPORTMONKS_BOOKMAKERS = env("SPORTMONKS_BOOKMAKERS", default="2,20,9,28")

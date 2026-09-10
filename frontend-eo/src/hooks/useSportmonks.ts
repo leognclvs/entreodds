@@ -1,16 +1,28 @@
 /**
- * Hooks da tela de Estatísticas na versão api-football: classificação,
- * partidas e artilheiros vêm do backend `apps.apifootball` (que serve de um
- * cache com TTL — plano free = 100 req/dia), não mais do catálogo editável
- * (`apps.catalog`). O backend já devolve os dados NO FORMATO que os
- * componentes existentes (`StandingsTable`, `MatchesByRound`, `ScorersTable`)
- * consomem — ver `apps/apifootball/transform.py`.
+ * Hooks da tela de Estatísticas na versão SportMonks: classificação,
+ * partidas, artilheiros (e odds / detalhe de partida / time / jogador) vêm
+ * do backend `apps.sportmonks`, que serve de um cache com TTL. O backend já
+ * devolve os dados NO FORMATO que os componentes existentes (`StandingsTable`,
+ * `MatchesByRound`, `ScorersTable`) consomem — ver `apps/sportmonks/transform.py`.
  */
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { api } from "@/lib/api";
-import type { MatchListItem, TeamStanding, TopScorer } from "@/types/catalog";
+import type {
+  HeadToHead,
+  MatchDetail,
+  MatchEvent,
+  MatchListItem,
+  MatchStatsComparison,
+  Player,
+  PlayerMatchStatRow,
+  PlayerStats,
+  Team,
+  TeamCareerStanding,
+  TeamStanding,
+  TopScorer,
+} from "@/types/catalog";
 
 interface Pagina<T> {
   count: number;
@@ -19,11 +31,12 @@ interface Pagina<T> {
   results: T[];
 }
 
-/** Uma liga+temporada rastreada na api-football (espelha `TrackedLeagueSerializer`). */
-export interface ApiLeague {
+/** Uma liga+temporada rastreada na SportMonks (espelha `TrackedLeagueSerializer`). */
+export interface SmLeague {
   id: string;
-  api_league_id: number;
-  season: number;
+  sm_league_id: number;
+  sm_season_id: number;
+  season_label: string;
   name: string;
   country: string;
   logo: string;
@@ -34,7 +47,7 @@ export interface ApiLeague {
 }
 
 /** Resposta dos endpoints de leitura: dado transformado + metadados do cache. */
-interface Cacheado<T> {
+export interface Cacheado<T> {
   data: T;
   fetched_at: string | null;
   stale: boolean;
@@ -53,60 +66,146 @@ async function listarTudoPaginado<T>(url: string): Promise<T[]> {
 
 // ─── Leitura pública (tela de Estatísticas) ────────────────────────────────
 
-/** Ligas ativas, para a barra lateral. */
-export function useApiLeagues() {
+export function useSmLeagues() {
   return useQuery({
-    queryKey: ["apifootball", "leagues"],
-    queryFn: () => listarTudoPaginado<ApiLeague>("/apifootball/leagues/"),
+    queryKey: ["sportmonks", "leagues"],
+    queryFn: () => listarTudoPaginado<SmLeague>("/sportmonks/leagues/"),
     staleTime: 5 * 60_000,
   });
 }
 
-export function useApiLeague(slug: string | undefined) {
-  const { data: ligas } = useApiLeagues();
+export function useSmLeague(slug: string | undefined) {
+  const { data: ligas } = useSmLeagues();
   return ligas?.find((l) => l.slug === slug);
 }
 
-export function useApiStandings(slug: string | undefined) {
+export function useSmStandings(slug: string | undefined) {
   return useQuery({
-    queryKey: ["apifootball", "standings", slug],
+    queryKey: ["sportmonks", "standings", slug],
     queryFn: async () =>
-      (await api.get<Cacheado<TeamStanding[]>>(`/apifootball/leagues/${slug}/standings/`)).data,
+      (await api.get<Cacheado<TeamStanding[]>>(`/sportmonks/leagues/${slug}/standings/`)).data,
     enabled: Boolean(slug),
     staleTime: 60_000,
   });
 }
 
-export function useApiFixtures(slug: string | undefined) {
+export function useSmFixtures(slug: string | undefined) {
   return useQuery({
-    queryKey: ["apifootball", "fixtures", slug],
+    queryKey: ["sportmonks", "fixtures", slug],
     queryFn: async () =>
-      (await api.get<Cacheado<MatchListItem[]>>(`/apifootball/leagues/${slug}/fixtures/`)).data,
+      (await api.get<Cacheado<MatchListItem[]>>(`/sportmonks/leagues/${slug}/fixtures/`)).data,
     enabled: Boolean(slug),
     staleTime: 60_000,
   });
 }
 
-export function useApiTopScorers(slug: string | undefined) {
+export function useSmTopScorers(slug: string | undefined) {
   return useQuery({
-    queryKey: ["apifootball", "topscorers", slug],
+    queryKey: ["sportmonks", "topscorers", slug],
     queryFn: async () =>
-      (await api.get<Cacheado<TopScorer[]>>(`/apifootball/leagues/${slug}/top-scorers/`)).data,
+      (await api.get<Cacheado<TopScorer[]>>(`/sportmonks/leagues/${slug}/top-scorers/`)).data,
     enabled: Boolean(slug),
     staleTime: 60_000,
+  });
+}
+
+// ─── Dados "extra" (odds pré-jogo, detalhe de partida, time, jogador) ──────
+// Payloads soltos da SportMonks (limpos), pra telas que ainda serão ligadas.
+
+export interface SmOddsSelection {
+  label: string | null;
+  value: string | null;
+  probability: string | null;
+  handicap: string | null;
+  total: string | null;
+  updated_at: string | null;
+  suspended: boolean;
+}
+export interface SmOddsMarket {
+  id: number;
+  name: string;
+  bookmakers: { id: number; name: string; selections: SmOddsSelection[] }[];
+}
+
+export function useSmFixtureOdds(fixtureId: number | string | undefined) {
+  return useQuery({
+    queryKey: ["sportmonks", "odds", fixtureId],
+    queryFn: async () =>
+      (await api.get<Cacheado<{ markets: SmOddsMarket[] }>>(`/sportmonks/fixtures/${fixtureId}/odds/`)).data,
+    enabled: Boolean(fixtureId),
+    staleTime: 2 * 60_000,
+  });
+}
+
+/** Bundle de UMA partida — header + comparação de stats + escalação + eventos, tudo de uma chamada. */
+export interface SmMatchBundle {
+  match: MatchDetail | null;
+  stats: MatchStatsComparison | null;
+  lineups: PlayerMatchStatRow[];
+  events: MatchEvent[];
+}
+
+export function useSmFixtureDetail(fixtureId: number | string | undefined) {
+  return useQuery({
+    queryKey: ["sportmonks", "fixture", fixtureId],
+    queryFn: async () =>
+      (await api.get<Cacheado<SmMatchBundle>>(`/sportmonks/fixtures/${fixtureId}/`)).data,
+    enabled: Boolean(fixtureId),
+  });
+}
+
+export function useSmFixtureH2H(fixtureId: number | string | undefined) {
+  return useQuery({
+    queryKey: ["sportmonks", "h2h", fixtureId],
+    queryFn: async () =>
+      (await api.get<Cacheado<HeadToHead>>(`/sportmonks/fixtures/${fixtureId}/head-to-head/`)).data,
+    enabled: Boolean(fixtureId),
+  });
+}
+
+/** Bundle de um time — header + partidas (recentes + próximas) + elenco + números por competição/temporada. */
+export interface SmTeamBundle {
+  team: Team | null;
+  matches: MatchListItem[];
+  squad: Player[];
+  season_stats: TeamCareerStanding[];
+}
+
+export function useSmTeam(teamId: number | string | undefined) {
+  return useQuery({
+    queryKey: ["sportmonks", "team", teamId],
+    queryFn: async () =>
+      (await api.get<Cacheado<SmTeamBundle>>(`/sportmonks/teams/${teamId}/`)).data,
+    enabled: Boolean(teamId),
+  });
+}
+
+/** Bundle de um jogador — header + estatísticas por temporada (`partidas_recentes` vem vazio). */
+export interface SmPlayerBundle {
+  player: Player | null;
+  stats: PlayerStats | null;
+}
+
+export function useSmPlayer(playerId: number | string | undefined) {
+  return useQuery({
+    queryKey: ["sportmonks", "player", playerId],
+    queryFn: async () =>
+      (await api.get<Cacheado<SmPlayerBundle>>(`/sportmonks/players/${playerId}/`)).data,
+    enabled: Boolean(playerId),
   });
 }
 
 // ─── Admin (gerenciar ligas rastreadas) ───────────────────────────────────
 
-export interface ApiFootballStatus {
-  account: {
-    plan?: string;
-    active?: boolean;
-    requests_today?: number;
-    requests_limit?: number;
-    error?: string;
-  };
+export interface SmRate {
+  remaining?: number;
+  resets_in_seconds?: number;
+  requested_entity?: string;
+  seen_at?: string;
+}
+
+export interface SmStatus {
+  rate: SmRate;
   leagues: {
     slug: string;
     name: string;
@@ -114,66 +213,84 @@ export interface ApiFootballStatus {
   }[];
 }
 
-/** Lista TODAS as ligas (inclui inativas) — só staff. */
-export function useAdminApiLeagues() {
+/** Metadados de uma liga da SportMonks + suas temporadas (pro formulário de cadastro). */
+export interface SmLeagueMeta {
+  name: string;
+  country: string;
+  logo: string;
+  seasons: { id: number; name: string; finished: boolean; is_current: boolean }[];
+}
+
+export function useAdminSmLeagues() {
   return useQuery({
-    queryKey: ["apifootball", "admin", "leagues"],
-    queryFn: () => listarTudoPaginado<ApiLeague>("/apifootball/leagues/"),
+    queryKey: ["sportmonks", "admin", "leagues"],
+    queryFn: () => listarTudoPaginado<SmLeague>("/sportmonks/leagues/"),
   });
 }
 
-export function useApiFootballStatus() {
+export function useSmStatus() {
   return useQuery({
-    queryKey: ["apifootball", "admin", "status"],
-    queryFn: async () => (await api.get<ApiFootballStatus>("/apifootball/leagues/status/")).data,
+    queryKey: ["sportmonks", "admin", "status"],
+    queryFn: async () => (await api.get<SmStatus>("/sportmonks/leagues/status/")).data,
     staleTime: 30_000,
   });
 }
 
-export interface ApiLeagueInput {
-  api_league_id: number;
-  season: number;
+/** Busca temporadas de uma liga sob demanda (id digitado no formulário). */
+export function useSmLeagueSeasons(leagueId: number | undefined) {
+  return useQuery({
+    queryKey: ["sportmonks", "league-seasons", leagueId],
+    queryFn: async () =>
+      (await api.get<SmLeagueMeta>("/sportmonks/leagues/league-seasons/", { params: { league_id: leagueId } })).data,
+    enabled: Boolean(leagueId),
+    retry: false,
+  });
+}
+
+export interface SmLeagueInput {
+  sm_league_id: number;
+  sm_season_id: number;
   slug?: string;
   is_active?: boolean;
   sort_order?: number;
 }
 
-export function useCreateApiLeague() {
+export function useCreateSmLeague() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (input: ApiLeagueInput) =>
-      (await api.post<ApiLeague>("/apifootball/leagues/", input)).data,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["apifootball"] }),
+    mutationFn: async (input: SmLeagueInput) =>
+      (await api.post<SmLeague>("/sportmonks/leagues/", input)).data,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["sportmonks"] }),
   });
 }
 
-export function useUpdateApiLeague() {
+export function useUpdateSmLeague() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ slug, input }: { slug: string; input: Partial<ApiLeagueInput> }) =>
-      (await api.patch<ApiLeague>(`/apifootball/leagues/${slug}/`, input)).data,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["apifootball"] }),
+    mutationFn: async ({ slug, input }: { slug: string; input: Partial<SmLeagueInput> }) =>
+      (await api.patch<SmLeague>(`/sportmonks/leagues/${slug}/`, input)).data,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["sportmonks"] }),
   });
 }
 
-export function useDeleteApiLeague() {
+export function useDeleteSmLeague() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (slug: string) => {
-      await api.delete(`/apifootball/leagues/${slug}/`);
+      await api.delete(`/sportmonks/leagues/${slug}/`);
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["apifootball"] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["sportmonks"] }),
   });
 }
 
-/** Força a re-busca (ignora o TTL) dos 3 endpoints da liga — gasta ~3 requisições da cota. */
-export function useRefreshApiLeague() {
+/** Força a re-busca (ignora o TTL) dos 3 endpoints da liga. */
+export function useRefreshSmLeague() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (slug: string) =>
-      (await api.post<{ result: Record<string, string>; status: ApiFootballStatus["account"] }>(
-        `/apifootball/leagues/${slug}/refresh/`,
+      (await api.post<{ result: Record<string, string>; rate: SmRate }>(
+        `/sportmonks/leagues/${slug}/refresh/`,
       )).data,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["apifootball"] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["sportmonks"] }),
   });
 }

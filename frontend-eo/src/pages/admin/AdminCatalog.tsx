@@ -25,8 +25,8 @@ const ABAS: { id: Aba; label: string }[] = [
  * completos, só faltava a tela.
  *
  * As abas Times/Jogadores/Partidas foram removidas: classificação,
- * partidas e artilheiros agora vêm da api-football (ver `apps.apifootball`
- * e "Ligas (api-football)" no admin), não mais do catálogo editável nem do
+ * partidas e artilheiros agora vêm da SportMonks (ver `apps.sportmonks`
+ * e "Ligas (SportMonks)" no admin), não mais do catálogo editável nem do
  * scraper. Competições/Temporadas/Regras seguem aqui porque outras telas
  * (bolões, calculadoras) ainda dependem delas.
  *
