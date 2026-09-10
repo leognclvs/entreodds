@@ -1,6 +1,0 @@
-node_modules/
-.env
-cache/
-matches/
-*.log
-*.tmp
