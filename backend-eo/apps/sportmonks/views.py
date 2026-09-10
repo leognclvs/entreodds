@@ -241,6 +241,35 @@ class FixtureH2HView(APIView):
         return Response(_wrap(data, fetched_at, stale))
 
 
+class FixturePredictionsView(APIView):
+    """Previsões da SportMonks pra uma partida, já no formato `MatchPrediction` do frontend."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request, rid: int):
+        try:
+            fx, _, _ = client.get_cached(
+                f"fixture:{rid}", lambda: client.load_fixture_detail(rid), "fixture"
+            )
+        except SportmonksError as exc:
+            return Response({"detail": str(exc)}, status=502)
+        home, away = transform._participants(fx)
+
+        try:
+            payload, fetched_at, stale = client.get_cached(
+                f"predictions:{rid}", lambda: client.load_fixture_predictions(rid), "predictions"
+            )
+        except SportmonksError as exc:
+            return Response({"detail": str(exc)}, status=502)
+
+        data = transform.fixture_predictions(
+            payload, (home or {}).get("name") or "", (away or {}).get("name") or ""
+        )
+        if data is None:
+            return Response({"detail": "Sem previsões para esta partida."}, status=404)
+        return Response(_wrap(data, fetched_at, stale))
+
+
 class TeamView(APIView):
     """
     `{team, matches, squad, season_stats}` de um time. Duas chamadas

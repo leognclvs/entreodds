@@ -31,6 +31,7 @@ TTL = {
     "fixtures": timedelta(hours=3),
     "topscorers": timedelta(hours=12),
     "odds": timedelta(hours=2),
+    "predictions": timedelta(hours=6),
     "fixture": timedelta(minutes=30),
     "team": timedelta(days=3),
     "player": timedelta(days=3),
@@ -191,6 +192,14 @@ def load_topscorers(season_id: int) -> list:
             "filters": f"seasonTopscorerTypes:{TOPSCORER_GOALS_TYPE},{TOPSCORER_ASSISTS_TYPE}",
         },
     )
+
+
+def load_fixture_predictions(fixture_id: int) -> list:
+    """`/predictions/probabilities/fixtures/{id}` — probabilidades por mercado (add-on Odds & Predictions)."""
+    return _request(
+        f"/football/predictions/probabilities/fixtures/{fixture_id}",
+        {"include": "type"},
+    ).get("data", []) or []
 
 
 def load_prematch_odds(fixture_id: int) -> list:

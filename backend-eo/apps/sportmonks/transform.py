@@ -437,6 +437,8 @@ def head_to_head(payload: list, home_id, away_id, home_name: str, away_name: str
             "away_team": str(aid) if aid is not None else None,
             "home_team_name": (h or {}).get("name") or "",
             "away_team_name": (a or {}).get("name") or "",
+            "home_team_logo": (h or {}).get("image_path") or None,
+            "away_team_logo": (a or {}).get("image_path") or None,
             "home_score": hs, "away_score": as_,
             "date": (item.get("starting_at") or "").replace(" ", "T") or None,
             "matchday": 0, "status": _match_status(item.get("state")),
@@ -461,6 +463,8 @@ def _fixture_list(items: list) -> list[dict]:
             "away_team": str(aid) if aid is not None else None,
             "home_team_name": (h or {}).get("name") or "",
             "away_team_name": (a or {}).get("name") or "",
+            "home_team_logo": (h or {}).get("image_path") or None,
+            "away_team_logo": (a or {}).get("image_path") or None,
             "home_score": _score(item.get("scores", []), hid),
             "away_score": _score(item.get("scores", []), aid),
             "date": (item.get("starting_at") or "").replace(" ", "T") or None,
@@ -695,6 +699,113 @@ def _age(dob: str | None):
         return hoje.year - y - ((hoje.month, hoje.day) < (m, d))
     except (ValueError, TypeError):
         return None
+
+
+# ── Previsões (SportMonks Predictions) → forma de `MatchPrediction` ─────────
+_PRED_LABELS = {
+    "home": "Casa", "away": "Fora", "draw": "Empate",
+    "yes": "Sim", "no": "Não", "equal": "Exato",
+}
+#: Dupla Chance usa estas chaves (duas seleções OU-lógica).
+_DC_LABELS = {"draw_home": "Casa ou Empate", "home_away": "Casa ou Fora", "draw_away": "Empate ou Fora"}
+_HT_HALF = {"home": "Casa", "away": "Fora", "draw": "Empate"}
+#: developer_name da SportMonks → (nome exibido, categoria do painel). Só os
+#: mercados que valem a pena mostrar (o endpoint traz ~25).
+_PRED_MARKETS = {
+    "FULLTIME_RESULT_PROBABILITY": ("Resultado Final", "resultado"),
+    "DOUBLE_CHANCE_PROBABILITY": ("Dupla Chance", "resultado"),
+    "CORRECT_SCORE_PROBABILITY": ("Placar Exato (top 8)", "resultado"),
+    "BOTH_TEAMS_TO_SCORE_PROBABILITY": ("Ambas Marcam", "gols"),
+    "BTTS_PROBABILITY": ("Ambas Marcam", "gols"),
+    "OVER_UNDER_1_5_PROBABILITY": ("Mais/Menos 1.5 Gols", "gols"),
+    "OVER_UNDER_2_5_PROBABILITY": ("Mais/Menos 2.5 Gols", "gols"),
+    "OVER_UNDER_3_5_PROBABILITY": ("Mais/Menos 3.5 Gols", "gols"),
+    "FIRST_HALF_WINNER_PROBABILITY": ("Vencedor 1º Tempo", "tempos"),
+    "HTFT_PROBABILITY": ("Intervalo / Final", "tempos"),
+    "TEAM_TO_SCORE_FIRST_PROBABILITY": ("Marca Primeiro", "especiais"),
+    "CORNERS_OVER_UNDER_8_PROBABILITY": ("Escanteios +8.5", "especiais"),
+    "CORNERS_OVER_UNDER_9_PROBABILITY": ("Escanteios +9.5", "especiais"),
+}
+
+
+def _pred_label(chave: str, modo: str) -> str:
+    if modo == "htft" and "_" in chave:
+        a, b = chave.split("_", 1)
+        return f"{_HT_HALF.get(a, a)} / {_HT_HALF.get(b, b)}"
+    if modo == "dc":
+        return _DC_LABELS.get(chave, chave.replace("_", " ").title())
+    return _PRED_LABELS.get(chave, chave.replace("_", " ").title())
+
+
+def _pred_outcomes(valores: dict, modo: str = "") -> list[dict]:
+    out = []
+    for chave, pct in valores.items():
+        try:
+            p = float(pct)
+        except (TypeError, ValueError):
+            continue
+        prob = max(0.0, min(1.0, p / 100))
+        out.append({
+            "label": _pred_label(chave, modo),
+            "probability": round(prob, 4),
+            "fair_odd": f"{(1 / prob):.2f}" if prob > 0 else "—",
+        })
+    out.sort(key=lambda o: o["probability"], reverse=True)
+    return out
+
+
+def _lambdas_from_correct_score(scores: dict) -> tuple[float, float]:
+    lh = la = total = 0.0
+    for placar, pct in (scores or {}).items():
+        try:
+            h, a = (int(x) for x in placar.split("-"))
+            p = float(pct)
+        except (ValueError, TypeError):
+            continue
+        lh += h * p
+        la += a * p
+        total += p
+    if total <= 0:
+        return 0.0, 0.0
+    return round(lh / total, 2), round(la / total, 2)
+
+
+def fixture_predictions(payload: list, home_name: str, away_name: str) -> dict | None:
+    por_dev = {}
+    for p in payload or []:
+        dev = (p.get("type") or {}).get("developer_name")
+        if dev:
+            por_dev[dev] = p.get("predictions") or {}
+    if not por_dev:
+        return None
+
+    markets = []
+    for dev, (nome, categoria) in _PRED_MARKETS.items():
+        preds = por_dev.get(dev)
+        if not preds:
+            continue
+        if dev == "CORRECT_SCORE_PROBABILITY":
+            outcomes = _pred_outcomes(preds.get("scores") or {})[:8]
+        elif dev == "HTFT_PROBABILITY":
+            outcomes = _pred_outcomes(preds, "htft")[:6]
+        elif dev == "DOUBLE_CHANCE_PROBABILITY":
+            outcomes = _pred_outcomes(preds, "dc")
+        else:
+            outcomes = _pred_outcomes(preds)
+        if outcomes:
+            markets.append({"id": dev.lower(), "name": nome, "category": categoria, "outcomes": outcomes})
+
+    lh, la = _lambdas_from_correct_score((por_dev.get("CORRECT_SCORE_PROBABILITY") or {}).get("scores") or {})
+    return {
+        "home_team": home_name,
+        "away_team": away_name,
+        "matches_used": {"home": 0, "away": 0},  # 0/0 = fonte SportMonks (o painel troca o texto)
+        "lambda_home": lh,
+        "lambda_away": la,
+        "home_strength": {},
+        "away_strength": {},
+        "markets": markets,
+    }
 
 
 # ── Odds pré-jogo ────────────────────────────────────────────────────────────

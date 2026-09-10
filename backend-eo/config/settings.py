@@ -438,6 +438,6 @@ STRIPE_SUBSCRIPTION_WEBHOOK_SECRET = env("STRIPE_SUBSCRIPTION_WEBHOOK_SECRET", d
 # os endpoints de `apps.sportmonks` respondem com erro claro.
 SPORTMONKS_KEY = env("SPORTMONKS_KEY", default="")
 # Casas de aposta (bookmaker ids da SportMonks) que a tela de odds mostra —
-# limitar o conjunto evita baixar as ~100 casas por partida. Ver
-# `apps.sportmonks.client.SELECTED_BOOKMAKERS` para os ids.
-SPORTMONKS_BOOKMAKERS = env("SPORTMONKS_BOOKMAKERS", default="2,20,9,28")
+# limitar o conjunto evita baixar as ~100 casas por partida. Só a Bet365
+# (id 2) por decisão do produto; adicione ids separados por vírgula se mudar.
+SPORTMONKS_BOOKMAKERS = env("SPORTMONKS_BOOKMAKERS", default="2")

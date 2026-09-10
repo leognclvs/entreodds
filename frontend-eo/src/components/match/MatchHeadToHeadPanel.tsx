@@ -55,13 +55,13 @@ export function MatchHeadToHeadPanel({
           >
             <span className="flex flex-1 items-center justify-end gap-2 text-right text-stone-700">
               {m.home_team_name}
-              <TeamLogo name={m.home_team_name} logoUrl={logos.get(m.home_team_name)} size={18} />
+              <TeamLogo name={m.home_team_name} logoUrl={m.home_team_logo ?? logos.get(m.home_team_name)} size={18} />
             </span>
             <span className="mx-4 font-mono font-bold text-stone-900">
               {m.home_score} - {m.away_score}
             </span>
             <span className="flex flex-1 items-center gap-2 text-stone-700">
-              <TeamLogo name={m.away_team_name} logoUrl={logos.get(m.away_team_name)} size={18} />
+              <TeamLogo name={m.away_team_name} logoUrl={m.away_team_logo ?? logos.get(m.away_team_name)} size={18} />
               {m.away_team_name}
             </span>
             <span className="ml-4 w-16 text-right text-xs text-stone-400">{formatShortDate(m.date)}</span>

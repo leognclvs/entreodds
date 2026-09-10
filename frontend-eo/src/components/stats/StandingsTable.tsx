@@ -63,12 +63,12 @@ export function StandingsTable({ standings, qualifyingCount }: { standings: Team
                 <td className="py-2">
                   {s.team_id ? (
                     <Link to={`/times/${s.team_id}`} className="flex items-center gap-2 hover:underline">
-                      <TeamLogo name={s.team_name} logoUrl={logos.get(s.team_name)} size={20} />
+                      <TeamLogo name={s.team_name} logoUrl={s.team_logo ?? logos.get(s.team_name)} size={20} />
                       <span className="font-semibold text-stone-900">{s.team_name}</span>
                     </Link>
                   ) : (
                     <span className="flex items-center gap-2">
-                      <TeamLogo name={s.team_name} logoUrl={logos.get(s.team_name)} size={20} />
+                      <TeamLogo name={s.team_name} logoUrl={s.team_logo ?? logos.get(s.team_name)} size={20} />
                       <span className="font-semibold text-stone-900">{s.team_name}</span>
                     </span>
                   )}

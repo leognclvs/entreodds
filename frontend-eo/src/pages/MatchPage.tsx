@@ -11,8 +11,13 @@ import { MatchStatsPanel } from "@/components/match/MatchStatsPanel";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
-import { useSmFixtureDetail, useSmFixtureH2H, useSmFixtureOdds, type SmOddsMarket } from "@/hooks/useSportmonks";
-import { useMatchPrediction } from "@/hooks/usePredictions";
+import {
+  useSmFixtureDetail,
+  useSmFixtureH2H,
+  useSmFixtureOdds,
+  useSmFixturePredictions,
+  type SmOddsMarket,
+} from "@/hooks/useSportmonks";
 
 type Aba = "estatisticas" | "previsoes" | "escalacoes" | "eventos" | "historico";
 
@@ -37,7 +42,7 @@ export default function MatchPage() {
   const { data: bundle, isLoading: carregandoMatch } = useSmFixtureDetail(matchId);
   const { data: h2h, isLoading: carregandoH2h } = useSmFixtureH2H(matchId);
   const { data: odds } = useSmFixtureOdds(matchId);
-  const { data: prediction, isLoading: carregandoPrevisao } = useMatchPrediction(matchId);
+  const { data: prediction, isLoading: carregandoPrevisao } = useSmFixturePredictions(matchId);
 
   const odds1x2 = extrair1x2(odds?.data.markets);
 
@@ -156,13 +161,13 @@ export default function MatchPage() {
       {aba === "previsoes" &&
         (carregandoPrevisao ? (
           <LoadingState />
-        ) : !prediction ? (
+        ) : !prediction?.data ? (
           <EmptyState
             title="Previsão indisponível"
-            description="Histórico insuficiente dos dois times nesta competição/temporada para gerar uma previsão confiável."
+            description="A SportMonks ainda não publicou probabilidades para esta partida."
           />
         ) : (
-          <MatchPredictionsPanel prediction={prediction} />
+          <MatchPredictionsPanel prediction={prediction.data} />
         ))}
 
       {aba === "escalacoes" &&

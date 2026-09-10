@@ -85,8 +85,9 @@ export function MatchPredictionsPanel({ prediction }: { prediction: MatchPredict
       </div>
 
       <p className="mb-4 text-center text-xs text-stone-400">
-        Baseado em {prediction.matches_used.home} partidas de {prediction.home_team} e {prediction.matches_used.away} de{" "}
-        {prediction.away_team}. Leitura estatística (modelo de Poisson), não é garantia de resultado.
+        {prediction.matches_used.home > 0 || prediction.matches_used.away > 0
+          ? `Baseado em ${prediction.matches_used.home} partidas de ${prediction.home_team} e ${prediction.matches_used.away} de ${prediction.away_team}. Leitura estatística (modelo de Poisson), não é garantia de resultado.`
+          : "Probabilidades calculadas pela SportMonks. Leitura estatística, não é garantia de resultado."}
       </p>
 
       {ORDEM_CATEGORIAS.filter((c) => porCategoria.has(c)).map((categoria, i) => (

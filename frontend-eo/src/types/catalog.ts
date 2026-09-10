@@ -103,6 +103,9 @@ export interface MatchListItem {
   away_team: string | null;
   home_team_name: string;
   away_team_name: string;
+  /** Só a fonte SportMonks (`apps.sportmonks`) preenche; o catálogo não. */
+  home_team_logo?: string | null;
+  away_team_logo?: string | null;
   home_score: number;
   away_score: number;
   date: string;
@@ -116,6 +119,8 @@ export interface MatchListItem {
 export interface TeamStanding {
   team_id: string | null;
   team_name: string;
+  /** Só a fonte SportMonks (`apps.sportmonks`) preenche; o catálogo não. */
+  team_logo?: string | null;
   played: number;
   wins: number;
   draws: number;

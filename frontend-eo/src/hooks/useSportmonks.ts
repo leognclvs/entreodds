@@ -23,6 +23,7 @@ import type {
   TeamStanding,
   TopScorer,
 } from "@/types/catalog";
+import type { MatchPrediction } from "@/types/predictions";
 
 interface Pagina<T> {
   count: number;
@@ -160,6 +161,17 @@ export function useSmFixtureH2H(fixtureId: number | string | undefined) {
     queryFn: async () =>
       (await api.get<Cacheado<HeadToHead>>(`/sportmonks/fixtures/${fixtureId}/head-to-head/`)).data,
     enabled: Boolean(fixtureId),
+  });
+}
+
+/** Previsões da SportMonks já no formato `MatchPrediction` (mesmo painel do motor próprio). 404 = sem previsões. */
+export function useSmFixturePredictions(fixtureId: number | string | undefined) {
+  return useQuery({
+    queryKey: ["sportmonks", "predictions", fixtureId],
+    queryFn: async () =>
+      (await api.get<Cacheado<MatchPrediction>>(`/sportmonks/fixtures/${fixtureId}/predictions/`)).data,
+    enabled: Boolean(fixtureId),
+    retry: false,
   });
 }
 
