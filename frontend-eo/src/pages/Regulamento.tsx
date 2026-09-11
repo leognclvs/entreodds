@@ -73,13 +73,13 @@ export default function Regulamento() {
             <MapPin className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-stone-400" />
             <span>
               <strong className="text-stone-800">Origem permanente:</strong> ao entrar na Liga, você escolhe seu
-              país, estado, regional, cidade e bairro de origem — uma única vez. Essa escolha nunca muda depois,
-              nem por você nem automaticamente, e é usada em toda promoção e rebaixamento pra sempre.
+              país, estado, regional, microrregião e domicílio de origem — uma única vez. Essa escolha nunca muda
+              depois, nem por você nem automaticamente, e é usada em toda promoção e rebaixamento pra sempre.
             </span>
           </p>
           <p>
-            <strong className="text-stone-800">A pirâmide:</strong> Bairro → Municipal → Regional → Estadual →
-            Nacional. Todo jogador começa na divisão Bairro do seu próprio bairro de origem — a única sem
+            <strong className="text-stone-800">A pirâmide:</strong> Domicílio → Microrregião → Regional → Estadual →
+            Nacional. Todo jogador começa na divisão Domicílio do seu próprio domicílio de origem — a única sem
             rebaixamento (é o piso da pirâmide).
           </p>
           <p>
@@ -93,16 +93,17 @@ export default function Regulamento() {
           <p>
             <strong className="text-stone-800">Promoção e rebaixamento:</strong> ao fim de cada temporada, os
             melhores colocados de cada grupo sobem de divisão e os piores descem — as quantidades são definidas
-            pela administração. Subir no topo do Bairro leva à Municipal; subir no topo da Nacional não leva a
-            lugar nenhum, é o topo da pirâmide. Já descer de Municipal, Regional, Estadual ou Nacional não tem uma
-            "divisão de baixo" única — uma cidade tem vários bairros — então o rebaixado volta direto para o{" "}
-            <strong className="text-stone-800">Bairro da sua origem permanente</strong>, nunca para um bairro
+            pela administração. Subir no topo do Domicílio leva à Microrregião; subir no topo da Nacional não leva a
+            lugar nenhum, é o topo da pirâmide. Já descer de Microrregião, Regional, Estadual ou Nacional não tem uma
+            "divisão de baixo" única — uma microrregião pode ter várias cidades, bairros ou até regiões menores —
+            então o rebaixado volta direto para o{" "}
+            <strong className="text-stone-800">Domicílio da sua origem permanente</strong>, nunca para um domicílio
             genérico ou de outra pessoa.
           </p>
           <p>
             <strong className="text-stone-800">Temporadas:</strong> duram um período definido pela administração
-            (inicialmente 7 dias). O retorno dos últimos colocados ao bairro de origem acontece só no encerramento
-            da temporada.
+            (inicialmente 7 dias). O retorno dos últimos colocados ao domicílio de origem acontece só no
+            encerramento da temporada.
           </p>
           <p>
             <strong className="text-stone-800">Recompensas:</strong> os primeiros colocados da Nacional recebem

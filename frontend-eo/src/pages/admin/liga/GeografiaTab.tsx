@@ -12,16 +12,26 @@ import {
   useCreateEstado,
   useCreatePais,
   useCreateRegional,
+  useDeleteBairro,
+  useDeleteCidade,
+  useDeleteEstado,
+  useDeletePais,
+  useDeleteRegional,
+  useUpdateBairro,
+  useUpdateCidade,
+  useUpdateEstado,
+  useUpdatePais,
+  useUpdateRegional,
 } from "@/hooks/useGeo";
 
 /**
- * Aba "Geografia" — navegador/criador controlado da hierarquia País → Estado
- * → Regional → Cidade → Bairro, base da origem geográfica permanente da
- * Liga. Antes disso, criar uma região só era possível pelo Django Admin
- * (formulário solto, sem visão do que já existe) — aqui cada nível mostra
- * TUDO que já foi cadastrado (inclusive inativo) antes de deixar staff
- * criar mais um, evitando duplicata (o pedido explícito era "não virar
- * bagunça").
+ * Aba "Geografia" — navegador/criador/editor controlado da hierarquia País
+ * → Estado → Regional → Microrregião → Domicílio, base da origem geográfica
+ * permanente da Liga. Cada nível mostra TUDO que já foi cadastrado
+ * (inclusive inativo) antes de deixar staff criar mais um, evitando
+ * duplicata — e agora também deixa renomear/reordenar/ativar-desativar/
+ * apagar (o CRUD já existia no backend, só faltava o frontend consumir
+ * PATCH/DELETE, não só POST).
  */
 export function GeografiaTab() {
   const [paisId, setPaisId] = useState<string | undefined>();
@@ -42,10 +52,23 @@ export function GeografiaTab() {
   const criarCidade = useCreateCidade(regionalId);
   const criarBairro = useCreateBairro(cidadeId);
 
+  const atualizarPais = useUpdatePais();
+  const atualizarEstado = useUpdateEstado(paisId);
+  const atualizarRegional = useUpdateRegional(estadoId);
+  const atualizarCidade = useUpdateCidade(regionalId);
+  const atualizarBairro = useUpdateBairro(cidadeId);
+
+  const apagarPais = useDeletePais();
+  const apagarEstado = useDeleteEstado(paisId);
+  const apagarRegional = useDeleteRegional(estadoId);
+  const apagarCidade = useDeleteCidade(regionalId);
+  const apagarBairro = useDeleteBairro(cidadeId);
+
   return (
     <div>
       <p className="mb-4 text-sm text-stone-500">
-        Clique num item pra navegar até o próximo nível. Cada coluna mostra tudo que já existe antes de você criar algo novo.
+        Clique num item pra navegar até o próximo nível, ou no lápis pra editar (nome, código, ordem, ativo/inativo) ou apagar.
+        Cada coluna mostra tudo que já existe antes de você criar algo novo.
       </p>
       <div className="flex gap-4 overflow-x-auto border border-stone-200 bg-white p-4">
         <GeoLevelColumn
@@ -62,6 +85,12 @@ export function GeografiaTab() {
           }}
           onCreate={(nome, codigo) => criarPais.mutate({ nome, codigo: codigo || undefined })}
           criando={criarPais.isPending}
+          onUpdate={(id, input) => atualizarPais.mutate({ id, input })}
+          onDelete={(id) => {
+            apagarPais.mutate(id);
+            if (id === paisId) setPaisId(undefined);
+          }}
+          salvando={atualizarPais.isPending}
         />
 
         <GeoLevelColumn
@@ -79,6 +108,12 @@ export function GeografiaTab() {
           }}
           onCreate={(nome, codigo) => paisId && criarEstado.mutate({ nome, codigo: codigo || undefined, pais: paisId })}
           criando={criarEstado.isPending}
+          onUpdate={(id, input) => atualizarEstado.mutate({ id, input })}
+          onDelete={(id) => {
+            apagarEstado.mutate(id);
+            if (id === estadoId) setEstadoId(undefined);
+          }}
+          salvando={atualizarEstado.isPending}
         />
 
         <GeoLevelColumn
@@ -95,10 +130,16 @@ export function GeografiaTab() {
           }}
           onCreate={(nome, codigo) => estadoId && criarRegional.mutate({ nome, codigo: codigo || undefined, estado: estadoId })}
           criando={criarRegional.isPending}
+          onUpdate={(id, input) => atualizarRegional.mutate({ id, input })}
+          onDelete={(id) => {
+            apagarRegional.mutate(id);
+            if (id === regionalId) setRegionalId(undefined);
+          }}
+          salvando={atualizarRegional.isPending}
         />
 
         <GeoLevelColumn
-          titulo="Cidade"
+          titulo="Microrregião"
           items={cidades.data}
           isLoading={cidades.isLoading}
           selectedId={cidadeId}
@@ -110,18 +151,30 @@ export function GeografiaTab() {
           }}
           onCreate={(nome, codigo) => regionalId && criarCidade.mutate({ nome, codigo: codigo || undefined, regional: regionalId })}
           criando={criarCidade.isPending}
+          onUpdate={(id, input) => atualizarCidade.mutate({ id, input })}
+          onDelete={(id) => {
+            apagarCidade.mutate(id);
+            if (id === cidadeId) setCidadeId(undefined);
+          }}
+          salvando={atualizarCidade.isPending}
         />
 
         <GeoLevelColumn
-          titulo="Bairro"
+          titulo="Domicílio"
           items={bairros.data}
           isLoading={bairros.isLoading}
           selectedId={bairroId}
           desabilitado={!cidadeId}
-          placeholderDesabilitado="Escolha uma cidade"
+          placeholderDesabilitado="Escolha uma microrregião"
           onSelect={setBairroId}
           onCreate={(nome, codigo) => cidadeId && criarBairro.mutate({ nome, codigo: codigo || undefined, cidade: cidadeId })}
           criando={criarBairro.isPending}
+          onUpdate={(id, input) => atualizarBairro.mutate({ id, input })}
+          onDelete={(id) => {
+            apagarBairro.mutate(id);
+            if (id === bairroId) setBairroId(undefined);
+          }}
+          salvando={atualizarBairro.isPending}
         />
       </div>
     </div>

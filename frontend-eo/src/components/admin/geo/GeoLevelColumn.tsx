@@ -1,24 +1,86 @@
-import { Plus } from "lucide-react";
+import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useState } from "react";
 
 import { LoadingState } from "@/components/ui/LoadingState";
 import { classeInput, classeLabel } from "@/pages/admin/adminFormStyles";
-import type { GeoStatus } from "@/types/geo";
+import type { GeoNodeFormInput, GeoStatus } from "@/types/geo";
 
 interface ItemBase {
   id: string;
   nome: string;
   codigo: string | null;
+  ordem: number;
   status: GeoStatus;
+}
+
+function EditarItem({ item, onSalvar, onCancelar, onApagar, salvando }: {
+  item: ItemBase;
+  onSalvar: (input: Partial<GeoNodeFormInput>) => void;
+  onCancelar: () => void;
+  onApagar: () => void;
+  salvando: boolean;
+}) {
+  const [nome, setNome] = useState(item.nome);
+  const [codigo, setCodigo] = useState(item.codigo ?? "");
+  const [ordem, setOrdem] = useState(String(item.ordem));
+  const [status, setStatus] = useState<GeoStatus>(item.status);
+
+  function handleSalvar(e: React.FormEvent) {
+    e.preventDefault();
+    if (!nome.trim()) return;
+    onSalvar({ nome: nome.trim(), codigo: codigo.trim() || undefined, ordem: Number(ordem) || 0, status });
+  }
+
+  return (
+    <form onSubmit={handleSalvar} className="mb-1 space-y-1.5 border border-stone-300 bg-stone-50 p-2">
+      <input className={`${classeInput} text-xs`} value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Nome" autoFocus />
+      <div className="flex gap-1.5">
+        <input className={`${classeInput} text-xs`} value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="Código" />
+        <input
+          type="number"
+          className={`${classeInput} w-16 text-xs`}
+          value={ordem}
+          onChange={(e) => setOrdem(e.target.value)}
+          title="Ordem de exibição"
+        />
+      </div>
+      <select className={`${classeInput} text-xs`} value={status} onChange={(e) => setStatus(e.target.value as GeoStatus)}>
+        <option value="ativo">Ativo</option>
+        <option value="inativo">Inativo</option>
+      </select>
+      <div className="flex items-center gap-1.5 pt-0.5">
+        <button
+          type="submit"
+          disabled={salvando || !nome.trim()}
+          className="flex flex-1 items-center justify-center gap-1 bg-stone-900 py-1 text-[11px] font-bold text-paper uppercase hover:bg-stone-700 disabled:opacity-50"
+        >
+          <Check className="h-3 w-3" /> Salvar
+        </button>
+        <button type="button" onClick={onCancelar} className="p-1 text-stone-400 hover:text-stone-700" title="Cancelar">
+          <X className="h-3.5 w-3.5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm(`Apagar "${item.nome}"? Isso também apaga tudo abaixo dele na hierarquia.`)) onApagar();
+          }}
+          className="p-1 text-stone-400 hover:text-red-600"
+          title="Apagar"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+        </button>
+      </div>
+    </form>
+  );
 }
 
 /**
  * UMA coluna da cascata País→Estado→Regional→Cidade→Bairro do painel admin
  * de Geografia — mostra TODO o que já existe nesse nível (não só `ativo`,
- * diferente dos seletores públicos) com um formulário de criação sempre à
- * vista logo abaixo, pra staff nunca criar um nó sem antes ver o que já
- * tem cadastrado (o pedido original era exatamente evitar duplicata/bagunça
- * na hierarquia geográfica).
+ * diferente dos seletores públicos), com criação, EDIÇÃO (nome/código/
+ * ordem/status) e exclusão inline por item — o pedido original era
+ * exatamente evitar duplicata/bagunça na hierarquia, então cada nível
+ * sempre mostra o que já existe antes de deixar staff mexer em algo.
  */
 export function GeoLevelColumn<T extends ItemBase>({
   titulo,
@@ -28,6 +90,9 @@ export function GeoLevelColumn<T extends ItemBase>({
   onSelect,
   onCreate,
   criando,
+  onUpdate,
+  onDelete,
+  salvando,
   desabilitado,
   placeholderDesabilitado,
 }: {
@@ -38,11 +103,15 @@ export function GeoLevelColumn<T extends ItemBase>({
   onSelect: (id: string) => void;
   onCreate: (nome: string, codigo: string) => void;
   criando: boolean;
+  onUpdate: (id: string, input: Partial<GeoNodeFormInput>) => void;
+  onDelete: (id: string) => void;
+  salvando: boolean;
   desabilitado?: boolean;
   placeholderDesabilitado?: string;
 }) {
   const [novoNome, setNovoNome] = useState("");
   const [novoCodigo, setNovoCodigo] = useState("");
+  const [editandoId, setEditandoId] = useState<string | null>(null);
 
   function handleCriar(event: React.FormEvent) {
     event.preventDefault();
@@ -68,22 +137,46 @@ export function GeoLevelColumn<T extends ItemBase>({
       {isLoading ? (
         <LoadingState label="" />
       ) : (
-        <div className="mb-3 max-h-56 space-y-0.5 overflow-y-auto">
+        <div className="mb-3 max-h-72 space-y-0.5 overflow-y-auto">
           {(items ?? []).length === 0 && <p className="text-xs text-stone-400 italic">Nenhum cadastrado ainda.</p>}
-          {(items ?? []).map((item) => (
-            <button
-              key={item.id}
-              onClick={() => onSelect(item.id)}
-              className={`block w-full truncate px-2 py-1.5 text-left text-xs font-semibold ${
-                selectedId === item.id ? "bg-stone-900 text-paper" : item.status === "inativo" ? "text-stone-300 hover:bg-stone-50" : "text-stone-700 hover:bg-stone-50"
-              }`}
-              title={item.status === "inativo" ? "Inativo" : undefined}
-            >
-              {item.nome}
-              {item.codigo ? ` (${item.codigo})` : ""}
-              {item.status === "inativo" && " · inativo"}
-            </button>
-          ))}
+          {(items ?? []).map((item) =>
+            editandoId === item.id ? (
+              <EditarItem
+                key={item.id}
+                item={item}
+                salvando={salvando}
+                onCancelar={() => setEditandoId(null)}
+                onSalvar={(input) => {
+                  onUpdate(item.id, input);
+                  setEditandoId(null);
+                }}
+                onApagar={() => onDelete(item.id)}
+              />
+            ) : (
+              <div key={item.id} className="group flex items-center">
+                <button
+                  onClick={() => onSelect(item.id)}
+                  className={`block w-full truncate px-2 py-1.5 text-left text-xs font-semibold ${
+                    selectedId === item.id ? "bg-stone-900 text-paper" : item.status === "inativo" ? "text-stone-300 hover:bg-stone-50" : "text-stone-700 hover:bg-stone-50"
+                  }`}
+                  title={item.status === "inativo" ? "Inativo" : undefined}
+                >
+                  {item.nome}
+                  {item.codigo ? ` (${item.codigo})` : ""}
+                  {item.status === "inativo" && " · inativo"}
+                </button>
+                <button
+                  onClick={() => setEditandoId(item.id)}
+                  className={`shrink-0 p-1.5 opacity-0 group-hover:opacity-100 ${
+                    selectedId === item.id ? "text-stone-400 hover:text-paper" : "text-stone-300 hover:text-stone-700"
+                  }`}
+                  title="Editar"
+                >
+                  <Pencil className="h-3 w-3" />
+                </button>
+              </div>
+            ),
+          )}
         </div>
       )}
 

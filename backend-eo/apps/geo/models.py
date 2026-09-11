@@ -135,21 +135,23 @@ class GeoRegional(GeoNodeBase):
 
 class GeoCidade(GeoNodeBase):
     """
-    Nível 4: cidade (agrupamento administrativo da plataforma — não é
-    necessariamente igual à divisão municipal oficial, ver docstring do
-    módulo).
+    Nível 4, exibido como "Microrregião": agrupamento administrativo da
+    plataforma — não é necessariamente igual a uma cidade ou divisão
+    municipal oficial (pode ser mais amplo, agrupando várias cidades — ver
+    docstring do módulo). O nome do campo/model (`cidade`/`GeoCidade`) ficou
+    como estava por baixo; só o rótulo mostrado pra staff/usuário mudou.
     """
 
     regional = models.ForeignKey(
         GeoRegional,
         on_delete=models.CASCADE,
         related_name="cidades",
-        help_text="Regional à qual esta cidade pertence.",
+        help_text="Regional à qual esta microrregião pertence.",
     )
 
     class Meta(GeoNodeBase.Meta):
-        verbose_name = "Cidade (Liga)"
-        verbose_name_plural = "Cidades (Liga)"
+        verbose_name = "Microrregião (Liga)"
+        verbose_name_plural = "Microrregiões (Liga)"
         constraints = [
             models.UniqueConstraint(fields=["regional", "codigo"], name="geo_cidade_unica_por_regional"),
         ]
@@ -157,22 +159,24 @@ class GeoCidade(GeoNodeBase):
 
 class GeoBairro(GeoNodeBase):
     """
-    Nível 5 (folha da hierarquia): bairro. É o nível mais granular — a
-    divisão "bairro" da Liga (`apps.liga.LigaDivisao`) agrupa usuários
-    exatamente por este campo, e é também o destino da origem geográfica
-    permanente gravada em `apps.accounts.Profile`.
+    Nível 5 (folha da hierarquia), exibido como "Domicílio": é o nível mais
+    granular — a divisão "bairro"/Domicílio da Liga (`apps.liga.LigaDivisao`)
+    agrupa usuários exatamente por este campo, e é também o destino da
+    origem geográfica permanente gravada em `apps.accounts.Profile`. Pode
+    representar várias cidades, bairros reais ou regiões menores dentro de
+    uma microrregião grande — não é um "bairro" literal.
     """
 
     cidade = models.ForeignKey(
         GeoCidade,
         on_delete=models.CASCADE,
         related_name="bairros",
-        help_text="Cidade à qual este bairro pertence.",
+        help_text="Microrregião à qual este domicílio pertence.",
     )
 
     class Meta(GeoNodeBase.Meta):
-        verbose_name = "Bairro (Liga)"
-        verbose_name_plural = "Bairros (Liga)"
+        verbose_name = "Domicílio (Liga)"
+        verbose_name_plural = "Domicílios (Liga)"
         constraints = [
             models.UniqueConstraint(fields=["cidade", "codigo"], name="geo_bairro_unico_por_cidade"),
         ]

@@ -59,7 +59,7 @@ class GeoBairroAdmin(ModelAdmin):
     search_fields = ["nome", "codigo"]
     actions = ["criar_10_bots", "apagar_bots_do_bairro_selecionado"]
 
-    @admin.action(description="Liga: criar 10 bots neste(s) bairro(s)")
+    @admin.action(description="Liga: criar 10 bots neste(s) domicílio(s)")
     def criar_10_bots(self, request, queryset):
         # Réplica de `liga_criar_bots()` do original — preenche grupos de
         # bairros com poucos usuários reais (ver
@@ -68,7 +68,7 @@ class GeoBairroAdmin(ModelAdmin):
         total = sum(criar_bots(bairro=bairro, quantidade=10) for bairro in queryset)
         self.message_user(request, f"{total} bot(s) criado(s).", level=messages.SUCCESS)
 
-    @admin.action(description="Liga: apagar todos os bots deste(s) bairro(s)")
+    @admin.action(description="Liga: apagar todos os bots deste(s) domicílio(s)")
     def apagar_bots_do_bairro_selecionado(self, request, queryset):
         total = sum(apagar_bots_do_bairro(bairro) for bairro in queryset)
         self.message_user(request, f"{total} bot(s) apagado(s).", level=messages.SUCCESS)

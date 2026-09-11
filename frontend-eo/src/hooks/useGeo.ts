@@ -125,6 +125,70 @@ export function useCreateBairro(cidadeId: string | undefined) {
   return useCriarNoGeo<GeoBairro>("/geo/bairros/", ["geo-admin-bairros", cidadeId], ["geo-bairros", cidadeId]);
 }
 
+// ─── Editar / apagar um nó ──────────────────────────────────────────────────
+// Mesmo CRUD do backend (`ModelViewSet` + `IsStaffOrReadOnly`), só faltava o
+// frontend consumir PATCH/DELETE — criar já existia, editar/apagar não.
+
+function useEditarNoGeo<T>(baseUrl: string, adminKey: unknown[], publicKey: unknown[]) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, input }: { id: string; input: Partial<GeoNodeFormInput> }) =>
+      (await api.patch<T>(`${baseUrl}${id}/`, input)).data,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: adminKey });
+      queryClient.invalidateQueries({ queryKey: publicKey });
+    },
+  });
+}
+
+function useApagarNoGeo(baseUrl: string, adminKey: unknown[], publicKey: unknown[]) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await api.delete(`${baseUrl}${id}/`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: adminKey });
+      queryClient.invalidateQueries({ queryKey: publicKey });
+    },
+  });
+}
+
+export function useUpdatePais() {
+  return useEditarNoGeo<GeoPais>("/geo/paises/", ["geo-admin-paises"], ["geo-paises"]);
+}
+export function useDeletePais() {
+  return useApagarNoGeo("/geo/paises/", ["geo-admin-paises"], ["geo-paises"]);
+}
+
+export function useUpdateEstado(paisId: string | undefined) {
+  return useEditarNoGeo<GeoEstado>("/geo/estados/", ["geo-admin-estados", paisId], ["geo-estados", paisId]);
+}
+export function useDeleteEstado(paisId: string | undefined) {
+  return useApagarNoGeo("/geo/estados/", ["geo-admin-estados", paisId], ["geo-estados", paisId]);
+}
+
+export function useUpdateRegional(estadoId: string | undefined) {
+  return useEditarNoGeo<GeoRegional>("/geo/regionais/", ["geo-admin-regionais", estadoId], ["geo-regionais", estadoId]);
+}
+export function useDeleteRegional(estadoId: string | undefined) {
+  return useApagarNoGeo("/geo/regionais/", ["geo-admin-regionais", estadoId], ["geo-regionais", estadoId]);
+}
+
+export function useUpdateCidade(regionalId: string | undefined) {
+  return useEditarNoGeo<GeoCidade>("/geo/cidades/", ["geo-admin-cidades", regionalId], ["geo-cidades", regionalId]);
+}
+export function useDeleteCidade(regionalId: string | undefined) {
+  return useApagarNoGeo("/geo/cidades/", ["geo-admin-cidades", regionalId], ["geo-cidades", regionalId]);
+}
+
+export function useUpdateBairro(cidadeId: string | undefined) {
+  return useEditarNoGeo<GeoBairro>("/geo/bairros/", ["geo-admin-bairros", cidadeId], ["geo-bairros", cidadeId]);
+}
+export function useDeleteBairro(cidadeId: string | undefined) {
+  return useApagarNoGeo("/geo/bairros/", ["geo-admin-bairros", cidadeId], ["geo-bairros", cidadeId]);
+}
+
 /** Cria N bots num bairro de uma vez (quantidade/pontuação configuráveis) — ver `apps.liga.services.criar_bots`. */
 export function useCriarBots(bairroId: string | undefined) {
   return useMutation({

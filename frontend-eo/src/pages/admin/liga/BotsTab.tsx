@@ -6,7 +6,7 @@ import { classeInput, classeLabel } from "@/pages/admin/adminFormStyles";
 const SELECT_CLASSES = "w-full border border-stone-300 bg-paper px-3 py-2 text-sm text-stone-900 focus:border-stone-600 focus:outline-none disabled:opacity-40";
 
 /**
- * Aba "Bots" — preenche grupos de bairros com poucos usuários reais (ver
+ * Aba "Bots" — preenche grupos de domicílios com poucos usuários reais (ver
  * `LigaDivisaoConfig.min_participantes_para_abrir_grupo`), com
  * quantidade/pontuação configuráveis. Antes só existia como ação fixa em
  * 10 bots no Django Admin (`GeoBairroAdmin`); aqui vira um formulário de
@@ -38,12 +38,12 @@ export function BotsTab() {
     if (!bairroId) return;
     setMensagem(null);
     const resultado = await criar.mutateAsync({ quantidade, pontos_min: pontosMin, pontos_max: pontosMax });
-    setMensagem(`${resultado.criados} bot(s) criado(s) neste bairro.`);
+    setMensagem(`${resultado.criados} bot(s) criado(s) neste domicílio.`);
   }
 
   async function handleApagar() {
     if (!bairroId) return;
-    if (!window.confirm("Apagar TODOS os bots deste bairro? A ação não pode ser desfeita.")) return;
+    if (!window.confirm("Apagar TODOS os bots deste domicílio? A ação não pode ser desfeita.")) return;
     setMensagem(null);
     const resultado = await apagar.mutateAsync(bairroId);
     setMensagem(`${resultado.apagados} bot(s) apagado(s).`);
@@ -51,7 +51,7 @@ export function BotsTab() {
 
   return (
     <div className="max-w-2xl">
-      <p className="mb-4 text-sm text-stone-500">Escolha o bairro e quantos bots criar — cada um entra na Liga com origem fixada ali, pontuação aleatória na faixa escolhida.</p>
+      <p className="mb-4 text-sm text-stone-500">Escolha o domicílio e quantos bots criar — cada um entra na Liga com origem fixada ali, pontuação aleatória na faixa escolhida.</p>
 
       <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <select className={SELECT_CLASSES} value={paisId} onChange={(e) => { setPaisId(e.target.value); setEstadoId(""); setRegionalId(""); setCidadeId(""); setBairroId(""); }}>
@@ -73,13 +73,13 @@ export function BotsTab() {
           ))}
         </select>
         <select className={SELECT_CLASSES} value={cidadeId} disabled={!regionalId} onChange={(e) => { setCidadeId(e.target.value); setBairroId(""); }}>
-          <option value="">Cidade...</option>
+          <option value="">Microrregião...</option>
           {(cidades.data ?? []).map((c) => (
             <option key={c.id} value={c.id}>{c.nome}</option>
           ))}
         </select>
         <select className={`${SELECT_CLASSES} sm:col-span-2`} value={bairroId} disabled={!cidadeId} onChange={(e) => setBairroId(e.target.value)}>
-          <option value="">Bairro...</option>
+          <option value="">Domicílio...</option>
           {(bairros.data ?? []).map((b) => (
             <option key={b.id} value={b.id}>{b.nome}</option>
           ))}
@@ -114,7 +114,7 @@ export function BotsTab() {
             disabled={!bairroId || apagar.isPending}
             className="border border-red-300 px-4 py-2 text-xs font-bold tracking-wide text-red-600 uppercase hover:bg-red-50 disabled:opacity-50"
           >
-            {apagar.isPending ? "Apagando..." : "Apagar bots deste bairro"}
+            {apagar.isPending ? "Apagando..." : "Apagar bots deste domicílio"}
           </button>
         </div>
       </form>

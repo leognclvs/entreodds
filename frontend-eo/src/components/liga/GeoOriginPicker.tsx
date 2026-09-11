@@ -8,9 +8,10 @@ import { useDefinirOrigemGeografica } from "@/hooks/useLiga";
 const SELECT_CLASSES = "w-full border border-stone-300 bg-paper px-3 py-2.5 text-sm text-stone-900 focus:border-stone-600 focus:outline-none disabled:opacity-40";
 
 /**
- * Seletor em cascata País → Estado → Regional → Cidade → Bairro, usado uma
- * única vez para definir a origem geográfica PERMANENTE do usuário (base da
- * posição inicial na Liga — ver `apps.accounts.models.Profile.geo_bairro`).
+ * Seletor em cascata País → Estado → Regional → Microrregião → Domicílio,
+ * usado uma única vez para definir a origem geográfica PERMANENTE do
+ * usuário (base da posição inicial na Liga — ver
+ * `apps.accounts.models.Profile.geo_bairro`).
  * Depois de definida, o backend recusa qualquer tentativa de alterar
  * (`geo_origem_definida_em` já preenchido), então o formulário some da UI —
  * não há "editar origem" aqui de propósito.
@@ -76,14 +77,14 @@ export function GeoOriginPicker({ username, onDefined }: { username: string; onD
         </select>
 
         <select className={SELECT_CLASSES} value={cidadeId} disabled={!regionalId} onChange={(e) => { setCidadeId(e.target.value); setBairroId(""); }}>
-          <option value="">Cidade...</option>
+          <option value="">Microrregião...</option>
           {(cidades.data ?? []).map((c) => (
             <option key={c.id} value={c.id}>{c.nome}</option>
           ))}
         </select>
 
         <select className={`${SELECT_CLASSES} sm:col-span-2`} value={bairroId} disabled={!cidadeId} onChange={(e) => setBairroId(e.target.value)}>
-          <option value="">Bairro...</option>
+          <option value="">Domicílio...</option>
           {(bairros.data ?? []).map((b) => (
             <option key={b.id} value={b.id}>{b.nome}</option>
           ))}

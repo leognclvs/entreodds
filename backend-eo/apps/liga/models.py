@@ -7,14 +7,18 @@ públicos (ver `apps.calculators.PublicPrediction`).
 Vocabulário:
 
 - **Divisão** (`LigaDivisao`): um nível geográfico de competição — da mais
-  granular (`bairro`) até a mais ampla (`nacional`), passando por
-  `cidade` → `regional` → `estadual`. Um usuário sempre começa na divisão
-  `bairro` (a mais próxima da sua origem geográfica) e sobe conforme se
-  destaca.
+  granular (`bairro`, exibido como "Domicílio") até a mais ampla
+  (`nacional`), passando por `cidade` (exibido como "Microrregião") →
+  `regional` → `estadual`. Os valores internos dos níveis (`bairro`/
+  `cidade`/...) continuam os mesmos por trás — só o RÓTULO exibido mudou
+  (ver `LigaNivel` abaixo e `apps.geo.GeoBairro`/`GeoCidade`). Um usuário
+  sempre começa na divisão `bairro` (a mais próxima da sua origem
+  geográfica) e sobe conforme se destaca.
 - **Grupo** (`LigaGrupo`): dentro de uma divisão e temporada, os usuários de
   uma mesma região são divididos em grupos de tamanho limitado (ex.: no
   máximo 20 por grupo) — existe mais de um grupo simultâneo na divisão
-  `bairro` de uma cidade grande, um por "bairro" real.
+  `bairro` (Domicílio) de uma microrregião grande, um por domicílio real
+  (que pode agrupar várias cidades/bairros/regiões menores).
 - **Temporada** (`LigaTemporada`): um ciclo de duração fixa (configurável,
   ex.: 7 dias) ao final do qual os melhores de cada grupo sobem de divisão
   (`promovido`) e os piores descem (`rebaixado`).
@@ -26,10 +30,16 @@ from django.db import models
 
 
 class LigaNivel(models.TextChoices):
-    """Do mais granular ao mais amplo — a ORDEM importa (usada para saber "subir" ou "descer" um nível)."""
+    """
+    Do mais granular ao mais amplo — a ORDEM importa (usada para saber
+    "subir" ou "descer" um nível). Os valores internos ("bairro"/"cidade")
+    ficam como estavam de propósito — só o rótulo exibido mudou (Domicílio/
+    Microrregião), pra não precisar renomear campo/FK em nenhum outro app
+    (`apps.geo`, `apps.accounts.Profile.geo_bairro`...).
+    """
 
-    BAIRRO = "bairro", "Bairro"
-    CIDADE = "cidade", "Cidade"
+    BAIRRO = "bairro", "Domicílio"
+    CIDADE = "cidade", "Microrregião"
     REGIONAL = "regional", "Regional"
     ESTADUAL = "estadual", "Estadual"
     NACIONAL = "nacional", "Nacional"
@@ -44,7 +54,7 @@ ORDEM_NIVEL = {
 
 
 class LigaDivisao(models.Model):
-    """Uma divisão da Liga — combinação de nível geográfico + posição na hierarquia de divisões (para o caso de existir mais de uma divisão no mesmo nível, ex.: 'Bairro A' vs 'Bairro B' como elites diferentes)."""
+    """Uma divisão da Liga — combinação de nível geográfico + posição na hierarquia de divisões (para o caso de existir mais de uma divisão no mesmo nível, ex.: 'Domicílio A' vs 'Domicílio B' como elites diferentes)."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
