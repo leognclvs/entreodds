@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { Plus, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronRight, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -18,7 +18,7 @@ import {
   useUpdateLigaConfigGlobal,
 } from "@/hooks/useLiga";
 import { classeInput, classeLabel } from "@/pages/admin/adminFormStyles";
-import type { LigaDivisaoComConfig, LigaNivel } from "@/types/liga";
+import type { LigaDivisaoComConfig, LigaDivisaoConfig, LigaNivel } from "@/types/liga";
 
 const NIVEL_LABEL: Record<LigaNivel, string> = {
   bairro: "Domicílio",
@@ -35,96 +35,187 @@ const CRITERIOS_DISPONIVEIS = [
   { key: "total_previsoes", label: "Total de palpites" },
 ];
 
-/** Configuração global (`LigaConfigGlobal`, singleton): duração de temporada, recompensas ligadas/desligadas, fórmula de pontuação. */
-function ConfigGlobalPanel() {
-  const { data: config, isLoading } = useLigaConfigGlobal();
-  const atualizar = useUpdateLigaConfigGlobal();
+type ConfigValores = Omit<LigaDivisaoConfig, "id" | "divisao">;
 
-  const [duracao, setDuracao] = useState(7);
-  const [horario, setHorario] = useState("03:00:00");
-  const [recompensasAtivas, setRecompensasAtivas] = useState(true);
-  const [multiplicadorOdd, setMultiplicadorOdd] = useState(10);
-  const [carregado, setCarregado] = useState(false);
+const CONFIG_PADRAO: ConfigValores = {
+  max_participantes_por_grupo: 20,
+  min_participantes_para_abrir_grupo: 6,
+  vagas_promocao: 2,
+  vagas_rebaixamento: 2,
+  rebaixa_para_origem: false,
+  rebaixa_origem_apenas_fim_temporada: true,
+  criterio_desempate: ["pontos", "vitorias", "total_previsoes"],
+};
 
-  if (config && !carregado) {
-    setDuracao(config.duracao_temporada_dias);
-    setHorario(config.horario_movimentacao_diaria);
-    setRecompensasAtivas(config.recompensas_ativas);
-    setMultiplicadorOdd(config.formula_pontos.multiplicador_odd ?? 10);
-    setCarregado(true);
+function MensagemErro({ erro }: { erro: string | null }) {
+  if (!erro) return null;
+  return <p className="mt-2 border border-red-300 bg-red-50 p-2 text-xs text-red-700">{erro}</p>;
+}
+
+function extrairErro(err: unknown): string {
+  const detalhe = (err as { response?: { data?: unknown; status?: number } })?.response;
+  if (detalhe?.status === 404) {
+    return "Endpoint não encontrado (404) — o backend publicado ainda não tem essa rota. Precisa fazer o deploy da versão mais recente.";
   }
-
-  function handleSalvar(e: React.FormEvent) {
-    e.preventDefault();
-    atualizar.mutate({
-      duracao_temporada_dias: duracao,
-      horario_movimentacao_diaria: horario,
-      recompensas_ativas: recompensasAtivas,
-      formula_pontos: { multiplicador_odd: multiplicadorOdd },
-    });
+  if (detalhe?.data && typeof detalhe.data === "object") {
+    return Object.values(detalhe.data as Record<string, unknown>).flat().join(" ");
   }
+  return "Não foi possível salvar. Tente de novo.";
+}
 
-  if (isLoading) return <LoadingState />;
+/** Campos de config (grupo/vagas/desempate) reaproveitados tanto no formulário de nível quanto no override por divisão. */
+function CamposConfig({
+  valores, onChange,
+}: {
+  valores: ConfigValores;
+  onChange: (v: ConfigValores) => void;
+}) {
+  function toggleCriterio(key: string) {
+    const atual = valores.criterio_desempate;
+    onChange({ ...valores, criterio_desempate: atual.includes(key) ? atual.filter((x) => x !== key) : [...atual, key] });
+  }
 
   return (
-    <form onSubmit={handleSalvar} className="mb-8 border border-stone-200 bg-white p-4">
-      <p className="mb-3 text-sm font-bold text-stone-900">Configuração global</p>
+    <div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div>
-          <label className={classeLabel}>Duração da temporada (dias)</label>
-          <input type="number" min={1} className={classeInput} value={duracao} onChange={(e) => setDuracao(Number(e.target.value))} />
+          <label className={classeLabel}>Máx. por grupo</label>
+          <input
+            type="number" min={2} className={classeInput} value={valores.max_participantes_por_grupo}
+            onChange={(e) => onChange({ ...valores, max_participantes_por_grupo: Number(e.target.value) })}
+          />
         </div>
         <div>
-          <label className={classeLabel}>Horário de movimentação (servidor)</label>
-          <input type="time" step={1} className={classeInput} value={horario} onChange={(e) => setHorario(e.target.value)} />
-        </div>
-        <div className="sm:col-span-2">
-          <label className={classeLabel}>Multiplicador da odd (pontos = odd × este valor, só se ganhou)</label>
+          <label className={classeLabel}>Mín. p/ abrir sem bots</label>
           <input
-            type="number"
-            min={0}
-            step={0.5}
-            className={classeInput}
-            value={multiplicadorOdd}
-            onChange={(e) => setMultiplicadorOdd(Number(e.target.value))}
+            type="number" min={1} className={classeInput} value={valores.min_participantes_para_abrir_grupo}
+            onChange={(e) => onChange({ ...valores, min_participantes_para_abrir_grupo: Number(e.target.value) })}
+          />
+        </div>
+        <div>
+          <label className={classeLabel}>Vagas de promoção</label>
+          <input
+            type="number" min={0} className={classeInput} value={valores.vagas_promocao}
+            onChange={(e) => onChange({ ...valores, vagas_promocao: Number(e.target.value) })}
+          />
+        </div>
+        <div>
+          <label className={classeLabel}>Vagas de rebaixamento</label>
+          <input
+            type="number" min={0} className={classeInput} value={valores.vagas_rebaixamento}
+            onChange={(e) => onChange({ ...valores, vagas_rebaixamento: Number(e.target.value) })}
           />
         </div>
       </div>
-      <label className="mt-3 flex items-center gap-2 text-sm font-semibold text-stone-700">
-        <input type="checkbox" className="h-4 w-4 accent-stone-900" checked={recompensasAtivas} onChange={(e) => setRecompensasAtivas(e.target.checked)} />
-        Recompensas em Tackle ativas ao fim de cada temporada
+
+      <label className="mt-3 flex items-center gap-2 text-sm text-stone-700">
+        <input
+          type="checkbox" className="h-4 w-4 accent-stone-900" checked={valores.rebaixa_para_origem}
+          onChange={(e) => onChange({ ...valores, rebaixa_para_origem: e.target.checked })}
+        />
+        Ao rebaixar, manda direto pro domicílio de origem (pula níveis intermediários)
       </label>
-      <button
-        type="submit"
-        disabled={atualizar.isPending}
-        className="mt-3 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-50"
-      >
-        {atualizar.isPending ? "Salvando..." : "Salvar configuração global"}
-      </button>
-    </form>
+
+      <div className="mt-3">
+        <label className={classeLabel}>Critério de desempate (clique define a ordem de prioridade)</label>
+        <div className="flex flex-wrap gap-2">
+          {CRITERIOS_DISPONIVEIS.map((c) => {
+            const posicao = valores.criterio_desempate.indexOf(c.key);
+            return (
+              <button
+                type="button" key={c.key} onClick={() => toggleCriterio(c.key)}
+                className={clsx(
+                  "border px-2.5 py-1 text-xs font-semibold",
+                  posicao >= 0 ? "border-stone-800 bg-stone-800 text-paper" : "border-stone-200 text-stone-500 hover:border-stone-400",
+                )}
+              >
+                {posicao >= 0 ? `${posicao + 1}. ` : ""}{c.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
   );
 }
 
-/** Recompensas (Tackle por faixa de posição) de UMA divisão — abre sob demanda pra não pesar a listagem principal. */
+/** Configuração compartilhada de TODO um nível — cria/atualiza a config de CADA divisão do nível de uma vez, pra não precisar repetir o mesmo ajuste divisão por divisão. */
+function ConfigDoNivel({ nivel, divisoes }: { nivel: LigaNivel; divisoes: LigaDivisaoComConfig[] }) {
+  const criarConfig = useCreateDivisaoConfig();
+  const atualizarConfig = useUpdateDivisaoConfig();
+
+  const primeiraComConfig = divisoes.find((d) => d.config);
+  const [valores, setValores] = useState<ConfigValores>(
+    primeiraComConfig?.config
+      ? { ...primeiraComConfig.config, id: undefined, divisao: undefined } as unknown as ConfigValores
+      : CONFIG_PADRAO,
+  );
+  const [salvando, setSalvando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+  const [sucesso, setSucesso] = useState<string | null>(null);
+
+  async function handleAplicar() {
+    setSalvando(true);
+    setErro(null);
+    setSucesso(null);
+    try {
+      for (const d of divisoes) {
+        if (d.config) {
+          await atualizarConfig.mutateAsync({ id: d.config.id, input: valores });
+        } else {
+          await criarConfig.mutateAsync({ divisao: d.id, ...valores });
+        }
+      }
+      setSucesso(`Config aplicada às ${divisoes.length} divisão(ões) de ${NIVEL_LABEL[nivel]}.`);
+    } catch (err) {
+      setErro(extrairErro(err));
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  return (
+    <div className="border-t border-stone-100 bg-stone-50 p-3">
+      <CamposConfig valores={valores} onChange={setValores} />
+      <button
+        onClick={handleAplicar}
+        disabled={salvando}
+        className="mt-3 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-50"
+      >
+        {salvando ? "Aplicando..." : `Aplicar às ${divisoes.length} divisão(ões) deste nível`}
+      </button>
+      <MensagemErro erro={erro} />
+      {sucesso && <p className="mt-2 border border-emerald-300 bg-emerald-50 p-2 text-xs text-emerald-700">{sucesso}</p>}
+    </div>
+  );
+}
+
+/** Recompensas (Tackle por faixa de posição) de UMA divisão. */
 function RecompensasDaDivisao({ divisaoId }: { divisaoId: string }) {
   const { data: recompensas, isLoading } = useAdminRecompensas(divisaoId);
   const criar = useCreateRecompensa();
   const apagar = useDeleteRecompensa();
+  const [erro, setErro] = useState<string | null>(null);
 
   const [posMin, setPosMin] = useState(1);
   const [posMax, setPosMax] = useState(1);
   const [tackle, setTackle] = useState(0);
 
-  function handleAdicionar(e: React.FormEvent) {
+  async function handleAdicionar(e: React.FormEvent) {
     e.preventDefault();
-    criar.mutate({
-      divisao: divisaoId, posicao_min: posMin, posicao_max: posMax,
-      tackle_amount: tackle, gera_classificacao_continental: false, ativo: true,
-    });
+    setErro(null);
+    try {
+      await criar.mutateAsync({
+        divisao: divisaoId, posicao_min: posMin, posicao_max: posMax,
+        tackle_amount: tackle, gera_classificacao_continental: false, ativo: true,
+      });
+    } catch (err) {
+      setErro(extrairErro(err));
+    }
   }
 
   return (
-    <div className="border-t border-stone-100 pt-3">
+    <div className="border-t border-stone-100 p-3">
       <p className="mb-2 text-[11px] font-bold tracking-wider text-stone-400 uppercase">Recompensas (Tackle)</p>
       {isLoading ? (
         <LoadingState label="" />
@@ -165,55 +256,46 @@ function RecompensasDaDivisao({ divisaoId }: { divisaoId: string }) {
           <Plus className="h-3 w-3" /> Adicionar
         </button>
       </form>
+      <MensagemErro erro={erro} />
     </div>
   );
 }
 
-/** UMA divisão: nome/ordem editáveis, config de grupos/vagas/promoção/rebaixamento, e as recompensas dela. */
-function DivisaoCard({ divisao }: { divisao: LigaDivisaoComConfig }) {
+/** UMA linha compacta de divisão — nome/ordem editáveis inline, badge de config, e um expansor pra override individual + recompensas (fica fechado por padrão, é exceção, não regra). */
+function DivisaoRow({ divisao }: { divisao: LigaDivisaoComConfig }) {
   const atualizarDivisao = useUpdateDivisao();
   const apagarDivisao = useDeleteDivisao();
   const criarConfig = useCreateDivisaoConfig();
   const atualizarConfig = useUpdateDivisaoConfig();
-  const [mostrarRecompensas, setMostrarRecompensas] = useState(false);
 
-  const cfg = divisao.config;
+  const [expandido, setExpandido] = useState(false);
   const [nome, setNome] = useState(divisao.nome);
   const [ordem, setOrdem] = useState(divisao.ordem);
+  const [erroNome, setErroNome] = useState<string | null>(null);
+  const [erroConfig, setErroConfig] = useState<string | null>(null);
 
-  const [maxGrupo, setMaxGrupo] = useState(cfg?.max_participantes_por_grupo ?? 20);
-  const [minAbrir, setMinAbrir] = useState(cfg?.min_participantes_para_abrir_grupo ?? 6);
-  const [vagasPromocao, setVagasPromocao] = useState(cfg?.vagas_promocao ?? 2);
-  const [vagasRebaixamento, setVagasRebaixamento] = useState(cfg?.vagas_rebaixamento ?? 2);
-  const [rebaixaOrigem, setRebaixaOrigem] = useState(cfg?.rebaixa_para_origem ?? false);
-  const [criterios, setCriterios] = useState<string[]>(cfg?.criterio_desempate ?? ["pontos", "vitorias", "total_previsoes"]);
+  const cfg = divisao.config;
+  const [valoresConfig, setValoresConfig] = useState<ConfigValores>(
+    cfg ? { ...cfg, id: undefined, divisao: undefined } as unknown as ConfigValores : CONFIG_PADRAO,
+  );
 
-  function toggleCriterio(key: string) {
-    setCriterios((c) => (c.includes(key) ? c.filter((x) => x !== key) : [...c, key]));
-  }
-
-  function handleSalvarNome(e: React.FormEvent) {
+  async function handleSalvarNome(e: React.FormEvent) {
     e.preventDefault();
-    atualizarDivisao.mutate({ id: divisao.id, input: { nome, ordem } });
+    setErroNome(null);
+    try {
+      await atualizarDivisao.mutateAsync({ id: divisao.id, input: { nome, ordem } });
+    } catch (err) {
+      setErroNome(extrairErro(err));
+    }
   }
 
-  function handleSalvarConfig() {
-    const input = {
-      max_participantes_por_grupo: maxGrupo,
-      min_participantes_para_abrir_grupo: minAbrir,
-      vagas_promocao: vagasPromocao,
-      vagas_rebaixamento: vagasRebaixamento,
-      rebaixa_para_origem: rebaixaOrigem,
-      criterio_desempate: criterios,
-    };
-    if (cfg) {
-      atualizarConfig.mutate({ id: cfg.id, input });
-    } else {
-      criarConfig.mutate({
-        divisao: divisao.id,
-        rebaixa_origem_apenas_fim_temporada: true,
-        ...input,
-      });
+  async function handleSalvarConfigIndividual() {
+    setErroConfig(null);
+    try {
+      if (cfg) await atualizarConfig.mutateAsync({ id: cfg.id, input: valoresConfig });
+      else await criarConfig.mutateAsync({ divisao: divisao.id, ...valoresConfig });
+    } catch (err) {
+      setErroConfig(extrairErro(err));
     }
   }
 
@@ -225,133 +307,119 @@ function DivisaoCard({ divisao }: { divisao: LigaDivisaoComConfig }) {
   const salvandoConfig = criarConfig.isPending || atualizarConfig.isPending;
 
   return (
-    <div className="border border-stone-200 bg-white p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <form onSubmit={handleSalvarNome} className="flex flex-wrap items-end gap-2">
-          <span className="border border-stone-200 bg-stone-50 px-2 py-1 text-[10px] font-bold tracking-wider text-stone-500 uppercase">
-            {NIVEL_LABEL[divisao.nivel]}
-          </span>
-          <input className={`${classeInput} w-40 text-sm`} value={nome} onChange={(e) => setNome(e.target.value)} />
+    <div className="border-t border-stone-100">
+      <div className="flex items-center gap-2 py-2">
+        <button onClick={() => setExpandido((v) => !v)} className="shrink-0 text-stone-400 hover:text-stone-700">
+          {expandido ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+        </button>
+        <form onSubmit={handleSalvarNome} className="flex flex-1 flex-wrap items-center gap-1.5">
+          <input className={`${classeInput} min-w-32 flex-1 py-1 text-sm`} value={nome} onChange={(e) => setNome(e.target.value)} />
           <input
-            type="number"
-            className={`${classeInput} w-16 text-sm`}
-            value={ordem}
-            onChange={(e) => setOrdem(Number(e.target.value))}
-            title="Ordem de exibição dentro do nível"
+            type="number" className={`${classeInput} w-14 py-1 text-sm`} value={ordem}
+            onChange={(e) => setOrdem(Number(e.target.value))} title="Ordem de exibição"
           />
-          <button
-            type="submit"
-            disabled={atualizarDivisao.isPending}
-            className="border border-stone-300 px-3 py-1.5 text-[11px] font-bold text-stone-700 uppercase hover:bg-stone-100 disabled:opacity-50"
-          >
-            Salvar nome
+          <button type="submit" disabled={atualizarDivisao.isPending} className="text-[11px] font-bold text-stone-500 uppercase hover:text-stone-900 disabled:opacity-50">
+            salvar
           </button>
         </form>
-        <button onClick={handleApagar} className="text-stone-400 hover:text-red-600" title="Apagar divisão">
-          <Trash2 className="h-4 w-4" />
+        <span
+          className={clsx(
+            "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase",
+            cfg ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700",
+          )}
+        >
+          {cfg ? "configurada" : "sem config"}
+        </span>
+        <button onClick={handleApagar} className="shrink-0 text-stone-400 hover:text-red-600" title="Apagar divisão">
+          <Trash2 className="h-3.5 w-3.5" />
         </button>
       </div>
+      <MensagemErro erro={erroNome} />
 
-      {!cfg && (
-        <p className="mb-2 border border-amber-200 bg-amber-50 px-2 py-1 text-xs text-amber-700">
-          Divisão sem configuração ainda — preencha e salve abaixo pra ela funcionar de verdade.
-        </p>
-      )}
-
-      <div className="grid grid-cols-2 gap-3 border-t border-stone-100 pt-3 sm:grid-cols-4">
-        <div>
-          <label className={classeLabel}>Máx. por grupo</label>
-          <input type="number" min={2} className={classeInput} value={maxGrupo} onChange={(e) => setMaxGrupo(Number(e.target.value))} />
-        </div>
-        <div>
-          <label className={classeLabel}>Mín. p/ abrir sem bots</label>
-          <input type="number" min={1} className={classeInput} value={minAbrir} onChange={(e) => setMinAbrir(Number(e.target.value))} />
-        </div>
-        <div>
-          <label className={classeLabel}>Vagas de promoção</label>
-          <input type="number" min={0} className={classeInput} value={vagasPromocao} onChange={(e) => setVagasPromocao(Number(e.target.value))} />
-        </div>
-        <div>
-          <label className={classeLabel}>Vagas de rebaixamento</label>
-          <input type="number" min={0} className={classeInput} value={vagasRebaixamento} onChange={(e) => setVagasRebaixamento(Number(e.target.value))} />
-        </div>
-      </div>
-
-      <label className="mt-3 flex items-center gap-2 text-sm text-stone-700">
-        <input type="checkbox" className="h-4 w-4 accent-stone-900" checked={rebaixaOrigem} onChange={(e) => setRebaixaOrigem(e.target.checked)} />
-        Ao rebaixar, manda direto pro domicílio de origem (pula níveis intermediários)
-      </label>
-
-      <div className="mt-3">
-        <label className={classeLabel}>Critério de desempate (ordem de prioridade ao marcar)</label>
-        <div className="flex flex-wrap gap-2">
-          {CRITERIOS_DISPONIVEIS.map((c) => {
-            const posicao = criterios.indexOf(c.key);
-            return (
-              <button
-                type="button"
-                key={c.key}
-                onClick={() => toggleCriterio(c.key)}
-                className={clsx(
-                  "border px-2.5 py-1 text-xs font-semibold",
-                  posicao >= 0 ? "border-stone-800 bg-stone-800 text-paper" : "border-stone-200 text-stone-500 hover:border-stone-400",
-                )}
-              >
-                {posicao >= 0 ? `${posicao + 1}. ` : ""}
-                {c.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <button
-        onClick={handleSalvarConfig}
-        disabled={salvandoConfig}
-        className="mt-3 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-50"
-      >
-        {salvandoConfig ? "Salvando..." : cfg ? "Salvar configuração" : "Criar configuração"}
-      </button>
-
-      <div className="mt-4">
-        <button onClick={() => setMostrarRecompensas((v) => !v)} className="text-xs font-semibold text-stone-500 underline underline-offset-2 hover:text-stone-800">
-          {mostrarRecompensas ? "Ocultar recompensas" : "Ver/editar recompensas"}
-        </button>
-        {mostrarRecompensas && (
-          <div className="mt-2">
-            <RecompensasDaDivisao divisaoId={divisao.id} />
+      {expandido && (
+        <div className="space-y-3 pb-3 pl-6">
+          <div>
+            <p className="mb-2 text-[11px] font-bold tracking-wider text-stone-400 uppercase">
+              Config individual (só se precisar destoar do resto do nível)
+            </p>
+            <CamposConfig valores={valoresConfig} onChange={setValoresConfig} />
+            <button
+              onClick={handleSalvarConfigIndividual}
+              disabled={salvandoConfig}
+              className="mt-3 border border-stone-300 px-3 py-1.5 text-[11px] font-bold text-stone-700 uppercase hover:bg-stone-100 disabled:opacity-50"
+            >
+              {salvandoConfig ? "Salvando..." : cfg ? "Salvar config desta divisão" : "Criar config desta divisão"}
+            </button>
+            <MensagemErro erro={erroConfig} />
           </div>
-        )}
+          <RecompensasDaDivisao divisaoId={divisao.id} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Grupo de UM nível: config compartilhada (colapsada) + lista compacta das divisões dele. */
+function NivelGroup({ nivel, divisoes }: { nivel: LigaNivel; divisoes: LigaDivisaoComConfig[] }) {
+  const [configAberta, setConfigAberta] = useState(false);
+  return (
+    <div className="mb-4 border border-stone-200 bg-white">
+      <div className="flex items-center justify-between px-3 py-2">
+        <p className="text-sm font-bold text-stone-900">
+          {NIVEL_LABEL[nivel]} <span className="font-normal text-stone-400">({divisoes.length})</span>
+        </p>
+        <button
+          onClick={() => setConfigAberta((v) => !v)}
+          className="text-[11px] font-bold tracking-wide text-stone-500 uppercase hover:text-stone-900"
+        >
+          {configAberta ? "Fechar" : "Configurar nível"}
+        </button>
+      </div>
+      {configAberta && <ConfigDoNivel nivel={nivel} divisoes={divisoes} />}
+      <div className="px-3">
+        {divisoes.map((d) => (
+          <DivisaoRow key={d.id} divisao={d} />
+        ))}
       </div>
     </div>
   );
 }
 
-/** Formulário de nova divisão (sub-divisão dentro de um nível, ex.: "Domicílio Elite"). */
+/** Formulário (colapsado por padrão) de nova sub-divisão dentro de um nível. */
 function NovaDivisaoForm() {
   const criarDivisao = useCreateDivisao();
   const criarConfig = useCreateDivisaoConfig();
+  const [aberto, setAberto] = useState(false);
   const [nivel, setNivel] = useState<LigaNivel>("bairro");
   const [nome, setNome] = useState("");
   const [codigo, setCodigo] = useState("");
   const [ordem, setOrdem] = useState(1);
+  const [erro, setErro] = useState<string | null>(null);
 
   async function handleCriar(e: React.FormEvent) {
     e.preventDefault();
     if (!nome.trim() || !codigo.trim()) return;
-    const divisao = await criarDivisao.mutateAsync({ nivel, nome: nome.trim(), codigo: codigo.trim(), ordem });
-    await criarConfig.mutateAsync({
-      divisao: divisao.id,
-      max_participantes_por_grupo: 20,
-      min_participantes_para_abrir_grupo: 6,
-      vagas_promocao: 2,
-      vagas_rebaixamento: 2,
-      rebaixa_para_origem: false,
-      rebaixa_origem_apenas_fim_temporada: true,
-      criterio_desempate: ["pontos", "vitorias", "total_previsoes"],
-    });
-    setNome("");
-    setCodigo("");
+    setErro(null);
+    try {
+      const divisao = await criarDivisao.mutateAsync({ nivel, nome: nome.trim(), codigo: codigo.trim(), ordem });
+      await criarConfig.mutateAsync({ divisao: divisao.id, ...CONFIG_PADRAO });
+      setNome("");
+      setCodigo("");
+      setAberto(false);
+    } catch (err) {
+      setErro(extrairErro(err));
+    }
+  }
+
+  if (!aberto) {
+    return (
+      <button
+        onClick={() => setAberto(true)}
+        className="mb-4 flex items-center gap-1.5 border border-dashed border-stone-300 px-4 py-2 text-xs font-bold tracking-wide text-stone-500 uppercase hover:border-stone-500 hover:text-stone-800"
+      >
+        <Plus className="h-3.5 w-3.5" /> Nova divisão
+      </button>
+    );
   }
 
   return (
@@ -383,51 +451,123 @@ function NovaDivisaoForm() {
           <input type="number" className={classeInput} value={ordem} onChange={(e) => setOrdem(Number(e.target.value))} />
         </div>
       </div>
+      <div className="mt-3 flex items-center gap-3">
+        <button
+          type="submit"
+          disabled={criarDivisao.isPending || criarConfig.isPending || !nome.trim() || !codigo.trim()}
+          className="flex items-center gap-1.5 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-50"
+        >
+          <Plus className="h-3.5 w-3.5" /> {criarDivisao.isPending || criarConfig.isPending ? "Criando..." : "Criar divisão"}
+        </button>
+        <button type="button" onClick={() => setAberto(false)} className="text-xs font-semibold text-stone-500 hover:text-stone-900">
+          Cancelar
+        </button>
+      </div>
+      <MensagemErro erro={erro} />
+    </form>
+  );
+}
+
+/** Configuração global (`LigaConfigGlobal`, singleton): duração de temporada, recompensas ligadas/desligadas, fórmula de pontuação. */
+function ConfigGlobalPanel() {
+  const { data: config, isLoading } = useLigaConfigGlobal();
+  const atualizar = useUpdateLigaConfigGlobal();
+  const [erro, setErro] = useState<string | null>(null);
+
+  const [duracao, setDuracao] = useState(7);
+  const [horario, setHorario] = useState("03:00:00");
+  const [recompensasAtivas, setRecompensasAtivas] = useState(true);
+  const [multiplicadorOdd, setMultiplicadorOdd] = useState(10);
+  const [carregado, setCarregado] = useState(false);
+
+  if (config && !carregado) {
+    setDuracao(config.duracao_temporada_dias);
+    setHorario(config.horario_movimentacao_diaria);
+    setRecompensasAtivas(config.recompensas_ativas);
+    setMultiplicadorOdd(config.formula_pontos.multiplicador_odd ?? 10);
+    setCarregado(true);
+  }
+
+  async function handleSalvar(e: React.FormEvent) {
+    e.preventDefault();
+    setErro(null);
+    try {
+      await atualizar.mutateAsync({
+        duracao_temporada_dias: duracao,
+        horario_movimentacao_diaria: horario,
+        recompensas_ativas: recompensasAtivas,
+        formula_pontos: { multiplicador_odd: multiplicadorOdd },
+      });
+    } catch (err) {
+      setErro(extrairErro(err));
+    }
+  }
+
+  if (isLoading) return <LoadingState />;
+
+  return (
+    <form onSubmit={handleSalvar} className="mb-6 border border-stone-200 bg-white p-4">
+      <p className="mb-3 text-sm font-bold text-stone-900">Configuração global</p>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div>
+          <label className={classeLabel}>Duração da temporada (dias)</label>
+          <input type="number" min={1} className={classeInput} value={duracao} onChange={(e) => setDuracao(Number(e.target.value))} />
+        </div>
+        <div>
+          <label className={classeLabel}>Horário de movimentação (servidor)</label>
+          <input type="time" step={1} className={classeInput} value={horario} onChange={(e) => setHorario(e.target.value)} />
+        </div>
+        <div>
+          <label className={classeLabel}>Multiplicador da odd (pontos = odd × isto)</label>
+          <input
+            type="number" min={0} step={0.5} className={classeInput} value={multiplicadorOdd}
+            onChange={(e) => setMultiplicadorOdd(Number(e.target.value))}
+          />
+        </div>
+      </div>
+      <label className="mt-3 flex items-center gap-2 text-sm font-semibold text-stone-700">
+        <input type="checkbox" className="h-4 w-4 accent-stone-900" checked={recompensasAtivas} onChange={(e) => setRecompensasAtivas(e.target.checked)} />
+        Recompensas em Tackle ativas ao fim de cada temporada
+      </label>
       <button
         type="submit"
-        disabled={criarDivisao.isPending || criarConfig.isPending || !nome.trim() || !codigo.trim()}
-        className="mt-3 flex items-center gap-1.5 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-50"
+        disabled={atualizar.isPending}
+        className="mt-3 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-50"
       >
-        <Plus className="h-3.5 w-3.5" /> {criarDivisao.isPending || criarConfig.isPending ? "Criando..." : "Criar divisão"}
+        {atualizar.isPending ? "Salvando..." : "Salvar configuração global"}
       </button>
+      <MensagemErro erro={erro} />
     </form>
   );
 }
 
 /**
- * Aba "Divisões" — o que faltava pra criação/config de ligas de verdade:
- * tamanho de grupo, vagas de promoção/rebaixamento, critério de desempate e
- * recompensas por divisão, mais a configuração global (duração de
- * temporada, fórmula de pontos). O backend já tinha CRUD staff-write
- * completo pra tudo isso (`LigaDivisaoViewSet`/`LigaConfigGlobalView`/
- * `LigaRecompensaViewSet`) — só faltava expor a config de divisão pra
- * escrita (`LigaDivisaoConfigViewSet`, novo) e o frontend consumir.
+ * Aba "Divisões" — config de grupos/vagas de promoção-rebaixamento/critério
+ * de desempate/recompensas por divisão, aplicável a UM NÍVEL INTEIRO de uma
+ * vez ("Configurar nível" → "Aplicar às N divisões deste nível") pra não
+ * precisar repetir o mesmo ajuste divisão por divisão, mais a configuração
+ * global. Lista compacta por padrão — cada divisão expande só se precisar
+ * de override individual ou mexer nas recompensas dela.
  */
 export function DivisoesTab() {
   const { data: divisoes, isLoading } = useAdminDivisoes();
 
-  const ordenadas = [...(divisoes ?? [])].sort((a, b) => {
-    const in1 = NIVEIS.indexOf(a.nivel);
-    const in2 = NIVEIS.indexOf(b.nivel);
-    return in1 !== in2 ? in1 - in2 : a.ordem - b.ordem;
-  });
+  const porNivel = NIVEIS.map((nivel) => ({
+    nivel,
+    divisoes: (divisoes ?? []).filter((d) => d.nivel === nivel).sort((a, b) => a.ordem - b.ordem),
+  })).filter((g) => g.divisoes.length > 0);
 
   return (
     <div>
       <ConfigGlobalPanel />
-
       <NovaDivisaoForm />
 
       {isLoading ? (
         <LoadingState />
-      ) : ordenadas.length === 0 ? (
+      ) : porNivel.length === 0 ? (
         <EmptyState title="Nenhuma divisão cadastrada" />
       ) : (
-        <div className="space-y-4">
-          {ordenadas.map((d) => (
-            <DivisaoCard key={d.id} divisao={d} />
-          ))}
-        </div>
+        porNivel.map((g) => <NivelGroup key={g.nivel} nivel={g.nivel} divisoes={g.divisoes} />)
       )}
     </div>
   );
