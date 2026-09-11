@@ -139,57 +139,6 @@ function CamposConfig({
   );
 }
 
-/** Configuração compartilhada de TODO um nível — cria/atualiza a config de CADA divisão do nível de uma vez, pra não precisar repetir o mesmo ajuste divisão por divisão. */
-function ConfigDoNivel({ nivel, divisoes }: { nivel: LigaNivel; divisoes: LigaDivisaoComConfig[] }) {
-  const criarConfig = useCreateDivisaoConfig();
-  const atualizarConfig = useUpdateDivisaoConfig();
-
-  const primeiraComConfig = divisoes.find((d) => d.config);
-  const [valores, setValores] = useState<ConfigValores>(
-    primeiraComConfig?.config
-      ? { ...primeiraComConfig.config, id: undefined, divisao: undefined } as unknown as ConfigValores
-      : CONFIG_PADRAO,
-  );
-  const [salvando, setSalvando] = useState(false);
-  const [erro, setErro] = useState<string | null>(null);
-  const [sucesso, setSucesso] = useState<string | null>(null);
-
-  async function handleAplicar() {
-    setSalvando(true);
-    setErro(null);
-    setSucesso(null);
-    try {
-      for (const d of divisoes) {
-        if (d.config) {
-          await atualizarConfig.mutateAsync({ id: d.config.id, input: valores });
-        } else {
-          await criarConfig.mutateAsync({ divisao: d.id, ...valores });
-        }
-      }
-      setSucesso(`Config aplicada às ${divisoes.length} divisão(ões) de ${NIVEL_LABEL[nivel]}.`);
-    } catch (err) {
-      setErro(extrairErro(err));
-    } finally {
-      setSalvando(false);
-    }
-  }
-
-  return (
-    <div className="border-t border-stone-100 bg-stone-50 p-3">
-      <CamposConfig valores={valores} onChange={setValores} />
-      <button
-        onClick={handleAplicar}
-        disabled={salvando}
-        className="mt-3 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700 disabled:opacity-50"
-      >
-        {salvando ? "Aplicando..." : `Aplicar às ${divisoes.length} divisão(ões) deste nível`}
-      </button>
-      <MensagemErro erro={erro} />
-      {sucesso && <p className="mt-2 border border-emerald-300 bg-emerald-50 p-2 text-xs text-emerald-700">{sucesso}</p>}
-    </div>
-  );
-}
-
 /** Recompensas (Tackle por faixa de posição) de UMA divisão. */
 function RecompensasDaDivisao({ divisaoId }: { divisaoId: string }) {
   const { data: recompensas, isLoading } = useAdminRecompensas(divisaoId);
@@ -361,21 +310,13 @@ function DivisaoRow({ divisao }: { divisao: LigaDivisaoComConfig }) {
 
 /** Grupo de UM nível: config compartilhada (colapsada) + lista compacta das divisões dele. */
 function NivelGroup({ nivel, divisoes }: { nivel: LigaNivel; divisoes: LigaDivisaoComConfig[] }) {
-  const [configAberta, setConfigAberta] = useState(false);
   return (
     <div className="mb-4 border border-stone-200 bg-white">
-      <div className="flex items-center justify-between px-3 py-2">
+      <div className="px-3 py-2">
         <p className="text-sm font-bold text-stone-900">
           {NIVEL_LABEL[nivel]} <span className="font-normal text-stone-400">({divisoes.length})</span>
         </p>
-        <button
-          onClick={() => setConfigAberta((v) => !v)}
-          className="text-[11px] font-bold tracking-wide text-stone-500 uppercase hover:text-stone-900"
-        >
-          {configAberta ? "Fechar" : "Configurar nível"}
-        </button>
       </div>
-      {configAberta && <ConfigDoNivel nivel={nivel} divisoes={divisoes} />}
       <div className="px-3">
         {divisoes.map((d) => (
           <DivisaoRow key={d.id} divisao={d} />
@@ -426,8 +367,9 @@ function NovaDivisaoForm() {
     <form onSubmit={handleCriar} className="mb-6 border border-dashed border-stone-300 bg-stone-50 p-4">
       <p className="mb-3 text-sm font-bold text-stone-900">Nova divisão</p>
       <p className="mb-3 text-xs text-stone-500">
-        Uma sub-divisão dentro do mesmo nível (ex.: "Domicílio Elite" separada da "Domicílio" comum). A promoção
-        automática só reconhece a de MENOR ordem de cada nível — extras servem pra exibição/organização manual.
+        Um degrau novo dentro do nível escolhido — a "Ordem" decide a posição na escada (1 = mais fácil/entrada
+        daquele nível). Promoção sobe pra ordem seguinte; no topo do nível, sobe pro próximo nível geográfico
+        (e vice-versa ao rebaixar).
       </p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div>
@@ -542,12 +484,15 @@ function ConfigGlobalPanel() {
 }
 
 /**
- * Aba "Divisões" — config de grupos/vagas de promoção-rebaixamento/critério
- * de desempate/recompensas por divisão, aplicável a UM NÍVEL INTEIRO de uma
- * vez ("Configurar nível" → "Aplicar às N divisões deste nível") pra não
- * precisar repetir o mesmo ajuste divisão por divisão, mais a configuração
- * global. Lista compacta por padrão — cada divisão expande só se precisar
- * de override individual ou mexer nas recompensas dela.
+ * Aba "Divisões" — cada NÍVEL geográfico (Domicílio, Microrregião...) tem
+ * VÁRIAS divisões (ex.: Liga Bairro IV → III → II → I → Elite), cada uma
+ * com sua própria config de grupos/vagas de promoção-rebaixamento/critério
+ * de desempate/recompensas — não faz sentido aplicar a mesma config pra
+ * todas as divisões de um nível, elas são degraus diferentes da mesma
+ * escada. A pirâmide de 25 divisões (5 por nível) já vem semeada por
+ * `apps/liga/migrations/0005_piramide_completa.py`; esta tela deixa
+ * ajustar/adicionar mais. Lista compacta por padrão — cada divisão expande
+ * só se precisar editar a config dela ou mexer nas recompensas.
  */
 export function DivisoesTab() {
   const { data: divisoes, isLoading } = useAdminDivisoes();

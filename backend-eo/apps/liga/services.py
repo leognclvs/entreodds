@@ -159,20 +159,31 @@ def formar_grupos(temporada: LigaTemporada) -> int:
     return alocados
 
 
+def _ordem_geral(divisao: LigaDivisao) -> tuple[int, int]:
+    """
+    Posição da divisão na pirâmide INTEIRA (todos os níveis, todas as
+    sub-divisões de cada um, numa fila só) — `(nível, ordem dentro do
+    nível)`, ex.: Bairro III = (0, 2), Municipal III = (1, 1). Usada por
+    `_divisao_acima`/`_divisao_abaixo` pra subir/descer um degrau de cada
+    vez, seja dentro do mesmo nível geográfico (Bairro III → Bairro II) ou
+    cruzando pro próximo nível quando chega no topo/fundo do atual (Bairro
+    Elite → Municipal III).
+    """
+    return (ORDEM_NIVEL[divisao.nivel], divisao.ordem)
+
+
 def _divisao_acima(divisao: LigaDivisao) -> LigaDivisao | None:
-    ordem_atual = ORDEM_NIVEL[divisao.nivel]
-    niveis_acima = [n for n, o in ORDEM_NIVEL.items() if o == ordem_atual + 1]
-    if not niveis_acima:
-        return None
-    return LigaDivisao.objects.filter(nivel=niveis_acima[0]).order_by("ordem").first()
+    """A próxima divisão ACIMA na pirâmide inteira — a de menor `_ordem_geral` entre as que são maiores que a atual."""
+    chave = _ordem_geral(divisao)
+    candidatas = [d for d in LigaDivisao.objects.exclude(pk=divisao.pk) if _ordem_geral(d) > chave]
+    return min(candidatas, key=_ordem_geral, default=None)
 
 
 def _divisao_abaixo(divisao: LigaDivisao) -> LigaDivisao | None:
-    ordem_atual = ORDEM_NIVEL[divisao.nivel]
-    niveis_abaixo = [n for n, o in ORDEM_NIVEL.items() if o == ordem_atual - 1]
-    if not niveis_abaixo:
-        return None
-    return LigaDivisao.objects.filter(nivel=niveis_abaixo[0]).order_by("ordem").first()
+    """A próxima divisão ABAIXO na pirâmide inteira — a de maior `_ordem_geral` entre as que são menores que a atual."""
+    chave = _ordem_geral(divisao)
+    candidatas = [d for d in LigaDivisao.objects.exclude(pk=divisao.pk) if _ordem_geral(d) < chave]
+    return max(candidatas, key=_ordem_geral, default=None)
 
 
 @transaction.atomic
