@@ -17,6 +17,8 @@ export interface LigaDivisao {
 }
 
 export interface LigaDivisaoConfig {
+  id: string;
+  divisao: string;
   max_participantes_por_grupo: number;
   min_participantes_para_abrir_grupo: number;
   vagas_promocao: number;
@@ -27,7 +29,29 @@ export interface LigaDivisaoConfig {
 }
 
 export interface LigaDivisaoComConfig extends LigaDivisao {
-  config: LigaDivisaoConfig;
+  config: LigaDivisaoConfig | null;
+}
+
+/** Espelha `apps.liga.models.LigaConfigGlobal` (singleton) — `GET/PATCH /liga/config/`. */
+export interface LigaConfigGlobalData {
+  id: number;
+  duracao_temporada_dias: number;
+  horario_movimentacao_diaria: string;
+  recompensas_ativas: boolean;
+  formula_pontos: { por_acerto?: number; peso_odd?: number };
+  updated_at: string;
+}
+
+/** Espelha `apps.liga.models.LigaRecompensa` — premiação em Tackle por faixa de posição numa divisão. */
+export interface LigaRecompensa {
+  id: string;
+  divisao: string;
+  posicao_min: number;
+  posicao_max: number;
+  tackle_amount: number;
+  gera_classificacao_continental: boolean;
+  ativo: boolean;
+  created_at: string;
 }
 
 export type LigaResultadoMovimentacao = "promovido" | "rebaixado" | "rebaixado_origem" | "mantido";

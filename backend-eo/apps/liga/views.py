@@ -10,6 +10,7 @@ from apps.core.permissions import IsStaffOnly, IsStaffOrReadOnly
 from .models import (
     LigaConfigGlobal,
     LigaDivisao,
+    LigaDivisaoConfig,
     LigaGrupo,
     LigaGrupoMembro,
     LigaHistoricoMovimentacao,
@@ -21,6 +22,7 @@ from .models import (
 )
 from .serializers import (
     LigaConfigGlobalSerializer,
+    LigaDivisaoConfigSerializer,
     LigaDivisaoSerializer,
     LigaGrupoMembroSerializer,
     LigaGrupoSerializer,
@@ -39,6 +41,21 @@ class LigaDivisaoViewSet(ModelViewSet):
     queryset = LigaDivisao.objects.select_related("config").all()
     serializer_class = LigaDivisaoSerializer
     permission_classes = [IsStaffOrReadOnly]
+
+
+class LigaDivisaoConfigViewSet(ModelViewSet):
+    """
+    Parâmetros de funcionamento de uma divisão (tamanho de grupo, vagas de
+    promoção/rebaixamento...) — ficava só de leitura aninhada em
+    `LigaDivisaoSerializer.config`; esta rota é a que deixa EDITAR. Uma
+    divisão nova precisa de um POST aqui logo depois de criada (não tem
+    config default automática fora do seed inicial).
+    """
+
+    queryset = LigaDivisaoConfig.objects.select_related("divisao").all()
+    serializer_class = LigaDivisaoConfigSerializer
+    permission_classes = [IsStaffOrReadOnly]
+    filterset_fields = ["divisao"]
 
 
 class LigaConfigGlobalView(APIView):

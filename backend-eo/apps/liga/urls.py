@@ -3,6 +3,7 @@ from rest_framework.routers import DefaultRouter
 
 from .views import (
     LigaConfigGlobalView,
+    LigaDivisaoConfigViewSet,
     LigaDivisaoViewSet,
     LigaGrupoMembroViewSet,
     LigaGrupoViewSet,
@@ -16,6 +17,7 @@ from .views import (
 
 router = DefaultRouter()
 router.register("divisoes", LigaDivisaoViewSet, basename="liga-divisao")
+router.register("divisao-configs", LigaDivisaoConfigViewSet, basename="liga-divisao-config")
 router.register("temporadas", LigaTemporadaViewSet, basename="liga-temporada")
 router.register("grupos", LigaGrupoViewSet, basename="liga-grupo")
 router.register("grupo-membros", LigaGrupoMembroViewSet, basename="liga-grupo-membro")

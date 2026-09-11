@@ -3,10 +3,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import type {
   FormarGruposResultado,
+  LigaConfigGlobalData,
+  LigaDivisao,
   LigaDivisaoComConfig,
+  LigaDivisaoConfig,
   LigaGrupoMembro,
   LigaHistoricoMovimentacao,
   LigaMembroAtual,
+  LigaRecompensa,
   LigaTemporada,
   LigaTitulo,
   ProcessarFimTemporadaResultado,
@@ -121,5 +125,115 @@ export function useProcessarFimTemporada() {
     mutationFn: async (temporadaId: string) =>
       (await api.post<ProcessarFimTemporadaResultado>(`/liga/temporadas/${temporadaId}/processar-fim/`)).data,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["liga-temporadas"] }),
+  });
+}
+
+// ─── Admin: Divisões (nível geográfico + grupos/vagas/promoção/rebaixamento) ─
+
+/** As divisões com a config aninhada (`GET /liga/divisoes/` inclui `config` de leitura — editar vai por `divisao-configs/`, ver abaixo). */
+export function useAdminDivisoes() {
+  return useQuery({ queryKey: ["liga-admin-divisoes"], queryFn: () => listarTudo<LigaDivisaoComConfig>("/liga/divisoes/") });
+}
+
+export function useCreateDivisao() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: Pick<LigaDivisao, "nivel" | "codigo" | "nome" | "ordem">) =>
+      (await api.post<LigaDivisao>("/liga/divisoes/", input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["liga-admin-divisoes"] }),
+  });
+}
+
+export function useUpdateDivisao() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, input }: { id: string; input: Partial<Pick<LigaDivisao, "nome" | "ordem">> }) =>
+      (await api.patch<LigaDivisao>(`/liga/divisoes/${id}/`, input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["liga-admin-divisoes"] }),
+  });
+}
+
+export function useDeleteDivisao() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await api.delete(`/liga/divisoes/${id}/`);
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["liga-admin-divisoes"] }),
+  });
+}
+
+/** Uma divisão nova não ganha config sozinha — precisa deste POST logo depois de criada (ver `LigaDivisaoConfigViewSet`). */
+export function useCreateDivisaoConfig() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: Omit<LigaDivisaoConfig, "id">) =>
+      (await api.post<LigaDivisaoConfig>("/liga/divisao-configs/", input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["liga-admin-divisoes"] }),
+  });
+}
+
+export function useUpdateDivisaoConfig() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, input }: { id: string; input: Partial<Omit<LigaDivisaoConfig, "id" | "divisao">> }) =>
+      (await api.patch<LigaDivisaoConfig>(`/liga/divisao-configs/${id}/`, input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["liga-admin-divisoes"] }),
+  });
+}
+
+// ─── Admin: Configuração global (duração de temporada, recompensas, fórmula de pontos) ─
+
+export function useLigaConfigGlobal() {
+  return useQuery({
+    queryKey: ["liga-config-global"],
+    queryFn: async () => (await api.get<LigaConfigGlobalData>("/liga/config/")).data,
+  });
+}
+
+export function useUpdateLigaConfigGlobal() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: Partial<Omit<LigaConfigGlobalData, "id" | "updated_at">>) =>
+      (await api.patch<LigaConfigGlobalData>("/liga/config/", input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["liga-config-global"] }),
+  });
+}
+
+// ─── Admin: Recompensas (premiação em Tackle por faixa de posição, por divisão) ─
+
+export function useAdminRecompensas(divisaoId: string | undefined) {
+  return useQuery({
+    queryKey: ["liga-admin-recompensas", divisaoId],
+    queryFn: () => listarTudo<LigaRecompensa>("/liga/recompensas/", { divisao: divisaoId }),
+    enabled: Boolean(divisaoId),
+  });
+}
+
+export function useCreateRecompensa() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: Omit<LigaRecompensa, "id" | "created_at">) =>
+      (await api.post<LigaRecompensa>("/liga/recompensas/", input)).data,
+    onSuccess: (_d, vars) => queryClient.invalidateQueries({ queryKey: ["liga-admin-recompensas", vars.divisao] }),
+  });
+}
+
+export function useUpdateRecompensa() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, input }: { id: string; divisao: string; input: Partial<Omit<LigaRecompensa, "id" | "created_at">> }) =>
+      (await api.patch<LigaRecompensa>(`/liga/recompensas/${id}/`, input)).data,
+    onSuccess: (_d, vars) => queryClient.invalidateQueries({ queryKey: ["liga-admin-recompensas", vars.divisao] }),
+  });
+}
+
+export function useDeleteRecompensa() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id }: { id: string; divisao: string }) => {
+      await api.delete(`/liga/recompensas/${id}/`);
+    },
+    onSuccess: (_d, vars) => queryClient.invalidateQueries({ queryKey: ["liga-admin-recompensas", vars.divisao] }),
   });
 }
