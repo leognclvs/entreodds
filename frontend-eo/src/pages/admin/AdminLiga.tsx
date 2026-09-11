@@ -4,13 +4,15 @@ import { useState } from "react";
 import { BotsTab } from "@/pages/admin/liga/BotsTab";
 import { DivisoesTab } from "@/pages/admin/liga/DivisoesTab";
 import { GeografiaTab } from "@/pages/admin/liga/GeografiaTab";
+import { LigasTab } from "@/pages/admin/liga/LigasTab";
 import { TemporadasTab } from "@/pages/admin/liga/TemporadasTab";
 
-type Aba = "temporadas" | "divisoes" | "bots" | "geografia";
+type Aba = "temporadas" | "divisoes" | "ligas" | "bots" | "geografia";
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: "temporadas", label: "Temporadas" },
   { id: "divisoes", label: "Divisões" },
+  { id: "ligas", label: "Ligas" },
   { id: "bots", label: "Bots" },
   { id: "geografia", label: "Geografia" },
 ];
@@ -28,7 +30,7 @@ export default function AdminLiga() {
     <div>
       <div className="mb-6">
         <h2 className="font-serif text-2xl font-bold text-stone-900">Liga</h2>
-        <p className="text-sm text-stone-500">Temporadas, divisões, bots e hierarquia geográfica.</p>
+        <p className="text-sm text-stone-500">Temporadas, classificações, ligas, bots e hierarquia geográfica.</p>
       </div>
 
       <div className="mb-6 flex gap-1 border-b border-stone-200">
@@ -48,6 +50,7 @@ export default function AdminLiga() {
 
       {aba === "temporadas" && <TemporadasTab />}
       {aba === "divisoes" && <DivisoesTab />}
+      {aba === "ligas" && <LigasTab />}
       {aba === "bots" && <BotsTab />}
       {aba === "geografia" && <GeografiaTab />}
     </div>

@@ -7,6 +7,7 @@ import type {
   LigaDivisao,
   LigaDivisaoComConfig,
   LigaDivisaoConfig,
+  LigaGrupo,
   LigaGrupoMembro,
   LigaHistoricoMovimentacao,
   LigaMembroAtual,
@@ -179,6 +180,37 @@ export function useUpdateDivisaoConfig() {
     mutationFn: async ({ id, input }: { id: string; input: Partial<Omit<LigaDivisaoConfig, "id" | "divisao">> }) =>
       (await api.patch<LigaDivisaoConfig>(`/liga/divisao-configs/${id}/`, input)).data,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["liga-admin-divisoes"] }),
+  });
+}
+
+// ─── Admin: Ligas (LigaGrupo — classificação + escopo geográfico = liga real) ─
+
+export function useAdminGrupos(temporadaId: string | undefined) {
+  return useQuery({
+    queryKey: ["liga-admin-grupos", temporadaId],
+    queryFn: () => listarTudo<LigaGrupo>("/liga/grupos/", { temporada: temporadaId }),
+    enabled: Boolean(temporadaId),
+  });
+}
+
+export function useCreateGrupo() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (
+      input: Pick<LigaGrupo, "temporada" | "divisao" | "grupo_numero"> &
+        Partial<Pick<LigaGrupo, "geo_pais" | "geo_estado" | "geo_regional" | "geo_cidade" | "geo_bairro">>,
+    ) => (await api.post<LigaGrupo>("/liga/grupos/", input)).data,
+    onSuccess: (data) => queryClient.invalidateQueries({ queryKey: ["liga-admin-grupos", data.temporada] }),
+  });
+}
+
+export function useDeleteGrupo() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id }: { id: string; temporada: string }) => {
+      await api.delete(`/liga/grupos/${id}/`);
+    },
+    onSuccess: (_d, vars) => queryClient.invalidateQueries({ queryKey: ["liga-admin-grupos", vars.temporada] }),
   });
 }
 

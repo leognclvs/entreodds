@@ -105,11 +105,21 @@ class LigaTemporadaViewSet(ModelViewSet):
         return Response(ProcessarFimTemporadaSerializer(resultado).data)
 
 
-class LigaGrupoViewSet(ReadOnlyModelViewSet):
+class LigaGrupoViewSet(ModelViewSet):
+    """
+    As ligas de verdade (uma por classificação + escopo geográfico, ver
+    `LigaDivisao`/`apps.liga.models.nome_liga_completo`). Staff cria aqui
+    (escolhendo temporada + classificação + geografia) ANTES de rodar
+    `formar-grupos` — `services.obter_ou_criar_grupo` procura primeiro um
+    grupo já existente com vaga pro escopo do usuário; só cria um novo
+    sozinho (com o mesmo nome de exibição, sem curadoria) se não achar
+    nenhum, como rede de segurança pra ninguém ficar sem alocação.
+    """
+
     queryset = LigaGrupo.objects.select_related("divisao", "temporada").all()
     serializer_class = LigaGrupoSerializer
-    permission_classes = [AllowAny]
-    filterset_fields = ["temporada", "divisao", "geo_bairro", "geo_cidade", "geo_estado"]
+    permission_classes = [IsStaffOrReadOnly]
+    filterset_fields = ["temporada", "divisao", "geo_bairro", "geo_cidade", "geo_regional", "geo_estado"]
 
 
 class LigaGrupoMembroViewSet(ReadOnlyModelViewSet):

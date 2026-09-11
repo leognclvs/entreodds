@@ -32,6 +32,24 @@ export interface LigaDivisaoComConfig extends LigaDivisao {
   config: LigaDivisaoConfig | null;
 }
 
+/** Uma liga real e concreta — classificação + escopo geográfico (ver `apps.liga.models.LigaGrupo`). Criada manualmente pelo admin (`POST /liga/grupos/`). */
+export interface LigaGrupo {
+  id: string;
+  temporada: string;
+  divisao: string;
+  divisao_nome: string;
+  /** Nome de exibição já pronto, ex.: "Liga Araucária IV" — ver `apps.liga.models.nome_liga_completo`. */
+  nome_liga: string;
+  geo_pais: string | null;
+  geo_estado: string | null;
+  geo_regional: string | null;
+  geo_cidade: string | null;
+  geo_bairro: string | null;
+  grupo_numero: number;
+  status: "ativo" | "encerrado";
+  created_at: string;
+}
+
 /** Espelha `apps.liga.models.LigaConfigGlobal` (singleton) — `GET/PATCH /liga/config/`. */
 export interface LigaConfigGlobalData {
   id: number;
