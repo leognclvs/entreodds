@@ -164,7 +164,13 @@ export default function MatchPage() {
             description="A SportMonks ainda não publicou probabilidades para esta partida."
           />
         ) : (
-          <MatchPredictionsPanel prediction={prediction.data} />
+          <MatchPredictionsPanel
+            prediction={prediction.data}
+            fixtureId={match.id}
+            matchDate={match.date}
+            competition={match.competition_name}
+            podePalpitar={match.status === "scheduled"}
+          />
         ))}
 
       {aba === "escalacoes" &&

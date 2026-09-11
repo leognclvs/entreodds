@@ -92,7 +92,11 @@ class PublicPredictionSerializer(serializers.ModelSerializer):
         request = self.context["request"]
         return place_public_prediction(
             user=request.user,
-            match=validated_data["match"],
+            sm_fixture_id=validated_data["sm_fixture_id"],
+            home_team_name=validated_data["home_team_name"],
+            away_team_name=validated_data["away_team_name"],
+            match_date=validated_data["match_date"],
+            competition=validated_data.get("competition") or "",
             market_id_legado=validated_data["market_id_legado"],
             outcome_label=validated_data["outcome_label"],
             odds=validated_data["odds"],

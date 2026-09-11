@@ -8,11 +8,11 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import Iterable
 
+from datetime import datetime
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
-
-from apps.catalog.models import Match, MatchStatus
 
 from .formulas import calcular_fracao_kelly
 from .models import PublicPrediction, ResultadoAposta, SimulatedBet
@@ -21,13 +21,16 @@ from .signals import public_prediction_placed, public_prediction_resolved
 
 @transaction.atomic
 def place_public_prediction(
-    *, user, match: Match, market_id_legado: str, outcome_label: str,
+    *, user, sm_fixture_id: str, home_team_name: str, away_team_name: str, match_date: datetime,
+    competition: str, market_id_legado: str, outcome_label: str,
     odds: Decimal, fair_odds: Decimal | None = None, stake_units: Decimal = Decimal("1"),
 ) -> PublicPrediction:
     """
-    Cria um palpite público, aplicando as mesmas validações do RPC original:
+    Cria um palpite público a partir de uma partida da SportMonks (aba
+    Previsões da tela de Estatísticas — ver `apps.sportmonks`), aplicando as
+    mesmas validações do RPC original:
 
-    - a partida precisa ainda não ter começado (`status == scheduled`) —
+    - a partida precisa ainda não ter começado (`match_date` no futuro) —
       não faz sentido "palpitar" sobre um jogo que já está rolando ou já
       acabou;
     - a odd precisa ser >= 1.01 (odd exatamente 1.00 não tem risco nem
@@ -39,7 +42,7 @@ def place_public_prediction(
     (`apps.social`, para dar XP ao usuário) reagem a esse sinal sem que este
     módulo precise saber que eles existem (ver docstring de `signals.py`).
     """
-    if match.status != MatchStatus.SCHEDULED:
+    if match_date <= timezone.now():
         raise ValidationError("Só é possível palpitar em partidas que ainda não começaram.")
     if odds < Decimal("1.01"):
         raise ValidationError("A odd mínima para um palpite público é 1.01.")
@@ -48,13 +51,16 @@ def place_public_prediction(
 
     prediction = PublicPrediction.objects.create(
         user=user,
-        match=match,
+        sm_fixture_id=sm_fixture_id,
+        home_team_name=home_team_name,
+        away_team_name=away_team_name,
+        match_date=match_date,
         market_id_legado=market_id_legado,
         outcome_label=outcome_label,
         odds=odds,
         fair_odds=fair_odds,
         stake_units=stake_units,
-        competition=match.competition_name,
+        competition=competition,
     )
 
     public_prediction_placed.send(sender=PublicPrediction, prediction=prediction)

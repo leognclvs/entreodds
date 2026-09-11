@@ -1,7 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { api } from "@/lib/api";
-import type { MatchPrediction, PublicPrediction } from "@/types/predictions";
+import type { CreatePublicPredictionInput, MatchPrediction, PublicPrediction } from "@/types/predictions";
 
 interface Pagina<T> {
   count: number;
@@ -27,5 +27,36 @@ export function usePublicPredictionsByUser(userId: string | undefined) {
     queryFn: async () =>
       (await api.get<Pagina<PublicPrediction>>("/calculators/public-predictions/", { params: { user: userId } })).data.results,
     enabled: Boolean(userId),
+  });
+}
+
+/** Um palpite público de UMA partida — usado pra saber se o usuário logado já palpitou nela (evita duplicar, o backend também recusa). */
+export function useMinhasPredictionsDaPartida(sm_fixture_id: string | undefined, meuUserId: string | undefined) {
+  return useQuery({
+    queryKey: ["public-predictions", "fixture", sm_fixture_id, meuUserId],
+    queryFn: async () =>
+      (
+        await api.get<Pagina<PublicPrediction>>("/calculators/public-predictions/", {
+          params: { sm_fixture_id, user: meuUserId },
+        })
+      ).data.results,
+    enabled: Boolean(sm_fixture_id && meuUserId),
+  });
+}
+
+/**
+ * Registra um palpite público a partir de uma seleção mostrada na aba
+ * Previsões da tela de Estatísticas (SportMonks) — ver
+ * `apps.calculators.services.place_public_prediction`. A odd usada é a da
+ * própria previsão (`fair_odd`), não a de nenhuma casa de apostas: o
+ * palpite público mede acerto do PRÓPRIO usuário contra o modelo, com a
+ * odd "difícil = vale mais pontos" (ver `apps.liga.services.registrar_pontos`).
+ */
+export function useCreatePublicPrediction() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: CreatePublicPredictionInput) =>
+      (await api.post<PublicPrediction>("/calculators/public-predictions/", input)).data,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["public-predictions"] }),
   });
 }

@@ -111,7 +111,7 @@ class LigaConfigGlobal(models.Model):
     recompensas_ativas = models.BooleanField(default=True)
     formula_pontos = models.JSONField(
         default=dict, blank=True,
-        help_text="Parâmetros da fórmula de pontuação: {'por_acerto': pontos fixos por palpite certo, 'peso_odd': quanto a odd do palpite influencia a pontuação (0 = ignora a odd)}.",
+        help_text="Parâmetros da fórmula de pontuação: pontos_do_palpite = multiplicador_odd × odd (só se ganhou). {'multiplicador_odd': 10} é o padrão — quanto mais difícil o palpite (odd maior), mais pontos.",
     )
 
     updated_at = models.DateTimeField(auto_now=True)
@@ -126,7 +126,7 @@ class LigaConfigGlobal(models.Model):
 
     @classmethod
     def carregar(cls) -> "LigaConfigGlobal":
-        return cls.objects.get_or_create(pk=1, defaults={"formula_pontos": {"por_acerto": 1, "peso_odd": 0}})[0]
+        return cls.objects.get_or_create(pk=1, defaults={"formula_pontos": {"multiplicador_odd": 10}})[0]
 
     def __str__(self) -> str:
         return "Configuração Global da Liga"

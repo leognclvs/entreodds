@@ -117,9 +117,9 @@ class PublicPredictionViewSet(ModelViewSet):
     em `perform_create`), resolução é ação separada restrita a staff.
     """
 
-    queryset = PublicPrediction.objects.select_related("user__profile", "match").all()
+    queryset = PublicPrediction.objects.select_related("user__profile").all()
     serializer_class = PublicPredictionSerializer
-    filterset_fields = ["user", "match", "status", "competition"]
+    filterset_fields = ["user", "sm_fixture_id", "status", "competition"]
 
     def get_permissions(self):
         if self.request.method == "GET":

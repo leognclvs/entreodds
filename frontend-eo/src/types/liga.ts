@@ -38,7 +38,8 @@ export interface LigaConfigGlobalData {
   duracao_temporada_dias: number;
   horario_movimentacao_diaria: string;
   recompensas_ativas: boolean;
-  formula_pontos: { por_acerto?: number; peso_odd?: number };
+  /** `pontos_do_palpite = multiplicador_odd × odd` quando o palpite ganha (padrão: 10). */
+  formula_pontos: { multiplicador_odd?: number };
   updated_at: string;
 }
 

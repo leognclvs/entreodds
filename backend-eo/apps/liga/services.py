@@ -79,14 +79,12 @@ def registrar_pontos(*, user, prediction) -> None:
 
     Fórmula de pontuação (configurável em `LigaConfigGlobal.formula_pontos`):
 
-        pontos_do_palpite = por_acerto + peso_odd × (odd − 1)     [se ganhou]
-        pontos_do_palpite = 0                                     [se perdeu ou anulado]
+        pontos_do_palpite = multiplicador_odd × odd     [se ganhou]
+        pontos_do_palpite = 0                            [se perdeu ou anulado]
 
-    `por_acerto` é o valor fixo por acerto (independe da odd); `peso_odd`
-    permite dar pontuação extra proporcional ao "grau de dificuldade" do
-    palpite (uma odd mais alta, teoricamente mais difícil de acertar, vale
-    mais pontos quando `peso_odd > 0`). Com `peso_odd = 0` (padrão), todo
-    acerto vale exatamente `por_acerto` pontos, não importa a odd.
+    Quanto maior a odd do palpite (= mais difícil/menos provável), mais
+    pontos vale acertar — o padrão é `multiplicador_odd = 10` (ex.: acertar
+    um palpite de odd 2.50 vale 25 pontos).
     """
     temporada = LigaTemporada.objects.filter(status=LigaTemporadaStatus.ATIVA).order_by("-numero").first()
     if temporada is None:
@@ -97,11 +95,10 @@ def registrar_pontos(*, user, prediction) -> None:
         return  # usuário não está em nenhum grupo desta temporada — nada a pontuar
 
     config = LigaConfigGlobal.carregar()
-    por_acerto = config.formula_pontos.get("por_acerto", 1)
-    peso_odd = config.formula_pontos.get("peso_odd", 0)
+    multiplicador_odd = config.formula_pontos.get("multiplicador_odd", 10)
 
     if prediction.status == "ganhou":
-        pontos = por_acerto + peso_odd * float(prediction.odds - 1)
+        pontos = multiplicador_odd * float(prediction.odds)
         membro_grupo.pontos += round(pontos, 2)
         membro_grupo.vitorias += 1
     elif prediction.status == "perdeu":

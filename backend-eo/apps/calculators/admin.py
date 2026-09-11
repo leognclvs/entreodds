@@ -31,6 +31,6 @@ class SimulatedBetAdmin(ModelAdmin):
 
 @admin.register(PublicPrediction)
 class PublicPredictionAdmin(ModelAdmin):
-    list_display = ["user", "outcome_label", "odds", "stake_units", "status", "match"]
+    list_display = ["user", "outcome_label", "odds", "stake_units", "status", "home_team_name", "away_team_name"]
     list_filter = ["status"]
-    search_fields = ["outcome_label", "user__email"]
+    search_fields = ["outcome_label", "user__email", "home_team_name", "away_team_name"]

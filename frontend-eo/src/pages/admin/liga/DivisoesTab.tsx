@@ -43,16 +43,14 @@ function ConfigGlobalPanel() {
   const [duracao, setDuracao] = useState(7);
   const [horario, setHorario] = useState("03:00:00");
   const [recompensasAtivas, setRecompensasAtivas] = useState(true);
-  const [porAcerto, setPorAcerto] = useState(1);
-  const [pesoOdd, setPesoOdd] = useState(0);
+  const [multiplicadorOdd, setMultiplicadorOdd] = useState(10);
   const [carregado, setCarregado] = useState(false);
 
   if (config && !carregado) {
     setDuracao(config.duracao_temporada_dias);
     setHorario(config.horario_movimentacao_diaria);
     setRecompensasAtivas(config.recompensas_ativas);
-    setPorAcerto(config.formula_pontos.por_acerto ?? 1);
-    setPesoOdd(config.formula_pontos.peso_odd ?? 0);
+    setMultiplicadorOdd(config.formula_pontos.multiplicador_odd ?? 10);
     setCarregado(true);
   }
 
@@ -62,7 +60,7 @@ function ConfigGlobalPanel() {
       duracao_temporada_dias: duracao,
       horario_movimentacao_diaria: horario,
       recompensas_ativas: recompensasAtivas,
-      formula_pontos: { por_acerto: porAcerto, peso_odd: pesoOdd },
+      formula_pontos: { multiplicador_odd: multiplicadorOdd },
     });
   }
 
@@ -80,13 +78,16 @@ function ConfigGlobalPanel() {
           <label className={classeLabel}>Horário de movimentação (servidor)</label>
           <input type="time" step={1} className={classeInput} value={horario} onChange={(e) => setHorario(e.target.value)} />
         </div>
-        <div>
-          <label className={classeLabel}>Pontos por acerto</label>
-          <input type="number" min={0} className={classeInput} value={porAcerto} onChange={(e) => setPorAcerto(Number(e.target.value))} />
-        </div>
-        <div>
-          <label className={classeLabel}>Peso da odd na pontuação</label>
-          <input type="number" min={0} step={0.1} className={classeInput} value={pesoOdd} onChange={(e) => setPesoOdd(Number(e.target.value))} />
+        <div className="sm:col-span-2">
+          <label className={classeLabel}>Multiplicador da odd (pontos = odd × este valor, só se ganhou)</label>
+          <input
+            type="number"
+            min={0}
+            step={0.5}
+            className={classeInput}
+            value={multiplicadorOdd}
+            onChange={(e) => setMultiplicadorOdd(Number(e.target.value))}
+          />
         </div>
       </div>
       <label className="mt-3 flex items-center gap-2 text-sm font-semibold text-stone-700">

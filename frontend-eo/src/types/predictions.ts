@@ -75,12 +75,22 @@ export interface ModelVersion {
 
 export type PublicPredictionStatus = "pendente" | "ganhou" | "perdeu" | "anulada";
 
-/** Espelha `apps.calculators.models.PublicPrediction` — um palpite público real (não simulado), base do ranking/reputação e da página de perfil. Campos `Decimal` chegam como string. */
+/**
+ * Espelha `apps.calculators.models.PublicPrediction` — um palpite público
+ * real (não simulado), base do ranking/reputação e da página de perfil.
+ * A partida vem da aba Previsões da tela de Estatísticas (SportMonks) —
+ * `sm_fixture_id` é só um identificador de texto, não uma FK; os dados da
+ * partida (times/data) são copiados no momento do palpite. Campos
+ * `Decimal` chegam como string.
+ */
 export interface PublicPrediction {
   id: string;
   user: string;
   username: string;
-  match: string;
+  sm_fixture_id: string;
+  home_team_name: string;
+  away_team_name: string;
+  match_date: string;
   market_id_legado: string;
   outcome_label: string;
   odds: string;
@@ -91,6 +101,20 @@ export interface PublicPrediction {
   competition: string | null;
   resolved_at: string | null;
   created_at: string;
+}
+
+/** Corpo aceito por `POST /calculators/public-predictions/` — ver `PublicPredictionSerializer.create`. */
+export interface CreatePublicPredictionInput {
+  sm_fixture_id: string;
+  home_team_name: string;
+  away_team_name: string;
+  match_date: string;
+  competition?: string;
+  market_id_legado: string;
+  outcome_label: string;
+  odds: number;
+  fair_odds?: number;
+  stake_units: number;
 }
 
 export const MARKET_CATEGORY_LABEL: Record<MarketCategory, string> = {

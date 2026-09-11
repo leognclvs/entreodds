@@ -208,17 +208,29 @@ class PublicPrediction(models.Model):
     admin), este é o "eu acho que vai ser assim" público que outros usuários
     veem no feed/perfil.
 
+    A partida vem da aba Previsões da tela de Estatísticas (SportMonks —
+    ver `apps.sportmonks`), NÃO de `apps.catalog.Match` (aposentado): por
+    isso `sm_fixture_id` é texto livre, não FK — a exibição nunca depende de
+    JOIN nenhum (mesmo espírito de `apps.boloes.BolaoMatch`), os dados da
+    partida (times/data/competição) são copiados pra cá no momento do
+    palpite e não mudam depois.
+
     Regras de negócio (replicadas em `services.place_public_prediction`):
-    odd mínima 1.01, stake_units entre 1 e 10, e um usuário não pode dar dois
-    palpites para a MESMA seleção da mesma partida (`unique_together`).
+    odd mínima 1.01, stake_units entre 1 e 10, só antes do jogo começar
+    (`match_date` no futuro), e um usuário não pode dar dois palpites para a
+    MESMA seleção da mesma partida (`unique_together`).
     """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     user = models.ForeignKey("accounts.User", on_delete=models.CASCADE, related_name="palpites")
-    match = models.ForeignKey("catalog.Match", on_delete=models.CASCADE, related_name="palpites")
 
-    market_id_legado = models.CharField(max_length=100, db_column="market_id", help_text="Identificador do mercado em formato legado (texto livre).")
+    sm_fixture_id = models.CharField(max_length=40, help_text="ID da partida na SportMonks (apps.sportmonks) — não é FK.")
+    home_team_name = models.CharField(max_length=150)
+    away_team_name = models.CharField(max_length=150)
+    match_date = models.DateTimeField(help_text="Horário do jogo (UTC) no momento do palpite — usado pra impedir palpite em jogo já começado.")
+
+    market_id_legado = models.CharField(max_length=100, db_column="market_id", help_text="Identificador do mercado (ex.: id do mercado de previsão da SportMonks).")
     outcome_label = models.CharField(max_length=150)
 
     odds = models.DecimalField(max_digits=8, decimal_places=3)
@@ -237,11 +249,11 @@ class PublicPrediction(models.Model):
         verbose_name_plural = "Palpites Públicos"
         ordering = ["-created_at"]
         constraints = [
-            models.UniqueConstraint(fields=["user", "match", "market_id_legado", "outcome_label"], name="public_prediction_unico"),
+            models.UniqueConstraint(fields=["user", "sm_fixture_id", "market_id_legado", "outcome_label"], name="public_prediction_unico"),
         ]
         indexes = [
             models.Index(fields=["user"]),
-            models.Index(fields=["match"]),
+            models.Index(fields=["sm_fixture_id"]),
             models.Index(fields=["status"]),
             models.Index(fields=["competition"]),
         ]
