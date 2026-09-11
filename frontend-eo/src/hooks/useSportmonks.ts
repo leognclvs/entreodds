@@ -7,6 +7,7 @@
  */
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMemo } from "react";
 
 import { api } from "@/lib/api";
 import type {
@@ -78,6 +79,55 @@ export function useSmLeagues() {
 export function useSmLeague(slug: string | undefined) {
   const { data: ligas } = useSmLeagues();
   return ligas?.find((l) => l.slug === slug);
+}
+
+/** Todas as `SmLeague` (temporadas) do mesmo campeonato que `slug`, da mais recente pra mais antiga. */
+export function useSmSeasonsDoCampeonato(slug: string | undefined) {
+  const { data: ligas } = useSmLeagues();
+  const atual = ligas?.find((l) => l.slug === slug);
+  if (!atual) return undefined;
+  return ligas!
+    .filter((l) => l.sm_league_id === atual.sm_league_id)
+    .sort((a, b) => b.sm_season_id - a.sm_season_id);
+}
+
+/** Um campeonato agregando todas as suas temporadas rastreadas — a temporada mais recente primeiro. */
+export interface SmCompetition {
+  sm_league_id: number;
+  name: string;
+  country: string;
+  logo: string;
+  seasons: SmLeague[];
+}
+
+/**
+ * Agrupa `useSmLeagues()` por `sm_league_id` — um campeonato pode ter várias
+ * temporadas rastreadas (ex.: Premier League 2025/2026 e 2026/2027), e boa
+ * parte da UI (sidebar da tela de Estatísticas, seletor de jogo da Central
+ * de Análises) quer UM item por campeonato, não um por temporada.
+ */
+export function useSmCompetitions() {
+  const query = useSmLeagues();
+  const competicoes = useMemo<SmCompetition[] | undefined>(() => {
+    if (!query.data) return undefined;
+    const porLiga = new Map<number, SmLeague[]>();
+    for (const lg of query.data) {
+      if (!porLiga.has(lg.sm_league_id)) porLiga.set(lg.sm_league_id, []);
+      porLiga.get(lg.sm_league_id)!.push(lg);
+    }
+    return Array.from(porLiga.values()).map((temporadas) => {
+      const ordenadas = [...temporadas].sort((a, b) => b.sm_season_id - a.sm_season_id);
+      const atual = ordenadas[0];
+      return {
+        sm_league_id: atual.sm_league_id,
+        name: atual.name,
+        country: atual.country,
+        logo: atual.logo,
+        seasons: ordenadas,
+      };
+    });
+  }, [query.data]);
+  return { ...query, data: competicoes };
 }
 
 export function useSmStandings(slug: string | undefined) {

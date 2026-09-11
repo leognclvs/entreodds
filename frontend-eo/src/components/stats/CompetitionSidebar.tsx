@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
-import { useSmLeagues } from "@/hooks/useSportmonks";
+import { useSmCompetitions } from "@/hooks/useSportmonks";
 
 const PAIS_PT: Record<string, string> = {
   Brazil: "Brasil",
@@ -23,25 +23,26 @@ function nomePais(c: string): string {
 }
 
 /**
- * Lista de campeonatos (ligas rastreadas na SportMonks), agrupada por país
- * com um cabeçalho leve e SEM colapsar — com poucas ligas rastreadas,
- * esconder itens atrás de um clique só atrapalha.
+ * Lista de campeonatos, agrupada por país com um cabeçalho leve e SEM
+ * colapsar. Cada campeonato aparece UMA vez (mesmo tendo várias temporadas
+ * rastreadas — ver `useSmCompetitions`) e leva pra temporada mais recente;
+ * a própria tela de Estatísticas deixa trocar de temporada.
  */
 export function CompetitionSidebar({ selectedSlug }: { selectedSlug?: string }) {
-  const { data: leagues } = useSmLeagues();
+  const { data: competicoes } = useSmCompetitions();
 
   const porPais = useMemo(() => {
-    const grupos = new Map<string, NonNullable<typeof leagues>>();
-    for (const lg of leagues ?? []) {
-      const pais = nomePais(lg.country);
+    const grupos = new Map<string, NonNullable<typeof competicoes>>();
+    for (const c of competicoes ?? []) {
+      const pais = nomePais(c.country);
       if (!grupos.has(pais)) grupos.set(pais, []);
-      grupos.get(pais)!.push(lg);
+      grupos.get(pais)!.push(c);
     }
     for (const lista of grupos.values()) {
       lista.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
     }
     return Array.from(grupos.entries()).sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
-  }, [leagues]);
+  }, [competicoes]);
 
   return (
     <aside className="w-full flex-shrink-0 sm:sticky sm:top-4 sm:w-56">
@@ -49,16 +50,17 @@ export function CompetitionSidebar({ selectedSlug }: { selectedSlug?: string }) 
 
       {porPais.length === 0 && <p className="text-sm text-stone-400">Nenhum campeonato ainda.</p>}
 
-      {porPais.map(([pais, ligas]) => (
+      {porPais.map(([pais, comps]) => (
         <div key={pais} className="mb-4">
           <p className="mb-1 px-1 text-[10px] font-semibold tracking-wider text-stone-400 uppercase">{pais}</p>
           <ul className="space-y-0.5">
-            {ligas.map((lg) => {
-              const ativo = selectedSlug === lg.slug;
+            {comps.map((c) => {
+              const atual = c.seasons[0];
+              const ativo = c.seasons.some((s) => s.slug === selectedSlug);
               return (
-                <li key={lg.id}>
+                <li key={c.sm_league_id}>
                   <Link
-                    to={`/estatisticas/${lg.slug}`}
+                    to={`/estatisticas/${atual.slug}`}
                     aria-current={ativo ? "page" : undefined}
                     className={`flex items-center gap-2.5 rounded-sm border-l-2 py-2 pr-2 pl-2.5 transition-colors ${
                       ativo
@@ -66,11 +68,11 @@ export function CompetitionSidebar({ selectedSlug }: { selectedSlug?: string }) 
                         : "border-l-transparent text-stone-600 hover:bg-stone-50 hover:text-stone-900"
                     }`}
                   >
-                    <TeamLogo name={lg.name} logoUrl={lg.logo} size={20} />
+                    <TeamLogo name={c.name} logoUrl={c.logo} size={20} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold leading-tight">{lg.name}</span>
-                      {lg.season_label && (
-                        <span className="block text-[11px] text-stone-400">{lg.season_label}</span>
+                      <span className="block truncate text-sm font-semibold leading-tight">{c.name}</span>
+                      {c.seasons.length > 1 && (
+                        <span className="block text-[11px] text-stone-400">{c.seasons.length} temporadas</span>
                       )}
                     </span>
                   </Link>

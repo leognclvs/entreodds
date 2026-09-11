@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { CompetitionSidebar } from "@/components/stats/CompetitionSidebar";
 import { MatchesByRound } from "@/components/stats/MatchesByRound";
@@ -11,6 +11,7 @@ import { LoadingState } from "@/components/ui/LoadingState";
 import {
   useSmFixtures,
   useSmLeague,
+  useSmSeasonsDoCampeonato,
   useSmStandings,
   useSmTopScorers,
 } from "@/hooks/useSportmonks";
@@ -43,9 +44,11 @@ function Atualizacao({ fetchedAt, stale }: { fetchedAt: string | null; stale: bo
  */
 export default function Estatisticas() {
   const { competitionId: slug } = useParams<{ competitionId: string }>();
+  const navigate = useNavigate();
   const [aba, setAba] = useState<Aba>("classificacao");
 
   const league = useSmLeague(slug);
+  const temporadas = useSmSeasonsDoCampeonato(slug);
   const { data: standings, isLoading: carregandoStandings } = useSmStandings(slug);
   const { data: fixtures, isLoading: carregandoFixtures } = useSmFixtures(slug);
   const { data: scorers, isLoading: carregandoScorers } = useSmTopScorers(slug);
@@ -68,11 +71,30 @@ export default function Estatisticas() {
 
         {slug && league && (
           <div>
-            <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="font-serif text-2xl font-bold text-stone-900">{league.name}</h2>
-              <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                Temporada {league.season_label}
-              </span>
+              {temporadas && temporadas.length > 1 ? (
+                <div className="flex flex-wrap gap-2">
+                  {temporadas.map((t) => (
+                    <button
+                      key={t.slug}
+                      onClick={() => navigate(`/estatisticas/${t.slug}`)}
+                      className={clsx(
+                        "border px-3 py-1 text-xs font-semibold uppercase",
+                        t.slug === slug
+                          ? "border-stone-800 bg-stone-800 text-paper"
+                          : "border-stone-200 text-stone-600 hover:border-stone-400",
+                      )}
+                    >
+                      {t.season_label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                  Temporada {league.season_label}
+                </span>
+              )}
             </div>
 
             <div className="mb-6 flex gap-1 overflow-x-auto border-b border-stone-200">

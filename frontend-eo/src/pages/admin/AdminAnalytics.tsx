@@ -5,11 +5,11 @@ import { TeamLogo } from "@/components/ui/TeamLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import {
+  useSmCompetitions,
   useSmFixtureH2H,
   useSmFixtureOdds,
   useSmFixturePredictions,
   useSmFixtures,
-  useSmLeagues,
   useSmStandings,
   type SmOddsMarket,
 } from "@/hooks/useSportmonks";
@@ -34,6 +34,16 @@ function selOdd(m: SmOddsMarket | undefined, re: RegExp, total?: number): number
   return Number.isFinite(v) ? v : null;
 }
 
+/** Pra mercados cujo rótulo embute os nomes dos times (Dupla Chance da bet365: "Draw or Flamengo") — acha a seleção que contém TODOS os pedaços dados. */
+function selOddContendo(m: SmOddsMarket | undefined, pedacos: string[]): number | null {
+  const s = m?.bookmakers[0]?.selections.find((x) => {
+    const label = (x.label ?? "").toLowerCase();
+    return pedacos.every((p) => label.includes(p.toLowerCase()));
+  });
+  const v = s?.value != null ? Number(s.value) : NaN;
+  return Number.isFinite(v) ? v : null;
+}
+
 function mercado(markets: SmOddsMarket[] | undefined, re: RegExp) {
   return markets?.find((m) => re.test(m.name));
 }
@@ -42,6 +52,22 @@ function predProb(pred: MatchPrediction | undefined, mercadoRe: RegExp, labelRe:
   const mk = pred?.markets.find((m) => mercadoRe.test(m.name));
   const o = mk?.outcomes.find((x) => labelRe.test(x.label));
   return o ? o.probability : null;
+}
+
+/**
+ * Monta as 2 linhas de "mais/menos de X.5 gols". A bet365 só bota a linha
+ * "principal" (2.5) no mercado "Goals Over/Under" — as outras vivem em
+ * "Alternative Total Goals" (mesma bet365, só outro nome de mercado).
+ */
+function makeOverUnder(markets: SmOddsMarket[] | undefined, prediction: MatchPrediction | undefined, total: 1.5 | 2.5 | 3.5): LinhaValor[] {
+  const m = mercado(markets, total === 2.5 ? /^goals over\/under$/i : /^alternative total goals$/i);
+  const oddsArr = [selOdd(m, /^(over|mais|acima)$/i, total), selOdd(m, /^(under|menos|abaixo)$/i, total)];
+  const [po, pu] = probsImplicitas(oddsArr);
+  const t = String(total).replace(".", ",");
+  return [
+    { label: `Mais de ${t} gols`, odd: oddsArr[0], implicita: po, prevista: predProb(prediction, new RegExp(`${total}`.replace(".", "\\.") + " gols", "i"), /sim/i) },
+    { label: `Menos de ${t} gols`, odd: oddsArr[1], implicita: pu, prevista: predProb(prediction, new RegExp(`${total}`.replace(".", "\\.") + " gols", "i"), /n[ãa]o/i) },
+  ];
 }
 
 interface LinhaValor {
@@ -104,6 +130,51 @@ function TabelaValor({ titulo, linhas }: { titulo: string; linhas: LinhaValor[] 
   );
 }
 
+/**
+ * Lista TODOS os mercados da bet365 pra uma partida (a SportMonks costuma
+ * trazer ~120), num contêiner com scroll pra não virar uma página infinita.
+ * Sem comparação com a SportMonks aqui — é só probabilidade implícita
+ * (1/odd), CRUA, por seleção; os mercados com previsão comparável já
+ * ganharam sua própria tabela com edge acima.
+ */
+function TodosOsMercados({ markets }: { markets: SmOddsMarket[] }) {
+  if (markets.length === 0) return null;
+  return (
+    <div className="border border-stone-200">
+      <p className="border-b border-stone-100 bg-stone-50 px-3 py-2 text-xs font-bold text-stone-900">
+        Todos os mercados da bet365 ({markets.length})
+      </p>
+      <div className="max-h-[36rem] divide-y divide-stone-100 overflow-y-auto">
+        {markets.map((m) => (
+          <div key={m.id} className="px-3 py-2.5">
+            <p className="mb-1.5 text-xs font-semibold text-stone-700">{m.name}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {(m.bookmakers[0]?.selections ?? []).map((s, i) => {
+                const odd = s.value != null ? Number(s.value) : null;
+                const prob = odd && odd > 1 ? 1 / odd : null;
+                const rotulo = [s.label, s.total, s.handicap].filter(Boolean).join(" ");
+                return (
+                  <span
+                    key={i}
+                    className={clsx(
+                      "flex items-center gap-1.5 border px-2 py-1 text-xs",
+                      s.suspended ? "border-stone-100 text-stone-300 line-through" : "border-stone-200",
+                    )}
+                  >
+                    <span className="text-stone-600">{rotulo}</span>
+                    <span className="font-mono font-bold text-stone-900">{odd != null ? odd.toFixed(2) : "–"}</span>
+                    {prob != null && <span className="text-stone-400">{(prob * 100).toFixed(0)}%</span>}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ── painel de análise de uma partida ─────────────────────────────────────── */
 
 function AnalisePartida({
@@ -127,7 +198,7 @@ function AnalisePartida({
   const prediction = pred?.data;
 
   const resultado = useMemo<LinhaValor[]>(() => {
-    const m = mercado(markets, /^(fulltime result|match winner)$/i);
+    const m = mercado(markets, /^full\s*time result$/i);
     const oddsArr = [selOdd(m, /^(home|1|casa)$/i), selOdd(m, /^(draw|x|empate)$/i), selOdd(m, /^(away|2|fora)$/i)];
     const [pi1, pix, pi2] = probsImplicitas(oddsArr);
     return [
@@ -137,15 +208,24 @@ function AnalisePartida({
     ];
   }, [markets, prediction, homeName, awayName]);
 
-  const overUnder = useMemo<LinhaValor[]>(() => {
-    const m = mercado(markets, /^goals over\/under$/i);
-    const oddsArr = [selOdd(m, /^(over|mais|acima)$/i, 2.5), selOdd(m, /^(under|menos|abaixo)$/i, 2.5)];
-    const [po, pu] = probsImplicitas(oddsArr);
-    return [
-      { label: "Mais de 2.5 gols", odd: oddsArr[0], implicita: po, prevista: predProb(prediction, /2\.5 gols/i, /sim/i) },
-      { label: "Menos de 2.5 gols", odd: oddsArr[1], implicita: pu, prevista: predProb(prediction, /2\.5 gols/i, /n[ãa]o/i) },
+  const duplaChance = useMemo<LinhaValor[]>(() => {
+    const m = mercado(markets, /^double chance$/i);
+    const oddsArr = [
+      selOddContendo(m, [homeName, "draw"]),
+      selOddContendo(m, [homeName, awayName]),
+      selOddContendo(m, ["draw", awayName]),
     ];
-  }, [markets, prediction]);
+    const [p1, p2, p3] = probsImplicitas(oddsArr);
+    return [
+      { label: `${homeName} ou empate`, odd: oddsArr[0], implicita: p1, prevista: predProb(prediction, /dupla chance/i, /casa ou empate/i) },
+      { label: `${homeName} ou ${awayName}`, odd: oddsArr[1], implicita: p2, prevista: predProb(prediction, /dupla chance/i, /casa ou fora/i) },
+      { label: `Empate ou ${awayName}`, odd: oddsArr[2], implicita: p3, prevista: predProb(prediction, /dupla chance/i, /empate ou fora/i) },
+    ];
+  }, [markets, prediction, homeName, awayName]);
+
+  const gols15 = useMemo<LinhaValor[]>(() => makeOverUnder(markets, prediction, 1.5), [markets, prediction]);
+  const gols25 = useMemo<LinhaValor[]>(() => makeOverUnder(markets, prediction, 2.5), [markets, prediction]);
+  const gols35 = useMemo<LinhaValor[]>(() => makeOverUnder(markets, prediction, 3.5), [markets, prediction]);
 
   const btts = useMemo<LinhaValor[]>(() => {
     const m = mercado(markets, /^both teams to score$/i);
@@ -156,6 +236,28 @@ function AnalisePartida({
       { label: "Ambas marcam: Não", odd: oddsArr[1], implicita: pn, prevista: predProb(prediction, /ambas marcam/i, /n[ãa]o/i) },
     ];
   }, [markets, prediction]);
+
+  const primeiroTempo = useMemo<LinhaValor[]>(() => {
+    const m = mercado(markets, /^half time result$/i);
+    const oddsArr = [selOdd(m, /^(home|1|casa)$/i), selOdd(m, /^(draw|x|empate)$/i), selOdd(m, /^(away|2|fora)$/i)];
+    const [pi1, pix, pi2] = probsImplicitas(oddsArr);
+    return [
+      { label: `${homeName} vence o 1º tempo`, odd: oddsArr[0], implicita: pi1, prevista: predProb(prediction, /1º tempo/i, /casa/i) },
+      { label: "Empate no 1º tempo", odd: oddsArr[1], implicita: pix, prevista: predProb(prediction, /1º tempo/i, /empate/i) },
+      { label: `${awayName} vence o 1º tempo`, odd: oddsArr[2], implicita: pi2, prevista: predProb(prediction, /1º tempo/i, /fora/i) },
+    ];
+  }, [markets, prediction, homeName, awayName]);
+
+  const marcaPrimeiro = useMemo<LinhaValor[]>(() => {
+    const m = mercado(markets, /^first team to score$/i);
+    const oddsArr = [selOdd(m, /^1$/i), selOdd(m, /^2$/i), selOdd(m, /^no goals$/i)];
+    const [p1, p2, p3] = probsImplicitas(oddsArr);
+    return [
+      { label: `${homeName} marca primeiro`, odd: oddsArr[0], implicita: p1, prevista: predProb(prediction, /marca primeiro/i, /casa/i) },
+      { label: `${awayName} marca primeiro`, odd: oddsArr[1], implicita: p2, prevista: predProb(prediction, /marca primeiro/i, /fora/i) },
+      { label: "Nenhum gol", odd: oddsArr[2], implicita: p3, prevista: predProb(prediction, /marca primeiro/i, /empate/i) },
+    ];
+  }, [markets, prediction, homeName, awayName]);
 
   if (co || cp) return <LoadingState />;
 
@@ -190,8 +292,15 @@ function AnalisePartida({
       </p>
 
       <TabelaValor titulo="Resultado final (1X2)" linhas={resultado} />
-      <TabelaValor titulo="Total de gols (2.5)" linhas={overUnder} />
+      <TabelaValor titulo="Dupla chance" linhas={duplaChance} />
+      <TabelaValor titulo="Total de gols (1.5)" linhas={gols15} />
+      <TabelaValor titulo="Total de gols (2.5)" linhas={gols25} />
+      <TabelaValor titulo="Total de gols (3.5)" linhas={gols35} />
       <TabelaValor titulo="Ambas as equipes marcam" linhas={btts} />
+      <TabelaValor titulo="Resultado do 1º tempo" linhas={primeiroTempo} />
+      <TabelaValor titulo="Quem marca primeiro" linhas={marcaPrimeiro} />
+
+      <TodosOsMercados markets={markets ?? []} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="border border-stone-200 p-3">
@@ -242,11 +351,14 @@ function FormaLinha({ nome, forma }: { nome: string; forma?: string }) {
 /* ── página ───────────────────────────────────────────────────────────────── */
 
 export default function AdminAnalytics() {
-  const { data: ligas } = useSmLeagues();
+  const { data: competicoes } = useSmCompetitions();
   const [slug, setSlug] = useState<string>();
   const [fixtureId, setFixtureId] = useState<string>();
 
-  const ligaAtual = ligas?.find((l) => l.slug === slug);
+  // A tela só puxa os PRÓXIMOS jogos, então usa sempre a temporada mais
+  // recente rastreada de cada campeonato (`seasons[0]`) — não precisa
+  // agregar por temporada como a tela de Estatísticas.
+  const ligaAtual = competicoes?.flatMap((c) => c.seasons).find((l) => l.slug === slug);
   const { data: fixtures, isLoading: cf } = useSmFixtures(slug);
   const { data: standings } = useSmStandings(slug);
 
@@ -271,22 +383,26 @@ export default function AdminAnalytics() {
       </div>
 
       <div className="mb-5 flex flex-wrap gap-2">
-        {(ligas ?? []).map((l) => (
-          <button
-            key={l.slug}
-            onClick={() => {
-              setSlug(l.slug);
-              setFixtureId(undefined);
-            }}
-            className={clsx(
-              "flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold",
-              slug === l.slug ? "border-stone-900 bg-stone-900 text-paper" : "border-stone-200 text-stone-600 hover:border-stone-400",
-            )}
-          >
-            <TeamLogo name={l.name} logoUrl={l.logo} size={16} />
-            {l.name}
-          </button>
-        ))}
+        {(competicoes ?? []).map((c) => {
+          const atual = c.seasons[0];
+          const ativo = c.seasons.some((s) => s.slug === slug);
+          return (
+            <button
+              key={c.sm_league_id}
+              onClick={() => {
+                setSlug(atual.slug);
+                setFixtureId(undefined);
+              }}
+              className={clsx(
+                "flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold",
+                ativo ? "border-stone-900 bg-stone-900 text-paper" : "border-stone-200 text-stone-600 hover:border-stone-400",
+              )}
+            >
+              <TeamLogo name={c.name} logoUrl={c.logo} size={16} />
+              {c.name}
+            </button>
+          );
+        })}
       </div>
 
       {!slug && <EmptyState title="Escolha um campeonato" />}
