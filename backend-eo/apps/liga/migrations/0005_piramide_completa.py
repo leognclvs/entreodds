@@ -21,13 +21,16 @@ pirâmide completa sempre existe uma divisão abaixo (até a mais baixa,
 "Liga Bairro IV", que não tem `vagas_rebaixamento`, então nunca precisa de
 fallback).
 
-Defensivo: só apaga as divisões antigas se nenhum `LigaGrupo`/`LigaMembroAtual`
-ainda as referencia (`on_delete=PROTECT` — apagar com referência levantaria
-erro sozinho; aqui só pulamos e avisamos, pra não travar o deploy).
+Defensivo: apaga QUALQUER divisão que não seja uma das 25 novas — não só as
+5 do seed antigo (`bairro`/`municipal`/`regional`/`estadual`/`nacional`),
+mas também divisões de teste criadas manualmente pela tela admin antes desta
+migração (ex.: alguém criou "Liga Araucária IV" com `ordem=5` no nível
+`bairro` — colidiria com a "Liga Bairro Elite" nova, que também é
+`ordem=5`). Só apaga se nenhum `LigaGrupo`/`LigaMembroAtual` ainda a
+referencia (`on_delete=PROTECT` — apagar com referência levantaria erro
+sozinho; aqui só pula e avisa, pra não travar o deploy).
 """
 from django.db import migrations
-
-DIVISOES_ANTIGAS = ["bairro", "municipal", "regional", "estadual", "nacional"]
 
 # (nivel, codigo, nome, ordem, max_participantes_por_grupo, vagas_promocao, vagas_rebaixamento)
 NOVAS_DIVISOES = [
@@ -65,13 +68,16 @@ def preencher_piramide(apps, schema_editor):
     LigaGrupo = apps.get_model("liga", "LigaGrupo")
     LigaMembroAtual = apps.get_model("liga", "LigaMembroAtual")
 
-    for codigo in DIVISOES_ANTIGAS:
-        divisao = LigaDivisao.objects.filter(codigo=codigo).first()
-        if not divisao:
-            continue
+    novos_codigos = {codigo for _, codigo, *_ in NOVAS_DIVISOES}
+
+    # Limpa toda divisão que NÃO for uma das 25 novas — seed antigo de
+    # 1-por-nível ou qualquer divisão de teste que já tenha sido criada pela
+    # tela admin e esteja ocupando um slot (nível, ordem) que a pirâmide
+    # nova precisa.
+    for divisao in LigaDivisao.objects.exclude(codigo__in=novos_codigos):
         em_uso = LigaGrupo.objects.filter(divisao=divisao).exists() or LigaMembroAtual.objects.filter(divisao=divisao).exists()
         if em_uso:
-            print(f"  ! divisão '{codigo}' tem grupo/membro — NÃO apagada, ajuste manual necessário.")
+            print(f"  ! divisão '{divisao.codigo}' ({divisao.nome}) tem grupo/membro — NÃO apagada, ajuste manual necessário.")
             continue
         divisao.delete()  # cascade apaga a LigaDivisaoConfig junto (OneToOne)
 
