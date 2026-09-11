@@ -51,8 +51,9 @@ export function LigaTab() {
       <div className="mb-4 flex items-center gap-3 border border-stone-200 bg-paper p-4">
         <Shield className="h-8 w-8 flex-shrink-0 text-blue-600" />
         <div>
-          <p className="text-[10px] font-semibold tracking-wide text-stone-400 uppercase">Sua divisão atual</p>
-          <p className="font-serif text-lg font-bold text-stone-900">{posicao.data.divisao_nome}</p>
+          <p className="text-[10px] font-semibold tracking-wide text-stone-400 uppercase">Sua liga atual</p>
+          <p className="font-serif text-lg font-bold text-stone-900">{posicao.data.nome_liga}</p>
+          <p className="text-xs text-stone-400">Classificação: {posicao.data.divisao_nome}</p>
         </div>
       </div>
 

@@ -193,9 +193,11 @@ export default function Profile() {
 
           {posicaoLiga.data && (
             <div className="mb-4 border border-stone-100 p-3">
-              <p className="mb-1 text-[10px] font-semibold tracking-wide text-stone-400 uppercase">Divisão atual</p>
-              <p className="text-sm font-bold text-stone-900">{posicaoLiga.data.divisao_nome}</p>
-              <p className="text-[10px] text-stone-400">{Number(posicaoLiga.data.ultimo_pontos).toFixed(0)} pts na última temporada</p>
+              <p className="mb-1 text-[10px] font-semibold tracking-wide text-stone-400 uppercase">Liga atual</p>
+              <p className="text-sm font-bold text-stone-900">{posicaoLiga.data.nome_liga}</p>
+              <p className="text-[10px] text-stone-400">
+                {posicaoLiga.data.divisao_nome} · {Number(posicaoLiga.data.ultimo_pontos).toFixed(0)} pts na última temporada
+              </p>
             </div>
           )}
 

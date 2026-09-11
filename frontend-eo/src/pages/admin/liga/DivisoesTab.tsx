@@ -249,7 +249,7 @@ function DivisaoRow({ divisao }: { divisao: LigaDivisaoComConfig }) {
   }
 
   function handleApagar() {
-    if (!window.confirm(`Apagar a divisão "${divisao.nome}"? Só é seguro se ela nunca teve grupo/usuário.`)) return;
+    if (!window.confirm(`Apagar a classificação "${divisao.nome}"? Só é seguro se ela nunca teve grupo/usuário.`)) return;
     apagarDivisao.mutate(divisao.id);
   }
 
@@ -308,13 +308,13 @@ function DivisaoRow({ divisao }: { divisao: LigaDivisaoComConfig }) {
   );
 }
 
-/** Grupo de UM nível: config compartilhada (colapsada) + lista compacta das divisões dele. */
+/** Grupo de UM nível: config compartilhada (colapsada) + lista compacta das classificações dele. */
 function NivelGroup({ nivel, divisoes }: { nivel: LigaNivel; divisoes: LigaDivisaoComConfig[] }) {
   return (
     <div className="mb-4 border border-stone-200 bg-white">
       <div className="px-3 py-2">
         <p className="text-sm font-bold text-stone-900">
-          {NIVEL_LABEL[nivel]} <span className="font-normal text-stone-400">({divisoes.length})</span>
+          {NIVEL_LABEL[nivel]} <span className="font-normal text-stone-400">({divisoes.length} classificações)</span>
         </p>
       </div>
       <div className="px-3">
@@ -365,11 +365,13 @@ function NovaDivisaoForm() {
 
   return (
     <form onSubmit={handleCriar} className="mb-6 border border-dashed border-stone-300 bg-stone-50 p-4">
-      <p className="mb-3 text-sm font-bold text-stone-900">Nova divisão</p>
+      <p className="mb-3 text-sm font-bold text-stone-900">Nova classificação</p>
       <p className="mb-3 text-xs text-stone-500">
-        Um degrau novo dentro do nível escolhido — a "Ordem" decide a posição na escada (1 = mais fácil/entrada
-        daquele nível). Promoção sobe pra ordem seguinte; no topo do nível, sobe pro próximo nível geográfico
-        (e vice-versa ao rebaixar).
+        Um degrau novo dentro do nível escolhido — não é uma liga, é a classificação que várias ligas reais (uma por
+        região) vão usar. A "Ordem" decide a posição na escada (1 = mais fácil/entrada daquele nível). Promoção sobe
+        pra ordem seguinte; no topo do nível, sobe pro próximo nível geográfico (e vice-versa ao rebaixar). Não
+        coloque "Liga" no nome — ele é só o rótulo da classificação (ex.: "Bairro Master"), o nome da liga real é
+        montado automaticamente com a cidade/região de cada jogador.
       </p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div>
@@ -381,12 +383,12 @@ function NovaDivisaoForm() {
           </select>
         </div>
         <div>
-          <label className={classeLabel}>Nome</label>
-          <input className={classeInput} value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Ex.: Domicílio Elite" />
+          <label className={classeLabel}>Nome da classificação</label>
+          <input className={classeInput} value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Ex.: Bairro Master" />
         </div>
         <div>
           <label className={classeLabel}>Código (slug, único)</label>
-          <input className={classeInput} value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="domicilio-elite" />
+          <input className={classeInput} value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="bairro-master" />
         </div>
         <div>
           <label className={classeLabel}>Ordem</label>
@@ -485,14 +487,15 @@ function ConfigGlobalPanel() {
 
 /**
  * Aba "Divisões" — cada NÍVEL geográfico (Domicílio, Microrregião...) tem
- * VÁRIAS divisões (ex.: Liga Bairro IV → III → II → I → Elite), cada uma
- * com sua própria config de grupos/vagas de promoção-rebaixamento/critério
- * de desempate/recompensas — não faz sentido aplicar a mesma config pra
- * todas as divisões de um nível, elas são degraus diferentes da mesma
- * escada. A pirâmide de 25 divisões (5 por nível) já vem semeada por
- * `apps/liga/migrations/0005_piramide_completa.py`; esta tela deixa
- * ajustar/adicionar mais. Lista compacta por padrão — cada divisão expande
- * só se precisar editar a config dela ou mexer nas recompensas.
+ * VÁRIAS classificações/degraus (ex.: Bairro IV → III → II → I → Elite),
+ * cada uma com sua própria config de grupos/vagas de promoção-
+ * rebaixamento/critério de desempate/recompensas — não faz sentido aplicar
+ * a mesma config pra todas as classificações de um nível, elas são degraus
+ * diferentes da mesma escada. A pirâmide de 25 classificações (5 por
+ * nível) já vem semeada por `apps/liga/migrations/0005_piramide_completa.py`;
+ * esta tela deixa ajustar/adicionar mais. Lista compacta por padrão — cada
+ * linha expande só se precisar editar a config dela ou mexer nas
+ * recompensas.
  */
 export function DivisoesTab() {
   const { data: divisoes, isLoading } = useAdminDivisoes();
@@ -504,6 +507,13 @@ export function DivisoesTab() {
 
   return (
     <div>
+      <div className="mb-4 border border-blue-200 bg-blue-50 p-3 text-xs text-blue-900">
+        <strong>Cada linha abaixo é uma CLASSIFICAÇÃO, não uma liga.</strong> "Bairro IV" só define as regras (vagas
+        de promoção/rebaixamento, tamanho de grupo...) — as ligas de verdade são criadas automaticamente pelo
+        sistema, uma por domicílio/cidade/região (ex.: "Liga Araucária IV", "Liga Curitiba IV", "Liga São Paulo IV"
+        todas usam a config de "Bairro IV", mas têm participantes e classificação próprios). Você não cria essas
+        ligas aqui — elas nascem sozinhas quando jogadores daquela região entram na plataforma.
+      </div>
       <ConfigGlobalPanel />
       <NovaDivisaoForm />
 

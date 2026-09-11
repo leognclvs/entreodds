@@ -54,7 +54,17 @@ ORDEM_NIVEL = {
 
 
 class LigaDivisao(models.Model):
-    """Uma divisão da Liga — combinação de nível geográfico + posição na hierarquia de divisões (para o caso de existir mais de uma divisão no mesmo nível, ex.: 'Domicílio A' vs 'Domicílio B' como elites diferentes)."""
+    """
+    Uma CLASSIFICAÇÃO (degrau de dificuldade) dentro de um nível geográfico —
+    NÃO é uma liga específica. Ex.: "Bairro IV" é o degrau de entrada do
+    nível Domicílio; dentro dele existem MUITAS ligas reais e concretas, uma
+    por domicílio (ver `LigaGrupo`/`LigaMembroAtual` e `nome_liga_completo`
+    abaixo) — "Liga Araucária IV", "Liga Curitiba IV", "Liga São Paulo IV"
+    etc., todas usando a mesma config desta classificação mas com
+    participantes e classificação próprios. `nome` guarda só o rótulo da
+    classificação (ex.: "Bairro IV", "Municipal III", "Série A" — sem
+    prefixo "Liga", que só aparece no nome da liga real e concreta).
+    """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
@@ -73,6 +83,31 @@ class LigaDivisao(models.Model):
 
     def __str__(self) -> str:
         return self.nome
+
+
+def nome_liga_completo(nivel: str, divisao_nome: str, *, geo_bairro=None, geo_cidade=None, geo_regional=None, geo_estado=None) -> str:
+    """
+    Nome da liga REAL e concreta (a que o usuário de fato disputa) a partir
+    da classificação (`LigaDivisao.nome`) + escopo geográfico — ex.:
+    nivel="bairro", divisao_nome="Bairro IV", geo_bairro="Araucária" →
+    "Liga Araucária IV". O sufixo do nome real vem da ÚLTIMA palavra da
+    classificação (o degrau: "IV"/"III"/.../"Elite"/"Master"), já que a
+    palavra do meio ("Bairro"/"Municipal"/...) é redundante com o nome da
+    cidade/região. Nível `nacional` não tem recorte geográfico — é uma liga
+    única, já com nome final (`nome_liga_completo` devolve o próprio
+    `divisao_nome`, ex.: "Série A").
+    """
+    geo_por_nivel = {
+        LigaNivel.BAIRRO: geo_bairro,
+        LigaNivel.CIDADE: geo_cidade,
+        LigaNivel.REGIONAL: geo_regional,
+        LigaNivel.ESTADUAL: geo_estado,
+    }
+    local = geo_por_nivel.get(nivel)
+    if local is None:
+        return divisao_nome
+    sufixo = divisao_nome.rsplit(" ", 1)[-1]
+    return f"Liga {local.nome} {sufixo}"
 
 
 class LigaDivisaoConfig(models.Model):
@@ -202,7 +237,15 @@ class LigaGrupo(models.Model):
         ]
 
     def __str__(self) -> str:
-        return f"{self.divisao.nome} #{self.grupo_numero} — {self.temporada}"
+        return f"{self.nome_liga} #{self.grupo_numero} — {self.temporada}"
+
+    @property
+    def nome_liga(self) -> str:
+        return nome_liga_completo(
+            self.divisao.nivel, self.divisao.nome,
+            geo_bairro=self.geo_bairro, geo_cidade=self.geo_cidade,
+            geo_regional=self.geo_regional, geo_estado=self.geo_estado,
+        )
 
 
 class LigaMembroAtual(models.Model):
@@ -232,7 +275,15 @@ class LigaMembroAtual(models.Model):
         verbose_name_plural = "Posições Atuais na Liga"
 
     def __str__(self) -> str:
-        return f"{self.user} — {self.divisao.nome}"
+        return f"{self.user} — {self.nome_liga}"
+
+    @property
+    def nome_liga(self) -> str:
+        return nome_liga_completo(
+            self.divisao.nivel, self.divisao.nome,
+            geo_bairro=self.geo_bairro, geo_cidade=self.geo_cidade,
+            geo_regional=self.geo_regional, geo_estado=self.geo_estado,
+        )
 
 
 class LigaResultadoMovimentacao(models.TextChoices):

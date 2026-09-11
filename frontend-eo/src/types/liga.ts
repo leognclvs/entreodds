@@ -78,6 +78,8 @@ export interface LigaMembroAtual {
   username: string;
   divisao: string;
   divisao_nome: string;
+  /** Nome da liga real e concreta (classificação + geografia), ex.: "Liga Araucária IV" — `divisao_nome` sozinho ("Bairro IV") é só a classificação, compartilhada por várias ligas. */
+  nome_liga: string;
   grupo: string | null;
   ultimo_pontos: string;
   updated_at: string;

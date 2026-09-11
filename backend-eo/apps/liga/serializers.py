@@ -47,6 +47,7 @@ class LigaTemporadaSerializer(serializers.ModelSerializer):
 
 class LigaGrupoSerializer(serializers.ModelSerializer):
     divisao_nome = serializers.CharField(source="divisao.nome", read_only=True)
+    nome_liga = serializers.CharField(read_only=True)
 
     class Meta:
         model = LigaGrupo
@@ -66,6 +67,7 @@ class LigaGrupoMembroSerializer(serializers.ModelSerializer):
 class LigaMembroAtualSerializer(serializers.ModelSerializer):
     username = serializers.CharField(source="user.profile.username", read_only=True)
     divisao_nome = serializers.CharField(source="divisao.nome", read_only=True)
+    nome_liga = serializers.CharField(read_only=True)
 
     class Meta:
         model = LigaMembroAtual
