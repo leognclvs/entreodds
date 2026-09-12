@@ -177,7 +177,7 @@ function BarraDePalpite({
 const ORDEM_CATEGORIAS: MarketCategory[] = ["resultado", "gols", "individuais", "handicap", "tempos", "especiais", "combinados"];
 
 /**
- * Aba "Previsões": mercados calculados (SportMonks ou motor próprio) —
+ * Aba "Previsões": mercados calculados pelo motor próprio (`apps.predictions`) —
  * probabilidade + odd justa de cada resultado possível, agrupados por
  * categoria. Puramente estatístico, não é garantia de resultado.
  *
@@ -230,9 +230,8 @@ export function MatchPredictionsPanel({
       </div>
 
       <p className="mb-4 text-center text-xs text-stone-400">
-        {prediction.matches_used.home > 0 || prediction.matches_used.away > 0
-          ? `Baseado em ${prediction.matches_used.home} partidas de ${prediction.home_team} e ${prediction.matches_used.away} de ${prediction.away_team}. Leitura estatística (modelo de Poisson), não é garantia de resultado.`
-          : "Probabilidades calculadas pela SportMonks. Leitura estatística, não é garantia de resultado."}
+        Baseado em {prediction.matches_used.home} partidas de {prediction.home_team} e {prediction.matches_used.away} de{" "}
+        {prediction.away_team}. Leitura estatística (modelo de Poisson), não é garantia de resultado.
       </p>
 
       {podePalpitar && !isAuthenticated && (

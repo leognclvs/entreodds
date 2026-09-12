@@ -46,7 +46,7 @@ export function useMinhasPredictionsDaPartida(sm_fixture_id: string | undefined,
 
 /**
  * Registra um palpite público a partir de uma seleção mostrada na aba
- * Previsões da tela de Estatísticas (SportMonks) — ver
+ * Previsões da página de uma partida — ver
  * `apps.calculators.services.place_public_prediction`. A odd usada é a da
  * própria previsão (`fair_odd`), não a de nenhuma casa de apostas: o
  * palpite público mede acerto do PRÓPRIO usuário contra o modelo, com a

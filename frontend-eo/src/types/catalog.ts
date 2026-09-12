@@ -103,7 +103,7 @@ export interface MatchListItem {
   away_team: string | null;
   home_team_name: string;
   away_team_name: string;
-  /** Campos abaixo só a fonte SportMonks (`apps.sportmonks`) preenche; o catálogo não. */
+  /** Campos opcionais que o catálogo não preenche hoje (reservados para uma futura fonte de logos/forma). */
   home_team_logo?: string | null;
   away_team_logo?: string | null;
   home_score: number;
@@ -121,7 +121,7 @@ export interface MatchListItem {
 export interface TeamStanding {
   team_id: string | null;
   team_name: string;
-  /** Campos abaixo só a fonte SportMonks (`apps.sportmonks`) preenche; o catálogo não. */
+  /** Campos opcionais que o catálogo não preenche hoje (reservados para uma futura fonte de logos/forma). */
   team_logo?: string | null;
   /** Sequência de resultados recentes, ex.: "WWDLW". */
   form?: string;
@@ -292,7 +292,7 @@ export interface MatchDetail {
   away_team: string | null;
   home_team_name: string;
   away_team_name: string;
-  /** Só preenchido pela fonte SportMonks (`apps.sportmonks`); o serializer do catálogo não traz. */
+  /** Campo opcional que o serializer do catálogo não preenche hoje. */
   home_team_logo?: string | null;
   away_team_logo?: string | null;
   home_score: number;

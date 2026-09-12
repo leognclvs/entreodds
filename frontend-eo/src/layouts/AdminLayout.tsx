@@ -2,14 +2,15 @@ import { clsx } from "clsx";
 import {
   Award,
   BarChart3,
+  Database,
   FileText,
-  Globe,
   LayoutDashboard,
   ListChecks,
   MapPinned,
   Percent,
   ShieldAlert,
   ShoppingBag,
+  Trophy,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router-dom";
@@ -30,7 +31,8 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/admin", label: "Visão Geral", icon: LayoutDashboard, end: true },
   { to: "/admin/conteudo", label: "Conteúdo Editorial", icon: FileText },
   { to: "/admin/odds", label: "Odds & Oportunidades", icon: Percent },
-  { to: "/admin/sportmonks", label: "Ligas (SportMonks)", icon: Globe },
+  { to: "/admin/catalogo", label: "Catálogo Esportivo", icon: Trophy },
+  { to: "/admin/coleta", label: "Coleta de Dados", icon: Database },
   { to: "/admin/analises", label: "Análises de Aposta", icon: BarChart3 },
   { to: "/admin/loja", label: "Loja & Economia", icon: ShoppingBag },
   { to: "/admin/boloes", label: "Bolões", icon: ListChecks },

@@ -26,8 +26,8 @@ def place_public_prediction(
     odds: Decimal, fair_odds: Decimal | None = None, stake_units: Decimal = Decimal("1"),
 ) -> PublicPrediction:
     """
-    Cria um palpite público a partir de uma partida da SportMonks (aba
-    Previsões da tela de Estatísticas — ver `apps.sportmonks`), aplicando as
+    Cria um palpite público a partir de uma seleção mostrada na aba
+    Previsões da página de uma partida do catálogo, aplicando as
     mesmas validações do RPC original:
 
     - a partida precisa ainda não ter começado (`match_date` no futuro) —

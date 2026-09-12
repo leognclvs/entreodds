@@ -78,10 +78,10 @@ export type PublicPredictionStatus = "pendente" | "ganhou" | "perdeu" | "anulada
 /**
  * Espelha `apps.calculators.models.PublicPrediction` — um palpite público
  * real (não simulado), base do ranking/reputação e da página de perfil.
- * A partida vem da aba Previsões da tela de Estatísticas (SportMonks) —
- * `sm_fixture_id` é só um identificador de texto, não uma FK; os dados da
- * partida (times/data) são copiados no momento do palpite. Campos
- * `Decimal` chegam como string.
+ * A partida vem da aba Previsões da página de uma partida do catálogo —
+ * `sm_fixture_id` guarda o id da partida (`catalog.Match`) como texto, não
+ * uma FK de verdade; os dados da partida (times/data) são copiados no
+ * momento do palpite. Campos `Decimal` chegam como string.
  */
 export interface PublicPrediction {
   id: string;

@@ -10,15 +10,16 @@ import { MatchPredictionsPanel } from "@/components/match/MatchPredictionsPanel"
 import { MatchStatsPanel } from "@/components/match/MatchStatsPanel";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useTeamLogoMap } from "@/hooks/useCatalog";
 import { LoadingState } from "@/components/ui/LoadingState";
 import {
-  useSmFixtureDetail,
-  useSmFixtureH2H,
-  useSmFixtureOdds,
-  useSmFixturePredictions,
-  type SmOddsMarket,
-} from "@/hooks/useSportmonks";
-import { formatDataBR, formatHoraBR } from "@/lib/format";
+  useMatch,
+  useMatchEvents,
+  useMatchHeadToHead,
+  useMatchLineups,
+  useMatchStats,
+} from "@/hooks/useCatalog";
+import { useMatchPrediction } from "@/hooks/usePredictions";
 
 type Aba = "estatisticas" | "previsoes" | "escalacoes" | "eventos" | "historico";
 
@@ -40,20 +41,12 @@ export default function MatchPage() {
   const { matchId } = useParams<{ matchId: string }>();
   const [aba, setAba] = useState<Aba>("estatisticas");
 
-  const { data: bundle, isLoading: carregandoMatch } = useSmFixtureDetail(matchId);
-  const { data: h2h, isLoading: carregandoH2h } = useSmFixtureH2H(matchId);
-  const { data: odds } = useSmFixtureOdds(matchId);
-  const { data: prediction, isLoading: carregandoPrevisao } = useSmFixturePredictions(matchId);
-
-  const odds1x2 = extrair1x2(odds?.data.markets);
-
-  const match = bundle?.data.match;
-  const stats = bundle?.data.stats;
-  const lineups = bundle?.data.lineups;
-  const events = bundle?.data.events;
-  const carregandoStats = carregandoMatch;
-  const carregandoLineups = carregandoMatch;
-  const carregandoEventos = carregandoMatch;
+  const { data: match, isLoading: carregandoMatch } = useMatch(matchId);
+  const { data: stats, isLoading: carregandoStats } = useMatchStats(matchId);
+  const { data: lineups, isLoading: carregandoLineups } = useMatchLineups(matchId);
+  const { data: events, isLoading: carregandoEventos } = useMatchEvents(matchId);
+  const { data: h2h, isLoading: carregandoH2h } = useMatchHeadToHead(matchId);
+  const { data: prediction, isLoading: carregandoPrevisao } = useMatchPrediction(matchId);
 
   if (carregandoMatch) return <LoadingState />;
   if (!match) return <EmptyState title="Partida não encontrada" />;
@@ -73,7 +66,7 @@ export default function MatchPage() {
         </div>
 
         <div className="flex items-center justify-center gap-6 sm:gap-12">
-          <TimeDoJogo id={match.home_team} nome={match.home_team_name} logo={match.home_team_logo} />
+          <TimeDoJogo id={match.home_team} nome={match.home_team_name} />
 
           <div className="flex flex-col items-center">
             {disputada ? (
@@ -82,8 +75,12 @@ export default function MatchPage() {
               </span>
             ) : (
               <span className="text-center">
-                <span className="block font-mono text-xl font-bold text-stone-900">{formatDataBR(match.date)}</span>
-                <span className="block font-mono text-sm text-stone-500">{formatHoraBR(match.date)} (Brasília)</span>
+                <span className="block font-mono text-xl font-bold text-stone-900">
+                  {new Date(match.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
+                </span>
+                <span className="block font-mono text-sm text-stone-500">
+                  {new Date(match.date).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
+                </span>
               </span>
             )}
             {(match.home_penalties != null || match.away_penalties != null) && (
@@ -93,7 +90,7 @@ export default function MatchPage() {
             )}
           </div>
 
-          <TimeDoJogo id={match.away_team} nome={match.away_team_name} logo={match.away_team_logo} />
+          <TimeDoJogo id={match.away_team} nome={match.away_team_name} />
         </div>
 
         <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-stone-400">
@@ -103,23 +100,18 @@ export default function MatchPage() {
           {match.away_coach && <span>Téc. {match.away_team_name}: {match.away_coach}</span>}
         </div>
 
-        {odds1x2 && (
-          <div className="mt-4 flex flex-col items-center gap-1">
-            <div className="flex justify-center gap-3">
-              {[
-                ["1", odds1x2.home],
-                ["X", odds1x2.draw],
-                ["2", odds1x2.away],
-              ].map(([label, odd]) => (
-                <div key={label} className="border border-stone-200 px-3 py-1.5 text-center">
-                  <p className="text-[10px] tracking-wider text-stone-400 uppercase">{label}</p>
-                  <p className="font-mono text-sm font-bold text-stone-900">{odd ?? "–"}</p>
-                </div>
-              ))}
-            </div>
-            {odds1x2.bookmaker && (
-              <p className="text-[10px] tracking-wider text-stone-400 uppercase">{odds1x2.bookmaker}</p>
-            )}
+        {(match.odds_home || match.odds_draw || match.odds_away) && (
+          <div className="mt-4 flex justify-center gap-3">
+            {[
+              ["1", match.odds_home],
+              ["X", match.odds_draw],
+              ["2", match.odds_away],
+            ].map(([label, odd]) => (
+              <div key={label} className="border border-stone-200 px-3 py-1.5 text-center">
+                <p className="text-[10px] tracking-wider text-stone-400 uppercase">{label}</p>
+                <p className="font-mono text-sm font-bold text-stone-900">{odd ?? "–"}</p>
+              </div>
+            ))}
           </div>
         )}
       </div>
@@ -158,14 +150,14 @@ export default function MatchPage() {
       {aba === "previsoes" &&
         (carregandoPrevisao ? (
           <LoadingState />
-        ) : !prediction?.data ? (
+        ) : !prediction ? (
           <EmptyState
             title="Previsão indisponível"
-            description="A SportMonks ainda não publicou probabilidades para esta partida."
+            description="Histórico insuficiente dos dois times nesta competição/temporada para gerar uma previsão confiável."
           />
         ) : (
           <MatchPredictionsPanel
-            prediction={prediction.data}
+            prediction={prediction}
             fixtureId={match.id}
             matchDate={match.date}
             competition={match.competition_name}
@@ -191,35 +183,20 @@ export default function MatchPage() {
       {aba === "historico" &&
         (carregandoH2h ? (
           <LoadingState />
-        ) : !h2h?.data ? (
+        ) : !h2h ? (
           <EmptyState title="Histórico indisponível" />
         ) : (
-          <MatchHeadToHeadPanel h2h={h2h.data} homeTeamName={match.home_team_name} awayTeamName={match.away_team_name} />
+          <MatchHeadToHeadPanel h2h={h2h} homeTeamName={match.home_team_name} awayTeamName={match.away_team_name} />
         ))}
     </div>
   );
 }
 
-/** Extrai as odds 1/X/2 do mercado "resultado final" da primeira casa que tiver as 3 seleções. */
-function extrair1x2(markets: SmOddsMarket[] | undefined) {
-  if (!markets) return null;
-  const alvo = markets.find((m) => /fulltime result|match winner|1x2|resultado final/i.test(m.name));
-  if (!alvo) return null;
-  for (const bk of alvo.bookmakers) {
-    const val = (chaves: RegExp) =>
-      bk.selections.find((s) => s.label != null && chaves.test(s.label))?.value ?? null;
-    const home = val(/^(home|1|casa)$/i);
-    const draw = val(/^(draw|x|empate)$/i);
-    const away = val(/^(away|2|fora)$/i);
-    if (home && draw && away) return { home, draw, away, bookmaker: bk.name };
-  }
-  return null;
-}
-
-function TimeDoJogo({ id, nome, logo }: { id: string | null; nome: string; logo?: string | null }) {
+function TimeDoJogo({ id, nome }: { id: string | null; nome: string }) {
+  const logos = useTeamLogoMap();
   const conteudo = (
     <div className="flex flex-col items-center gap-2 text-center">
-      <TeamLogo name={nome} logoUrl={logo ?? undefined} size={48} />
+      <TeamLogo name={nome} logoUrl={logos.get(nome)} size={48} />
       <span className="max-w-28 text-sm font-bold text-stone-900 sm:max-w-40 sm:text-base">{nome}</span>
     </div>
   );

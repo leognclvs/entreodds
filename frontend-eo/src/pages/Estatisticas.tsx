@@ -1,112 +1,122 @@
 import { clsx } from "clsx";
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { useParams } from "react-router-dom";
 
+import { CompetitionBracket } from "@/components/stats/CompetitionBracket";
 import { CompetitionSidebar } from "@/components/stats/CompetitionSidebar";
+import { CompetitionSimulator } from "@/components/stats/CompetitionSimulator";
+import { CompetitionTimeline } from "@/components/stats/CompetitionTimeline";
+import { GroupStandingsView } from "@/components/stats/GroupStandingsView";
 import { MatchesByRound } from "@/components/stats/MatchesByRound";
 import { ScorersTable } from "@/components/stats/ScorersTable";
 import { StandingsTable } from "@/components/stats/StandingsTable";
+import { TeamStatsTable } from "@/components/stats/TeamStatsTable";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import {
-  useSmFixtures,
-  useSmLeague,
-  useSmSeasonsDoCampeonato,
-  useSmStandings,
-  useSmTopScorers,
-} from "@/hooks/useSportmonks";
+  useCompetition,
+  useCompetitionMatches,
+  useCompetitionSeasons,
+  useGroupStandings,
+  useStandings,
+  useTopScorers,
+} from "@/hooks/useCatalog";
+import { effectiveFormatConfig } from "@/lib/standings";
 
-type Aba = "classificacao" | "partidas" | "artilheiros";
+type Aba = "classificacao" | "partidas" | "artilheiros" | "estatisticas" | "simulador" | "timeline" | "chaveamento";
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: "classificacao", label: "Classificação" },
   { id: "partidas", label: "Partidas" },
   { id: "artilheiros", label: "Artilheiros" },
+  { id: "estatisticas", label: "Estatísticas" },
+  { id: "simulador", label: "Simulador" },
+  { id: "timeline", label: "Timeline" },
+  { id: "chaveamento", label: "Chaveamento" },
 ];
-
-function Atualizacao({ fetchedAt, stale }: { fetchedAt: string | null; stale: boolean }) {
-  if (!fetchedAt) return null;
-  const quando = new Date(fetchedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
-  return (
-    <p className={clsx("mb-3 text-xs", stale ? "text-amber-600" : "text-stone-400")}>
-      {stale ? "⚠ Dados possivelmente desatualizados (a API não respondeu). " : ""}
-      Atualizado em {quando}
-    </p>
-  );
-}
 
 /**
  * Tela de Estatísticas: sidebar de campeonatos (`CompetitionSidebar`) +
- * painel com abas Classificação / Partidas / Artilheiros. A fonte dos dados
- * é a SportMonks, via backend `apps.sportmonks` (cache com TTL). Cada
- * campeonato aqui é uma "liga rastreada" (`TrackedLeague`), com a temporada
- * fixa definida no admin.
+ * painel principal com seletor de temporada e abas — Classificação,
+ * Partidas, Artilheiros, Estatísticas (médias por time, calculadas no
+ * backend, ver `apps.catalog.standings`), mais 3 abas 100% client-side
+ * (réplica de `CompetitionPage.tsx` do original): Simulador (placares
+ * hipotéticos → classificação projetada), Timeline (posição por rodada) e
+ * Chaveamento (mata-mata configurado em `format_config.knockout_bracket`,
+ * só aparece quando a competição tem um configurado).
  */
 export default function Estatisticas() {
-  const { competitionId: slug } = useParams<{ competitionId: string }>();
-  const navigate = useNavigate();
+  const { competitionId } = useParams<{ competitionId: string }>();
   const [aba, setAba] = useState<Aba>("classificacao");
+  const [seasonId, setSeasonId] = useState<string | undefined>();
 
-  const league = useSmLeague(slug);
-  const temporadas = useSmSeasonsDoCampeonato(slug);
-  const { data: standings, isLoading: carregandoStandings } = useSmStandings(slug);
-  const { data: fixtures, isLoading: carregandoFixtures } = useSmFixtures(slug);
-  const { data: scorers, isLoading: carregandoScorers } = useSmTopScorers(slug);
+  const { data: competition } = useCompetition(competitionId);
+  const { data: seasons } = useCompetitionSeasons(competitionId);
+  const season = seasons?.find((s) => s.id === seasonId);
 
-  useEffect(() => setAba("classificacao"), [slug]);
+  useEffect(() => {
+    if (!seasons || seasons.length === 0) return;
+    const atual = seasons.find((s) => s.is_current) ?? seasons[0];
+    setSeasonId(atual.id);
+  }, [seasons]);
+
+  useEffect(() => setAba("classificacao"), [competitionId]);
+
+  const { data: standings, isLoading: carregandoStandings } = useStandings(competitionId, seasonId);
+  const { data: groupStandings, isLoading: carregandoGrupos } = useGroupStandings(competitionId, seasonId);
+  const { data: scorers, isLoading: carregandoScorers } = useTopScorers(competitionId, seasonId);
+  const { data: matches, isLoading: carregandoMatches } = useCompetitionMatches(competitionId, seasonId);
+
+  const formatConfig = useMemo(() => effectiveFormatConfig(competition, season), [competition, season]);
+  const temGrupos = Boolean(groupStandings && groupStandings.groups.length > 0);
+  const temChaveamento = Boolean(formatConfig.knockout_bracket && formatConfig.knockout_bracket.length > 0);
+  const matchdays = useMemo(() => [...new Set((matches ?? []).map((m) => m.matchday))].sort((a, b) => a - b), [matches]);
+
+  const abasVisiveis = ABAS.filter((item) => item.id !== "chaveamento" || temChaveamento);
 
   return (
     <div className="flex flex-col gap-8 sm:flex-row">
-      <CompetitionSidebar selectedSlug={slug} />
+      <CompetitionSidebar selectedId={competitionId} />
 
       <div className="min-w-0 flex-1">
-        {!slug && (
-          <EmptyState
-            title="Escolha um campeonato"
-            description="Selecione um campeonato na lista ao lado para ver a tabela, partidas e artilheiros."
-          />
+        {!competitionId && (
+          <EmptyState title="Escolha um campeonato" description="Selecione um campeonato na lista ao lado para ver a tabela, partidas e artilheiros." />
         )}
 
-        {slug && !league && <LoadingState />}
+        {competitionId && !competition && <LoadingState />}
 
-        {slug && league && (
+        {competitionId && competition && (
           <div>
-            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="font-serif text-2xl font-bold text-stone-900">{league.name}</h2>
-              {temporadas && temporadas.length > 1 ? (
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <h2 className="font-serif text-2xl font-bold text-stone-900">{competition.name}</h2>
+              {seasons && seasons.length > 1 && (
                 <div className="flex flex-wrap gap-2">
-                  {temporadas.map((t) => (
+                  {seasons.map((s) => (
                     <button
-                      key={t.slug}
-                      onClick={() => navigate(`/estatisticas/${t.slug}`)}
+                      key={s.id}
+                      onClick={() => setSeasonId(s.id)}
                       className={clsx(
                         "border px-3 py-1 text-xs font-semibold uppercase",
-                        t.slug === slug
+                        seasonId === s.id
                           ? "border-stone-800 bg-stone-800 text-paper"
                           : "border-stone-200 text-stone-600 hover:border-stone-400",
                       )}
                     >
-                      {t.season_label}
+                      {s.name}
                     </button>
                   ))}
                 </div>
-              ) : (
-                <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                  Temporada {league.season_label}
-                </span>
               )}
             </div>
 
             <div className="mb-6 flex gap-1 overflow-x-auto border-b border-stone-200">
-              {ABAS.map((item) => (
+              {abasVisiveis.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => setAba(item.id)}
                   className={clsx(
                     "px-4 py-2 text-sm font-semibold uppercase",
-                    aba === item.id
-                      ? "border-b-2 border-stone-900 text-stone-900"
-                      : "text-stone-400 hover:text-stone-700",
+                    aba === item.id ? "border-b-2 border-stone-900 text-stone-900" : "text-stone-400 hover:text-stone-700",
                   )}
                 >
                   {item.label}
@@ -114,39 +124,56 @@ export default function Estatisticas() {
               ))}
             </div>
 
-            {aba === "classificacao" &&
-              (carregandoStandings ? (
-                <LoadingState />
-              ) : !standings || standings.data.length === 0 ? (
-                <EmptyState title="Classificação indisponível para esta temporada" />
-              ) : (
-                <>
-                  <Atualizacao fetchedAt={standings.fetched_at} stale={standings.stale} />
-                  <StandingsTable standings={standings.data} />
-                </>
-              ))}
+            {!seasonId && <EmptyState title="Sem temporadas cadastradas" description="Cadastre uma temporada para este campeonato pelo painel administrativo." />}
 
-            {aba === "partidas" &&
-              (carregandoFixtures ? (
-                <LoadingState />
-              ) : !fixtures || fixtures.data.length === 0 ? (
-                <EmptyState title="Sem partidas para esta temporada" />
+            {seasonId && aba === "classificacao" && (
+              carregandoStandings || carregandoGrupos ? <LoadingState /> :
+              temGrupos && groupStandings ? (
+                <GroupStandingsView data={groupStandings} qualifiersPerGroup={formatConfig.qualifiers_per_group ?? 2} />
+              ) : !standings || standings.length === 0 ? (
+                <EmptyState title="Sem partidas encerradas nesta temporada" />
               ) : (
-                <>
-                  <Atualizacao fetchedAt={fixtures.fetched_at} stale={fixtures.stale} />
-                  <MatchesByRound matches={fixtures.data} />
-                </>
-              ))}
+                <StandingsTable standings={standings} />
+              )
+            )}
 
-            {aba === "artilheiros" &&
-              (carregandoScorers ? (
-                <LoadingState />
+            {seasonId && aba === "partidas" && (
+              carregandoMatches ? <LoadingState /> : <MatchesByRound matches={matches ?? []} />
+            )}
+
+            {seasonId && aba === "artilheiros" && (
+              carregandoScorers ? <LoadingState /> : <ScorersTable scorers={scorers ?? []} />
+            )}
+
+            {seasonId && aba === "estatisticas" && (
+              carregandoStandings ? <LoadingState /> :
+              !standings || standings.length === 0 ? <EmptyState title="Sem dados suficientes" /> :
+              <TeamStatsTable standings={standings} />
+            )}
+
+            {seasonId && aba === "simulador" && (
+              carregandoMatches ? <LoadingState /> :
+              !matches || matches.length === 0 ? <EmptyState title="Nenhuma partida cadastrada ainda" /> :
+              <CompetitionSimulator matches={matches} matchdays={matchdays} />
+            )}
+
+            {seasonId && aba === "timeline" && (
+              carregandoMatches ? <LoadingState /> :
+              <CompetitionTimeline key={seasonId} matches={matches ?? []} matchdays={matchdays} />
+            )}
+
+            {seasonId && aba === "chaveamento" && (
+              carregandoGrupos ? <LoadingState /> :
+              !formatConfig.knockout_bracket || formatConfig.knockout_bracket.length === 0 ? (
+                <EmptyState title="Chaveamento não configurado para esta competição" />
               ) : (
-                <>
-                  {scorers && <Atualizacao fetchedAt={scorers.fetched_at} stale={scorers.stale} />}
-                  <ScorersTable scorers={scorers?.data ?? []} />
-                </>
-              ))}
+                <CompetitionBracket
+                  bracket={formatConfig.knockout_bracket}
+                  groupData={groupStandings?.groups ?? []}
+                  bestThirds={groupStandings?.best_thirds ?? []}
+                />
+              )
+            )}
           </div>
         )}
       </div>

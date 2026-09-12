@@ -5,8 +5,8 @@ export function formatShortDate(iso: string): string {
 
 /**
  * Horários de partida SEMPRE no fuso de Brasília (America/Sao_Paulo),
- * independente de onde o visitante está — a fonte (SportMonks) devolve UTC
- * com "Z", então basta fixar `timeZone` na formatação.
+ * independente de onde o visitante está — o backend devolve UTC com "Z",
+ * então basta fixar `timeZone` na formatação.
  */
 const TZ_BRASILIA = "America/Sao_Paulo";
 

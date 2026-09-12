@@ -208,10 +208,10 @@ class PublicPrediction(models.Model):
     admin), este é o "eu acho que vai ser assim" público que outros usuários
     veem no feed/perfil.
 
-    A partida vem da aba Previsões da tela de Estatísticas (SportMonks —
-    ver `apps.sportmonks`), NÃO de `apps.catalog.Match` (aposentado): por
-    isso `sm_fixture_id` é texto livre, não FK — a exibição nunca depende de
-    JOIN nenhum (mesmo espírito de `apps.boloes.BolaoMatch`), os dados da
+    A partida vem da aba Previsões da página de uma partida do catálogo
+    (`sm_fixture_id` guarda o id de `apps.catalog.Match` como texto) — não é
+    FK de verdade, a exibição nunca depende de JOIN nenhum (mesmo espírito
+    de `apps.boloes.BolaoMatch`), os dados da
     partida (times/data/competição) são copiados pra cá no momento do
     palpite e não mudam depois.
 
@@ -225,12 +225,12 @@ class PublicPrediction(models.Model):
 
     user = models.ForeignKey("accounts.User", on_delete=models.CASCADE, related_name="palpites")
 
-    sm_fixture_id = models.CharField(max_length=40, help_text="ID da partida na SportMonks (apps.sportmonks) — não é FK.")
+    sm_fixture_id = models.CharField(max_length=40, help_text="ID da partida (apps.catalog.Match) guardado como texto — não é FK.")
     home_team_name = models.CharField(max_length=150)
     away_team_name = models.CharField(max_length=150)
     match_date = models.DateTimeField(help_text="Horário do jogo (UTC) no momento do palpite — usado pra impedir palpite em jogo já começado.")
 
-    market_id_legado = models.CharField(max_length=100, db_column="market_id", help_text="Identificador do mercado (ex.: id do mercado de previsão da SportMonks).")
+    market_id_legado = models.CharField(max_length=100, db_column="market_id", help_text="Identificador do mercado previsto (ver apps.predictions.engine).")
     outcome_label = models.CharField(max_length=150)
 
     odds = models.DecimalField(max_digits=8, decimal_places=3)
