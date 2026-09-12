@@ -11,8 +11,7 @@ import { MatchStatsPanel } from "@/components/match/MatchStatsPanel";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
-import { useSofaFixtureDetail, useSofaFixtureH2H } from "@/hooks/useSofascore";
-import { useMatchPrediction } from "@/hooks/usePredictions";
+import { useSofaFixtureDetail, useSofaFixtureH2H, useSofaFixturePrediction } from "@/hooks/useSofascore";
 import { formatDataBR, formatHoraBR } from "@/lib/format";
 
 type Aba = "estatisticas" | "previsoes" | "escalacoes" | "eventos" | "historico";
@@ -33,9 +32,10 @@ const STATUS_LABEL: Record<string, string> = {
 
 /**
  * Página de uma partida — dados vêm do cache do Sofascore (`apps.sofascore`,
- * ver `useSofaFixtureDetail`/`useSofaFixtureH2H`). As "Previsões" continuam
- * vindo do motor próprio (`apps.predictions`, Poisson sobre o histórico de
- * partidas que o site já viu) — fonte independente da SportMonks/Sofascore.
+ * ver `useSofaFixtureDetail`/`useSofaFixtureH2H`). As "Previsões" rodam o
+ * motor próprio (`apps.predictions.engine`, Poisson) alimentado pelo
+ * histórico recente dos dois times, coletado do mesmo cache do Sofascore —
+ * ver `useSofaFixturePrediction`/`apps.sofascore.services`.
  */
 export default function MatchPage() {
   const { matchId } = useParams<{ matchId: string }>();
@@ -43,7 +43,7 @@ export default function MatchPage() {
 
   const { data: bundle, isLoading: carregandoMatch } = useSofaFixtureDetail(matchId);
   const { data: h2h, isLoading: carregandoH2h } = useSofaFixtureH2H(matchId);
-  const { data: prediction, isLoading: carregandoPrevisao } = useMatchPrediction(matchId);
+  const { data: prediction, isLoading: carregandoPrevisao } = useSofaFixturePrediction(matchId);
 
   const match = bundle?.data.match;
   const stats = bundle?.data.stats;

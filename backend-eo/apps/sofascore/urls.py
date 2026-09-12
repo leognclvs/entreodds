@@ -4,6 +4,8 @@ from rest_framework.routers import DefaultRouter
 from .views import (
     FixtureDetailView,
     FixtureH2HView,
+    FixturePredictionView,
+    ImageProxyView,
     LiveScoresView,
     PlayerView,
     TeamView,
@@ -14,7 +16,9 @@ router = DefaultRouter()
 router.register("leagues", TrackedLeagueViewSet, basename="sofa-league")
 
 urlpatterns = [
+    path("image/<str:kind>/<int:rid>/", ImageProxyView.as_view(), name="sofa-image"),
     path("livescores/", LiveScoresView.as_view(), name="sofa-livescores"),
+    path("fixtures/<int:rid>/predict/", FixturePredictionView.as_view(), name="sofa-fixture-predict"),
     path("fixtures/<int:rid>/head-to-head/", FixtureH2HView.as_view(), name="sofa-fixture-h2h"),
     path("fixtures/<int:rid>/", FixtureDetailView.as_view(), name="sofa-fixture-detail"),
     path("teams/<int:rid>/", TeamView.as_view(), name="sofa-team"),

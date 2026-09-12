@@ -10,7 +10,7 @@ Nada aqui chama a API — recebe o payload já cacheado (ver `client.py`).
 
 from datetime import datetime, timezone as dt_timezone
 
-from .client import team_logo_url
+from .client import player_photo_url, team_logo_url
 
 _ADVANCED_KEYS = [
     "xg", "xga", "shots", "shots_on_target", "possession", "corners", "fouls",
@@ -150,6 +150,25 @@ def live_matches(payload: list, allowed_tournament_ids: set | None = None) -> li
         row["status"] = "live"
         out.append(row)
     return out
+
+
+# ── Artilheiros ──────────────────────────────────────────────────────────────
+def top_scorers(payload: dict) -> list[dict]:
+    """`payload` = `topPlayers` cru — combina o ranking de gols com as assistências do mesmo jogador (rankings separados no Sofascore)."""
+    gols = payload.get("goals", []) or []
+    assist_por_jogador = {row["player"]["id"]: (row.get("statistics") or {}).get("assists", 0) for row in payload.get("assists", []) or []}
+    out = []
+    for row in gols:
+        pl = row.get("player") or {}
+        st = row.get("statistics") or {}
+        out.append({
+            "player_name": pl.get("name") or "",
+            "team_name": (row.get("team") or {}).get("name") or "",
+            "goals": st.get("goals", 0) or 0,
+            "assists": assist_por_jogador.get(pl.get("id"), st.get("assists", 0) or 0),
+            "participacoes": st.get("appearances", 0) or 0,
+        })
+    return out[:40]
 
 
 # ── Detalhe de partida ────────────────────────────────────────────────────────
@@ -369,7 +388,7 @@ def team_bundle(t: dict, players: list, recentes: list, proximas: list) -> dict:
             "nationality": (pl.get("country") or {}).get("name") or "",
             "age": None,
             "number": pl.get("jerseyNumber"),
-            "photo": f"https://api.sofascore.com/api/v1/player/{pid}/image" if pid else None,
+            "photo": player_photo_url(pid) if pid else None,
         })
     passadas = sorted((_event_to_match_item(m) for m in recentes or []), key=lambda m: m["date"] or "", reverse=True)
     futuras = sorted((_event_to_match_item(m) for m in proximas or []), key=lambda m: m["date"] or "")
@@ -390,7 +409,7 @@ def player_bundle(p: dict) -> dict:
         "nationality": (p.get("country") or {}).get("name") or "",
         "age": _age(p.get("dateOfBirthTimestamp")),
         "number": p.get("jerseyNumber"),
-        "photo": f"https://api.sofascore.com/api/v1/player/{pid}/image" if pid else None,
+        "photo": player_photo_url(pid) if pid else None,
     }
     zero = {k: 0 for k in [
         "matches_played", "minutes_played", "goals", "assists", "shots", "shots_on_target",

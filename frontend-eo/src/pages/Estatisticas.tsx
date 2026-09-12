@@ -4,16 +4,24 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { CompetitionSidebar } from "@/components/stats/CompetitionSidebar";
 import { MatchesByRound } from "@/components/stats/MatchesByRound";
+import { ScorersTable } from "@/components/stats/ScorersTable";
 import { StandingsTable } from "@/components/stats/StandingsTable";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
-import { useSofaFixtures, useSofaLeague, useSofaSeasonsDoCampeonato, useSofaStandings } from "@/hooks/useSofascore";
+import {
+  useSofaFixtures,
+  useSofaLeague,
+  useSofaSeasonsDoCampeonato,
+  useSofaStandings,
+  useSofaTopScorers,
+} from "@/hooks/useSofascore";
 
-type Aba = "classificacao" | "partidas";
+type Aba = "classificacao" | "partidas" | "artilheiros";
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: "classificacao", label: "Classificação" },
   { id: "partidas", label: "Partidas" },
+  { id: "artilheiros", label: "Artilheiros" },
 ];
 
 function Atualizacao({ fetchedAt, stale }: { fetchedAt: string | null; stale: boolean }) {
@@ -43,6 +51,7 @@ export default function Estatisticas() {
   const temporadas = useSofaSeasonsDoCampeonato(slug);
   const { data: standings, isLoading: carregandoStandings } = useSofaStandings(slug);
   const { data: fixtures, isLoading: carregandoFixtures } = useSofaFixtures(slug);
+  const { data: scorers, isLoading: carregandoScorers } = useSofaTopScorers(slug);
 
   useEffect(() => setAba("classificacao"), [slug]);
 
@@ -126,6 +135,16 @@ export default function Estatisticas() {
                 <>
                   <Atualizacao fetchedAt={fixtures.fetched_at} stale={fixtures.stale} />
                   <MatchesByRound matches={fixtures.data} />
+                </>
+              ))}
+
+            {aba === "artilheiros" &&
+              (carregandoScorers ? (
+                <LoadingState />
+              ) : (
+                <>
+                  {scorers && <Atualizacao fetchedAt={scorers.fetched_at} stale={scorers.stale} />}
+                  <ScorersTable scorers={scorers?.data ?? []} />
                 </>
               ))}
           </div>

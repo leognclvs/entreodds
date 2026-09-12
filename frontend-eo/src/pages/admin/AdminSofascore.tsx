@@ -154,7 +154,7 @@ export default function AdminSofascore() {
                     <td className="py-2.5 text-stone-500">{lg.country || "—"}</td>
                     <td className="py-2.5 text-center text-stone-500">{lg.season_label || lg.season_id}</td>
                     <td className="py-2.5 text-xs text-stone-500">
-                      {caches ? `C ${formatarData(caches.standings)} · P ${formatarData(caches.fixtures)}` : "—"}
+                      {caches ? `C ${formatarData(caches.standings)} · P ${formatarData(caches.fixtures)} · A ${formatarData(caches.topscorers)}` : "—"}
                     </td>
                     <td className="py-2.5 text-center">
                       <input
@@ -186,7 +186,7 @@ export default function AdminSofascore() {
               })}
             </tbody>
           </table>
-          <p className="mt-2 text-xs text-stone-400">C = classificação · P = partidas</p>
+          <p className="mt-2 text-xs text-stone-400">C = classificação · P = partidas · A = artilheiros</p>
         </div>
       )}
 

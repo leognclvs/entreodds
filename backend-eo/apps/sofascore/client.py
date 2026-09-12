@@ -18,6 +18,7 @@ que quebrar a tela.
 from datetime import timedelta
 
 from curl_cffi import requests as curl_requests
+from django.conf import settings
 from django.utils import timezone
 
 from .models import ApiCache
@@ -31,6 +32,7 @@ TTL = {
     "seasons": timedelta(days=1),
     "standings": timedelta(hours=3),
     "fixtures": timedelta(hours=1),
+    "topscorers": timedelta(hours=6),
     "rounds": timedelta(days=1),
     "event": timedelta(minutes=15),
     "live": timedelta(seconds=45),
@@ -118,6 +120,13 @@ def tournament_seasons(tournament_id: int) -> list:
 
 def load_standings(tournament_id: int, season_id: int) -> list:
     return _get(f"/unique-tournament/{tournament_id}/season/{season_id}/standings/total").get("standings", []) or []
+
+
+def load_top_scorers(tournament_id: int, season_id: int) -> dict:
+    try:
+        return _get(f"/unique-tournament/{tournament_id}/season/{season_id}/top-players/overall").get("topPlayers", {}) or {}
+    except SofascoreError:
+        return {}
 
 
 def load_rounds_info(tournament_id: int, season_id: int) -> dict:
@@ -212,13 +221,34 @@ def load_player_events(player_id: int) -> list:
         return []
 
 
+def fetch_image(path: str) -> tuple[bytes, str]:
+    """Busca uma imagem crua do Sofascore (`path` relativo, ex.: '/team/5981/image') — devolve `(bytes, content_type)`. Usado pelo proxy de imagens (ver `views.ImageProxyView`): o navegador do visitante NÃO consegue baixar direto do Sofascore (mesmo bloqueio anti-bot dos endpoints JSON), então o backend busca com `curl_cffi` e repassa."""
+    try:
+        res = curl_requests.get(f"{BASE_URL}{path}", impersonate=IMPERSONATE, timeout=TIMEOUT)
+    except Exception as exc:
+        raise SofascoreError(f"Falha de rede ao buscar imagem do Sofascore: {exc}") from exc
+    if res.status_code != 200:
+        raise SofascoreError(f"Sofascore respondeu HTTP {res.status_code} pra imagem.")
+    return res.content, res.headers.get("content-type", "image/png")
+
+
+#: URL pública do NOSSO backend (não do Sofascore) — usada só pra montar as
+#: URLs de imagem que o navegador do visitante vai carregar via
+#: `ImageProxyView` (ver `fetch_image` acima). Precisa ser a URL real de
+#: produção pra imagem aparecer fora do localhost — configurável via env
+#: porque muda por ambiente (igual o `VITE_API_BASE_URL` do frontend, que
+#: aponta pro mesmo backend).
+def _public_base_url() -> str:
+    return getattr(settings, "PUBLIC_BASE_URL", "") or "http://127.0.0.1:8000"
+
+
 def team_logo_url(team_id: int) -> str:
-    return f"{BASE_URL}/team/{team_id}/image"
+    return f"{_public_base_url()}/api/sofascore/image/team/{team_id}/"
 
 
 def player_photo_url(player_id: int) -> str:
-    return f"{BASE_URL}/player/{player_id}/image"
+    return f"{_public_base_url()}/api/sofascore/image/player/{player_id}/"
 
 
 def tournament_logo_url(tournament_id: int) -> str:
-    return f"{BASE_URL}/unique-tournament/{tournament_id}/image"
+    return f"{_public_base_url()}/api/sofascore/image/tournament/{tournament_id}/"

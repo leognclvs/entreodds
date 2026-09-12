@@ -23,7 +23,9 @@ import type {
   Team,
   TeamCareerStanding,
   TeamStanding,
+  TopScorer,
 } from "@/types/catalog";
+import type { MatchPrediction } from "@/types/predictions";
 
 interface Pagina<T> {
   count: number;
@@ -146,6 +148,15 @@ export function useSofaFixtures(slug: string | undefined) {
   });
 }
 
+export function useSofaTopScorers(slug: string | undefined) {
+  return useQuery({
+    queryKey: ["sofascore", "topscorers", slug],
+    queryFn: async () => (await api.get<Cacheado<TopScorer[]>>(`/sofascore/leagues/${slug}/top-scorers/`)).data,
+    enabled: Boolean(slug),
+    staleTime: 60_000,
+  });
+}
+
 // ─── Dados "extra" (detalhe de partida, time, jogador) ─────────────────────
 
 /** Bundle de UMA partida — header + comparação de stats + escalação + eventos, tudo de uma chamada. */
@@ -161,6 +172,16 @@ export function useSofaFixtureDetail(fixtureId: number | string | undefined) {
     queryKey: ["sofascore", "fixture", fixtureId],
     queryFn: async () => (await api.get<Cacheado<SofaMatchBundle>>(`/sofascore/fixtures/${fixtureId}/`)).data,
     enabled: Boolean(fixtureId),
+  });
+}
+
+/** Previsão gerada pelo motor próprio (`apps.predictions.engine`) a partir do histórico recente dos dois times (coletado do cache do Sofascore) — ver `apps.sofascore.services.gerar_previsao_sofascore`. 404 = histórico insuficiente. */
+export function useSofaFixturePrediction(fixtureId: number | string | undefined) {
+  return useQuery({
+    queryKey: ["sofascore", "prediction", fixtureId],
+    queryFn: async () => (await api.get<MatchPrediction>(`/sofascore/fixtures/${fixtureId}/predict/`)).data,
+    enabled: Boolean(fixtureId),
+    retry: false,
   });
 }
 
@@ -205,7 +226,7 @@ export function useSofaPlayer(playerId: number | string | undefined) {
 // ─── Admin (gerenciar ligas rastreadas) ───────────────────────────────────
 
 export interface SofaStatus {
-  leagues: { slug: string; name: string; caches: Record<"standings" | "fixtures", string | null> }[];
+  leagues: { slug: string; name: string; caches: Record<"standings" | "fixtures" | "topscorers", string | null> }[];
 }
 
 /** Metadados de um torneio do Sofascore + suas temporadas (pro formulário de cadastro). */

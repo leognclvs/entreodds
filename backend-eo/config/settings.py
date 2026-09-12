@@ -366,6 +366,15 @@ CORS_ALLOWED_ORIGINS = env.list(
 # cookies de sessão (necessário para a SessionAuthentication acima).
 CORS_ALLOW_CREDENTIALS = True
 
+# URL pública deste backend — usada só por `apps.sofascore.client` pra
+# montar as URLs de imagem (escudo/foto/logo) que o navegador do visitante
+# carrega via `ImageProxyView` (o Sofascore bloqueia download direto pelo
+# navegador, só o backend consegue driblar isso — ver client.py). Em
+# produção, DEFINA no .env do Railway o mesmo domínio que
+# `VITE_API_BASE_URL` usa no frontend (ex.: "https://algo.up.railway.app");
+# sem isso as imagens funcionam em dev mas quebram em produção.
+PUBLIC_BASE_URL = env("PUBLIC_BASE_URL", default="http://127.0.0.1:8000")
+
 
 # ─── Unfold (tema visual do Django Admin) ───────────────────────────────────
 # O Django Admin, do jeito que vem "de fábrica", é funcional mas visualmente
