@@ -172,19 +172,68 @@ def top_scorers(payload: dict) -> list[dict]:
 
 
 # ── Detalhe de partida ────────────────────────────────────────────────────────
-_STAT_NAME_MAP = {
-    "ball possession": "possession",
-    "total shots": "shots",
-    "shots on target": "shots_on_target",
-    "corner kicks": "corners",
+#: `key` do item de estatística do Sofascore (estável entre idiomas — o
+#: `name` vem localizado, por isso NÃO usamos ele pra casar) → campo de
+#: `TeamStanding`/`MatchStatsComparison`. Cobre os 3 grupos que a API
+#: devolve (Match overview / Shots / Attack / Passes / Duels / Defending /
+#: Goalkeeping) — sem isso, boa parte da tela de estatísticas ficava zerada.
+_STAT_KEY_MAP = {
+    "ballPossession": "possession",
+    "totalShotsOnGoal": "shots",
+    "shotsOnGoal": "shots_on_target",
+    "cornerKicks": "corners",
     "fouls": "fouls",
     "offsides": "offsides",
-    "yellow cards": "yellow_cards",
-    "red cards": "red_cards",
-    "goalkeeper saves": "saves",
+    "yellowCards": "yellow_cards",
+    "redCards": "red_cards",
+    "goalkeeperSaves": "saves",
     "passes": "passes",
-    "expected goals": "xg",
+    "expectedGoals": "xg",
+    "bigChanceCreated": "big_chances",
+    "bigChanceScored": "big_chances_scored",
+    "bigChanceMissed": "big_chances_missed",
+    "touchesInOppBox": "touches_in_box",
+    "accurateCross": "accurate_crosses",
+    "accuratePasses": "accurate_passes",
+    "accurateLongBalls": "accurate_long_balls",
+    "finalThirdEntries": "passes_final_third",
+    "fouledFinalThird": "fouls_suffered",
+    "dispossessed": "ball_losses",
+    "totalTackle": "tackles",
+    "interceptionWon": "interceptions",
+    "totalClearance": "clearances",
+    "diveSaves": "big_saves",
+    "punches": "punches",
+    "goalsPrevented": "goals_prevented",
 }
+
+
+def _extrair_stats_grupo(grupos: list, lado: str) -> dict:
+    """`lado` = "home" ou "away" — lê todos os itens de todos os grupos (Match overview/Shots/Attack/...) num dict só, por campo NOSSO (já mapeado via `_STAT_KEY_MAP`)."""
+    out: dict[str, float] = {}
+    chave_valor = "homeValue" if lado == "home" else "awayValue"
+    chave_bruta = "home" if lado == "home" else "away"
+    chave_total = "homeTotal" if lado == "home" else "awayTotal"
+    for grupo in grupos or []:
+        for item in grupo.get("statisticsItems", []) or []:
+            key = item.get("key")
+            if key == "dribblesPercentage":
+                # "5/13 (38%)" — homeValue=acertados, homeTotal=tentados.
+                out["dribbles_won"] = _pct_or_num(item.get(chave_valor))
+                out["dribbles"] = _pct_or_num(item.get(chave_total))
+                continue
+            if key == "duelWonPercent":
+                # Sofascore só dá o % (não uma contagem) — guarda o % mesmo, melhor que zero.
+                out["duels_won"] = _pct_or_num(item.get(chave_valor))
+                continue
+            campo = _STAT_KEY_MAP.get(key)
+            if not campo or campo in out:  # primeira ocorrência vence (ex.: "Total shots" aparece em 2 grupos, mesmo valor)
+                continue
+            out[campo] = _pct_or_num(item.get(chave_valor, item.get(chave_bruta)))
+    # Precisão de passe: o Sofascore não expõe isso como item próprio — deriva de accurate_passes/passes.
+    if out.get("passes"):
+        out["pass_accuracy"] = round(100 * out.get("accurate_passes", 0) / out["passes"], 1)
+    return out
 
 
 def _pct_or_num(value) -> float:
@@ -258,13 +307,11 @@ def match_bundle(event: dict, statistics: list, lineups: dict, incidents: list) 
     if grupos_all:
         h = _team_stat_block(home.get("name"), hid, hs, as_)
         a = _team_stat_block(away.get("name"), aid, as_, hs)
-        for grupo in grupos_all:
-            for item in grupo.get("statisticsItems", []) or []:
-                campo = _STAT_NAME_MAP.get((item.get("name") or "").lower())
-                if not campo:
-                    continue
-                h[campo] = _pct_or_num(item.get("homeValue", item.get("home")))
-                a[campo] = _pct_or_num(item.get("awayValue", item.get("away")))
+        h.update(_extrair_stats_grupo(grupos_all, "home"))
+        a.update(_extrair_stats_grupo(grupos_all, "away"))
+        # xG SOFRIDO de um lado = xG do OUTRO lado (é a mesma partida — o
+        # Sofascore não expõe "xGA" como item próprio por time).
+        h["xga"], a["xga"] = a.get("xg", 0), h.get("xg", 0)
         stats = {"home": h, "away": a}
 
     lineup_rows = []
