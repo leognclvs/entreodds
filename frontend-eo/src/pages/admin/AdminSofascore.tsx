@@ -47,7 +47,7 @@ export default function AdminSofascore() {
   const [erro, setErro] = useState<string | null>(null);
   const [atualizandoTudo, setAtualizandoTudo] = useState(false);
 
-  const { data: resultadosBusca, isFetching: buscando } = useSofaSearch(busca);
+  const { data: resultadosBusca, isFetching: buscando, error: erroBusca } = useSofaSearch(busca);
   const { data: meta, isFetching: buscandoMeta, error: erroMeta } = useSofaTournamentSeasons(tournamentId || undefined);
 
   const ageMap = new Map((status?.leagues ?? []).map((l) => [l.slug, l.caches]));
@@ -206,6 +206,16 @@ export default function AdminSofascore() {
                 }}
               />
               {buscando && <p className="mt-1 text-xs text-stone-400">Buscando…</p>}
+              {erroBusca && (
+                <p className="mt-1 text-xs text-red-600">
+                  {(erroBusca as { response?: { status?: number; data?: { detail?: string } } })?.response?.status === 401
+                    ? "Sessão expirada — saia e entre de novo."
+                    : (erroBusca as { response?: { data?: { detail?: string } } })?.response?.data?.detail || "Falha ao buscar. Tente de novo."}
+                </p>
+              )}
+              {!buscando && !erroBusca && busca.trim().length >= 3 && (!resultadosBusca || resultadosBusca.length === 0) && !tournamentId && (
+                <p className="mt-1 text-xs text-stone-400">Nenhum campeonato encontrado para "{busca}".</p>
+              )}
               {resultadosBusca && resultadosBusca.length > 0 && !tournamentId && (
                 <ul className="mt-1 max-h-40 divide-y divide-stone-100 overflow-y-auto border border-stone-200">
                   {resultadosBusca.map((r) => (
