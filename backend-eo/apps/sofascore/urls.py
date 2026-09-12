@@ -1,0 +1,23 @@
+from django.urls import path
+from rest_framework.routers import DefaultRouter
+
+from .views import (
+    FixtureDetailView,
+    FixtureH2HView,
+    LiveScoresView,
+    PlayerView,
+    TeamView,
+    TrackedLeagueViewSet,
+)
+
+router = DefaultRouter()
+router.register("leagues", TrackedLeagueViewSet, basename="sofa-league")
+
+urlpatterns = [
+    path("livescores/", LiveScoresView.as_view(), name="sofa-livescores"),
+    path("fixtures/<int:rid>/head-to-head/", FixtureH2HView.as_view(), name="sofa-fixture-h2h"),
+    path("fixtures/<int:rid>/", FixtureDetailView.as_view(), name="sofa-fixture-detail"),
+    path("teams/<int:rid>/", TeamView.as_view(), name="sofa-team"),
+    path("players/<int:rid>/", PlayerView.as_view(), name="sofa-player"),
+    *router.urls,
+]

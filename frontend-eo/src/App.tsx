@@ -31,16 +31,13 @@ import AdminAnalytics from "@/pages/admin/AdminAnalytics";
 import AdminArticleForm from "@/pages/admin/AdminArticleForm";
 import AdminArticles from "@/pages/admin/AdminArticles";
 import AdminBoloes from "@/pages/admin/AdminBoloes";
-import AdminCatalog from "@/pages/admin/AdminCatalog";
-import AdminColeta from "@/pages/admin/AdminColeta";
-import AdminColetaAutomatica from "@/pages/admin/AdminColetaAutomatica";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminLiga from "@/pages/admin/AdminLiga";
 import AdminLoja from "@/pages/admin/AdminLoja";
-import AdminMatchForm from "@/pages/admin/AdminMatchForm";
 import AdminOdds from "@/pages/admin/AdminOdds";
 import AdminOddsForm from "@/pages/admin/AdminOddsForm";
 import AdminRanking from "@/pages/admin/AdminRanking";
+import AdminSofascore from "@/pages/admin/AdminSofascore";
 
 export default function App() {
   return (
@@ -80,11 +77,7 @@ export default function App() {
           <Route path="odds" element={<AdminOdds />} />
           <Route path="odds/nova" element={<AdminOddsForm />} />
           <Route path="odds/:id" element={<AdminOddsForm />} />
-          <Route path="catalogo" element={<AdminCatalog />} />
-          <Route path="coleta" element={<AdminColeta />} />
-          <Route path="coleta/automatica" element={<AdminColetaAutomatica />} />
-          <Route path="coleta/nova" element={<AdminMatchForm />} />
-          <Route path="coleta/:id" element={<AdminMatchForm />} />
+          <Route path="sofascore" element={<AdminSofascore />} />
           <Route path="analises" element={<AdminAnalytics />} />
           <Route path="loja" element={<AdminLoja />} />
           <Route path="boloes" element={<AdminBoloes />} />

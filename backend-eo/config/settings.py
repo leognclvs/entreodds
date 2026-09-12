@@ -131,6 +131,7 @@ INSTALLED_APPS = [
     "apps.billing",
     "apps.liga",
     "apps.analytics",
+    "apps.sofascore",
 ]
 
 # Diz ao Django "não use o model de usuário padrão (django.contrib.auth.User),

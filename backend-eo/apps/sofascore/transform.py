@@ -1,0 +1,417 @@
+"""
+Traduz o payload cru do Sofascore pros formatos que o frontend já consome
+(`TeamStanding`, `MatchListItem`, `MatchDetail`... de `frontend-eo/src/types/
+catalog.ts`) — assim os componentes da tela de Estatísticas (`StandingsTable`,
+`MatchesByRound`, `MatchStatsPanel`...) não precisam saber de onde o dado
+veio (mesma convenção usada quando a fonte era a SportMonks).
+
+Nada aqui chama a API — recebe o payload já cacheado (ver `client.py`).
+"""
+
+from datetime import datetime, timezone as dt_timezone
+
+from .client import team_logo_url
+
+_ADVANCED_KEYS = [
+    "xg", "xga", "shots", "shots_on_target", "possession", "corners", "fouls",
+    "yellow_cards", "red_cards", "passes", "pass_accuracy", "big_chances",
+    "big_chances_scored", "big_chances_missed", "touches_in_box", "offsides",
+    "dribbles", "dribbles_won", "duels_won", "accurate_crosses", "passes_final_third",
+    "accurate_passes", "accurate_long_balls", "tackles", "interceptions", "clearances",
+    "ball_losses", "fouls_suffered", "saves", "goals_conceded", "goals_prevented",
+    "big_saves", "punches",
+]
+
+
+def _empty_advanced() -> dict:
+    return {k: 0 for k in _ADVANCED_KEYS}
+
+
+def _iso(timestamp: int | None) -> str | None:
+    """Sofascore usa timestamp Unix (segundos, UTC) — vira ISO com 'Z' (o frontend formata sempre em America/Sao_Paulo)."""
+    if not timestamp:
+        return None
+    return datetime.fromtimestamp(timestamp, tz=dt_timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+_FINISHED = {"finished"}
+_LIVE = {"inprogress"}
+
+
+def _match_status(status: dict | None) -> str:
+    tipo = (status or {}).get("type")
+    if tipo in _FINISHED:
+        return "finished"
+    if tipo in _LIVE:
+        return "live"
+    return "scheduled"
+
+
+# ── Classificação ─────────────────────────────────────────────────────────────
+_ZONE_COLORS = [
+    ("libertadores", "#10b981"),
+    ("sudamericana", "#3b82f6"),
+    ("sul-americana", "#3b82f6"),
+    ("champions league", "#10b981"),
+    ("europa league", "#3b82f6"),
+    ("conference", "#8b5cf6"),
+    ("relegation", "#ef4444"),
+    ("rebaixamento", "#ef4444"),
+    ("promotion", "#10b981"),
+    ("play-off", "#f59e0b"),
+    ("playoff", "#f59e0b"),
+]
+
+
+def _zone(text: str | None):
+    if not text:
+        return None, None
+    low = text.lower()
+    for palavra, cor in _ZONE_COLORS:
+        if palavra in low:
+            return cor, text
+    return None, text
+
+
+def standings(payload: list) -> list[dict]:
+    """`payload` = `standings` cru (uma ou mais tabelas — grupos; achata todas numa lista só, ordenada por posição)."""
+    out = []
+    for tabela in payload or []:
+        for row in tabela.get("rows", []) or []:
+            team = row.get("team") or {}
+            cor, desc = _zone((row.get("promotion") or {}).get("text"))
+            gf = row.get("scoresFor") or 0
+            ga = row.get("scoresAgainst") or 0
+            tid = team.get("id")
+            out.append({
+                "team_id": str(tid) if tid is not None else None,
+                "team_name": team.get("name") or "",
+                "team_logo": team_logo_url(tid) if tid else None,
+                "played": row.get("matches") or 0,
+                "wins": row.get("wins") or 0,
+                "draws": row.get("draws") or 0,
+                "losses": row.get("losses") or 0,
+                "goals_for": gf,
+                "goals_against": ga,
+                "goal_diff": gf - ga,
+                "points": row.get("points") or 0,
+                "form": "",
+                "position": row.get("position") or 999,
+                "zone_color": cor,
+                "zone_description": desc,
+                **_empty_advanced(),
+            })
+    out.sort(key=lambda r: r["position"])
+    return out
+
+
+# ── Partidas ─────────────────────────────────────────────────────────────────
+def _event_to_match_item(item: dict) -> dict:
+    home = item.get("homeTeam") or {}
+    away = item.get("awayTeam") or {}
+    hs = (item.get("homeScore") or {}).get("current")
+    as_ = (item.get("awayScore") or {}).get("current")
+    tournament = item.get("tournament") or {}
+    hid = home.get("id")
+    aid = away.get("id")
+    return {
+        "id": str(item.get("id")),
+        "competition": None,
+        "competition_name": tournament.get("name") or "",
+        "season": (item.get("season") or {}).get("year") or None,
+        "home_team": str(hid) if hid is not None else None,
+        "away_team": str(aid) if aid is not None else None,
+        "home_team_name": home.get("name") or "",
+        "away_team_name": away.get("name") or "",
+        "home_team_logo": team_logo_url(hid) if hid else None,
+        "away_team_logo": team_logo_url(aid) if aid else None,
+        "home_score": hs if hs is not None else 0,
+        "away_score": as_ if as_ is not None else 0,
+        "date": _iso(item.get("startTimestamp")),
+        "matchday": (item.get("roundInfo") or {}).get("round") or 0,
+        "status": _match_status(item.get("status")),
+        "group_name": (item.get("roundInfo") or {}).get("name") or None,
+        "round_label": f"Rodada {(item.get('roundInfo') or {}).get('round')}" if (item.get("roundInfo") or {}).get("round") else None,
+        "oddspedia_url": None,
+    }
+
+
+def fixtures(payload: list) -> list[dict]:
+    return [_event_to_match_item(item) for item in payload or []]
+
+
+def live_matches(payload: list, allowed_tournament_ids: set | None = None) -> list[dict]:
+    out = []
+    for item in payload or []:
+        tid = ((item.get("tournament") or {}).get("uniqueTournament") or {}).get("id")
+        if allowed_tournament_ids is not None and tid not in allowed_tournament_ids:
+            continue
+        row = _event_to_match_item(item)
+        row["status"] = "live"
+        out.append(row)
+    return out
+
+
+# ── Detalhe de partida ────────────────────────────────────────────────────────
+_STAT_NAME_MAP = {
+    "ball possession": "possession",
+    "total shots": "shots",
+    "shots on target": "shots_on_target",
+    "corner kicks": "corners",
+    "fouls": "fouls",
+    "offsides": "offsides",
+    "yellow cards": "yellow_cards",
+    "red cards": "red_cards",
+    "goalkeeper saves": "saves",
+    "passes": "passes",
+    "expected goals": "xg",
+}
+
+
+def _pct_or_num(value) -> float:
+    if isinstance(value, str):
+        value = value.replace("%", "").strip()
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _team_stat_block(name, tid, goals_for, goals_against) -> dict:
+    base = _empty_advanced()
+    base.update({
+        "team_id": str(tid) if tid else None, "team_name": name or "", "played": 1,
+        "wins": 0, "draws": 0, "losses": 0,
+        "goals_for": goals_for, "goals_against": goals_against,
+        "goal_diff": goals_for - goals_against, "points": 0, "form": "",
+        "zone_color": None, "zone_description": None,
+    })
+    return base
+
+
+def match_bundle(event: dict, statistics: list, lineups: dict, incidents: list) -> dict:
+    if not event:
+        return {"match": None, "stats": None, "lineups": [], "events": []}
+
+    home = event.get("homeTeam") or {}
+    away = event.get("awayTeam") or {}
+    hid, aid = home.get("id"), away.get("id")
+    hs = (event.get("homeScore") or {}).get("current") or 0
+    as_ = (event.get("awayScore") or {}).get("current") or 0
+    venue = event.get("venue") or {}
+    tournament = event.get("tournament") or {}
+
+    match = {
+        "id": str(event.get("id")),
+        "competition": None,
+        "competition_name": tournament.get("name") or "",
+        "season": (event.get("season") or {}).get("year") or None,
+        "group_name": None,
+        "home_team": str(hid) if hid is not None else None,
+        "away_team": str(aid) if aid is not None else None,
+        "home_team_name": home.get("name") or "",
+        "away_team_name": away.get("name") or "",
+        "home_team_logo": team_logo_url(hid) if hid else None,
+        "away_team_logo": team_logo_url(aid) if aid else None,
+        "home_score": hs,
+        "away_score": as_,
+        "home_penalties": (event.get("homeScore") or {}).get("penalties"),
+        "away_penalties": (event.get("awayScore") or {}).get("penalties"),
+        "date": _iso(event.get("startTimestamp")),
+        "matchday": (event.get("roundInfo") or {}).get("round") or 0,
+        "status": _match_status(event.get("status")),
+        "home_formation": (lineups.get("home") or {}).get("formation"),
+        "away_formation": (lineups.get("away") or {}).get("formation"),
+        "referee_name": (event.get("referee") or {}).get("name"),
+        "venue_name": venue.get("name"),
+        "venue_city": (venue.get("city") or {}).get("name"),
+        "home_coach": None,
+        "away_coach": None,
+        "odds_home": None,
+        "odds_draw": None,
+        "odds_away": None,
+    }
+
+    stats = None
+    grupos_all = next((s.get("groups") or [] for s in statistics or [] if s.get("period") == "ALL"), None)
+    if grupos_all is None and statistics:
+        grupos_all = statistics[0].get("groups") or []
+    if grupos_all:
+        h = _team_stat_block(home.get("name"), hid, hs, as_)
+        a = _team_stat_block(away.get("name"), aid, as_, hs)
+        for grupo in grupos_all:
+            for item in grupo.get("statisticsItems", []) or []:
+                campo = _STAT_NAME_MAP.get((item.get("name") or "").lower())
+                if not campo:
+                    continue
+                h[campo] = _pct_or_num(item.get("homeValue", item.get("home")))
+                a[campo] = _pct_or_num(item.get("awayValue", item.get("away")))
+        stats = {"home": h, "away": a}
+
+    lineup_rows = []
+    for lado, tid in (("home", hid), ("away", aid)):
+        bloco = lineups.get(lado) or {}
+        nome_time = home.get("name") if lado == "home" else away.get("name")
+        for jog in bloco.get("players", []) or []:
+            pl = jog.get("player") or {}
+            st = jog.get("statistics") or {}
+            lineup_rows.append({
+                "id": f"{event.get('id')}-{pl.get('id')}",
+                "match": str(event.get("id")),
+                "player": str(pl.get("id")) if pl.get("id") is not None else None,
+                "player_name": pl.get("name") or "",
+                "position": jog.get("position") or pl.get("position") or "",
+                "jersey_number": jog.get("jerseyNumber"),
+                "team": lado,
+                "team_name": nome_time or "",
+                "is_starter": not jog.get("substitute", False),
+                "is_captain": bool(jog.get("captain")),
+                "minutes_played": st.get("minutesPlayed", 0) or 0,
+                "rating": float(st.get("rating") or 0),
+                "goals": st.get("goals", 0) or 0,
+                "assists": st.get("goalAssist", 0) or 0,
+                "shots": st.get("totalShots", 0) or 0,
+                "shots_on_target": st.get("onTargetScoringAttempt", 0) or 0,
+                "xg": float(st.get("expectedGoals") or 0),
+                "xa": float(st.get("expectedAssists") or 0),
+                "key_passes": st.get("keyPass", 0) or 0,
+                "passes": st.get("totalPass", 0) or 0,
+                "pass_accuracy": (
+                    round(100 * st.get("accuratePass", 0) / st["totalPass"], 1)
+                    if st.get("totalPass") else 0
+                ),
+                "dribbles": st.get("totalContest", 0) or 0,
+                "dribbles_won": st.get("wonContest", 0) or 0,
+                "duels_won": (st.get("duelWon", 0) or 0) + (st.get("aerialWon", 0) or 0),
+                "big_chances": 0, "big_chances_scored": 0, "big_chances_missed": 0,
+                "touches_in_box": 0, "offsides": st.get("offsideGiven", 0) or 0,
+                "saves": st.get("saves", 0) or 0, "goals_conceded": st.get("goalsConceded", 0) or 0,
+                "goals_prevented": 0, "big_saves": 0,
+                "tackles": st.get("totalTackle", 0) or 0, "interceptions": st.get("interceptionWon", 0) or 0,
+                "clearances": st.get("totalClearance", 0) or 0,
+                "yellow_cards": st.get("yellowCards", 0) or 0, "red_cards": st.get("redCards", 0) or 0,
+            })
+
+    events = []
+    for inc in incidents or []:
+        tipo = inc.get("incidentType")
+        if tipo == "goal":
+            e_tipo = "own_goal" if inc.get("incidentClass") == "own" else "goal"
+        elif tipo == "card":
+            e_tipo = "red_card" if inc.get("incidentClass") == "red" else "yellow_card"
+        elif tipo == "substitution":
+            e_tipo = "substitution"
+        else:
+            continue
+        jogador = inc.get("player") or inc.get("playerIn") or {}
+        events.append({
+            "id": str(inc.get("id")),
+            "match": str(event.get("id")),
+            "type": e_tipo,
+            "minute": (inc.get("time") or 0) + (inc.get("addedTime") or 0),
+            "team": "home" if inc.get("isHome") else "away",
+            "player_name": jogador.get("name") or inc.get("playerName") or "",
+            "player": str(jogador.get("id")) if jogador.get("id") is not None else None,
+            "assist_player_name": (inc.get("playerOut") or {}).get("name"),
+            "description": inc.get("reason"),
+        })
+
+    return {"match": match, "stats": stats, "lineups": lineup_rows, "events": events}
+
+
+def head_to_head(payload: list, home_id, away_id, home_name: str, away_name: str) -> dict:
+    pontos = {home_name: 0, away_name: 0}
+    saldo = {home_name: 0, away_name: 0}
+    gols = {home_name: 0, away_name: 0}
+    partidas = []
+    for item in payload or []:
+        row = _event_to_match_item(item)
+        partidas.append(row)
+        h_id_ev = (item.get("homeTeam") or {}).get("id")
+        a_id_ev = (item.get("awayTeam") or {}).get("id")
+        hs, as_ = row["home_score"], row["away_score"]
+        for pid, gf, ga in ((h_id_ev, hs, as_), (a_id_ev, as_, hs)):
+            nome = home_name if pid == home_id else away_name if pid == away_id else None
+            if nome is None:
+                continue
+            gols[nome] += gf
+            saldo[nome] += gf - ga
+            pontos[nome] += 3 if gf > ga else 1 if gf == ga else 0
+    partidas.sort(key=lambda m: m["date"] or "", reverse=True)
+    return {"retrospecto": {"pontos": pontos, "saldo": saldo, "gols": gols}, "partidas": partidas}
+
+
+# ── Time ──────────────────────────────────────────────────────────────────────
+def team_bundle(t: dict, players: list, recentes: list, proximas: list) -> dict:
+    if not t:
+        return {"team": None, "matches": [], "squad": [], "season_stats": []}
+    tid = t.get("id")
+    team = {
+        "id": str(tid),
+        "name": t.get("name") or "",
+        "short_name": t.get("shortName") or "",
+        "country": (t.get("country") or {}).get("name") or "",
+        "logo": team_logo_url(tid) if tid else None,
+        "history": "",
+        "founded_year": None,
+        "stadium": (t.get("venue") or {}).get("stadium", {}).get("name") if isinstance(t.get("venue"), dict) else "",
+        "colors": (t.get("teamColors") or {}).get("primary") or "",
+    }
+    squad = []
+    for sq in players or []:
+        pl = sq.get("player") or {}
+        pid = pl.get("id")
+        squad.append({
+            "id": str(pid) if pid is not None else None,
+            "name": pl.get("name") or "",
+            "team": str(tid),
+            "position": pl.get("position") or "",
+            "nationality": (pl.get("country") or {}).get("name") or "",
+            "age": None,
+            "number": pl.get("jerseyNumber"),
+            "photo": f"https://api.sofascore.com/api/v1/player/{pid}/image" if pid else None,
+        })
+    passadas = sorted((_event_to_match_item(m) for m in recentes or []), key=lambda m: m["date"] or "", reverse=True)
+    futuras = sorted((_event_to_match_item(m) for m in proximas or []), key=lambda m: m["date"] or "")
+    return {"team": team, "matches": passadas + futuras, "squad": squad, "season_stats": []}
+
+
+# ── Jogador ───────────────────────────────────────────────────────────────────
+def player_bundle(p: dict) -> dict:
+    if not p:
+        return {"player": None, "stats": None}
+    pid = p.get("id")
+    team = p.get("team") or {}
+    player = {
+        "id": str(pid),
+        "name": p.get("name") or "",
+        "team": str(team.get("id")) if team.get("id") is not None else None,
+        "position": p.get("position") or "",
+        "nationality": (p.get("country") or {}).get("name") or "",
+        "age": _age(p.get("dateOfBirthTimestamp")),
+        "number": p.get("jerseyNumber"),
+        "photo": f"https://api.sofascore.com/api/v1/player/{pid}/image" if pid else None,
+    }
+    zero = {k: 0 for k in [
+        "matches_played", "minutes_played", "goals", "assists", "shots", "shots_on_target",
+        "xg", "xa", "big_chances", "big_chances_scored", "big_chances_missed", "touches_in_box",
+        "offsides", "key_passes", "passes", "accurate_passes", "pass_accuracy", "accurate_crosses",
+        "accurate_long_balls", "passes_final_third", "dribbles", "dribbles_won", "duels_won",
+        "duels_won_pct", "aerial_duels_won_pct", "tackles", "interceptions", "clearances",
+        "ball_losses", "fouls_committed", "fouls_suffered", "saves", "goals_conceded",
+        "goals_prevented", "big_saves", "punches", "yellow_cards", "red_cards", "rating",
+    ]}
+    geral = {**zero, "competition_name": "", "season_name": "Carreira"}
+    stats = {"geral": geral, "por_competicao": [], "partidas_recentes": []}
+    return {"player": player, "stats": stats}
+
+
+def _age(ts: int | None):
+    if not ts:
+        return None
+    try:
+        nascimento = datetime.fromtimestamp(ts, tz=dt_timezone.utc)
+        hoje = datetime.now(dt_timezone.utc)
+        return hoje.year - nascimento.year - ((hoje.month, hoje.day) < (nascimento.month, nascimento.day))
+    except (ValueError, OSError):
+        return None

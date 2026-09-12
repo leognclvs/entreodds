@@ -1,4 +1,4 @@
-import { FileText, Percent, Trophy, Users } from "lucide-react";
+import { FileText, Globe, Percent, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -7,19 +7,25 @@ import { useAdminDashboard } from "@/hooks/useAdminDashboard";
 function CardMetrica({
   icon: Icon, label, valor, detalhe, to,
 }: {
-  icon: LucideIcon; label: string; valor: number; detalhe?: string; to: string;
+  icon: LucideIcon; label: string; valor: number; detalhe?: string; to?: string;
 }) {
-  return (
-    <Link to={to} className="border border-stone-200 p-5 transition-colors hover:border-stone-900">
+  const conteudo = (
+    <>
       <Icon className="mb-3 h-5 w-5 text-stone-400" strokeWidth={1.5} />
       <p className="font-mono text-2xl font-black text-stone-900">{valor}</p>
       <p className="mt-1 text-xs font-semibold tracking-wide text-stone-500 uppercase">{label}</p>
       {detalhe && <p className="mt-1 text-xs text-stone-400">{detalhe}</p>}
+    </>
+  );
+  if (!to) return <div className="border border-stone-200 p-5">{conteudo}</div>;
+  return (
+    <Link to={to} className="border border-stone-200 p-5 transition-colors hover:border-stone-900">
+      {conteudo}
     </Link>
   );
 }
 
-/** Visão geral do painel administrativo: números reais das áreas que já têm endpoint de listagem (conteúdo, catálogo, odds, perfis). */
+/** Visão geral do painel administrativo: números reais das áreas que já têm endpoint de listagem (conteúdo, ligas rastreadas, odds, perfis). */
 export default function AdminDashboard() {
   const dados = useAdminDashboard();
 
@@ -40,11 +46,11 @@ export default function AdminDashboard() {
             to="/admin/conteudo"
           />
           <CardMetrica
-            icon={Trophy}
-            label="Catálogo"
-            valor={dados.teams + dados.players + dados.competitions}
-            detalhe={`${dados.competitions} competições · ${dados.teams} times · ${dados.players} jogadores`}
-            to="/admin/catalogo"
+            icon={Globe}
+            label="Ligas (Sofascore)"
+            valor={dados.sofaLeagues}
+            detalhe="Campeonatos exibidos em Estatísticas"
+            to="/admin/sofascore"
           />
           <CardMetrica
             icon={Percent}
@@ -53,29 +59,9 @@ export default function AdminDashboard() {
             detalhe={`${dados.oddsAtivas} ativas agora`}
             to="/admin/odds"
           />
-          <CardMetrica
-            icon={Users}
-            label="Usuários"
-            valor={dados.usuarios}
-            detalhe="Perfis cadastrados"
-            to="/admin/catalogo"
-          />
+          <CardMetrica icon={Users} label="Usuários" valor={dados.usuarios} detalhe="Perfis cadastrados" />
         </div>
       )}
-
-      <div className="mt-10 border border-stone-200 p-5">
-        <h3 className="mb-3 font-serif text-base font-bold text-stone-900">Partidas</h3>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div>
-            <p className="font-mono text-xl font-bold text-stone-900">{dados.matches}</p>
-            <p className="text-[10px] tracking-wider text-stone-400 uppercase">Total cadastradas</p>
-          </div>
-          <div>
-            <p className="font-mono text-xl font-bold text-stone-900">{dados.matchesAgendadas}</p>
-            <p className="text-[10px] tracking-wider text-stone-400 uppercase">Agendadas</p>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

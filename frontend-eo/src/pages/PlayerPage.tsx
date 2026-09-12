@@ -5,8 +5,8 @@ import { ColumnSelector } from "@/components/stats/ColumnSelector";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { DEFAULT_PLAYER_STAT_KEYS, PLAYER_STAT_CATALOG, PLAYER_STAT_CATEGORY_LABEL } from "@/config/playerStatCatalog";
-import { usePlayer, usePlayerStats } from "@/hooks/useCatalog";
-import { formatShortDate } from "@/lib/format";
+import { useSofaPlayer } from "@/hooks/useSofascore";
+import { formatDataBR } from "@/lib/format";
 import type { PlayerCompetitionStats } from "@/types/catalog";
 
 function corNota(nota: number): string {
@@ -18,8 +18,10 @@ function corNota(nota: number): string {
 
 export default function PlayerPage() {
   const { playerId } = useParams<{ playerId: string }>();
-  const { data: player, isLoading: carregandoJogador } = usePlayer(playerId);
-  const { data: stats, isLoading: carregandoStats } = usePlayerStats(playerId);
+  const { data: bundle, isLoading: carregandoJogador } = useSofaPlayer(playerId);
+  const player = bundle?.data.player;
+  const stats = bundle?.data.stats;
+  const carregandoStats = carregandoJogador;
 
   if (carregandoJogador) return <LoadingState />;
   if (!player) return <EmptyState title="Jogador não encontrado" />;
@@ -59,26 +61,28 @@ export default function PlayerPage() {
       {carregandoStats ? (
         <LoadingState />
       ) : !geral || geral.matches_played === 0 ? (
-        <EmptyState title="Sem estatísticas registradas ainda" description="Estatísticas de partida (Sofascore) ainda não foram cadastradas para este jogador." />
+        <EmptyState title="Sem estatísticas nas últimas 3 temporadas" description="O Sofascore não tem dados de partida deste jogador no período coberto." />
       ) : (
         <div className="space-y-10">
           <section>
-            <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Resumo (toda a carreira registrada)</h3>
+            <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Resumo (últimas 3 temporadas)</h3>
             <div className="grid grid-cols-3 gap-4 sm:grid-cols-6">
               {[
-                ["Jogos", geral.matches_played], ["Minutos", geral.minutes_played],
-                ["Gols", geral.goals], ["Assistências", geral.assists],
-                ["xG", geral.xg.toFixed(2)], ["xA", geral.xa.toFixed(2)],
-                ["Finalizações", geral.shots], ["No Alvo", geral.shots_on_target],
-                ["Passes", geral.passes], ["Passe %", `${geral.pass_accuracy.toFixed(0)}%`],
-                ["Passes-Chave", geral.key_passes], ["Dribles Certos", geral.dribbles_won],
-                ["Grandes Chances", geral.big_chances], ["Duelos Vencidos", geral.duels_won],
-                ["Desarmes", geral.tackles], ["Interceptações", geral.interceptions],
-                ["Cortes", geral.clearances], ["Faltas Cometidas", geral.fouls_committed],
+                ["Jogos", geral.matches_played],
+                ["Minutos", geral.minutes_played],
+                ["Gols", geral.goals],
+                ["Assistências", geral.assists],
+                ["Finalizações", geral.shots],
+                ["No alvo", geral.shots_on_target],
+                ["xG", geral.xg.toFixed(2)],
+                ["xA", geral.xa.toFixed(2)],
+                ["Desarmes", geral.tackles],
+                ["Interceptações", geral.interceptions],
                 ...(geral.saves > 0
-                  ? [["Defesas", geral.saves], ["Gols Sofridos", geral.goals_conceded]]
+                  ? ([["Defesas", geral.saves], ["Gols sofridos", geral.goals_conceded]] as [string, number][])
                   : []),
-                ["Amarelos", geral.yellow_cards], ["Vermelhos", geral.red_cards],
+                ["Amarelos", geral.yellow_cards],
+                ["Vermelhos", geral.red_cards],
               ].map(([label, value]) => (
                 <div key={label as string} className="border border-stone-200 py-3 text-center">
                   <p className="font-mono text-xl font-bold text-stone-900">{value}</p>
@@ -89,11 +93,11 @@ export default function PlayerPage() {
           </section>
 
           <section>
-            <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Por Competição / Temporada</h3>
+            <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Por competição / temporada</h3>
             <TabelaPorCompeticaoTemporada linhas={stats?.por_competicao ?? []} />
           </section>
 
-          <section>
+          <section hidden={(stats?.partidas_recentes ?? []).length === 0}>
             <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">Últimas Partidas</h3>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -112,7 +116,7 @@ export default function PlayerPage() {
                 <tbody>
                   {(stats?.partidas_recentes ?? []).map((m) => (
                     <tr key={m.match_id} className="border-b border-stone-100 hover:bg-stone-50">
-                      <td className="py-2 text-stone-500">{formatShortDate(m.date)}</td>
+                      <td className="py-2 text-stone-500">{formatDataBR(m.date)}</td>
                       <td className="py-2 text-stone-700">
                         {m.home_team} {m.home_score}-{m.away_score} {m.away_team}
                       </td>

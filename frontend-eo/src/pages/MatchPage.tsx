@@ -10,16 +10,10 @@ import { MatchPredictionsPanel } from "@/components/match/MatchPredictionsPanel"
 import { MatchStatsPanel } from "@/components/match/MatchStatsPanel";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { useTeamLogoMap } from "@/hooks/useCatalog";
 import { LoadingState } from "@/components/ui/LoadingState";
-import {
-  useMatch,
-  useMatchEvents,
-  useMatchHeadToHead,
-  useMatchLineups,
-  useMatchStats,
-} from "@/hooks/useCatalog";
+import { useSofaFixtureDetail, useSofaFixtureH2H } from "@/hooks/useSofascore";
 import { useMatchPrediction } from "@/hooks/usePredictions";
+import { formatDataBR, formatHoraBR } from "@/lib/format";
 
 type Aba = "estatisticas" | "previsoes" | "escalacoes" | "eventos" | "historico";
 
@@ -37,16 +31,24 @@ const STATUS_LABEL: Record<string, string> = {
   finished: "Encerrada",
 };
 
+/**
+ * Página de uma partida — dados vêm do cache do Sofascore (`apps.sofascore`,
+ * ver `useSofaFixtureDetail`/`useSofaFixtureH2H`). As "Previsões" continuam
+ * vindo do motor próprio (`apps.predictions`, Poisson sobre o histórico de
+ * partidas que o site já viu) — fonte independente da SportMonks/Sofascore.
+ */
 export default function MatchPage() {
   const { matchId } = useParams<{ matchId: string }>();
   const [aba, setAba] = useState<Aba>("estatisticas");
 
-  const { data: match, isLoading: carregandoMatch } = useMatch(matchId);
-  const { data: stats, isLoading: carregandoStats } = useMatchStats(matchId);
-  const { data: lineups, isLoading: carregandoLineups } = useMatchLineups(matchId);
-  const { data: events, isLoading: carregandoEventos } = useMatchEvents(matchId);
-  const { data: h2h, isLoading: carregandoH2h } = useMatchHeadToHead(matchId);
+  const { data: bundle, isLoading: carregandoMatch } = useSofaFixtureDetail(matchId);
+  const { data: h2h, isLoading: carregandoH2h } = useSofaFixtureH2H(matchId);
   const { data: prediction, isLoading: carregandoPrevisao } = useMatchPrediction(matchId);
+
+  const match = bundle?.data.match;
+  const stats = bundle?.data.stats;
+  const lineups = bundle?.data.lineups;
+  const events = bundle?.data.events;
 
   if (carregandoMatch) return <LoadingState />;
   if (!match) return <EmptyState title="Partida não encontrada" />;
@@ -66,7 +68,7 @@ export default function MatchPage() {
         </div>
 
         <div className="flex items-center justify-center gap-6 sm:gap-12">
-          <TimeDoJogo id={match.home_team} nome={match.home_team_name} />
+          <TimeDoJogo id={match.home_team} nome={match.home_team_name} logo={match.home_team_logo} />
 
           <div className="flex flex-col items-center">
             {disputada ? (
@@ -75,12 +77,8 @@ export default function MatchPage() {
               </span>
             ) : (
               <span className="text-center">
-                <span className="block font-mono text-xl font-bold text-stone-900">
-                  {new Date(match.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
-                </span>
-                <span className="block font-mono text-sm text-stone-500">
-                  {new Date(match.date).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
-                </span>
+                <span className="block font-mono text-xl font-bold text-stone-900">{formatDataBR(match.date)}</span>
+                <span className="block font-mono text-sm text-stone-500">{formatHoraBR(match.date)} (Brasília)</span>
               </span>
             )}
             {(match.home_penalties != null || match.away_penalties != null) && (
@@ -90,7 +88,7 @@ export default function MatchPage() {
             )}
           </div>
 
-          <TimeDoJogo id={match.away_team} nome={match.away_team_name} />
+          <TimeDoJogo id={match.away_team} nome={match.away_team_name} logo={match.away_team_logo} />
         </div>
 
         <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-stone-400">
@@ -99,21 +97,6 @@ export default function MatchPage() {
           {match.home_coach && <span>Téc. {match.home_team_name}: {match.home_coach}</span>}
           {match.away_coach && <span>Téc. {match.away_team_name}: {match.away_coach}</span>}
         </div>
-
-        {(match.odds_home || match.odds_draw || match.odds_away) && (
-          <div className="mt-4 flex justify-center gap-3">
-            {[
-              ["1", match.odds_home],
-              ["X", match.odds_draw],
-              ["2", match.odds_away],
-            ].map(([label, odd]) => (
-              <div key={label} className="border border-stone-200 px-3 py-1.5 text-center">
-                <p className="text-[10px] tracking-wider text-stone-400 uppercase">{label}</p>
-                <p className="font-mono text-sm font-bold text-stone-900">{odd ?? "–"}</p>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Abas */}
@@ -139,8 +122,6 @@ export default function MatchPage() {
       {aba === "estatisticas" &&
         (!disputada ? (
           <EmptyState title="Partida ainda não disputada" description="As estatísticas ficam disponíveis depois que a partida é encerrada." />
-        ) : carregandoStats ? (
-          <LoadingState />
         ) : !stats ? (
           <EmptyState title="Estatísticas indisponíveis" description="Esta partida ainda não teve estatísticas coletadas." />
         ) : (
@@ -165,38 +146,34 @@ export default function MatchPage() {
           />
         ))}
 
-      {aba === "escalacoes" &&
-        (carregandoLineups ? (
-          <LoadingState />
-        ) : (
-          <MatchLineups
-            homeFormation={match.home_formation}
-            awayFormation={match.away_formation}
-            homeTeamName={match.home_team_name}
-            awayTeamName={match.away_team_name}
-            players={lineups ?? []}
-          />
-        ))}
+      {aba === "escalacoes" && (
+        <MatchLineups
+          homeFormation={match.home_formation}
+          awayFormation={match.away_formation}
+          homeTeamName={match.home_team_name}
+          awayTeamName={match.away_team_name}
+          players={lineups ?? []}
+        />
+      )}
 
-      {aba === "eventos" && (carregandoEventos ? <LoadingState /> : <MatchEventsTimeline events={events ?? []} />)}
+      {aba === "eventos" && <MatchEventsTimeline events={events ?? []} />}
 
       {aba === "historico" &&
         (carregandoH2h ? (
           <LoadingState />
-        ) : !h2h ? (
+        ) : !h2h?.data ? (
           <EmptyState title="Histórico indisponível" />
         ) : (
-          <MatchHeadToHeadPanel h2h={h2h} homeTeamName={match.home_team_name} awayTeamName={match.away_team_name} />
+          <MatchHeadToHeadPanel h2h={h2h.data} homeTeamName={match.home_team_name} awayTeamName={match.away_team_name} />
         ))}
     </div>
   );
 }
 
-function TimeDoJogo({ id, nome }: { id: string | null; nome: string }) {
-  const logos = useTeamLogoMap();
+function TimeDoJogo({ id, nome, logo }: { id: string | null; nome: string; logo?: string | null }) {
   const conteudo = (
     <div className="flex flex-col items-center gap-2 text-center">
-      <TeamLogo name={nome} logoUrl={logos.get(nome)} size={48} />
+      <TeamLogo name={nome} logoUrl={logo ?? undefined} size={48} />
       <span className="max-w-28 text-sm font-bold text-stone-900 sm:max-w-40 sm:text-base">{nome}</span>
     </div>
   );

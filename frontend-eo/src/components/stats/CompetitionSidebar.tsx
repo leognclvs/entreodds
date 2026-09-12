@@ -1,89 +1,85 @@
-import { ChevronRight } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
-import { useCompetitions } from "@/hooks/useCatalog";
+import { useSofaCompetitions } from "@/hooks/useSofascore";
 
-const SEM_PAIS = "Outros";
+const PAIS_PT: Record<string, string> = {
+  Brazil: "Brasil",
+  England: "Inglaterra",
+  Spain: "Espanha",
+  Germany: "Alemanha",
+  France: "França",
+  Italy: "Itália",
+  Portugal: "Portugal",
+  Netherlands: "Holanda",
+  Europe: "Europa",
+  "South America": "América do Sul",
+  World: "Internacional",
+};
+
+function nomePais(c: string): string {
+  return PAIS_PT[c] ?? c ?? "Outros";
+}
 
 /**
- * Lista de campeonatos agrupada por país, em ordem alfabética — réplica do
- * comportamento da tela "Estatísticas" original. Cada grupo de país é
- * colapsável; o país do PRIMEIRO campeonato da lista já começa aberto (os
- * outros começam fechados, para a sidebar não nascer gigante numa base com
- * muitos países cadastrados).
+ * Lista de campeonatos, agrupada por país com um cabeçalho leve e SEM
+ * colapsar. Cada campeonato aparece UMA vez (mesmo tendo várias temporadas
+ * rastreadas — ver `useSofaCompetitions`) e leva pra temporada mais recente;
+ * a própria tela de Estatísticas deixa trocar de temporada.
  */
-export function CompetitionSidebar({ selectedId }: { selectedId?: string }) {
-  const { data: competitions } = useCompetitions();
-  const [abertos, setAbertos] = useState<Set<string>>(new Set());
-  const [inicializado, setInicializado] = useState(false);
+export function CompetitionSidebar({ selectedSlug }: { selectedSlug?: string }) {
+  const { data: competicoes } = useSofaCompetitions();
 
   const porPais = useMemo(() => {
-    const grupos = new Map<string, typeof competitions>();
-    for (const comp of competitions ?? []) {
-      const pais = comp.country || SEM_PAIS;
+    const grupos = new Map<string, NonNullable<typeof competicoes>>();
+    for (const c of competicoes ?? []) {
+      const pais = nomePais(c.country);
       if (!grupos.has(pais)) grupos.set(pais, []);
-      grupos.get(pais)!.push(comp);
+      grupos.get(pais)!.push(c);
     }
     for (const lista of grupos.values()) {
-      lista!.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+      lista.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
     }
-    return Array.from(grupos.entries()).sort(([a], [b]) => {
-      if (a === SEM_PAIS) return 1;
-      if (b === SEM_PAIS) return -1;
-      return a.localeCompare(b, "pt-BR");
-    });
-  }, [competitions]);
-
-  if (porPais.length > 0 && !inicializado) {
-    setAbertos(new Set([porPais[0][0]]));
-    setInicializado(true);
-  }
-
-  function alternar(pais: string) {
-    setAbertos((atual) => {
-      const novo = new Set(atual);
-      if (novo.has(pais)) novo.delete(pais);
-      else novo.add(pais);
-      return novo;
-    });
-  }
+    return Array.from(grupos.entries()).sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
+  }, [competicoes]);
 
   return (
     <aside className="w-full flex-shrink-0 sm:sticky sm:top-4 sm:w-56">
-      {porPais.map(([pais, comps]) => (
-        <div key={pais} className="mb-1">
-          <button
-            onClick={() => alternar(pais)}
-            className="flex w-full items-center justify-between py-2 text-xs font-bold tracking-wider text-stone-500 uppercase hover:text-stone-800"
-          >
-            <span className="flex items-center gap-1.5">
-              <ChevronRight className={`h-3.5 w-3.5 transition-transform ${abertos.has(pais) ? "rotate-90" : ""}`} />
-              {pais}
-            </span>
-            <span className="font-mono text-[10px] text-stone-400">{comps!.length}</span>
-          </button>
+      <p className="mb-3 text-xs font-bold tracking-widest text-stone-400 uppercase">Campeonatos</p>
 
-          {abertos.has(pais) && (
-            <ul>
-              {comps!.map((comp) => (
-                <li key={comp.id}>
+      {porPais.length === 0 && <p className="text-sm text-stone-400">Nenhum campeonato ainda.</p>}
+
+      {porPais.map(([pais, comps]) => (
+        <div key={pais} className="mb-4">
+          <p className="mb-1 px-1 text-[10px] font-semibold tracking-wider text-stone-400 uppercase">{pais}</p>
+          <ul className="space-y-0.5">
+            {comps.map((c) => {
+              const atual = c.seasons[0];
+              const ativo = c.seasons.some((s) => s.slug === selectedSlug);
+              return (
+                <li key={c.tournament_id}>
                   <Link
-                    to={`/estatisticas/${comp.id}`}
-                    className={`flex items-center gap-2 border-l-2 py-1.5 pl-3 text-sm font-semibold ${
-                      selectedId === comp.id
-                        ? "border-l-stone-900 bg-stone-50 text-stone-900"
-                        : "border-l-transparent text-stone-600 hover:text-stone-900"
+                    to={`/estatisticas/${atual.slug}`}
+                    aria-current={ativo ? "page" : undefined}
+                    className={`flex items-center gap-2.5 rounded-sm border-l-2 py-2 pr-2 pl-2.5 transition-colors ${
+                      ativo
+                        ? "border-l-stone-900 bg-stone-100 text-stone-900"
+                        : "border-l-transparent text-stone-600 hover:bg-stone-50 hover:text-stone-900"
                     }`}
                   >
-                    <TeamLogo name={comp.name} logoUrl={comp.logo} size={18} />
-                    <span className="truncate">{comp.name}</span>
+                    <TeamLogo name={c.name} logoUrl={c.logo} size={20} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold leading-tight">{c.name}</span>
+                      {c.seasons.length > 1 && (
+                        <span className="block text-[11px] text-stone-400">{c.seasons.length} temporadas</span>
+                      )}
+                    </span>
                   </Link>
                 </li>
-              ))}
-            </ul>
-          )}
+              );
+            })}
+          </ul>
         </div>
       ))}
     </aside>
