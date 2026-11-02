@@ -156,14 +156,12 @@ class TrackedLeagueViewSet(ModelViewSet):
             return Response({"detail": "Aguarde um minuto entre os testes de conexão."}, status=429)
         report = {"backend_host": request.get_host(), "tested_at": timezone.now().isoformat(), "accessible": False}
         try:
-            payload = read("/event/16363904/statistics")
-            periods = payload.get("statistics")
-            if not isinstance(periods, list) or not periods:
-                report["detail"] = "O endpoint respondeu, mas não entregou estatísticas válidas."
+            payload = read("/unique-tournament/17/season/96668/standings/total")
+            tables = payload.get("standings")
+            if not isinstance(tables, list) or not tables:
+                report["detail"] = "O endpoint respondeu, mas não entregou uma classificação válida."
             else:
-                report.update(accessible=True, source_http_status=200, periods=[{
-                    "period": p.get("period"), "metrics": sum(len(g.get("statisticsItems", [])) for g in p.get("groups", [])),
-                } for p in periods])
+                report.update(accessible=True, source_http_status=200, teams=sum(len(table.get("rows", [])) for table in tables))
         except SofascoreError as exc:
             import re
             report["detail"] = str(exc)
@@ -250,7 +248,9 @@ class TrackedLeagueViewSet(ModelViewSet):
         running = SyncRun.objects.filter(status="running", heartbeat_at__isnull=False).order_by("-heartbeat_at").first()
         heartbeats = [stamp for stamp in (worker.fetched_at if worker else None, running.heartbeat_at if running else None) if stamp]
         heartbeat = max(heartbeats) if heartbeats else None
-        return Response({"leagues": ligas, "worker_online": bool(heartbeat and heartbeat >= timezone.now() - timedelta(minutes=5)), "worker_heartbeat": heartbeat})
+        from django.conf import settings
+        provider = "Neon" if settings.DATABASES["default"].get("HOST", "").endswith(".neon.tech") else "Banco de testes"
+        return Response({"leagues": ligas, "database_provider": provider, "worker_online": bool(heartbeat and heartbeat >= timezone.now() - timedelta(minutes=5)), "worker_heartbeat": heartbeat})
 
     @action(detail=False, methods=["get"], url_path="tournament-seasons", permission_classes=[IsStaffOnly])
     def tournament_seasons_lookup(self, request):

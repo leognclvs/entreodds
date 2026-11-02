@@ -75,7 +75,27 @@ O arquivo também pode ser importado no servidor com:
 
 ## Operação
 
-O catálogo fica no banco Django configurado em DATABASE_URL. ApiCache preserva
+### Banco único no Neon
+
+O site, o admin e os workers usam o mesmo Neon por NEON_DATABASE_URL. Defina
+essa variável nos serviços web e worker do Railway com a mesma conexão usada
+na coleta local. Ela tem prioridade sobre o Postgres que o Railway injeta em
+DATABASE_URL. O fallback DATABASE_URL só é aceito quando também aponta ao Neon.
+SQLite fica restrito aos testes isolados. A conexão nunca vai para o frontend.
+
+O deploy aplica migrations e disponibiliza os arquivos dos 21 escudos incluídos
+em data/catalog-images. Não importa snapshots nem sobrescreve registros do Neon.
+Contas, conteúdo editorial e dados esportivos também vêm do mesmo banco Neon.
+Os dados do Postgres antigo do Railway não são apagados nem migrados por essa troca.
+
+Verifique a conexão no Shell do backend depois de configurar a variável e publicar:
+
+    /app/.venv/bin/python manage.py verify_neon_database
+
+O comando informa o provedor e os totais, sem imprimir a conexão ou credenciais.
+O painel /admin/sofascore também informa o provedor em “Banco de dados”.
+
+O catálogo fica no Neon configurado em NEON_DATABASE_URL. ApiCache preserva
 os recursos permitidos; as telas leem as tabelas catalog e o cache local.
 O admin do frontend oferece /admin/catalogo (cadastros, elencos, vínculos,
 regras e escudos), /admin/partidas (partidas, eventos, estatísticas e escalação)
@@ -83,7 +103,7 @@ e /admin/sofascore (intervalo, fila e cobertura). As mesmas entidades aparecem
 em Catálogo Esportivo no Django Admin.
 
 Após instalar requirements e aplicar migrations, configure um serviço worker
-separado no servidor, com o mesmo código e DATABASE_URL do backend:
+separado no servidor, com o mesmo código e NEON_DATABASE_URL do backend:
 
     python manage.py run_sofascore_worker
 

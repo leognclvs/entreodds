@@ -231,6 +231,7 @@ export function useSofaPlayer(playerId: number | string | undefined) {
 // ─── Admin (gerenciar ligas rastreadas) ───────────────────────────────────
 
 export interface SofaStatus {
+  database_provider?: string;
   worker_online: boolean;
   worker_heartbeat: string | null;
   leagues: {

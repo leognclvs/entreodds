@@ -70,3 +70,7 @@ urlpatterns = [
 # Django, por isso só é adicionado quando DEBUG=True.
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+else:
+    from django.urls import re_path
+    from apps.catalog.media import catalog_image
+    urlpatterns += [re_path(r"^media/(?P<path>.+)$", catalog_image, name="catalog-media")]

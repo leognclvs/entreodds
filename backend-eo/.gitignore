@@ -6,6 +6,7 @@ __pycache__/
 
 # Segredos locais (nunca commitar) — use .env.example como modelo
 .env
+.env.railway-neon
 
 # Banco de dados SQLite local
 db.sqlite3

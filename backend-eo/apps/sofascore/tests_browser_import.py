@@ -77,13 +77,13 @@ class ServerProbeTests(SimpleTestCase):
     def test_staff_probe_reports_backend_and_source_block_without_writing_sporting_data(self):
         with patch("apps.sofascore.json_client.read", side_effect=PageBlocked("JSON do Sofascore: HTTP 403.")) as read:
             response = self.request()
-        read.assert_called_once_with("/event/16363904/statistics")
+        read.assert_called_once_with("/unique-tournament/17/season/96668/standings/total")
         self.assertEqual(response.data["backend_host"], "backend.example")
         self.assertEqual(response.data["source_http_status"], 403)
         self.assertFalse(response.data["accessible"])
 
     def test_probe_is_staff_only_and_repeated_tests_are_throttled(self):
-        with patch("apps.sofascore.json_client.read", return_value={"statistics": [{"period": "ALL", "groups": []}]}) as read:
+        with patch("apps.sofascore.json_client.read", return_value={"standings": [{"rows": []}]}) as read:
             self.assertEqual(self.request(staff=False).status_code, 403)
             self.assertEqual(self.request().status_code, 200)
             self.assertEqual(self.request().status_code, 429)

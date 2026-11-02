@@ -58,7 +58,7 @@ Além do Django Admin, o site tem o painel `/admin` (React): conteúdo editorial
 - **`backend-eo/`** — Django + DRF, JWT (login por email), 13+ apps de domínio que se comunicam por sinais do Django. Ver [`backend-eo/README.md`](backend-eo/README.md).
 - **`frontend-eo/`** — React + TypeScript + Vite + TanStack Query + Tailwind.
 - **Dados esportivos** — `apps.sofascore` preserva o HTML estruturado em `ApiCache` e projeta os dados disponíveis nas tabelas do Catálogo Esportivo. O admin controla campeonatos, temporadas e a fila `SyncRun`; um worker separado executa a coleta. Para conectar caches anteriores, execute `python manage.py project_sofascore_catalog`. A cobertura depende do HTML e pode ser parcial.
-- **Banco** — Postgres no **Neon** (variável `DATABASE_URL`). Sem ela, o backend usa SQLite local.
+- **Banco** — Postgres no **Neon**, compartilhado pelo site e pelos coletores. `NEON_DATABASE_URL` tem prioridade; `DATABASE_URL` só é aceita se também apontar ao Neon. SQLite é usado apenas nos testes isolados.
 
 ### Como os dados chegam ao banco
 
@@ -97,7 +97,7 @@ npm run dev
 ### Usando o Neon
 
 1. No painel do Neon, copie a *connection string* do projeto (com `sslmode=require`).
-2. Coloque em `backend-eo/.env`: `DATABASE_URL=postgresql://usuario:senha@ep-xxxx-pooler.<regiao>.aws.neon.tech/neondb?sslmode=require`
+2. Coloque em `backend-eo/.env`: `NEON_DATABASE_URL=postgresql://usuario:senha@ep-xxxx-pooler.<regiao>.aws.neon.tech/neondb?sslmode=require`. Use o mesmo valor nas Variables dos serviços web e worker do Railway.
 3. `python manage.py migrate` para criar as tabelas no Neon e `python manage.py sync_sofascore` para popular.
 
 O `.env` está no `.gitignore` — nunca commite a string de conexão.

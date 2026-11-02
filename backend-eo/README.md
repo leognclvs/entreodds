@@ -242,18 +242,19 @@ execute `python manage.py project_sofascore_catalog`. O comando não faz chamada
 ao Sofascore e pode ser repetido sem duplicar registros. Reinicie o worker ao
 atualizar o código.
 
-**Banco (Neon).** Defina `DATABASE_URL` no `.env`:
+**Banco (Neon).** Defina `NEON_DATABASE_URL` no `.env` e nos serviços do Railway:
 
 ```
-DATABASE_URL=postgresql://usuario:senha@ep-xxxx-pooler.<regiao>.aws.neon.tech/neondb?sslmode=require
+NEON_DATABASE_URL=postgresql://usuario:senha@ep-xxxx-pooler.<regiao>.aws.neon.tech/neondb?sslmode=require
 ```
 
 `config/settings.py` já ativa `conn_health_checks` (o Neon suspende conexões
 ociosas) e desliga cursores no servidor (incompatíveis com o pooler). Depois
-rode `python manage.py migrate`. Para levar dados já existentes do SQLite:
-`python manage.py dumpdata --exclude contenttypes --exclude auth.permission > dados.json`
-(com `DATABASE_URL` vazia), troque a `DATABASE_URL` pela do Neon e rode
-`python manage.py loaddata dados.json`.
+rode `python manage.py migrate`. Confirme o banco com
+`python manage.py verify_neon_database`, que mostra o provedor e os totais sem
+expor credenciais. A troca de conexão não migra registros que existam apenas
+em outros bancos. Os dados coletados já presentes no Neon ficam disponíveis
+para o site assim que o Railway usar a mesma NEON_DATABASE_URL.
 
 **Download dos dados.**
 
@@ -555,10 +556,9 @@ caminho certo. As instruções abaixo são para **Railway**, mas o mesmo
 
 - **`Procfile`** — roda migrations + `collectstatic` a cada deploy, depois
   sobe o Gunicorn (servidor WSGI de produção; `runserver` é só para dev).
-- **`DATABASES`** troca sozinho para Postgres quando a variável de ambiente
-  `DATABASE_URL` existe (via `dj_database_url.parse`), e cai de volta para
-  SQLite quando não existe (dev local) — nenhum model.py/view.py muda entre
-  os dois, o Django ORM abstrai a diferença.
+- **`DATABASES`** usa o Neon no site, no admin e nos workers. Configure
+  `NEON_DATABASE_URL`; ela tem prioridade sobre `DATABASE_URL` injetada pelo Railway.
+  O fallback só aceita outro endereço Neon. SQLite é exclusivo dos testes.
 - **WhiteNoise** serve os arquivos estáticos (CSS/JS do Django Admin/Unfold)
   direto do processo Django, com hash de versão e cache agressivo — sem
   precisar de um servidor de arquivos estático separado.
@@ -572,9 +572,10 @@ caminho certo. As instruções abaixo são para **Railway**, mas o mesmo
    → escolha este repositório → em "Root Directory", aponte para
    `backend-eo/` (o monorepo tem 3 subprojetos, o Railway precisa saber qual
    deles é este serviço).
-2. **Adicionar um Postgres**: dentro do mesmo projeto Railway, "New" →
-   "Database" → "PostgreSQL". A variável `DATABASE_URL` é injetada
-   automaticamente no serviço do backend — não precisa copiar/colar nada.
+2. **Conectar ao Neon**: configure `NEON_DATABASE_URL` nas Variables do backend
+   e do worker com a mesma conexão Neon usada na coleta. O Postgres separado
+   do Railway não é usado pelo código novo. Preserve-o enquanto houver dados
+   antigos a conferir; esta mudança não migra nem apaga seus registros.
 3. **Configurar as variáveis de ambiente** do serviço backend (aba
    "Variables"), espelhando `.env.example`:
    - `EO_SECRET_KEY` — gere uma com

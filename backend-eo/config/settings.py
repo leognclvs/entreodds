@@ -16,19 +16,15 @@ Boas práticas seguidas aqui, e o porquê:
    `django-environ`. Isso permite que cada ambiente (sua máquina, produção,
    CI) tenha valores diferentes sem precisar tocar no código.
 
-2. **SQLite por enquanto.** O projeto usa SQLite (um banco de dados que vive
-   num único arquivo, `db.sqlite3`, sem precisar de um servidor de banco
-   separado) porque é o suficiente para desenvolvimento e é zero-config. No
-   futuro, para produção, basta trocar o dicionário `DATABASES` por uma
-   configuração do PostgreSQL — o restante do código (models, queries) não
-   muda, pois o Django abstrai o banco por trás do ORM.
+2. **Neon como banco único.** Site, admin e workers compartilham o PostgreSQL
+   configurado em NEON_DATABASE_URL. SQLite em memória fica restrito aos testes.
 """
 
 from datetime import timedelta
 from pathlib import Path
 
-import dj_database_url
 import environ
+from config.database import neon_database
 
 from config.admin_nav import SIDEBAR_NAVIGATION
 
@@ -185,38 +181,16 @@ WSGI_APPLICATION = "config.wsgi.application"
 # ─── Banco de dados ─────────────────────────────────────────────────────────
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 #
-# SQLite: o banco inteiro é um único arquivo (`db.sqlite3`, criado na raiz do
-# projeto na primeira `migrate`). Não precisa instalar nem rodar nenhum
-# servidor de banco separado — ótimo para desenvolvimento e para o escopo
-# atual do projeto. Limitação a ter em mente: SQLite trava o arquivo inteiro
-# em escritas concorrentes, então não é recomendado para produção com muitos
-# usuários simultâneos escrevendo ao mesmo tempo.
-#
-# Em produção (Railway, Render, etc.), a plataforma injeta `DATABASE_URL`
-# (ex.: postgres://usuario:senha@host:5432/banco) automaticamente quando um
-# Postgres é anexado ao projeto — `dj_database_url.parse` lê essa string e
-# monta o dicionário que o Django espera. Sem essa variável definida (dev
-# local), cai de volta pro SQLite de sempre. Nenhum model.py/view.py precisa
-# mudar entre os dois — o Django ORM abstrai o banco por trás.
-if env("DATABASE_URL", default=""):
-    DATABASES = {
-        "default": dj_database_url.parse(
-            env("DATABASE_URL"),
-            conn_max_age=600,
-            # Neon: o servidor encerra conexões ociosas (scale-to-zero) — o health check
-            # reabre a conexão em vez de quebrar a requisição. Cursores no servidor não
-            # funcionam atrás do pooler (pgbouncer) do Neon (host "-pooler").
-            conn_health_checks=True,
-            disable_server_side_cursors=True,
-        )
-    }
-else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
-    }
+# Web, admin e workers compartilham o Neon. NEON_DATABASE_URL tem prioridade
+# sobre o Postgres injetado pelo Railway; DATABASE_URL só é aceita se também
+# apontar ao Neon. Uma configuração incorreta interrompe a inicialização com
+# uma mensagem sem credenciais, em vez de abrir outro banco silenciosamente.
+# Somente config.test_settings usa SQLite em memória para testes isolados.
+DATABASES = {"default": neon_database(
+    env("NEON_DATABASE_URL", default=""),
+    env("DATABASE_URL", default=""),
+    testing=env("DJANGO_SETTINGS_MODULE", default="") == "config.test_settings",
+)}
 
 # Tipo de chave primária automática para models que NÃO definem uma PK
 # explícita. Os models de domínio deste projeto definem UUID manualmente
@@ -383,7 +357,8 @@ CORS_ALLOW_CREDENTIALS = True
 # produção, DEFINA no .env do Railway o mesmo domínio que
 # `VITE_API_BASE_URL` usa no frontend (ex.: "https://algo.up.railway.app");
 # sem isso as imagens funcionam em dev mas quebram em produção.
-PUBLIC_BASE_URL = env("PUBLIC_BASE_URL", default="http://127.0.0.1:8000")
+_railway_public_domain = env("RAILWAY_PUBLIC_DOMAIN", default="")
+PUBLIC_BASE_URL = env("PUBLIC_BASE_URL", default=f"https://{_railway_public_domain}" if _railway_public_domain else "http://127.0.0.1:8000")
 
 # True = o site lê SOMENTE do banco (dados gravados por `manage.py sync_sofascore`) e nunca chama o Sofascore.
 SOFASCORE_OFFLINE = env.bool("SOFASCORE_OFFLINE", default=True)
