@@ -61,12 +61,26 @@ class Projection:
     def __init__(self):
         self.counts = Counter()
         self.objects = {}
+        self.absent = set()  # chaves que já sabemos que não existem no banco (pré-carga em lote)
         self.allowed_teams = scope.team_ids()
 
+    def prefetch(self, model, field, values):
+        """Carrega de uma vez os registros existentes (1 consulta em vez de 1 por registro)."""
+        values = {v for v in values if v is not None}
+        if not values:
+            return
+        found = {getattr(obj, field): obj for obj in model.objects.filter(**{f"{field}__in": values})}
+        for value in values:
+            key = (model._meta.label, ((field, str(value)),))
+            if value in found:
+                self.objects[key] = found[value]
+            else:
+                self.absent.add(key)
+
     def upsert(self, model, lookup, values, adopt=None):
-        key = (model._meta.label, tuple((k, str(getattr(v, "pk", v))) for k, v in sorted(lookup.items())))
-        obj = self.objects.get(key)
-        if obj is None:
+        ident = (model._meta.label, tuple((k, str(getattr(v, "pk", v))) for k, v in sorted(lookup.items())))
+        obj = self.objects.get(ident)
+        if obj is None and ident not in self.absent:
             obj = model.objects.select_for_update().filter(**lookup).first()
         adopted = False
         if obj is None and adopt is not None:
@@ -96,8 +110,22 @@ class Projection:
             obj.save()
         if created or changed:
             self.counts[model._meta.model_name] += 1
-        self.objects[key] = obj
+        self.objects[ident] = obj
+        self.absent.discard(ident)
         return obj
+
+    @staticmethod
+    def fit(model, values):
+        """Mesma regra do `upsert` (ignora vazios, trunca textos) para inserções em lote."""
+        fitted = {}
+        for key, value in values.items():
+            if value is None or value == "":
+                continue
+            field = model._meta.get_field(key)
+            if field.max_length and isinstance(value, str):
+                value = value[:field.max_length]
+            fitted[key] = value
+        return fitted
 
     def country(self, name):
         if name:
@@ -333,6 +361,16 @@ class Projection:
             "bigChanceMissed": "big_chances_missed", "touchesInOppBox": "touches_in_box", "offsideGiven": "offsides",
             "yellowCards": "yellow_cards", "redCards": "red_cards",
         }
+        entries = [(row.get("player") or {}).get("id") for side in ("home", "away") for row in (data.get(side) or {}).get("players", [])]
+        player_ids = [pid for pid in entries if pid]
+        self.prefetch(c.Player, "sofascore_id", player_ids)
+        self.prefetch(c.PlayerMatchStat, "source_key", [f"sofascore:{eid}:player:{pid}" for pid in player_ids])
+        # Linhas antigas sem identidade da fonte, que podem ser adotadas (1 consulta para a partida inteira).
+        adoptable = {}
+        for stat in c.PlayerMatchStat.objects.filter(match=match, source_key__isnull=True):
+            adoptable.setdefault(stat.player_id, []).append(stat)
+        known_memberships = set(c.PlayerSeason.objects.filter(season=match.season).values_list("player_id", flat=True)) if match.season_id else set()
+        new_stats, new_memberships, queued = [], [], set()
         for side in ("home", "away"):
             block = data.get(side) or {}
             team = getattr(match, f"{side}_team")
@@ -358,16 +396,28 @@ class Projection:
                 values["extra_stats"] = stats
                 source_key = f"sofascore:{eid}:player:{player.sofascore_id}"
                 source_keys.append(source_key)
-                self.upsert(c.PlayerMatchStat, {"source_key": source_key}, values,
-                            adopt=c.PlayerMatchStat.objects.filter(match=match, player=player, source_key__isnull=True))
-                if match.season_id and team:
+                stat_key = (c.PlayerMatchStat._meta.label, (("source_key", source_key),))
+                if source_key in queued:
+                    continue  # mesmo jogador listado duas vezes na escalação
+                if stat_key in self.absent and not adoptable.get(player.pk):
+                    # Linha nova: entra no lote de inserção (1 consulta para todos os jogadores).
+                    queued.add(source_key)
+                    new_stats.append(c.PlayerMatchStat(source_key=source_key, **self.fit(c.PlayerMatchStat, values)))
+                    self.counts["playermatchstat"] += 1
+                else:
+                    self.upsert(c.PlayerMatchStat, {"source_key": source_key}, values, adopt=adoptable.get(player.pk, []))
+                if match.season_id and team and player.pk not in known_memberships:
                     # One player can appear for two clubs in the same season. Do not rewrite an existing historical membership.
-                    membership, created = c.PlayerSeason.objects.get_or_create(player=player, season=match.season, defaults={"team": team, "jersey_number": int(jersey) if jersey is not None else None})
-                    if created:
-                        self.counts["playerseason"] += 1
+                    known_memberships.add(player.pk)
+                    new_memberships.append(c.PlayerSeason(player=player, season=match.season, team=team, jersey_number=int(jersey) if jersey is not None else None))
+                    self.counts["playerseason"] += 1
             if isinstance(block.get("players"), list):
                 # An explicit roster replaces only rows owned by this source/side.
                 c.PlayerMatchStat.objects.filter(match=match, team=side, source_key__startswith=f"sofascore:{eid}:player:").exclude(source_key__in=source_keys).delete()
+        if new_stats:
+            c.PlayerMatchStat.objects.bulk_create(new_stats, batch_size=100)
+        if new_memberships:
+            c.PlayerSeason.objects.bulk_create(new_memberships, batch_size=100, ignore_conflicts=True)
         self.mark(match, "lineups")
 
     def incidents(self, eid, incidents):
@@ -375,6 +425,7 @@ class Projection:
         if not match:
             return
         source_keys = []
+        self.prefetch(c.Player, "sofascore_id", [(raw.get("player") or raw.get("playerIn") or {}).get("id") for raw in incidents if isinstance(raw, dict)])
         for raw in incidents:
             kind, subtype = raw.get("incidentType"), raw.get("incidentClass")
             event_type = ("own_goal" if subtype == "own" else "penalty" if subtype == "penalty" else "goal") if kind == "goal" else (
