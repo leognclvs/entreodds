@@ -35,6 +35,20 @@ Ausência não é um zero observado, nem uma coleta bem-sucedida.
 
 ## Teste no servidor e importação pelo navegador
 
+O transporte HTML acompanha até três redirecionamentos HTTP 301/302/303/307/308
+para páginas HTTPS do Sofascore com o mesmo tipo e identificador de entidade.
+Todos os destinos são validados antes da requisição. O limite total da consulta
+é 25 segundos. Um 302 sem Location, um ciclo ou um destino inesperado tem uma
+mensagem própria; HTTP 403/429 continua sendo informado como bloqueio real.
+Depois de publicar alterações do coletor, atualize também o deploy do worker.
+
+No Shell do serviço Django do Railway, o diagnóstico pode ser executado com:
+
+    /app/.venv/bin/python scripts/probe_tournament_metadata.py
+
+Ele mostra a URL final, o campeonato e as temporadas retornadas, sem gravar
+dados no catálogo. Um teste local não verifica a conexão de saída do Railway.
+
 O botão “Testar conexão do backend”, em /admin/sofascore, faz uma única consulta
 e informa o host que a executou. É exclusivo de staff, tem intervalo mínimo
 de um minuto e não altera dados esportivos. Para verificar a saída de produção,

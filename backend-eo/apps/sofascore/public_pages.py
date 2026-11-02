@@ -57,7 +57,7 @@ class Document(HTMLParser):
             self._script = None
 
 
-def validate_url(url):
+def validate_url(url, *, canonical_host=True):
     parts = urlsplit(url.strip())
     try:
         port = parts.port
@@ -68,7 +68,61 @@ def validate_url(url):
         raise Unavailable("Use uma página HTTPS pública de www.sofascore.com.")
     if not re.fullmatch(r"/(?:[a-z]{2}(?:-[a-z]{2})?/)?football/(?:tournament|team|player|match)/[\w/.-]+/?", parts.path):
         raise Unavailable("URL inválida: informe uma página de futebol, campeonato, time, jogador ou partida; APIs são proibidas.")
-    return urlunsplit(("https", "www.sofascore.com", parts.path, parts.query, ""))
+    return urlunsplit(("https", "www.sofascore.com" if canonical_host else parts.hostname, parts.path, parts.query, ""))
+
+
+def _page_identity(url):
+    path = urlsplit(url).path.rstrip("/")
+    return re.search(r"/football/(tournament|team|player|match)/", path)[1], path.rsplit("/", 1)[-1]
+
+
+def fetch_public_html(url):
+    """Follow canonical page redirects, validating each hop before requesting it."""
+    global _last_request
+    current = validate_url(url)
+    identity = _page_identity(current)
+    visited = set()
+    deadline = time.monotonic() + 25  # Leave room for the web server's request timeout.
+    for hop in range(4):  # Initial request plus at most three redirects.
+        if current in visited:
+            raise Unavailable("O Sofascore retornou um ciclo de redirecionamentos para esta página.")
+        visited.add(current)
+        time.sleep(max(0, 1.0 - (time.monotonic() - _last_request)))
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise Unavailable("A consulta da página excedeu o tempo limite após os redirecionamentos.")
+        try:
+            response = requests.get(current, impersonate="chrome", timeout=min(20, remaining), allow_redirects=False,
+                                    headers={"Accept": "text/html", "Accept-Language": "en"})
+        except requests.RequestsError as exc:
+            raise Unavailable(f"Falha ao buscar página pública: {exc}") from exc
+        finally:
+            _last_request = time.monotonic()
+        if response.status_code in (301, 302, 303, 307, 308):
+            headers = getattr(response, "headers", {})
+            location = headers.get("location") or headers.get("Location")
+            if not location:
+                raise Unavailable(f"A página respondeu HTTP {response.status_code} sem informar o destino do redirecionamento.")
+            try:
+                destination = validate_url(urljoin(current, location), canonical_host=False)
+            except (Unavailable, ValueError) as exc:
+                raise Unavailable("O Sofascore redirecionou para fora das páginas públicas de futebol permitidas.") from exc
+            if _page_identity(destination) != identity:
+                raise Unavailable("O Sofascore redirecionou para outro campeonato, time, jogador ou partida.")
+            if hop == 3:
+                raise Unavailable("O Sofascore excedeu o limite de três redirecionamentos desta página.")
+            current = destination
+            continue
+        if response.status_code in (403, 429):
+            raise PageBlocked(f"Página pública respondeu HTTP {response.status_code}; a fonte bloqueou a consulta. Os dados anteriores foram preservados.")
+        if response.status_code != 200:
+            raise Unavailable(f"Página pública respondeu HTTP {response.status_code}.")
+        if "text/html" not in response.headers.get("content-type", ""):
+            raise Unavailable("A fonte não retornou HTML.")
+        response.encoding = "utf-8"
+        if "<title>Just a moment" in response.text or "cf-chl-" in response.text:
+            raise PageBlocked("A página exige verificação manual; coleta interrompida.")
+        return response.text, current
 
 
 def parse_document(html, url):
@@ -84,7 +138,6 @@ def parse_document(html, url):
 
 
 def read_page(url, *, metadata_only=False):
-    global _last_request
     url = validate_url(url)
     if metadata_only and "/tournament/" not in url:
         raise Unavailable("Informe a página pública de um campeonato para consultar as temporadas.")
@@ -104,24 +157,8 @@ def read_page(url, *, metadata_only=False):
     if row:
         page = row.payload
     else:
-        time.sleep(max(0, 1.0 - (time.monotonic() - _last_request)))
-        try:
-            response = requests.get(url, impersonate="chrome", timeout=30, allow_redirects=False,
-                                    headers={"Accept": "text/html", "Accept-Language": "en"})
-        except requests.RequestsError as exc:
-            raise Unavailable(f"Falha ao buscar página pública: {exc}") from exc
-        finally:
-            _last_request = time.monotonic()
-        if response.status_code in (403, 429):
-            raise PageBlocked(f"Página pública respondeu HTTP {response.status_code}; coleta interrompida, sem contornar desafios.")
-        if response.status_code != 200:
-            raise Unavailable(f"Página pública respondeu HTTP {response.status_code}; coleta interrompida, sem contornar desafios.")
-        if "text/html" not in response.headers.get("content-type", ""):
-            raise Unavailable("A fonte não retornou HTML.")
-        response.encoding = "utf-8"
-        if "<title>Just a moment" in response.text or "cf-chl-" in response.text:
-            raise PageBlocked("A página exige verificação manual; coleta interrompida.")
-        page = parse_document(response.text, url)
+        html, final_url = fetch_public_html(url)
+        page = parse_document(html, final_url)
         if metadata_only:
             # Form lookup must not register sources, cache sporting data, or project entities.
             if not page["props"].get("uniqueTournament"):
