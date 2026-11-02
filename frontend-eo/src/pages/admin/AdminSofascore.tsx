@@ -3,6 +3,7 @@ import { Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { AdminModal } from "@/components/admin/AdminModal";
+import { SyncRunSummary } from "@/components/admin/SyncRunSummary";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import {
@@ -310,7 +311,6 @@ export default function AdminSofascore() {
                 const caches = ageMap.get(lg.slug);
                 const run = status?.leagues.find((item) => item.slug === lg.slug)?.last_run;
                 const catalogo = status?.leagues.find((item) => item.slug === lg.slug)?.catalog;
-                const labels = { pending: "Na fila", running: "Coletando", success: "Concluída", partial: "Parcial", failed: "Falhou" };
                 return (
                   <tr key={lg.id} className="border-b border-stone-100 hover:bg-stone-50">
                     <td className="py-2.5">
@@ -343,27 +343,9 @@ export default function AdminSofascore() {
                           onBlur={(e) => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 5 && n <= 10080 && n !== lg.sync_interval_minutes) atualizar.mutate({ slug: lg.slug, input: { sync_interval_minutes: n } }); }} /> min
                       </label>
                     </td>
-                    <td className="max-w-sm px-3 py-2.5 text-xs text-stone-600">
-                      {catalogo && <div className="mb-2 border-b border-stone-200 pb-2">
-                        <p>Catálogo: {catalogo.teams} times · {catalogo.players} jogadores com vínculo na temporada · {catalogo.matches} partidas</p>
-                        {catalogo.admin_url && <a className="underline" href={catalogo.admin_url} target="_blank" rel="noreferrer">Ver temporada no Django Admin</a>}
-                      </div>}
-                      {run ? <>
-                        <span className="font-semibold">{labels[run.status]} · {run.progress}/{run.total} recursos</span>
-                        {run.current && <p className="break-all">{run.current}</p>}
-                        <p>{formatarData(run.finished_at || run.created_at)}</p>
-                        {run.error && <p className="text-red-600">{run.error}</p>}
-                        <details className="mt-1">
-                          <summary className="cursor-pointer">Ver cobertura</summary>
-                          {Object.entries(run.coverage).filter(([key]) => key !== "paginas").map(([key, value]) => (
-                            <div key={key} className="mt-2 border-t border-stone-200 pt-1">
-                              <strong>{key.replaceAll("_", " ")}</strong>: {value.collected || 0} coletados · {value.unavailable || 0} indisponíveis
-                              {value.detail && <p>{value.detail}</p>}
-                            </div>
-                          ))}
-                          <button type="button" className="mt-2 underline" onClick={() => baixarDados(lg)}>Baixar dados completos (JSON)</button>
-                        </details>
-                      </> : "Ainda não coletado"}
+                    <td className="w-80 max-w-sm px-3 py-2.5 align-top">
+                      {run ? <SyncRunSummary run={run} catalogo={catalogo} onBaixar={() => baixarDados(lg)} />
+                        : <p className="text-xs text-stone-500">Ainda não coletado</p>}
                     </td>
                     <td className="py-2.5">
                       <div className="flex items-center justify-center gap-2">
