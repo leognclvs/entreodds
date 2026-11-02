@@ -242,7 +242,7 @@ class TrackedLeagueViewSet(ModelViewSet):
             run = lg.sync_runs.order_by("-created_at").first()
             if run:
                 ligas[-1]["last_run"] = {k: getattr(run, k) for k in (
-                    "id", "status", "progress", "total", "current", "coverage", "error", "created_at", "finished_at",
+                    "id", "status", "progress", "total", "current", "coverage", "error", "created_at", "started_at", "finished_at",
                 )}
         worker = ApiCache.objects.filter(cache_key="worker:heartbeat").first()
         running = SyncRun.objects.filter(status="running", heartbeat_at__isnull=False).order_by("-heartbeat_at").first()

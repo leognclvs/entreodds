@@ -33,6 +33,18 @@ function explicar(detalhe: string): string {
   return detalhe.length > 90 ? `${detalhe.slice(0, 90)}…` : detalhe;
 }
 
+/** Estimativa pelo ritmo médio desde o início; só aparece depois de uma amostra mínima. */
+function restante(run: Run): string | null {
+  if (run.status !== "running" || !run.started_at || run.total <= run.progress) return null;
+  const decorrido = (Date.now() - new Date(run.started_at).getTime()) / 1000;
+  if (run.progress < 10 || decorrido < 30) return "calculando…";
+  const segundos = ((run.total - run.progress) / run.progress) * decorrido;
+  if (segundos < 90) return "menos de 2 min";
+  const minutos = Math.round(segundos / 60);
+  if (minutos < 90) return `≈ ${minutos} min`;
+  return `≈ ${Math.floor(minutos / 60)} h ${String(minutos % 60).padStart(2, "0")} min`;
+}
+
 const dataCurta = (iso: string | null) => (iso ? new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—");
 
 export function SyncRunSummary({ run, catalogo, onBaixar }: { run: Run; catalogo?: Catalog; onBaixar: () => void }) {
@@ -52,6 +64,7 @@ export function SyncRunSummary({ run, catalogo, onBaixar }: { run: Run; catalogo
     item.categorias.push(nome(c.chave));
     causas.set(motivo, item);
   }
+  const falta = restante(run);
   const pct = run.total > 0 ? Math.min(100, Math.round((run.progress / run.total) * 100)) : 0;
 
   return (
@@ -79,6 +92,11 @@ export function SyncRunSummary({ run, catalogo, onBaixar }: { run: Run; catalogo
           {run.progress.toLocaleString("pt-BR")} de {run.total.toLocaleString("pt-BR")} recursos
           {totalFalhas > 0 && <> · <span className="font-semibold text-amber-700">{totalFalhas} com falha</span></>}
         </p>
+        {run.status === "running" && (
+          <p className="mt-0.5 font-semibold text-stone-800">
+            {pct}% concluído{falta && <> · faltam {falta}</>}
+          </p>
+        )}
         {run.status === "running" && run.current && <p className="mt-0.5 break-all font-mono text-[10px] text-stone-400">{run.current}</p>}
       </div>
 

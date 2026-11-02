@@ -114,7 +114,14 @@ class Collector:
         self.run = run
         self.coverage = {}
         self.progress = 0
+        self.planned = 0  # recursos já anunciados em `run.total` e ainda não executados
         self._last_flush = 0.0
+
+    def expect(self, count):
+        """Anuncia quantos recursos a próxima etapa vai buscar, para a tela poder mostrar quanto falta."""
+        if count > 0:
+            self.run.total += count
+            self.planned += count
 
     def flush(self, force=False):
         """Grava progresso, cobertura e heartbeat em UMA ida ao banco, no máximo a cada FLUSH_SECONDS."""
@@ -135,7 +142,10 @@ class Collector:
 
     def resource(self, category, key, loader, kind):
         self.run.current = key
-        self.run.total += 1
+        if self.planned > 0:
+            self.planned -= 1
+        else:
+            self.run.total += 1
         try:
             value = loader()
             row, _ = ApiCache.objects.update_or_create(cache_key=key, defaults={
@@ -270,14 +280,17 @@ class Collector:
         from .json_client import read
         now = timezone.now()
         t, s = self.run.league.tournament_id, self.run.league.season_id
+        self.expect(2)  # classificação + artilharia
         self.resource("classificacao", f"standings:{t}:{s}", lambda: client.load_standings(t, s), "standings")
         # Discover all provider IDs through the 38 rounds, once per day.
         discovered = ApiCache.objects.filter(cache_key=f"json-calendar:{t}:{s}", fetched_at__gte=now - timedelta(days=1)).first()
         if not discovered or catalog.Match.objects.filter(competition__sofascore_id=t, season__sofascore_id=s, sofascore_id__isnull=True).exists():
+            self.expect(1)
             info = self.resource("rodadas", f"rounds:{t}:{s}", lambda: client.load_rounds_info(t, s), "rounds")
             rounds = sorted({r["round"] for r in (info or {}).get("rounds", []) if isinstance(r.get("round"), int) and 0 < r["round"] <= 200})
             if not rounds:
                 raise pages.Unavailable("A fonte não informou as rodadas desta temporada; o calendário não foi presumido.")
+            self.expect(len(rounds))
             for round_number in rounds:
                 self.resource("rodadas", f"json-round:{t}:{s}:{round_number}",
                               lambda r=round_number: self.save_round(r), "fixtures")
@@ -293,6 +306,8 @@ class Collector:
             if reviewed and (reviewed.payload.get("complete") or reviewed.fetched_at > now - timedelta(hours=24)):
                 continue
             todo.append((match.sofascore_id, reviewed))
+            planned_for_match = 1 + (6 if match.status == "finished" else 0)  # detalhes + 6 recursos de partida encerrada
+            self.expect(planned_for_match)
         extras = (
             ("estatisticas", "event-stats", "statistics", lambda d: d.get("statistics")),
             ("escalacoes", "event-lineups", "lineups", lambda d: d),
@@ -319,9 +334,10 @@ class Collector:
                 ApiCache.objects.update_or_create(cache_key=f"postmatch-json:{eid}", defaults={"kind": "postmatch", "payload": {"complete": bool(reviewed and all(collected)), "coverage": collected}, "fetched_at": timezone.now()})
         finally:
             prefetch.close()
-        for tid in sorted(team_ids(t, s) or []):
-            if ApiCache.objects.filter(cache_key=f"team-players:{tid}", fetched_at__gte=now - timedelta(hours=24)).exists():
-                continue
+        fresh = set(ApiCache.objects.filter(cache_key__startswith="team-players:", fetched_at__gte=now - timedelta(hours=24)).values_list("cache_key", flat=True))
+        pending_teams = [tid for tid in sorted(team_ids(t, s) or []) if f"team-players:{tid}" not in fresh]
+        self.expect(2 * len(pending_teams))
+        for tid in pending_teams:
             self.resource("times", f"team:{tid}", lambda tid=tid: client.load_team(tid), "team")
             self.resource("elencos", f"team-players:{tid}", lambda tid=tid: client.load_team_players(tid), "team")
 

@@ -65,3 +65,22 @@ class MatchPrefetcherTests(SimpleTestCase):
         for got in (first, second):
             with self.assertRaises(pages.PageBlocked):
                 got.replay("event" if got is second else "statistics")
+
+
+from django.test import TestCase
+
+from .models import SyncRun, TrackedLeague
+from .sync import Collector
+
+
+class PlannedTotalTests(TestCase):
+    def test_announced_total_does_not_grow_while_planned_resources_run(self):
+        league = TrackedLeague.objects.create(tournament_id=17, season_id=96668, name="Premier League", slug="pl")
+        collector = Collector(SyncRun.objects.create(league=league))
+        collector.expect(3)
+        self.assertEqual(collector.run.total, 3)
+        for i in range(3):
+            collector.resource("teste", f"k{i}", lambda: {"ok": True}, "test")
+        self.assertEqual((collector.run.total, collector.run.progress, collector.planned), (3, 3, 0))
+        collector.resource("teste", "extra", lambda: {"ok": True}, "test")  # fora do previsto: o total acompanha
+        self.assertEqual((collector.run.total, collector.progress), (4, 4))

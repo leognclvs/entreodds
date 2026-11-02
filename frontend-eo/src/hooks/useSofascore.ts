@@ -243,7 +243,7 @@ export interface SofaStatus {
       id: number; status: "pending" | "running" | "success" | "partial" | "failed";
       progress: number; total: number; current: string; error: string;
       coverage: Record<string, { collected?: number; unavailable?: number; detail?: string; urls?: string[] }>;
-      created_at: string; finished_at: string | null;
+      created_at: string; started_at: string | null; finished_at: string | null;
     };
   }[];
 }
