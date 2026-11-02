@@ -5,6 +5,7 @@ import { api } from "@/lib/api";
 import { formatDataBR, formatHoraBR } from "@/lib/format";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
+import { PlayerAvatar } from "@/components/ui/PlayerAvatar";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import type { MatchListItem, Player } from "@/types/catalog";
 
@@ -65,6 +66,6 @@ export function EntityProfile({ kind, identifier }: { kind: "players" | "teams" 
       </section>)}
     </>}
     {tab === "matches" && <div>{data.matches.length === 0 && <EmptyState title="Sem partidas com dados neste recorte" />}{[...data.matches].sort((a, b) => b.date.localeCompare(a.date)).map(m => <Link key={m.id} to={`/partidas/${m.id}`} className="grid grid-cols-[4rem_1fr_auto] items-center gap-3 border-b border-stone-100 py-3 text-sm"><span className="text-xs text-stone-400">{formatDataBR(m.date)}</span><span className="text-stone-700">{m.home_team_name} × {m.away_team_name}</span><span className="font-mono font-bold text-stone-900">{m.status === "scheduled" ? (m.kickoff_tbc ? "A confirmar" : formatHoraBR(m.date)) : `${m.home_score} – ${m.away_score}`}</span></Link>)}</div>}
-    {tab === "squad" && <div className="grid gap-x-6 sm:grid-cols-2">{data.squad?.map(p => <Link key={p.id} to={`/jogadores/${p.slug || p.id}`} className="flex justify-between border-b border-stone-100 py-3 text-sm"><span className="font-semibold text-stone-800">{p.name}</span><span className="text-stone-400">{p.position} {p.number != null && `· #${p.number}`}</span></Link>)}</div>}
+    {tab === "squad" && <div className="grid gap-x-6 sm:grid-cols-2">{data.squad?.map(p => <Link key={p.id} to={`/jogadores/${p.slug || p.id}`} className="flex items-center justify-between gap-3 border-b border-stone-100 py-2.5 text-sm"><span className="flex min-w-0 items-center gap-3 font-semibold text-stone-800"><PlayerAvatar photo={p.photo} name={p.name} className="h-9 w-9" /><span className="truncate">{p.name}</span></span><span className="text-stone-400">{p.position} {p.number != null && `· #${p.number}`}</span></Link>)}</div>}
   </div>;
 }

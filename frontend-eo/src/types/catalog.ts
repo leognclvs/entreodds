@@ -195,6 +195,8 @@ export interface TeamCareerStanding extends TeamStanding {
 
 export interface TopScorer {
   player_name: string;
+  player_id?: number | string | null;
+  photo?: string | null;
   team_name: string;
   goals: number;
   assists: number;

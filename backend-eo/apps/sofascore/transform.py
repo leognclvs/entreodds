@@ -164,6 +164,8 @@ def top_scorers(payload: dict) -> list[dict]:
         st = row.get("statistics") or {}
         out.append({
             "player_name": pl.get("name") or "",
+            "player_id": pl.get("id"),
+            "photo": player_photo_url(pl["id"]) if pl.get("id") else None,
             "team_name": (row.get("team") or {}).get("name") or "",
             "goals": st.get("goals", 0) or 0,
             "assists": assist_por_jogador.get(pl.get("id"), st.get("assists", 0) or 0),

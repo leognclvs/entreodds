@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PlayerAvatar } from "@/components/ui/PlayerAvatar";
 import { PlayerMatchCard } from "./PlayerMatchCard";
 
 import type { PlayerMatchStatRow } from "@/types/catalog";
@@ -15,6 +16,7 @@ function LinhaJogador({ jogador }: { jogador: PlayerMatchStatRow }) {
   const conteudo = (
     <div className="flex items-center gap-2 border-b border-stone-100 py-1.5 text-sm hover:bg-stone-50">
       <span className="w-6 shrink-0 text-center font-mono text-xs text-stone-400">{jogador.jersey_number ?? "–"}</span>
+      <PlayerAvatar photo={jogador.photo} name={jogador.player_name} className="h-7 w-7" />
       <span className="flex-1 truncate font-medium text-stone-800">
         {jogador.player_name}
         {jogador.is_captain && <span className="ml-1 text-xs text-stone-400">(C)</span>}
