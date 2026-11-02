@@ -224,7 +224,11 @@ class MatchViewSet(ModelViewSet):
     filterset_fields = ["competition", "season", "status", "home_team", "away_team", "matchday", "sofascore_id"]
 
     def get_queryset(self):
-        return Match.objects.select_related("competition", "season", "home_team", "away_team").all()
+        queryset = Match.objects.select_related("competition", "season", "home_team", "away_team").all()
+        if self.action == "list" and not (self.request.user and self.request.user.is_staff):
+            from .visibility import hide_superseded
+            return hide_superseded(queryset)  # o admin continua vendo tudo
+        return queryset
 
     def get_serializer_class(self):
         if self.action == "list":

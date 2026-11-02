@@ -132,7 +132,8 @@ class TrackedLeagueViewSet(ModelViewSet):
             )
         except SofascoreError as exc:
             return Response({"detail": str(exc)}, status=502)
-        return Response(_wrap(transform.fixtures(payload), fetched_at, stale))
+        from apps.catalog.visibility import hide_superseded_events
+        return Response(_wrap(transform.fixtures(hide_superseded_events(payload)), fetched_at, stale))
 
     @action(detail=True, methods=["get"], url_path="top-scorers", permission_classes=[AllowAny])
     def top_scorers(self, request, slug=None):

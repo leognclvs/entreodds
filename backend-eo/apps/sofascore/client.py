@@ -189,7 +189,8 @@ def _known_events():
         query = Q(pk__in=[])
         for t, s in pairs:
             query |= Q(competition__sofascore_id=t, season__sofascore_id=s)
-        return [match_event(m) for m in Match.objects.filter(query).select_related("home_team", "away_team", "competition", "season")]
+        from apps.catalog.visibility import hide_superseded
+        return [match_event(m) for m in hide_superseded(Match.objects.filter(query)).select_related("home_team", "away_team", "competition", "season")]
     events = {}
     for payload in ApiCache.objects.filter(cache_key__startswith="fixtures:").values_list("payload", flat=True).iterator():
         for event in payload if isinstance(payload, list) else []:

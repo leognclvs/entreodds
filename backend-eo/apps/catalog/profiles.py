@@ -10,6 +10,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from . import models as c
+from .visibility import hide_superseded
 from .metrics import aggregate, metric, periods, player_metrics, team_metrics
 from .premier_league import match_event
 from .serializers import PlayerSerializer, TeamSerializer
@@ -25,7 +26,7 @@ def selected_matches():
         for tournament, season in pairs:
             where |= Q(competition__sofascore_id=tournament, season__sofascore_id=season)
         query = query.filter(where)
-    return query
+    return hide_superseded(query)
 
 
 _SLUGS: dict = {}
