@@ -468,8 +468,7 @@ class CompetitionTopScorersView(APIView):
         if season_id:
             matches = matches.filter(season_id=season_id)
 
-        events = MatchEvent.objects.filter(match__in=matches).select_related("match")
-        ranking = standings_lib.get_top_scorers(events)
+        ranking = standings_lib.get_top_scorers_db(matches)
         data = [standings_lib.top_scorer_to_dict(s) for s in ranking]
         return Response(TopScorerSerializer(data, many=True).data)
 

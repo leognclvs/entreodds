@@ -251,12 +251,29 @@ def tournament_logo_url(tournament_id: int) -> str:
     return _catalog_image("competition", tournament_id, "logo")
 
 
-def _catalog_image(kind, rid, field):
-    from apps.catalog import models as catalog
-    model = {"team": catalog.Team, "player": catalog.Player, "competition": catalog.Competition}[kind]
-    obj = model.objects.filter(sofascore_id=rid).only(field).first()
-    image = getattr(obj, field, None) if obj else None
+def image_url(image) -> str:
+    """URL pública de um ImageField já carregado (sem consultar o banco)."""
     if not image:
         return ""
-    url = image.url
+    url = image if isinstance(image, str) else image.url
     return url if url.startswith(("https://", "http://")) else f"{_public_base_url().rstrip('/')}/{url.lstrip('/')}"
+
+
+_IMAGE_MAPS: dict = {}
+
+
+def _catalog_image(kind, rid, field):
+    """Uma consulta por tipo (cache de alguns segundos) em vez de uma por imagem."""
+    import time
+    from apps.catalog import models as catalog
+    model = {"team": catalog.Team, "player": catalog.Player, "competition": catalog.Competition}[kind]
+    ttl = getattr(settings, "PUBLIC_CACHE_SECONDS", 0)
+    hit = _IMAGE_MAPS.get(kind)
+    if not (ttl and hit and time.monotonic() - hit[0] < ttl):
+        names = dict(model.objects.exclude(**{field: ""}).exclude(**{field + "__isnull": True})
+                     .values_list("sofascore_id", field).order_by("name" if kind != "player" else "pk"))
+        hit = _IMAGE_MAPS[kind] = (time.monotonic(), names)
+    name = hit[1].get(rid)
+    if not name:
+        return ""
+    return image_url(model._meta.get_field(field).storage.url(name))

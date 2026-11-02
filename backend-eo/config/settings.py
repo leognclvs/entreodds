@@ -142,6 +142,7 @@ MIDDLEWARE = [
     # cabeçalhos CORS sejam adicionados mesmo em respostas de erro/redirect).
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "django.middleware.gzip.GZipMiddleware",
     # Serve os arquivos de STATIC_ROOT diretamente do processo Django, com
     # cache/compressão — sem isso, um host sem servidor de arquivos estático
     # separado (Railway, Render...) deixaria o CSS/JS do Django Admin/Unfold
@@ -154,7 +155,13 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # Por último: só vê (e guarda) a resposta final da view, e responde cache hits sem tocar no banco.
+    "apps.core.middleware.PublicReadCacheMiddleware",
 ]
+
+# Cache em memória (por processo) das leituras públicas — ver apps/core/middleware.py.
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "OPTIONS": {"MAX_ENTRIES": 2000}}}
+PUBLIC_CACHE_SECONDS = env.int("PUBLIC_CACHE_SECONDS", default=30)
 
 ROOT_URLCONF = "config.urls"
 

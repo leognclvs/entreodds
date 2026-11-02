@@ -120,7 +120,7 @@ class TrackedLeagueViewSet(ModelViewSet):
         lg = self.get_object()
         if lg.tournament_id == 17 and lg.season_id == 96668:
             from apps.catalog.premier_league import match_event
-            matches = catalog.Match.objects.filter(season__sofascore_id=96668).select_related("home_team", "away_team").order_by("date")
+            matches = catalog.Match.objects.filter(season__sofascore_id=96668).select_related("home_team", "away_team", "competition", "season").order_by("date")
             if matches.exists():
                 ledger = ApiCache.objects.filter(cache_key="premier-official:96668").first()
                 return Response(_wrap(transform.fixtures([match_event(m) for m in matches]), ledger.fetched_at if ledger else None, not ledger or ledger.fetched_at < timezone.now() - timedelta(minutes=30)))
@@ -360,7 +360,7 @@ class CatalogFixtureH2HView(APIView):
         from apps.catalog.premier_league import match_event
         match = get_object_or_404(catalog.Match.objects.select_related("home_team", "away_team"), pk=catalog_id, season__sofascore_id=96668, competition__sofascore_id=17)
         games = catalog.Match.objects.filter(season=match.season, status="finished", date__lt=match.date).filter(
-            Q(home_team=match.home_team, away_team=match.away_team) | Q(home_team=match.away_team, away_team=match.home_team)).select_related("home_team", "away_team")
+            Q(home_team=match.home_team, away_team=match.away_team) | Q(home_team=match.away_team, away_team=match.home_team)).select_related("home_team", "away_team", "competition", "season")
         data = transform.head_to_head([match_event(m) for m in games], match.home_team.sofascore_id, match.away_team.sofascore_id, match.home_team.name, match.away_team.name)
         data["scope_notice"] = "Somente confrontos anteriores da Premier League 2026/27."
         return Response(_wrap(data, None, False))

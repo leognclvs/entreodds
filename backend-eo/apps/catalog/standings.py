@@ -540,6 +540,28 @@ def get_top_scorers(events, limit: int = 30) -> list[TopScorer]:
     return ranking[:limit]
 
 
+def get_top_scorers_db(matches, limit: int = 30) -> list[TopScorer]:
+    """Mesmo resultado de `get_top_scorers`, mas agregado no banco (2 consultas pequenas
+    em vez de baixar todos os eventos da competição)."""
+    from django.db.models import Case, Count, F, When
+    from .models import MatchEvent
+
+    eventos = MatchEvent.objects.filter(match__in=matches).annotate(
+        time_nome=Case(When(team="home", then=F("match__home_team_name")), default=F("match__away_team_name")),
+    )
+    tabela: dict[tuple[str, str], TopScorer] = {}
+
+    def linha(nome: str, time: str) -> TopScorer:
+        return tabela.setdefault((nome, time), TopScorer(player_name=nome, team_name=time))
+
+    for row in eventos.filter(type__in=("goal", "penalty")).values("player_name", "time_nome").annotate(n=Count("id")):
+        linha(row["player_name"], row["time_nome"]).goals += row["n"]
+    for row in eventos.exclude(assist_player_name__isnull=True).exclude(assist_player_name="").values("assist_player_name", "time_nome").annotate(n=Count("id")):
+        linha(row["assist_player_name"], row["time_nome"]).assists += row["n"]
+    ranking = sorted(tabela.values(), key=lambda s: (-s.goals, -s.assists, s.player_name))
+    return ranking[:limit]
+
+
 @dataclass
 class TeamInsight:
     resumo: str

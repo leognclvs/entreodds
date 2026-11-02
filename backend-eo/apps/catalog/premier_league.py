@@ -346,8 +346,8 @@ def standings_data(season, provider_ids=False):
         team = teams.get(row.team_id)
         if provider_ids and team:
             item["team_id"] = str(team.sofascore_id)
-        from apps.sofascore.client import team_logo_url
-        item["team_logo"] = team_logo_url(team.sofascore_id) if team else ""
+        from apps.sofascore.client import image_url
+        item["team_logo"] = image_url(team.logo) if team else ""
         position = ranking["position"]
         if ranking["tied"] and any(position <= b < position + sum(x.points == row.points and x.goal_diff == row.goal_diff and x.goals_for == row.goals_for for x in rows) - 1 for b in (4, 5, 17)):
             item["zone_color"] = None
