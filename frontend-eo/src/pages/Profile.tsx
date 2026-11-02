@@ -115,7 +115,7 @@ export default function Profile() {
           </div>
         )}
         <div className="px-6 pb-6">
-          <div className={`${p.banner ? "-mt-10" : "pt-6"} flex flex-col gap-4 sm:flex-row sm:items-end">
+          <div className={`${p.banner ? "-mt-10" : "pt-6"} flex flex-col gap-4 sm:flex-row sm:items-end`}>
             <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-paper bg-stone-200">
               {p.avatar ? (
                 <img src={p.avatar} alt="" className="h-full w-full object-cover" />
