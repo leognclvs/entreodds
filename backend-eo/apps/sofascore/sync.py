@@ -3,7 +3,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, OperationalError, transaction
 from django.conf import settings
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
@@ -380,6 +380,9 @@ def process_next():
     except pages.Unavailable as exc:
         run.status = "partial" if collector.progress else "failed"
         run.error = str(exc)
+    except OperationalError:
+        # Banco inacessível (rede/DNS): não é falha da coleta. Sobe para o comando, que espera e retoma.
+        raise
     except Exception as exc:
         run.status = "failed"
         run.error = f"Falha interna: {type(exc).__name__}: {exc}"
