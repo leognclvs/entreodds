@@ -34,6 +34,17 @@ class ProfileTests(TestCase):
         self.match = c.Match.objects.create(competition=self.comp, season=self.season, home_team=self.home, away_team=self.away, date=timezone.now(), status="finished", home_score=2, away_score=1, referee_name="Referee", sofascore_id=111)
         ApiCache.objects.create(cache_key="event-stats:111", kind="event", fetched_at=timezone.now(), payload=[{"period": "ALL", "groups": [{"groupName": "Defending", "statisticsItems": [{"key": "yellowCards", "homeValue": 2, "awayValue": 3}, {"key": "unmappedMetric", "name": "New metric", "homeValue": 4, "awayValue": 5}]}]}])
 
+    def test_readable_slug_resolves_and_is_reported_as_canonical(self):
+        twin = c.Player.objects.create(name="Player", team=self.away, sofascore_id=102)  # nome repetido
+        ok = self.client.get("/api/catalog/profiles/teams/home/")
+        self.assertEqual(ok.status_code, 200)
+        self.assertEqual(ok.data["entity"]["slug"], "home")
+        self.assertEqual({p["slug"] for p in ok.data["squad"]}, {"player-101"})
+        by_slug = self.client.get("/api/catalog/profiles/players/player-102/")
+        self.assertEqual(by_slug.data["entity"]["id"], str(twin.pk))
+        self.assertEqual(self.client.get("/api/catalog/profiles/players/player-101/").data["entity"]["team_route"], "home")
+        self.assertEqual(self.client.get("/api/catalog/profiles/teams/nao-existe/").status_code, 404)
+
     def test_player_uuid_and_provider_id_resolve_to_same_profile(self):
         c.PlayerMatchStat.objects.create(player=self.player, match=self.match, player_name=self.player.name, team="home", minutes_played=90, extra_stats={"minutesPlayed": 90, "totalPass": 20, "newProviderMetric": 3}, source_key="sofascore:111:player:101")
         for identifier in (str(self.player.pk), "101"):

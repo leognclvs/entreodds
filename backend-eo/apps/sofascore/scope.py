@@ -1,14 +1,26 @@
 """Explicit import scope. References in a profile never expand authorization."""
+import time
+
 from django.conf import settings
 from .models import ApiCache, TrackedLeague
 
+_memo = (0.0, None)
+
 
 def allowed_pairs():
+    global _memo
     value = getattr(settings, "CATALOG_ALLOWED_SEASONS", ((17, 96668),))
     if value is None:
         return None
+    # Consulta ao banco remoto custa ~200 ms e cada requisição ao Sofascore pergunta o escopo várias vezes:
+    # guarda por poucos segundos (0 desliga, como nos testes).
+    ttl = getattr(settings, "SCOPE_CACHE_SECONDS", 0)
+    if ttl and _memo[1] is not None and time.monotonic() - _memo[0] < ttl:
+        return set(_memo[1])
     # Saving a league in the staff admin is an explicit selection by the owner.
-    return {(int(t), int(s)) for t, s in value} | set(TrackedLeague.objects.values_list("tournament_id", "season_id"))
+    result = {(int(t), int(s)) for t, s in value} | set(TrackedLeague.objects.values_list("tournament_id", "season_id"))
+    _memo = (time.monotonic(), result)
+    return set(result)
 
 
 def allows(tournament, season=None):

@@ -1,4 +1,6 @@
 """Durable sync queue and HTML-only collection, shared by CLI and admin."""
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
 from django.db import IntegrityError, transaction
@@ -33,11 +35,95 @@ def schedule_due():
             enqueue(league)
 
 
+class _Fetched:
+    """Respostas HTTP de uma partida, baixadas em outra thread; `replay` devolve o valor ou relança o erro original."""
+
+    def __init__(self):
+        self.items = {}
+
+    def replay(self, name):
+        state, value = self.items[name]
+        if state == "ok":
+            return value
+        raise value
+
+
+class MatchPrefetcher:
+    """Baixa (1 req/s, sozinha nesta fase) os JSONs da próxima partida enquanto a atual é gravada no banco."""
+
+    def __init__(self, suffixes):
+        self.suffixes = suffixes
+        self.pool = ThreadPoolExecutor(max_workers=1)
+        self.futures = {}
+        self.blocked = None
+
+    def submit(self, eid):
+        if eid not in self.futures:
+            self.futures[eid] = self.pool.submit(self._fetch, eid)
+
+    def result(self, eid):
+        self.submit(eid)
+        return self.futures[eid].result()
+
+    def _fetch(self, eid):
+        from .json_client import read
+        out = _Fetched()
+
+        def call(name, fn):
+            if self.blocked:  # a fonte já bloqueou: não insiste com mais requisições
+                out.items[name] = ("error", self.blocked)
+                return False
+            try:
+                out.items[name] = ("ok", fn())
+            except pages.PageBlocked as exc:
+                self.blocked = exc
+                out.items[name] = ("error", exc)
+                return False
+            except Exception as exc:  # o coletor decide (Unavailable = indisponível; o resto = falha)
+                out.items[name] = ("error", exc)
+            return True
+
+        call("event", lambda: client.load_event(eid))
+        state, event = out.items["event"]
+        if state == "ok" and event and (event.get("status") or {}).get("type") == "finished":
+            for suffix in self.suffixes:
+                if not call(suffix, lambda suffix=suffix: read(f"/event/{eid}/{suffix}")):
+                    break
+        return out
+
+    def close(self):
+        for future in self.futures.values():
+            future.cancel()
+        # Fecha a conexão que a thread abriu com o banco.
+        from django.db import connection
+
+        def close_connection():
+            try:
+                connection.close()
+            except Exception:  # limpeza best-effort (ex.: SQLite em memória dos testes é compartilhado entre threads)
+                pass
+        self.pool.submit(close_connection).result()
+        self.pool.shutdown(wait=True)
+
+
+FLUSH_SECONDS = 5  # progresso/heartbeat no banco no máximo a cada N s (cada gravação no Neon custa ~200 ms)
+
+
 class Collector:
     def __init__(self, run):
         self.run = run
         self.coverage = {}
         self.progress = 0
+        self._last_flush = 0.0
+
+    def flush(self, force=False):
+        """Grava progresso, cobertura e heartbeat em UMA ida ao banco, no máximo a cada FLUSH_SECONDS."""
+        now = time.monotonic()
+        if not force and now - self._last_flush < FLUSH_SECONDS:
+            return
+        self._last_flush = now
+        self.run.heartbeat_at = timezone.now()
+        self.run.save(update_fields=["coverage", "heartbeat_at", "current", "total", "progress"])
 
     def record(self, category, state, detail=""):
         item = self.coverage.setdefault(category, {"collected": 0, "unavailable": 0, "detail": ""})
@@ -45,13 +131,11 @@ class Collector:
         if detail:
             item["detail"] = str(detail)[:500]
         self.run.coverage = self.coverage
-        self.run.heartbeat_at = timezone.now()
-        self.run.save(update_fields=["coverage", "heartbeat_at"])
+        self.flush()
 
     def resource(self, category, key, loader, kind):
         self.run.current = key
         self.run.total += 1
-        self.run.save(update_fields=["current", "total"])
         try:
             value = loader()
             row, _ = ApiCache.objects.update_or_create(cache_key=key, defaults={
@@ -74,8 +158,7 @@ class Collector:
         finally:
             self.progress += 1
             self.run.progress = self.progress
-            self.run.heartbeat_at = timezone.now()
-            self.run.save(update_fields=["progress", "heartbeat_at"])
+            self.flush()
 
     def collect(self):
         lg = self.run.league
@@ -201,28 +284,41 @@ class Collector:
             ApiCache.objects.update_or_create(cache_key=f"json-calendar:{t}:{s}", defaults={"kind": "official", "payload": {}, "fetched_at": timezone.now()})
         self.resource("artilharia", f"topscorers:{t}:{s}", lambda: client.load_top_scorers(t, s), "topscorers")
         matches = catalog.Match.objects.filter(competition__sofascore_id=t, season__sofascore_id=s, sofascore_id__isnull=False).order_by("-date")
+        reviewed_all = {row.cache_key: row for row in ApiCache.objects.filter(cache_key__startswith="postmatch-json:")}
+        todo = []
         for match in matches:
             if match.status == "scheduled" and match.date > now + timedelta(hours=3):
                 continue
-            reviewed = ApiCache.objects.filter(cache_key=f"postmatch-json:{match.sofascore_id}").first()
+            reviewed = reviewed_all.get(f"postmatch-json:{match.sofascore_id}")
             if reviewed and (reviewed.payload.get("complete") or reviewed.fetched_at > now - timedelta(hours=24)):
                 continue
-            eid = match.sofascore_id
-            event = self.resource("detalhes_partidas", f"event:{eid}", lambda eid=eid: client.load_event(eid), "event")
-            if not event or event.get("status", {}).get("type") != "finished":
-                continue
-            collected = []
-            for category, key, suffix, extract in (
-                ("estatisticas", "event-stats", "statistics", lambda d: d.get("statistics")),
-                ("escalacoes", "event-lineups", "lineups", lambda d: d),
-                ("incidentes", "event-incidents", "incidents", lambda d: d.get("incidents")),
-                ("finalizacoes", "event-extra", "shotmap", lambda d: d),
-                ("posicoes_medias", "event-extra", "average-positions", lambda d: d),
-                ("momentum", "event-extra", "graph/momentum", lambda d: d),
-            ):
-                cache_key = f"{key}:{eid}" + (f":{suffix}" if key == "event-extra" else "")
-                collected.append(self.resource(category, cache_key, lambda eid=eid, suffix=suffix, extract=extract: extract(read(f"/event/{eid}/{suffix}")), "event") is not None)
-            ApiCache.objects.update_or_create(cache_key=f"postmatch-json:{eid}", defaults={"kind": "postmatch", "payload": {"complete": bool(reviewed and all(collected)), "coverage": collected}, "fetched_at": timezone.now()})
+            todo.append((match.sofascore_id, reviewed))
+        extras = (
+            ("estatisticas", "event-stats", "statistics", lambda d: d.get("statistics")),
+            ("escalacoes", "event-lineups", "lineups", lambda d: d),
+            ("incidentes", "event-incidents", "incidents", lambda d: d.get("incidents")),
+            ("finalizacoes", "event-extra", "shotmap", lambda d: d),
+            ("posicoes_medias", "event-extra", "average-positions", lambda d: d),
+            ("momentum", "event-extra", "graph/momentum", lambda d: d),
+        )
+        prefetch = MatchPrefetcher([suffix for _, _, suffix, _ in extras])
+        try:
+            for index, (eid, reviewed) in enumerate(todo):
+                # Enquanto esta partida é gravada no banco, a thread já baixa a próxima (1 req/s mantido).
+                prefetch.submit(eid)
+                if index + 1 < len(todo):
+                    prefetch.submit(todo[index + 1][0])
+                got = prefetch.result(eid)
+                event = self.resource("detalhes_partidas", f"event:{eid}", lambda got=got: got.replay("event"), "event")
+                if not event or event.get("status", {}).get("type") != "finished":
+                    continue
+                collected = []
+                for category, key, suffix, extract in extras:
+                    cache_key = f"{key}:{eid}" + (f":{suffix}" if key == "event-extra" else "")
+                    collected.append(self.resource(category, cache_key, lambda got=got, suffix=suffix, extract=extract: extract(got.replay(suffix)), "event") is not None)
+                ApiCache.objects.update_or_create(cache_key=f"postmatch-json:{eid}", defaults={"kind": "postmatch", "payload": {"complete": bool(reviewed and all(collected)), "coverage": collected}, "fetched_at": timezone.now()})
+        finally:
+            prefetch.close()
         for tid in sorted(team_ids(t, s) or []):
             if ApiCache.objects.filter(cache_key=f"team-players:{tid}", fetched_at__gte=now - timedelta(hours=24)).exists():
                 continue

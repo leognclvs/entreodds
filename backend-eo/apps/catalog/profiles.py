@@ -28,13 +28,51 @@ def selected_matches():
     return query
 
 
+_SLUGS: dict = {}
+
+
+def slug_index(model):
+    """{slug: pk} e {pk: slug} gerados a partir do nome (sem coluna nova no banco).
+
+    Nomes repetidos (ex.: dois "Danilo") ganham o ID da fonte como sufixo, para o endereço continuar único e estável."""
+    import time
+    from django.conf import settings
+    from django.utils.text import slugify
+    ttl = getattr(settings, "PUBLIC_CACHE_SECONDS", 0)
+    hit = _SLUGS.get(model)
+    if ttl and hit and time.monotonic() - hit[0] < ttl:
+        return hit[1], hit[2]
+    rows = list(model.objects.values_list("pk", "name", "sofascore_id").order_by("name", "sofascore_id", "pk"))
+    base = {pk: slugify(name) or "sem-nome" for pk, name, _ in rows}
+    count: dict = {}
+    for slug in base.values():
+        count[slug] = count.get(slug, 0) + 1
+    by_slug, by_pk = {}, {}
+    for pk, _, sofa in rows:
+        slug = base[pk]
+        if count[slug] > 1:
+            slug = f"{slug}-{sofa or str(pk)[:8]}"
+        by_slug[slug], by_pk[pk] = pk, slug
+    _SLUGS[model] = (time.monotonic(), by_slug, by_pk)
+    return by_slug, by_pk
+
+
+def slug_for(obj):
+    return slug_index(type(obj))[1].get(obj.pk, "")
+
+
 def resolve(model, identifier):
+    """Aceita o endereço legível (liverpool-fc) e também os antigos: ID da fonte (44) ou UUID."""
     if identifier.isdigit():
         return get_object_or_404(model, sofascore_id=int(identifier))
     try:
         return get_object_or_404(model, pk=UUID(identifier))
     except ValueError:
-        raise ValidationError("Identificador inválido.")
+        pk = slug_index(model.model if hasattr(model, "model") else model)[0].get(identifier.lower())
+        if pk is None:
+            from rest_framework.exceptions import NotFound
+            raise NotFound("Perfil não encontrado.")
+        return get_object_or_404(model, pk=pk)
 
 
 def filter_matches(queryset, params):
@@ -75,7 +113,7 @@ class ProfileView(APIView):
             available = context_options(memberships + [r.match.season for r in rows])
             rows = rows.filter(match__in=filter_matches(base, request.query_params))
             entity = {**PlayerSerializer(obj, context={"request": request}).data, "kind": "player", "team_name": obj.team.name if obj.team else None,
-                      "team_route": str(obj.team.sofascore_id or obj.team.pk) if obj.team else None}
+                      "slug": slug_for(obj), "team_route": slug_for(obj.team) if obj.team else None}
             observations = [(r.match, player_metrics(r)) for r in rows if r.is_starter or r.minutes_played > 0 or r.extra_stats.get("minutesPlayed", 0) > 0]
             matches = [m for m, _ in observations]
         elif kind == "teams":
@@ -84,7 +122,7 @@ class ProfileView(APIView):
             memberships = [m.season for m in obj.participacoes.select_related("season__competition").all()]
             available = context_options(memberships + [m.season for m in base])
             matches = list(filter_matches(base, request.query_params).order_by("date"))
-            entity = {**TeamSerializer(obj, context={"request": request}).data, "kind": "team"}
+            entity = {**TeamSerializer(obj, context={"request": request}).data, "kind": "team", "slug": slug_for(obj)}
             observations = [(m, team_metrics(m, "home" if m.home_team_id == obj.pk else "away")) for m in matches if m.status == "finished"]
         else:
             base = base.filter(referee_name__iexact=identifier)
@@ -125,7 +163,9 @@ class ProfileView(APIView):
         result = {"entity": entity, "filters": available, "groups": groups, "matches": fixtures([match_event(m) for m in match_ids.values()]),
                   "coverage_notice": "As médias usam apenas jogos com a métrica publicada. A amostra aparece em cada indicador; dados ausentes não entram como zero."}
         if kind == "teams":
-            result["squad"] = PlayerSerializer(obj.jogadores.all(), many=True, context={"request": request}).data
+            players_slugs = slug_index(c.Player)[1]
+            result["squad"] = [{**row, "slug": players_slugs.get(UUID(str(row["id"])), "")}
+                               for row in PlayerSerializer(obj.jogadores.all(), many=True, context={"request": request}).data]
         return Response(result)
 
 

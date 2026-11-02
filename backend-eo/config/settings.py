@@ -162,6 +162,8 @@ MIDDLEWARE = [
 # Cache em memória (por processo) das leituras públicas — ver apps/core/middleware.py.
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "OPTIONS": {"MAX_ENTRIES": 2000}}}
 PUBLIC_CACHE_SECONDS = env.int("PUBLIC_CACHE_SECONDS", default=30)
+# Memória curta do escopo de coleta (ligas selecionadas no admin) — ver apps/sofascore/scope.py.
+SCOPE_CACHE_SECONDS = env.int("SCOPE_CACHE_SECONDS", default=5)
 
 ROOT_URLCONF = "config.urls"
 

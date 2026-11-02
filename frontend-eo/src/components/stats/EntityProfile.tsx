@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { api } from "@/lib/api";
 import { formatDataBR, formatHoraBR } from "@/lib/format";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -10,11 +10,11 @@ import type { MatchListItem, Player } from "@/types/catalog";
 
 interface Metric { key: string; label: string; unit: string; total: number | null; average: number; samples: number }
 interface Profile {
-  entity: { id: string; name: string; kind: string; logo?: string; photo?: string; position?: string; number?: number; nationality?: string; stadium?: string; country?: string; team_name?: string; team_route?: string };
+  entity: { id: string; name: string; kind: string; logo?: string; photo?: string; position?: string; number?: number; nationality?: string; stadium?: string; country?: string; team_name?: string; team_route?: string; slug?: string };
   filters: { competitions: { id: string; name: string }[]; seasons: { id: string; name: string; competition: string }[] };
   groups: { competition: string; competition_name: string; season: string; season_name: string; matches: number; metrics: Metric[] }[];
   matches: MatchListItem[];
-  squad?: Player[];
+  squad?: (Player & { slug?: string })[];
   coverage_notice: string;
 }
 
@@ -31,6 +31,12 @@ export function EntityProfile({ kind, identifier }: { kind: "players" | "teams" 
     queryFn: async () => (await api.get<Profile>(`/catalog/profiles/${kind}/${encodeURIComponent(identifier ?? "")}/`, { params: { competition: competition || undefined, season: season || undefined } })).data,
     enabled: Boolean(identifier),
   });
+  const navigate = useNavigate();
+  const slug = data?.entity.slug;
+  // Endereço legível: /times/liverpool-fc em vez de /times/44 (links antigos continuam valendo e são trocados aqui).
+  useEffect(() => {
+    if (slug && identifier && slug !== identifier) navigate(`/${kind === "teams" ? "times" : "jogadores"}/${slug}`, { replace: true });
+  }, [slug, identifier, kind, navigate]);
   if (isPending) return <LoadingState />;
   if (isError || !data) return <EmptyState title="Perfil não encontrado" description="Não foi possível carregar os dados deste perfil." />;
   const entity = data.entity;
@@ -59,6 +65,6 @@ export function EntityProfile({ kind, identifier }: { kind: "players" | "teams" 
       </section>)}
     </>}
     {tab === "matches" && <div>{data.matches.length === 0 && <EmptyState title="Sem partidas com dados neste recorte" />}{[...data.matches].sort((a, b) => b.date.localeCompare(a.date)).map(m => <Link key={m.id} to={`/partidas/${m.id}`} className="grid grid-cols-[4rem_1fr_auto] items-center gap-3 border-b border-stone-100 py-3 text-sm"><span className="text-xs text-stone-400">{formatDataBR(m.date)}</span><span className="text-stone-700">{m.home_team_name} × {m.away_team_name}</span><span className="font-mono font-bold text-stone-900">{m.status === "scheduled" ? (m.kickoff_tbc ? "A confirmar" : formatHoraBR(m.date)) : `${m.home_score} – ${m.away_score}`}</span></Link>)}</div>}
-    {tab === "squad" && <div className="grid gap-x-6 sm:grid-cols-2">{data.squad?.map(p => <Link key={p.id} to={`/jogadores/${p.id}`} className="flex justify-between border-b border-stone-100 py-3 text-sm"><span className="font-semibold text-stone-800">{p.name}</span><span className="text-stone-400">{p.position} {p.number != null && `· #${p.number}`}</span></Link>)}</div>}
+    {tab === "squad" && <div className="grid gap-x-6 sm:grid-cols-2">{data.squad?.map(p => <Link key={p.id} to={`/jogadores/${p.slug || p.id}`} className="flex justify-between border-b border-stone-100 py-3 text-sm"><span className="font-semibold text-stone-800">{p.name}</span><span className="text-stone-400">{p.position} {p.number != null && `· #${p.number}`}</span></Link>)}</div>}
   </div>;
 }
