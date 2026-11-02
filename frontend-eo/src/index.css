@@ -73,21 +73,23 @@
  */
 html.dark {
   color-scheme: dark;
-  /* Grafite azulado: fundo quase preto com um toque frio, painéis um degrau acima,
-     texto off-white (nunca branco puro, pra não ofuscar). */
-  --color-paper: #0d1015;
+  /* "Jornal à noite": mesma família quente do tema claro (papel bege / pedra),
+     só que em tons de carvão. Fundo quase preto com calor, painéis um degrau
+     acima, texto marfim (nunca branco puro, pra não ofuscar). Os cinzas de
+     texto (400-600) foram clareados para manter contraste AA sobre o fundo. */
+  --color-paper: #12110f;
 
-  --color-stone-50: #141820;
-  --color-stone-100: #1a1f28;
-  --color-stone-200: #252b36;
-  --color-stone-300: #333b49;
-  --color-stone-400: #6b7585;
-  --color-stone-500: #8b95a5;
-  --color-stone-600: #a9b1be;
-  --color-stone-700: #c4cad4;
-  --color-stone-800: #dde1e8;
-  --color-stone-900: #eceff4;
-  --color-stone-950: #f6f8fb;
+  --color-stone-50: #1a1816;
+  --color-stone-100: #211f1c;
+  --color-stone-200: #2e2b27;
+  --color-stone-300: #413d38;
+  --color-stone-400: #8c857b;
+  --color-stone-500: #a69f95;
+  --color-stone-600: #bdb6ab;
+  --color-stone-700: #d1cabf;
+  --color-stone-800: #e4ded3;
+  --color-stone-900: #f0ebe1;
+  --color-stone-950: #faf6ee;
 
   /* Fundos/bordas pastel viram tons escuros translúcidos; textos 700-800 ficam mais claros. */
   --color-red-50: #231418;   --color-red-100: #2f1a20;   --color-red-200: #4d2630;   --color-red-300: #6e3342;
@@ -102,6 +104,13 @@ html.dark {
 }
 
 html.dark .bg-white { background-color: var(--color-stone-50); }
+/* Botões/etiquetas "escuros" do tema claro viriam quase brancos: suaviza o brilho. */
+html.dark .bg-stone-900 { background-color: #d9d1c3; }
+html.dark .bg-stone-900:hover, html.dark .hover\:bg-stone-800:hover { background-color: #e6dfd2; }
+/* Filetes fortes (rodapé, cabeçalhos de seção): em vez de uma linha branca, um traço marfim discreto. */
+html.dark .border-stone-900, html.dark .border-stone-800 { border-color: var(--color-stone-400); }
+html.dark .border-t-2.border-stone-800, html.dark .border-b-2.border-stone-900 { border-color: var(--color-stone-300); }
+html.dark { scrollbar-color: var(--color-stone-300) var(--color-paper); }
 html.dark .text-white { color: var(--color-stone-950); }
 html.dark ::selection { background: #2f4d7a; color: #fff; }
 html.dark .bg-emerald-600 .text-white,
