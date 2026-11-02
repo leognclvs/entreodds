@@ -14,7 +14,7 @@ const CATEGORIAS: { id: ArticleCategory; label: string }[] = [
   { id: "noticia", label: "Notícia" },
   { id: "analise", label: "Análise" },
   { id: "estatisticas", label: "Estatísticas" },
-  { id: "odds", label: "Odds" },
+  { id: "odds", label: "Probabilidades" },
 ];
 
 const STATUSES: { id: ArticleStatus; label: string }[] = [

@@ -51,7 +51,7 @@ export function MatchStatsPanel({ stats }: { stats: MatchStatsComparison }) {
       </div>
 
       <div className="divide-y divide-stone-100">
-        {STAT_CATALOG.map((stat) => (
+        {STAT_CATALOG.filter((stat) => !stats.available_metrics || stats.available_metrics.includes(stat.key)).map((stat) => (
           <LinhaEstatistica
             key={stat.key}
             label={stat.label}

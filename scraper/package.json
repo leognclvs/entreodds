@@ -8,6 +8,7 @@
     "start": "tsx server/index.js",
     "dev": "tsx watch server/index.js",
     "collect": "tsx cli.js",
+    "capture": "node capture_sofascore.mjs",
     "backfill": "tsx backfill.js",
     "resolve-names": "tsx resolve-names.js",
     "backfill:all": "tsx run_all_backfills.js",

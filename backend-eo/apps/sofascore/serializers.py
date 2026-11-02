@@ -1,17 +1,25 @@
 from rest_framework import serializers
 
 from .models import TrackedLeague
+from .public_pages import Unavailable, validate_url
 
 
 class TrackedLeagueSerializer(serializers.ModelSerializer):
+    logo = serializers.SerializerMethodField()
+
+    def get_logo(self, obj):
+        from .client import tournament_logo_url
+        return tournament_logo_url(obj.tournament_id)
     class Meta:
         model = TrackedLeague
         fields = [
             "id", "tournament_id", "season_id", "season_label",
             "name", "country", "logo", "slug", "is_active", "sort_order", "created_at",
+            "source_url", "sync_enabled", "sync_interval_minutes", "next_sync_at",
         ]
-        # name/country/logo/season_label vêm do Sofascore na criação (ver views.py).
-        read_only_fields = ["id", "name", "country", "logo", "season_label", "created_at"]
+        # name/country/season_label vêm do Sofascore na criação (ver views.py); só são
+        # aceitos do cliente no cadastro MANUAL (quando o Sofascore está bloqueando a busca).
+        read_only_fields = ["id", "logo", "created_at", "next_sync_at"]
         extra_kwargs = {"slug": {"required": False}}
 
     def validate_slug(self, value):
@@ -21,3 +29,29 @@ class TrackedLeagueSerializer(serializers.ModelSerializer):
         if qs.exists():
             raise serializers.ValidationError("Já existe uma liga com este slug.")
         return value
+
+    def validate_source_url(self, value):
+        if not value:
+            return value
+        try:
+            url = validate_url(value)
+        except (Unavailable, ValueError) as exc:
+            raise serializers.ValidationError(str(exc)) from exc
+        if "/tournament/" not in url:
+            raise serializers.ValidationError("Informe a página do campeonato.")
+        return url
+
+    def validate_sync_interval_minutes(self, value):
+        if value < 5 or value > 10080:
+            raise serializers.ValidationError("Use um intervalo entre 5 e 10080 minutos.")
+        return value
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        if self.instance and any(attrs.get(k, getattr(self.instance, k)) != getattr(self.instance, k) for k in ("tournament_id", "season_id")):
+            raise serializers.ValidationError("Cadastre outra temporada para mudar campeonato ou temporada.")
+        url = attrs.get("source_url", self.instance.source_url if self.instance else "")
+        tid = attrs.get("tournament_id", self.instance.tournament_id if self.instance else None)
+        if url and url.split("?", 1)[0].rstrip("/").rsplit("/", 1)[-1] != str(tid):
+            raise serializers.ValidationError({"source_url": "O link não corresponde ao ID do campeonato."})
+        return attrs

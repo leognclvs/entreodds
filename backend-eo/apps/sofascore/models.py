@@ -31,6 +31,11 @@ class TrackedLeague(models.Model):
     is_active = models.BooleanField(default=True, help_text="Se aparece na barra lateral da tela de Estatísticas.")
     sort_order = models.PositiveSmallIntegerField(default=0)
 
+    source_url = models.URLField(blank=True, default="", help_text="Página pública do campeonato no Sofascore.")
+    sync_enabled = models.BooleanField(default=True)
+    sync_interval_minutes = models.PositiveIntegerField(default=15)
+    next_sync_at = models.DateTimeField(null=True, blank=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -69,3 +74,32 @@ class ApiCache(models.Model):
 
     def __str__(self) -> str:
         return self.cache_key
+
+
+class SyncRun(models.Model):
+    league = models.ForeignKey(TrackedLeague, on_delete=models.CASCADE, related_name="sync_runs")
+    status = models.CharField(max_length=16, default="pending", choices=[
+        (s, s) for s in ("pending", "running", "success", "partial", "failed")
+    ])
+    created_at = models.DateTimeField(auto_now_add=True)
+    started_at = models.DateTimeField(null=True, blank=True)
+    heartbeat_at = models.DateTimeField(null=True, blank=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    progress = models.PositiveIntegerField(default=0)
+    total = models.PositiveIntegerField(default=0)
+    current = models.CharField(max_length=240, blank=True, default="")
+    coverage = models.JSONField(default=dict)
+    error = models.TextField(blank=True, default="")
+
+    class Meta:
+        constraints = [models.UniqueConstraint(
+            fields=["league"], condition=models.Q(status__in=["pending", "running"]),
+            name="sofa_one_active_run_per_league",
+        )]
+
+
+class CatalogImportState(models.Model):
+    cache = models.OneToOneField(ApiCache, on_delete=models.CASCADE, related_name="catalog_import", primary_key=True)
+    fingerprint = models.CharField(max_length=64)
+    synced_at = models.DateTimeField(auto_now=True)
+    counts = models.JSONField(default=dict)

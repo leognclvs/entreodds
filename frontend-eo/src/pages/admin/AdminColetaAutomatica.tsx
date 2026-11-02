@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, Ban, CheckCircle2, LineChart, Radar, Save, Search } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Ban, CheckCircle2, Radar, Save, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -174,9 +174,6 @@ export default function AdminColetaAutomatica() {
           <button onClick={handleSalvarConexao} className="flex items-center gap-1.5 border border-stone-300 px-4 py-2 text-xs font-bold tracking-wide text-stone-700 uppercase hover:bg-stone-100">
             <Save className="h-3.5 w-3.5" /> Salvar conexão
           </button>
-          <Link to="/admin/coleta/oddspedia" className="flex items-center gap-1.5 bg-stone-900 px-4 py-2 text-xs font-bold tracking-wide text-paper uppercase hover:bg-stone-700">
-            <LineChart className="h-3.5 w-3.5" /> Oddspedia
-          </Link>
         </div>
       </div>
 

@@ -7,9 +7,10 @@ import {
   LayoutDashboard,
   ListChecks,
   MapPinned,
-  Percent,
   ShieldAlert,
   ShoppingBag,
+  Database,
+  CalendarDays,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router-dom";
@@ -29,9 +30,10 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { to: "/admin", label: "Visão Geral", icon: LayoutDashboard, end: true },
   { to: "/admin/conteudo", label: "Conteúdo Editorial", icon: FileText },
-  { to: "/admin/odds", label: "Odds & Oportunidades", icon: Percent },
   { to: "/admin/sofascore", label: "Ligas (Sofascore)", icon: Globe },
-  { to: "/admin/analises", label: "Análises de Aposta", icon: BarChart3 },
+  { to: "/admin/catalogo", label: "Catálogo Esportivo", icon: Database },
+  { to: "/admin/partidas", label: "Partidas & Estatísticas", icon: CalendarDays },
+  { to: "/admin/analises", label: "Análises Estatísticas", icon: BarChart3 },
   { to: "/admin/loja", label: "Loja & Economia", icon: ShoppingBag },
   { to: "/admin/boloes", label: "Bolões", icon: ListChecks },
   { to: "/admin/ranking", label: "Ranking", icon: Award },

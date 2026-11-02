@@ -1,0 +1,8 @@
+"""Isolated local checks; never read or write the configured production database."""
+from .settings import *  # noqa: F403
+
+DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+CATALOG_ALLOWED_SEASONS = None
+SOFASCORE_JSON_ENABLED = False
+SECURE_SSL_REDIRECT = False

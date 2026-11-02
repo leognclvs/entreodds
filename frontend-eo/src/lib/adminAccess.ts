@@ -11,7 +11,7 @@
  * vira um campo de configuração no backend (`apps.accounts.SiteConfig` já
  * existe e seria o lugar natural).
  */
-const ADMIN_EMAILS = ["leonardogdfonseca@gmail.com"];
+const ADMIN_EMAILS = ["leonardogdfonseca@gmail.com", "admin@entreodds.local"];
 
 export function isAdminEmail(email: string | null | undefined): boolean {
   return email != null && ADMIN_EMAILS.includes(email.toLowerCase());

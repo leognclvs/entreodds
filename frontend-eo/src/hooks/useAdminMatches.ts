@@ -20,8 +20,7 @@ interface Pagina<T> {
 }
 
 async function listarTudo<T>(url: string, params?: Record<string, unknown>): Promise<T[]> {
-  const { data } = await api.get<Pagina<T>>(url, { params });
-  return data.results;
+  return listarTudoPaginado<T>(url, params);
 }
 
 /** Segue `next` até esgotar a paginação — uma temporada inteira facilmente passa das ~25 partidas de uma única página (ver mesmo ajuste em `hooks/useCatalog.ts`). */

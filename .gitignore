@@ -13,3 +13,7 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+.sofascore-probe/
+sofascore-page-probe.html
+.collector/

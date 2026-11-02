@@ -66,7 +66,7 @@ export function aggregateStandingsFromMatches(matches: MatchListItem[]): BasicTe
 
   return [...tabela.values()]
     .map((t) => ({ ...t, goalDiff: t.goalsFor - t.goalsAgainst }))
-    .sort((a, b) => b.points - a.points || b.goalDiff - a.goalDiff);
+    .sort((a, b) => b.points - a.points || b.goalDiff - a.goalDiff || b.goalsFor - a.goalsFor || a.team.localeCompare(b.team));
 }
 
 /** Mescla `format_config` da competição com o da temporada selecionada (a temporada tem prioridade campo a campo) — mesma regra de `entityService.ts#getEffectiveFormatConfig` do original. */

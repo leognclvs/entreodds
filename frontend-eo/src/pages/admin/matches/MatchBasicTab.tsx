@@ -166,23 +166,6 @@ export function MatchBasicTab({ form, atualizarCampo }: Props) {
         </div>
       </div>
 
-      <div className="border border-stone-200 p-3">
-        <p className="mb-3 text-[11px] font-bold tracking-wide text-stone-500 uppercase">Odds 1X2 (atalho — histórico completo fica em Odds &gt; Oportunidades)</p>
-        <div className="grid grid-cols-3 gap-4">
-          {(["odds_home", "odds_draw", "odds_away"] as const).map((campo) => (
-            <div key={campo}>
-              <label className={classeLabel}>{campo === "odds_home" ? "1" : campo === "odds_draw" ? "X" : "2"}</label>
-              <input
-                type="number"
-                step="0.01"
-                className={classeInput}
-                value={form[campo] ?? ""}
-                onChange={(e) => atualizarCampo(campo, e.target.value === "" ? null : Number(e.target.value))}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
 
       <div>
         <label className={classeLabel}>ID Sofascore (usado pelo scraper para upsert sem duplicar)</label>

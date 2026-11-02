@@ -133,6 +133,7 @@ def _event_to_match_item(item: dict) -> dict:
         "group_name": (item.get("roundInfo") or {}).get("name") or None,
         "round_label": f"Rodada {(item.get('roundInfo') or {}).get('round')}" if (item.get("roundInfo") or {}).get("round") else None,
         "oddspedia_url": None,
+        "kickoff_tbc": not item.get("source_coverage", {}).get("official_calendar", {}).get("kickoff_confirmed", True) and (item.get("status") or {}).get("type") != "finished",
     }
 
 

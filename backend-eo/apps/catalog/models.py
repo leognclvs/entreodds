@@ -94,6 +94,7 @@ class Competition(models.Model):
 
     name = models.CharField(max_length=200, unique=True)
     short_name = models.CharField(max_length=50, blank=True, default="")
+    sofascore_id = models.BigIntegerField(blank=True, null=True, unique=True)
     country = models.CharField(max_length=100, blank=True, default="", help_text="Texto livre — ver docstring do módulo sobre `Country`.")
 
     #: Campo legado (`season` do schema original, texto livre tipo "2024/25"
@@ -103,6 +104,7 @@ class Competition(models.Model):
     season_label = models.CharField(max_length=50, blank=True, default="", db_column="season")
 
     logo = models.ImageField(upload_to="competitions/", blank=True, null=True)
+    logo_source_url = models.URLField(max_length=500, blank=True, default="")
 
     format = models.CharField(max_length=10, choices=CompetitionFormat.choices, default=CompetitionFormat.LIGA)
     format_config = models.JSONField(
@@ -143,6 +145,7 @@ class Team(models.Model):
         help_text="País da COMPETIÇÃO em que o time disputa (não a nacionalidade do clube) — ver histórico em `fix_team_country_grouping` no schema original.",
     )
     logo = models.ImageField(upload_to="teams/", blank=True, null=True)
+    logo_source_url = models.URLField(max_length=500, blank=True, default="")
 
     history = models.TextField(blank=True, default="")
     founded_year = models.PositiveSmallIntegerField(blank=True, null=True)
@@ -205,6 +208,7 @@ class PlayerTransfer(models.Model):
 
     transfer_date = models.DateField(blank=True, null=True)
     notes = models.TextField(blank=True, default="")
+    source_key = models.CharField(max_length=180, blank=True, null=True, unique=True, editable=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -248,6 +252,7 @@ class Season(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     name = models.CharField(max_length=50, help_text="Ex.: '2024/25' ou '2025'.")
+    sofascore_id = models.BigIntegerField(blank=True, null=True, unique=True)
     year_start = models.PositiveSmallIntegerField()
     year_end = models.PositiveSmallIntegerField()
     is_current = models.BooleanField(default=False)
@@ -590,6 +595,7 @@ class Match(models.Model):
 
     # ── Integração externa ──────────────────────────────────────────────────
     sofascore_id = models.BigIntegerField(blank=True, null=True, unique=True)
+    source_coverage = models.JSONField(default=dict, blank=True, help_text="Recursos efetivamente recebidos da fonte; ausência não significa zero.")
     oddspedia_url = models.URLField(blank=True, null=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -637,6 +643,7 @@ class MatchEvent(models.Model):
     player = models.ForeignKey(Player, on_delete=models.SET_NULL, null=True, blank=True, related_name="eventos")
     assist_player_name = models.CharField(max_length=150, blank=True, null=True)
     description = models.CharField(max_length=250, blank=True, null=True)
+    source_key = models.CharField(max_length=180, blank=True, null=True, unique=True, editable=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -725,6 +732,7 @@ class PlayerMatchStat(models.Model):
     #: tenha uma coluna dedicada acima — evita perder dado novo até que uma
     #: coluna própria seja criada para ele.
     extra_stats = models.JSONField(default=dict, blank=True)
+    source_key = models.CharField(max_length=180, blank=True, null=True, unique=True, editable=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
 

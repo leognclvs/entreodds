@@ -1,13 +1,16 @@
 # EntreOdds
 
-**EntreOdds** é uma plataforma de conteúdo editorial e ferramentas para apostas esportivas de futebol: catálogo estatístico de times/campeonatos/partidas, comparação de odds, calculadoras de valor esperado e Kelly, um motor de previsão estatístico próprio, diário de apostas pessoal, bolões entre amigos, uma "Liga" territorial com promoção/rebaixamento geográfico, gamificação (XP, reputação, ranking), loja com moeda virtual e assinatura Premium.
+**EntreOdds** é uma plataforma de conteúdo editorial e estatística de futebol: catálogo de campeonatos/times/jogadores/partidas, um **motor de previsão** próprio que calcula **probabilidades** (sem odds, sem casas de apostas), palpites públicos sem dinheiro, bolões entre amigos em fichas virtuais, uma "Liga" territorial com promoção/rebaixamento geográfico, gamificação (XP, reputação, ranking), loja com moeda virtual e assinatura Premium.
 
-Este repositório é o monorepo do projeto: backend e frontend. Os dados esportivos (classificação, partidas, jogadores, odds, previsões, ao vivo) vêm da **SportMonks**, consumidos pelo app `apps.sportmonks` do backend.
+> **Sem apostas.** O produto trabalha apenas com probabilidades estatísticas e pontos virtuais. Não há comparação de odds, cálculo de EV/Kelly, diário de apostas nem simulador de stake. O EntreOdds não é uma casa de apostas.
+
+Este repositório é o monorepo do projeto: backend e frontend. A integração atual cobre **somente Premier League 2026/27**, usando HTML público do Sofascore com curl_cffi, PDFs oficiais e um CSV público de resultados, sem acessar APIs esportivas, e grava os dados disponíveis no banco (Postgres no **Neon**). Veja a [operação e os limites de cobertura](backend-eo/apps/sofascore/README.md).
 
 ```
-9. EntreOdds/
-├── backend-eo/    API em Django + Django REST Framework (SQLite)
-└── frontend-eo/   Site em React + TypeScript + Vite
+2.8 EntreOdds/
+├── backend-eo/    API em Django + Django REST Framework (Postgres/Neon; SQLite no dev local)
+├── frontend-eo/   Site em React + TypeScript + Vite
+└── scraper/       Legado (Node/Playwright) — não faz parte do fluxo atual
 ```
 
 ---
@@ -16,48 +19,61 @@ Este repositório é o monorepo do projeto: backend e frontend. Os dados esporti
 
 ### Editorial
 
-Notícias, análises e prévias de jogo escritas por uma equipe editorial (ou geradas assistidas por dados), organizadas por categoria e competição, com destaque para artigos em alta na home.
+Notícias, análises e prévias de jogo escritas por uma equipe editorial, organizadas por categoria e competição, com destaque para artigos em alta na home.
 
-### Catálogo esportivo
+### Estatísticas
 
-Competições, times, jogadores, temporadas e partidas, com estatísticas completas por jogo (posse, finalizações, xG, escanteios, faltas, cartões, passes...) e por jogador (desarmes, interceptações, grandes chances, defesas...). A partir daí:
+Campeonatos, times, jogadores e partidas do Sofascore, com estatísticas por jogo (posse, finalizações, xG, escanteios, faltas, cartões, passes...) e por jogador:
 
-- **Classificação** — calculada no servidor, com zonas de classificação/rebaixamento coloridas por regra de competição, desempate por confronto direto.
-- **Fase de grupos + mata-mata** — classificação por grupo, melhores terceiros, e um chaveamento configurável (vencedor de partida anterior, sorteio, vaga por posição de grupo...).
-- **Simulador** — preenche placares hipotéticos das partidas futuras e vê a classificação projetada em tempo real, sem round-trip ao servidor.
-- **Timeline** — evolução da posição de cada time rodada a rodada, num gráfico SVG.
-- **Artilheiros, estatísticas por time, "leitura automática"** de tendência de um time a partir do histórico recente.
+- **Classificação** com zonas de classificação/rebaixamento e desempate.
+- **Fase de grupos + mata-mata**, **artilharia**, páginas de **time**, **jogador** e **partida** (escalações, eventos, confronto direto).
+- **Simulador de tabela**: preenche placares hipotéticos e vê a classificação projetada em tempo real.
 
-### Odds e previsões
+### Probabilidades
 
-- Comparação de odds entre casas de apostas, com destaque para oportunidades de valor (EV positivo).
-- **Motor de previsão** estatístico próprio (distribuição de Poisson sobre força ofensiva/defensiva de cada time), gerando probabilidades e odds justas para ~30 mercados por partida (1X2, Ambos Marcam, Over/Under, Escanteios, Cartões...).
-- **Calculadoras**: valor esperado, fração de Kelly (várias variantes de agressividade), backtest de estratégias sobre o histórico real.
-- **Diário de apostas** pessoal e um simulador de estratégias (Monte Carlo, 4 métodos de stake) rodando no cliente.
+- Página **/probabilidades**: próximas partidas de cada campeonato com a chance de vitória do mandante, do empate e do visitante.
+- **Motor de previsão** estatístico (distribuição de Poisson sobre a força ofensiva/defensiva de cada time) que gera probabilidades para ~30 mercados por partida (resultado, Ambos Marcam, Over/Under de gols, escanteios, cartões...). Aparecem na aba "Previsões" de cada partida.
+- Probabilidades são uma leitura estatística, não garantia de resultado.
 
 ### Comunidade
 
-- **Palpites públicos** em partidas reais, cuja resolução alimenta reputação (fórmula ponderada: ROI, odds médias, consistência, tempo de casa, desempenho recente), XP, nível e sequências de acerto.
-- **Ranking** com recorte por período (semana/mês/temporada), campeonato ou país, além do geral por carreira.
-- **Seguir, comentar, notificações**, feed de atividades e sugestão de "quem seguir" (por país, nível e competição em comum).
-- **Bolões**: salas de apostas em fichas virtuais sobre partidas reais, com odds geradas automaticamente pelo motor de previsão, resolução de mercado em lote e premiação por posição final.
-- **Liga**: pirâmide de divisões territoriais (bairro → cidade → regional → estadual → nacional) — cada usuário entra pela origem geográfica escolhida (permanente) e sobe/desce por temporada, pontuando com os próprios palpites públicos. Bots preenchem grupos com poucos participantes reais.
+- **Palpites públicos** em partidas reais. Acertar um resultado improvável vale mais pontos (pontos ∝ 1 ÷ probabilidade). A resolução alimenta reputação (acerto, dificuldade dos palpites, consistência, tempo de casa, desempenho recente), XP, nível e sequências.
+- **Ranking** por período, campeonato ou país, além do geral por carreira.
+- **Seguir, comentar, notificações**, feed de atividades e sugestão de "quem seguir".
+- **Bolões**: salas com fichas virtuais sobre partidas reais; as probabilidades vêm do motor de previsão. Acertando, a pontuação é fichas × (1 ÷ probabilidade).
+- **Liga**: pirâmide de divisões territoriais (bairro → cidade → regional → estadual → nacional); sobe/desce por temporada pontuando com os palpites públicos. Bots preenchem grupos com poucos participantes reais.
 
 ### Economia e assinatura
 
-Moeda virtual ("Tackle") ganha por conquistas, palpites, bolões e recompensas de ranking/Liga, trocável numa loja de produtos digitais/de acesso. Assinatura Premium via Stripe (checkout de assinatura recorrente e de pagamento único), com webhooks para os dois fluxos.
+Moeda virtual ("Tackle") ganha por conquistas, palpites, bolões e recompensas, trocável numa loja de produtos digitais. Assinatura Premium via Stripe (recorrente e pagamento único), com webhooks para os dois fluxos.
 
 ### Painel administrativo
 
-Além do Django Admin nativo, o site tem seu próprio painel em `/admin` (React) para o dia a dia de quem edita/opera a plataforma: conteúdo editorial, odds e oportunidades, catálogo esportivo, ligas rastreadas na SportMonks, motor de previsão, uma central de análises (BI interno com consultas, comparador, padrões, ferramentas estatísticas e backtest), loja/economia, bolões, ranking (configuração de reputação e premiação) e operação da Liga (temporadas, bots, hierarquia geográfica).
+Além do Django Admin, o site tem o painel `/admin` (React): conteúdo editorial, ligas rastreadas do Sofascore, motor de previsão, central de análises (consultas, comparador, padrões, ferramentas estatísticas), loja/economia, bolões, ranking e operação da Liga.
 
 ---
 
 ## Arquitetura
 
-- **`backend-eo/`** — Django + DRF, SQLite, JWT (login por email). 13+ apps de domínio, comunicação entre eles via sinais do Django (não imports diretos) para manter cada app dono só da própria regra de negócio. Ver [`backend-eo/README.md`](backend-eo/README.md) para a arquitetura completa, o mapa de apps e a matemática por trás das calculadoras/motor de previsão.
-- **`frontend-eo/`** — React + TypeScript + Vite + TanStack Query + Tailwind, consumindo a API do backend.
-- **Dados esportivos** — `apps.sportmonks` (backend) consome a SportMonks via cache-through (TTL). A tela de Estatísticas, páginas de partida/time/jogador, odds, previsões e a faixa "ao vivo" leem daí. Jogos ao vivo são atualizados pelo cron `python manage.py sync_live` (ver docstring do comando).
+- **`backend-eo/`** — Django + DRF, JWT (login por email), 13+ apps de domínio que se comunicam por sinais do Django. Ver [`backend-eo/README.md`](backend-eo/README.md).
+- **`frontend-eo/`** — React + TypeScript + Vite + TanStack Query + Tailwind.
+- **Dados esportivos** — `apps.sofascore` preserva o HTML estruturado em `ApiCache` e projeta os dados disponíveis nas tabelas do Catálogo Esportivo. O admin controla campeonatos, temporadas e a fila `SyncRun`; um worker separado executa a coleta. Para conectar caches anteriores, execute `python manage.py project_sofascore_catalog`. A cobertura depende do HTML e pode ser parcial.
+- **Banco** — Postgres no **Neon** (variável `DATABASE_URL`). Sem ela, o backend usa SQLite local.
+
+### Como os dados chegam ao banco
+
+```
+Sofascore ──(sync_sofascore)──> ApiCache (Neon) ──> API Django ──> Site
+```
+
+1. O catálogo está restrito à Premier League 2026/27 (20 participantes e 380 jogos).
+2. Controle os registros em `/admin/catalogo`, as partidas em `/admin/partidas` e a atualização em `/admin/sofascore`. Outros campeonatos dependem de autorização explícita.
+3. Inicie `python manage.py run_sofascore_worker` em um serviço separado no servidor, com o mesmo banco do backend. O Procfile sozinho não habilita esse serviço no Railway.
+4. Use `SOFASCORE_OFFLINE=True` (padrão) para as telas lerem **só do banco**. Acompanhe progresso, falhas e cobertura no admin. Partidas encerradas são atualizadas e revisadas novamente após 24 horas.
+
+> Sem API, não é possível garantir todos os dados nem históricos completos. A integração recusa misturar temporadas, informa recursos indisponíveis e interrompe o job em HTTP 403/429.
+
+---
 
 ## Rodando localmente
 
@@ -69,6 +85,7 @@ cd backend-eo
 python -m venv venv && venv\Scripts\activate   # (ou source venv/bin/activate no Linux/Mac)
 pip install -r requirements.txt
 python manage.py migrate
+python manage.py createsuperuser               # login por email
 python manage.py runserver
 
 # Frontend
@@ -76,5 +93,13 @@ cd frontend-eo
 npm install
 npm run dev
 ```
+
+### Usando o Neon
+
+1. No painel do Neon, copie a *connection string* do projeto (com `sslmode=require`).
+2. Coloque em `backend-eo/.env`: `DATABASE_URL=postgresql://usuario:senha@ep-xxxx-pooler.<regiao>.aws.neon.tech/neondb?sslmode=require`
+3. `python manage.py migrate` para criar as tabelas no Neon e `python manage.py sync_sofascore` para popular.
+
+O `.env` está no `.gitignore` — nunca commite a string de conexão.
 
 Detalhes de configuração, variáveis de ambiente e como cada peça se encaixa estão nos READMEs de cada pasta.

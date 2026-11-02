@@ -38,7 +38,7 @@ export default function Reputacao() {
         </div>
         <ul className="space-y-2 text-sm text-stone-600">
           <li>• <strong className="text-stone-800">ROI</strong> — retorno sobre o que você "investiu" em unidades nos seus palpites.</li>
-          <li>• <strong className="text-stone-800">Odds médias</strong> — acertar em odds mais altas (mais difícil) pesa mais que só ir em favoritos óbvios.</li>
+          <li>• <strong className="text-stone-800">Dificuldade dos palpites</strong> — acertar resultados menos prováveis pesa mais que só ir em favoritos óbvios.</li>
           <li>• <strong className="text-stone-800">Consistência</strong> — menor variação entre os resultados pontua mais que um pico isolado de sorte.</li>
           <li>• <strong className="text-stone-800">Tempo de plataforma</strong> — conta histórica mais antiga soma um pouco.</li>
           <li>• <strong className="text-stone-800">Desempenho recente</strong> — os últimos 30 dias têm peso extra, pra reputação refletir sua fase atual.</li>

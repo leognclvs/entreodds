@@ -1,0 +1,105 @@
+# Premier League 2026/27
+
+O único escopo autorizado é Inglaterra → Premier League → 2026/27
+(Sofascore 17/96668). A configuração CATALOG_ALLOWED_SEASONS bloqueia outras
+competições e temporadas na fila, no transporte HTML e na projeção do catálogo.
+Referências encontradas em perfis nunca ampliam o escopo.
+
+## Fontes e cobertura
+
+- Calendário: 380 jogos do PDF oficial, com as circulares de alteração publicadas
+  em https://www.premierleague.com/en/media/publications. O manifesto inicial
+  versionado está em data/premier-league/2026-27/fixtures.json. Horários ainda
+  não confirmados são indicados na tela; não são tratados como horários oficiais.
+- Regulamento: handbook oficial 2026/27, seção C. Vitória vale 3 pontos;
+  empate, 1. Desempates: saldo e gols marcados; igualdade integral compartilha
+  posição. C.17 só se aplica após a conclusão e quando uma decisão é necessária:
+  pontos nos confrontos diretos, gols fora nesses confrontos e eventual jogo
+  extra. Os três últimos são rebaixados. Vagas europeias permanecem provisórias
+  enquanto EPS, copas e elegibilidade não estiverem definidos.
+- Resultados: arquivo público estático
+  https://football-data.co.uk/mmz4281/2627/E0.csv, com placares e métricas
+  efetivamente publicadas. Colunas de odds são ignoradas. Cada partida guarda
+  a origem e a cobertura em source_coverage.
+- Sofascore: o usuário autorizou posteriormente o acesso direto ao JSON com
+  curl_cffi. SOFASCORE_JSON_ENABLED=True habilita esse transporte, sempre
+  restrito à Premier League 2026/27. O modo HTML continua disponível com False.
+  HTTP 403/429 interrompe a consulta sem contornar desafios e preserva os
+  últimos dados válidos. A conexão local testada retornou 403; isso não comprova
+  o resultado de uma consulta executada dentro do Railway.
+- Escudos: arquivos PNG locais de football-logos.cc, com correspondência exata
+  ou alias explícito e origem registrada. Apenas os 20 participantes e a liga.
+
+Sem API, escalações, mapas e estatísticas avançadas podem ficar indisponíveis.
+Ausência não é um zero observado, nem uma coleta bem-sucedida.
+
+## Teste no servidor e importação pelo navegador
+
+O botão “Testar conexão do backend”, em /admin/sofascore, faz uma única consulta
+e informa o host que a executou. É exclusivo de staff, tem intervalo mínimo
+de um minuto e não altera dados esportivos. Para verificar a saída de produção,
+o painel precisa apontar para o backend de produção com esta versão publicada.
+Alternativamente, execute scripts/probe_sofascore_json.py no Shell do serviço
+Django. Alguns ambientes usam python3 ou o Python do virtualenv em vez de python.
+Abrir o domínio de produção a partir do computador local não testa a saída dele.
+
+O botão “Importar arquivo” aceita pacotes JSON com path/data e arquivos HAR
+exportados com o conteúdo das respostas (até 50 MB). No navegador habitual:
+
+1. Abra uma partida da Premier League 2026/27 e abra F12 → Network/Rede.
+2. Ative Preserve log, limpe a lista e recarregue a página.
+3. Abra Estatísticas e Formações; clique nos jogadores para carregar seus dados.
+4. Exporte HAR com conteúdo, preferindo a opção sanitizada, e importe no admin.
+
+Não é necessário colar scripts no console. O importador não faz novas consultas
+ao Sofascore. Lê somente corpos de respostas do domínio Sofascore, aceita JSON
+em base64, extrai a identidade da partida do HTML quando presente e descarta
+cookies/cabeçalhos. Dados de outras temporadas não são gravados no catálogo.
+O arquivo também pode ser importado no servidor com:
+
+    python manage.py import_sofascore arquivo.har
+
+## Operação
+
+O catálogo fica no banco Django configurado em DATABASE_URL. ApiCache preserva
+os recursos permitidos; as telas leem as tabelas catalog e o cache local.
+O admin do frontend oferece /admin/catalogo (cadastros, elencos, vínculos,
+regras e escudos), /admin/partidas (partidas, eventos, estatísticas e escalação)
+e /admin/sofascore (intervalo, fila e cobertura). As mesmas entidades aparecem
+em Catálogo Esportivo no Django Admin.
+
+Após instalar requirements e aplicar migrations, configure um serviço worker
+separado no servidor, com o mesmo código e DATABASE_URL do backend:
+
+    python manage.py run_sofascore_worker
+
+Alternativa por cron:
+
+    python manage.py run_sofascore_worker --once
+
+O Procfile documenta o processo; não cria um serviço Railway automaticamente.
+A coleta automática da liga precisa estar habilitada no admin. O intervalo
+padrão é 15 minutos. A cada coleta, atualiza os resultados do CSV; diariamente,
+consulta novas circulares oficiais e elencos. Perfis já coletados são
+reaproveitados por sete dias. O tempo de publicação dos resultados depende da
+fonte; não há garantia de atualização imediata ao apito final. Recursos de jogos
+encerrados encontrados no HTML são revistos após 24 horas.
+
+Atualização manual exclusivamente desta temporada:
+
+    python manage.py refresh_premier_league
+
+Dados operacionais/PDFs ficam em .collector/, fora do Git. O calendário inicial
+versionado permite reconstruí-los no servidor. Arquivos enviados e escudos em
+MEDIA_ROOT precisam de armazenamento persistente em produção.
+
+Mantenha SOFASCORE_OFFLINE=True no serviço web para as visitas lerem só o banco.
+Dados não publicados ou falhas de rede preservam os últimos dados válidos.
+Um CSV incompleto não transforma partidas encerradas em futuras.
+
+## Verificação
+
+    python manage.py test apps.catalog apps.sofascore --settings=config.test_settings --noinput
+    python manage.py check --settings=config.test_settings
+
+Os testes usam SQLite em memória e não alteram o banco do .env.

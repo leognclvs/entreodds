@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { useTeamLogoMap } from "@/hooks/useCatalog";
-import { formatDataBR } from "@/lib/format";
+import { formatDataBR, formatHoraBR } from "@/lib/format";
 import type { MatchListItem } from "@/types/catalog";
 
 const STATUS_LABEL: Record<MatchListItem["status"], string> = {
@@ -83,7 +83,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
               ) : (
                 <span className="text-xs text-stone-400">{formatDataBR(m.date)}</span>
               )}
-              <span className="text-[10px] tracking-wider text-stone-400 uppercase">{STATUS_LABEL[m.status]}</span>
+              <span title={m.status === "scheduled" ? "Horário de Brasília" : undefined} className="text-[10px] tracking-wider text-stone-400 uppercase">{m.status === "scheduled" ? (m.kickoff_tbc ? "A confirmar" : formatHoraBR(m.date)) : STATUS_LABEL[m.status]}</span>
             </span>
             <span className="flex flex-1 items-center gap-2 text-sm font-semibold text-stone-800">
               <TeamLogo name={m.away_team_name} logoUrl={m.away_team_logo ?? logos.get(m.away_team_name)} size={22} />

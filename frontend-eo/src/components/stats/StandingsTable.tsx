@@ -59,7 +59,7 @@ export function StandingsTable({ standings, qualifyingCount }: { standings: Team
                       : undefined
                 }
               >
-                <td className="py-2 pl-2 text-stone-500">{i + 1}</td>
+                <td className="py-2 pl-2 text-stone-500" title={s.tied ? "Posição compartilhada conforme o regulamento" : undefined}>{s.position ?? i + 1}{s.playoff_required ? "*" : ""}</td>
                 <td className="py-2">
                   {s.team_id ? (
                     <Link to={`/times/${s.team_id}`} className="flex items-center gap-2 hover:underline">
@@ -94,6 +94,7 @@ export function StandingsTable({ standings, qualifyingCount }: { standings: Team
         </table>
       </div>
 
+      {standings[0]?.rules_notice && <p className="mt-3 text-xs leading-relaxed text-stone-500">{standings[0].rules_notice}</p>}
       {zonas.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-500">
           {zonas.map(([descricao, cor]) => (

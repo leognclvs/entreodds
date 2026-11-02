@@ -69,19 +69,19 @@ export default function Profile() {
       .map(([label, v]) => ({ label, value: Math.round((v.vitorias / v.total) * 1000) / 10 }));
   }, [predictions.data]);
 
-  const oddsAccuracy = useMemo(() => {
+  const probAccuracy = useMemo(() => {
     const faixas = [
-      { label: "1.01-1.5", min: 1.01, max: 1.5, vitorias: 0, total: 0 },
-      { label: "1.5-2", min: 1.5, max: 2, vitorias: 0, total: 0 },
-      { label: "2-3", min: 2, max: 3, vitorias: 0, total: 0 },
-      { label: "3-5", min: 3, max: 5, vitorias: 0, total: 0 },
-      { label: "5+", min: 5, max: Infinity, vitorias: 0, total: 0 },
+      { label: "0-20%", min: 0, max: 20, vitorias: 0, total: 0 },
+      { label: "20-35%", min: 20, max: 35, vitorias: 0, total: 0 },
+      { label: "35-50%", min: 35, max: 50, vitorias: 0, total: 0 },
+      { label: "50-70%", min: 50, max: 70, vitorias: 0, total: 0 },
+      { label: "70%+", min: 70, max: Infinity, vitorias: 0, total: 0 },
     ];
     (predictions.data ?? [])
       .filter((p) => p.status === "ganhou" || p.status === "perdeu")
       .forEach((p: PublicPrediction) => {
-        const odds = Number(p.odds);
-        const faixa = faixas.find((f) => odds >= f.min && odds < f.max);
+        const prob = 100 / Number(p.odds);
+        const faixa = faixas.find((f) => prob >= f.min && prob < f.max);
         if (!faixa) return;
         faixa.total += 1;
         if (p.status === "ganhou") faixa.vitorias += 1;
@@ -248,7 +248,7 @@ export default function Profile() {
             <StatCard label="Taxa de acerto" value={`${((stats.data.wins / stats.data.total_predictions) * 100).toFixed(0)}%`} icon={Award} />
             <StatCard label="ROI" value={`${(Number(stats.data.roi) * 100).toFixed(1)}%`} icon={Number(stats.data.roi) >= 0 ? TrendingUp : TrendingDown} positive={Number(stats.data.roi) >= 0} />
             <StatCard label="Lucro (un.)" value={Number(stats.data.profit_units).toFixed(1)} icon={Number(stats.data.profit_units) >= 0 ? TrendingUp : TrendingDown} positive={Number(stats.data.profit_units) >= 0} />
-            <StatCard label="Odd média" value={stats.data.avg_odds ? Number(stats.data.avg_odds).toFixed(2) : "—"} icon={Target} />
+            <StatCard label="Probabilidade média" value={stats.data.avg_odds ? `${(100 / Number(stats.data.avg_odds)).toFixed(0)}%` : "—"} icon={Target} />
             <StatCard label="Sequência atual" value={String(stats.data.current_streak)} icon={Zap} />
             <StatCard label="Melhor sequência" value={String(stats.data.best_streak)} icon={TrendingUp} />
             <StatCard label="Pior sequência" value={String(stats.data.worst_streak)} icon={TrendingDown} />
@@ -267,10 +267,10 @@ export default function Profile() {
                 <BarChart data={marketAccuracy} height={180} formatValue={(v) => `${v}%`} />
               </div>
             )}
-            {oddsAccuracy.length > 0 && (
+            {probAccuracy.length > 0 && (
               <div className="border border-stone-200 bg-paper p-4">
-                <h3 className="mb-3 text-xs font-bold tracking-wide text-stone-500 uppercase">Taxa de acerto por faixa de odds</h3>
-                <BarChart data={oddsAccuracy} height={180} formatValue={(v) => `${v}%`} />
+                <h3 className="mb-3 text-xs font-bold tracking-wide text-stone-500 uppercase">Taxa de acerto por faixa de probabilidade</h3>
+                <BarChart data={probAccuracy} height={180} formatValue={(v) => `${v}%`} />
               </div>
             )}
           </div>

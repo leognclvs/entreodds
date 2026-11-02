@@ -22,13 +22,13 @@ export default function Regulamento() {
           </p>
           <p>
             <strong className="text-stone-800">Como apostar:</strong> em cada partida do bolão, escolha mandante,
-            empate ou visitante e informe quantas fichas quer arriscar. A odd usada é a que estava configurada no
+            empate ou visitante e informe quantas fichas quer arriscar. A probabilidade usada é a que estava configurada no
             momento em que você fez o palpite — dá pra trocar o palpite quantas vezes quiser até a partida começar
             (o valor antigo é estornado e o novo é descontado). Depois que a partida começa, o palpite fica travado.
           </p>
           <p>
             <strong className="text-stone-800">Pontuação:</strong> acertando, você ganha{" "}
-            <code className="mx-1 bg-stone-100 px-1.5 py-0.5 text-xs">fichas apostadas × odd</code> de volta — tanto
+            <code className="mx-1 bg-stone-100 px-1.5 py-0.5 text-xs">fichas apostadas ÷ probabilidade</code> de volta — tanto
             em fichas (pra continuar apostando no bolão) quanto em pontos (pro ranking daquele bolão). Errando, as
             fichas apostadas são perdidas e você não ganha pontos.
           </p>

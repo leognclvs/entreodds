@@ -1,0 +1,3422 @@
+[
+  {
+    "home": "Arsenal",
+    "away": "Coventry City",
+    "date": "2026-08-21T20:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "Hull City",
+    "away": "Manchester United",
+    "date": "2026-08-22T12:30:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "Everton",
+    "away": "Crystal Palace",
+    "date": "2026-08-22T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Sunderland",
+    "date": "2026-08-22T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Leeds United",
+    "date": "2026-08-22T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "Brentford",
+    "away": "Tottenham Hotspur",
+    "date": "2026-08-22T17:30:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Aston Villa",
+    "date": "2026-08-23T14:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "Manchester City",
+    "away": "A.F.C. Bournemouth",
+    "date": "2026-08-23T14:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Liverpool",
+    "date": "2026-08-23T16:30:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "Fulham",
+    "away": "Chelsea",
+    "date": "2026-08-24T20:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 1
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Everton",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Arsenal",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Chelsea",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Coventry City",
+    "away": "Hull City",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Manchester City",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Leeds United",
+    "away": "Brentford",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Liverpool",
+    "away": "Nottingham Forest",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Manchester United",
+    "away": "Ipswich Town",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Sunderland",
+    "away": "Fulham",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Newcastle United",
+    "date": "2026-08-29T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 2
+  },
+  {
+    "home": "Arsenal",
+    "away": "Chelsea",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "Brentford",
+    "away": "Sunderland",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Leeds United",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "Everton",
+    "away": "Manchester United",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "Fulham",
+    "away": "Crystal Palace",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "Hull City",
+    "away": "Aston Villa",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Liverpool",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "Manchester City",
+    "away": "Coventry City",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "Newcastle United",
+    "away": "A.F.C. Bournemouth",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Tottenham Hotspur",
+    "date": "2026-09-05T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 3
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Brentford",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Nottingham Forest",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "Chelsea",
+    "away": "Hull City",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "Coventry City",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Ipswich Town",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "Leeds United",
+    "away": "Newcastle United",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "Liverpool",
+    "away": "Fulham",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "Manchester United",
+    "away": "Manchester City",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "Sunderland",
+    "away": "Arsenal",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Everton",
+    "date": "2026-09-12T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 4
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Liverpool",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Brentford",
+    "away": "Chelsea",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Arsenal",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Everton",
+    "away": "Ipswich Town",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Fulham",
+    "away": "Manchester United",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Leeds United",
+    "away": "Crystal Palace",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Manchester City",
+    "away": "Sunderland",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Hull City",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Coventry City",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Aston Villa",
+    "date": "2026-09-19T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 5
+  },
+  {
+    "home": "Arsenal",
+    "away": "Leeds United",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Brentford",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "Chelsea",
+    "away": "A.F.C. Bournemouth",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "Coventry City",
+    "away": "Newcastle United",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Nottingham Forest",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "Hull City",
+    "away": "Everton",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Fulham",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "Liverpool",
+    "away": "Manchester City",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "Manchester United",
+    "away": "Tottenham Hotspur",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "Sunderland",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-10-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 6
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Sunderland",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Brentford",
+    "away": "Liverpool",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Crystal Palace",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Everton",
+    "away": "Chelsea",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Fulham",
+    "away": "Hull City",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Leeds United",
+    "away": "Manchester United",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Manchester City",
+    "away": "Ipswich Town",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Aston Villa",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Arsenal",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Coventry City",
+    "date": "2026-10-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 7
+  },
+  {
+    "home": "Arsenal",
+    "away": "Everton",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Manchester City",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "Chelsea",
+    "away": "Tottenham Hotspur",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "Coventry City",
+    "away": "Fulham",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Newcastle United",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "Hull City",
+    "away": "Brentford",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Nottingham Forest",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "Liverpool",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "Manchester United",
+    "away": "A.F.C. Bournemouth",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "Sunderland",
+    "away": "Leeds United",
+    "date": "2026-10-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 8
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Leeds United",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Fulham",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Brentford",
+    "away": "Nottingham Forest",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Chelsea",
+    "away": "Manchester United",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Coventry City",
+    "away": "Sunderland",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Hull City",
+    "away": "Ipswich Town",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Liverpool",
+    "away": "Arsenal",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Manchester City",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Everton",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Crystal Palace",
+    "date": "2026-10-31T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 9
+  },
+  {
+    "home": "Arsenal",
+    "away": "Hull City",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Brentford",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Liverpool",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "Everton",
+    "away": "Coventry City",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "Fulham",
+    "away": "Newcastle United",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "A.F.C. Bournemouth",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "Leeds United",
+    "away": "Tottenham Hotspur",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "Manchester United",
+    "away": "Aston Villa",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Manchester City",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "Sunderland",
+    "away": "Chelsea",
+    "date": "2026-11-07T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 10
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Nottingham Forest",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Sunderland",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Brentford",
+    "away": "Everton",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Chelsea",
+    "away": "Leeds United",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Coventry City",
+    "away": "Crystal Palace",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Hull City",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Liverpool",
+    "away": "Manchester United",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Manchester City",
+    "away": "Fulham",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Arsenal",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Ipswich Town",
+    "date": "2026-11-21T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 11
+  },
+  {
+    "home": "Arsenal",
+    "away": "Manchester City",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Newcastle United",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Hull City",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "Everton",
+    "away": "Liverpool",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "Fulham",
+    "away": "A.F.C. Bournemouth",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Aston Villa",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "Leeds United",
+    "away": "Coventry City",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "Manchester United",
+    "away": "Brentford",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Chelsea",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "Sunderland",
+    "away": "Tottenham Hotspur",
+    "date": "2026-11-28T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 12
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Everton",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "Brentford",
+    "away": "Arsenal",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "Chelsea",
+    "away": "Crystal Palace",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "Coventry City",
+    "away": "Ipswich Town",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "Hull City",
+    "away": "Nottingham Forest",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "Liverpool",
+    "away": "Sunderland",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "Manchester City",
+    "away": "Leeds United",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Manchester United",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Fulham",
+    "date": "2026-12-02T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 13
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Hull City",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Crystal Palace",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Brentford",
+    "away": "Manchester City",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Chelsea",
+    "away": "Liverpool",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Everton",
+    "away": "Fulham",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Leeds United",
+    "away": "Ipswich Town",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Manchester United",
+    "away": "Coventry City",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Sunderland",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Arsenal",
+    "date": "2026-12-05T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 14
+  },
+  {
+    "home": "Arsenal",
+    "away": "A.F.C. Bournemouth",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Everton",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "Coventry City",
+    "away": "Aston Villa",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Manchester United",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "Fulham",
+    "away": "Brentford",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "Hull City",
+    "away": "Tottenham Hotspur",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Newcastle United",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "Liverpool",
+    "away": "Leeds United",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "Manchester City",
+    "away": "Chelsea",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "Sunderland",
+    "away": "Nottingham Forest",
+    "date": "2026-12-12T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 15
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Coventry City",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Arsenal",
+    "away": "Manchester United",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Brentford",
+    "away": "Newcastle United",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Ipswich Town",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Chelsea",
+    "away": "Aston Villa",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Leeds United",
+    "away": "Fulham",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Liverpool",
+    "away": "Tottenham Hotspur",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Manchester City",
+    "away": "Hull City",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Everton",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Sunderland",
+    "away": "Crystal Palace",
+    "date": "2026-12-19T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 16
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Leeds United",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Coventry City",
+    "away": "Chelsea",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Arsenal",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Everton",
+    "away": "Sunderland",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Fulham",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Hull City",
+    "away": "Liverpool",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Brentford",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Manchester United",
+    "away": "Nottingham Forest",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Manchester City",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "A.F.C. Bournemouth",
+    "date": "2026-12-26T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 17
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Liverpool",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "Coventry City",
+    "away": "Brentford",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "A.F.C. Bournemouth",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "Everton ",
+    "away": "Manchester City",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "Fulham ",
+    "away": "Arsenal",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "Hull City",
+    "away": "Leeds United",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Chelsea",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "Manchester United ",
+    "away": "Sunderland",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Nottingham Forest",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Brighton & Hove Albion",
+    "date": "2026-12-30T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 18
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Aston Villa",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Arsenal",
+    "away": "Ipswich Town",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Brentford",
+    "away": "Crystal Palace",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Manchester United",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Chelsea",
+    "away": "Newcastle United",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Leeds United",
+    "away": "Everton",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Liverpool",
+    "away": "Coventry City",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Manchester City",
+    "away": "Tottenham Hotspur",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Fulham",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Sunderland",
+    "away": "Hull City",
+    "date": "2027-01-02T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 19
+  },
+  {
+    "home": "Arsenal",
+    "away": "Brentford",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Chelsea",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "Everton",
+    "away": "Aston Villa",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "Fulham",
+    "away": "Tottenham Hotspur",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Coventry City",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "Leeds United",
+    "away": "Manchester City",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "Manchester United",
+    "away": "Newcastle United",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Hull City",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "Sunderland",
+    "away": "Liverpool",
+    "date": "2027-01-06T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 20
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Ipswich Town",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Manchester United",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Brentford",
+    "away": "Brighton & Hove Albion",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Chelsea",
+    "away": "Sunderland",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Coventry City",
+    "away": "Everton",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Hull City",
+    "away": "Arsenal",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Liverpool",
+    "away": "Crystal Palace",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Manchester City",
+    "away": "Nottingham Forest",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Fulham",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Leeds United",
+    "date": "2027-01-16T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 21
+  },
+  {
+    "home": "Arsenal",
+    "away": "Newcastle United",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Manchester City",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Tottenham Hotspur",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "Everton",
+    "away": "Brentford",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "Fulham",
+    "away": "Aston Villa",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Hull City",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "Leeds United",
+    "away": "Chelsea",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "Manchester United",
+    "away": "Liverpool",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "Sunderland",
+    "away": "Coventry City",
+    "date": "2027-01-23T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 22
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Fulham",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Ipswich Town",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Brentford",
+    "away": "Manchester United",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Chelsea",
+    "away": "Nottingham Forest",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Coventry City",
+    "away": "Leeds United",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Hull City",
+    "away": "Crystal Palace",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Liverpool",
+    "away": "Everton",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Manchester City",
+    "away": "Arsenal",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Brighton & Hove Albion",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Sunderland",
+    "date": "2027-01-30T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 23
+  },
+  {
+    "home": "Arsenal",
+    "away": "Liverpool",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Hull City",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Coventry City",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Everton",
+    "away": "Newcastle United",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Fulham",
+    "away": "Manchester City",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Tottenham Hotspur",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Leeds United",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Manchester United",
+    "away": "Chelsea",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Brentford",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Sunderland",
+    "away": "Aston Villa",
+    "date": "2027-02-06T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 24
+  },
+  {
+    "home": "Aston Villa",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "Coventry City",
+    "away": "Liverpool",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Brentford",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "Everton",
+    "away": "Leeds United",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "Fulham",
+    "away": "Nottingham Forest",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "Hull City",
+    "away": "Sunderland",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Arsenal",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "Manchester United",
+    "away": "Brighton & Hove Albion",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Chelsea",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Manchester City",
+    "date": "2027-02-10T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 25
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Crystal Palace",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Arsenal",
+    "away": "Fulham",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Brentford",
+    "away": "Coventry City",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Tottenham Hotspur",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Chelsea",
+    "away": "Ipswich Town",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Leeds United",
+    "away": "Aston Villa",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Liverpool",
+    "away": "Hull City",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Manchester City",
+    "away": "Newcastle United",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Manchester United",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Sunderland",
+    "away": "Everton",
+    "date": "2027-02-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 26
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Chelsea",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "Coventry City",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Sunderland",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "Everton",
+    "away": "Nottingham Forest",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "Fulham",
+    "away": "Leeds United",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "Hull City",
+    "away": "Manchester City",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Brighton & Hove Albion",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "Manchester United",
+    "away": "Arsenal",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Brentford",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Liverpool",
+    "date": "2027-02-27T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 27
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Tottenham Hotspur",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "Arsenal",
+    "away": "Crystal Palace",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "Brentford",
+    "away": "Ipswich Town",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Fulham",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "Chelsea",
+    "away": "Coventry City",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "Leeds United",
+    "away": "Hull City",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "Liverpool",
+    "away": "Aston Villa",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "Manchester City",
+    "away": "Everton",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Newcastle United",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "Sunderland",
+    "away": "Manchester United",
+    "date": "2027-03-03T20:00:00+00:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 28
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Newcastle United",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Hull City",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Chelsea",
+    "away": "Arsenal",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Coventry City",
+    "away": "Manchester City",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Fulham",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Leeds United",
+    "away": "Brighton & Hove Albion",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Liverpool",
+    "away": "Ipswich Town",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Manchester United",
+    "away": "Everton",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Sunderland",
+    "away": "Brentford",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Nottingham Forest",
+    "date": "2027-03-13T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 29
+  },
+  {
+    "home": "Arsenal",
+    "away": "Sunderland",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "Brentford",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Coventry City",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "Everton",
+    "away": "Tottenham Hotspur",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "Fulham",
+    "away": "Liverpool",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "Hull City",
+    "away": "Chelsea",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Crystal Palace",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "Manchester City",
+    "away": "Manchester United",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Leeds United",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Aston Villa",
+    "date": "2027-03-20T15:00:00+00:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 30
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Manchester City",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Brighton & Hove Albion",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Chelsea",
+    "away": "Fulham",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Coventry City",
+    "away": "Arsenal",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Everton",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Leeds United",
+    "away": "Nottingham Forest",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Liverpool",
+    "away": "Newcastle United",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Manchester United",
+    "away": "Hull City",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Sunderland",
+    "away": "Ipswich Town",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Brentford",
+    "date": "2027-04-10T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 31
+  },
+  {
+    "home": "Arsenal",
+    "away": "Aston Villa",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "Brentford",
+    "away": "Leeds United",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Chelsea",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "Everton",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "Fulham",
+    "away": "Sunderland",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "Hull City",
+    "away": "Coventry City",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Manchester United",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "Manchester City",
+    "away": "Crystal Palace",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Tottenham Hotspur",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Liverpool",
+    "date": "2027-04-17T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 32
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Arsenal",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Coventry City",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Brentford",
+    "away": "Fulham",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Chelsea",
+    "away": "Manchester City",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Everton",
+    "away": "Brighton & Hove Albion",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Leeds United",
+    "away": "Liverpool",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Manchester United",
+    "away": "Crystal Palace",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Ipswich Town",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Sunderland",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Hull City",
+    "date": "2027-04-24T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 33
+  },
+  {
+    "home": "Arsenal",
+    "away": "Tottenham Hotspur",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Nottingham Forest",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "Coventry City",
+    "away": "Manchester United",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Aston Villa",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "Fulham",
+    "away": "Everton",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "Hull City",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Leeds United",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "Liverpool",
+    "away": "Chelsea",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "Manchester City",
+    "away": "Brentford",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "Sunderland",
+    "away": "Newcastle United",
+    "date": "2027-05-01T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 34
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Manchester United",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Brentford",
+    "away": "Aston Villa",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Sunderland",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Everton",
+    "away": "Hull City",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Fulham",
+    "away": "Ipswich Town",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Leeds United",
+    "away": "Arsenal",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Manchester City",
+    "away": "Liverpool",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Coventry City",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Crystal Palace",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Chelsea",
+    "date": "2027-05-08T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 35
+  },
+  {
+    "home": "Arsenal",
+    "away": "Nottingham Forest",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Newcastle United",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "Chelsea",
+    "away": "Everton",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "Coventry City",
+    "away": "Tottenham Hotspur",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Brighton & Hove Albion",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "Hull City",
+    "away": "Fulham",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Manchester City",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "Liverpool",
+    "away": "Brentford",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "Manchester United",
+    "away": "Leeds United",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "Sunderland",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-05-15T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 36
+  },
+  {
+    "home": "A.F.C. Bournemouth",
+    "away": "Chelsea",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Brentford",
+    "away": "Hull City",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Brighton & Hove Albion",
+    "away": "Liverpool",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Everton",
+    "away": "Arsenal",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Fulham",
+    "away": "Coventry City",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Leeds United",
+    "away": "Sunderland",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Manchester City",
+    "away": "Aston Villa",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Newcastle United",
+    "away": "Crystal Palace",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Ipswich Town",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Tottenham Hotspur",
+    "away": "Manchester United",
+    "date": "2027-05-23T15:00:00+01:00",
+    "kickoff_confirmed": false,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 37
+  },
+  {
+    "home": "Arsenal",
+    "away": "Brighton & Hove Albion",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Tottenham Hotspur",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  },
+  {
+    "home": "Chelsea",
+    "away": "Brentford",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  },
+  {
+    "home": "Coventry City",
+    "away": "Nottingham Forest",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  },
+  {
+    "home": "Crystal Palace",
+    "away": "Leeds United",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  },
+  {
+    "home": "Hull City",
+    "away": "Newcastle United",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  },
+  {
+    "home": "Ipswich Town",
+    "away": "Everton",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  },
+  {
+    "home": "Liverpool",
+    "away": "A.F.C. Bournemouth",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  },
+  {
+    "home": "Manchester United",
+    "away": "Fulham",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  },
+  {
+    "home": "Sunderland",
+    "away": "Manchester City",
+    "date": "2027-05-30T16:00:00+01:00",
+    "kickoff_confirmed": true,
+    "source": "https://resources.premierleague.pulselive.com/premierleague/document/2026/06/29/37fdab52-4913-4df1-8e52-b5272f6d9a62/Premier-League-Season-2026-27-By-Date.pdf",
+    "amended": false,
+    "round": 38
+  }
+]

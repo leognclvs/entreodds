@@ -88,25 +88,11 @@ SIDEBAR_NAVIGATION = [
         ],
     },
     {
-        "title": _("Odds e Mercados"),
-        "icon": "monitoring",
-        "collapsible": True,
-        "items": [
-            _item(_("Oportunidades de Aposta"), "trending_up", "odds", "bettingopportunity"),
-            _item(_("Odds Históricas"), "history", "odds", "matchmarketodds"),
-            _item(_("Mercados"), "list_alt", "odds", "market"),
-            _item(_("Casas de Aposta"), "storefront", "odds", "bookmaker"),
-        ],
-    },
-    {
-        "title": _("Calculadoras"),
+        "title": _("Palpites"),
         "icon": "calculate",
         "collapsible": True,
         "items": [
             _item(_("Palpites Públicos"), "how_to_vote", "calculators", "publicprediction"),
-            _item(_("Diário de Apostas"), "menu_book", "calculators", "betjournalentry"),
-            _item(_("Simulações de Estratégia"), "science", "calculators", "strategysimulation"),
-            _item(_("Apostas Simuladas"), "model_training", "calculators", "simulatedbet"),
         ],
     },
     {
@@ -119,7 +105,6 @@ SIDEBAR_NAVIGATION = [
             _item(_("Previsões Registradas"), "fact_check", "predictions", "predictionlog"),
             _item(_("Perfis de Calibração"), "balance", "predictions", "calibrationprofile"),
             _item(_("Ajustes por Escopo"), "adjust", "predictions", "calibrationscopeconfig"),
-            _item(_("Faixas de Odds"), "linear_scale", "predictions", "oddsbandconfig"),
             _item(_("Mapeamento de Mercados"), "compare_arrows", "predictions", "predictionmarketmapping"),
         ],
     },

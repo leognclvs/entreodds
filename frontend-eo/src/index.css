@@ -62,3 +62,68 @@
     scrollbar-width: none;
   }
 }
+
+/*
+ * Tema escuro. O site usa quase só a escala neutra `stone` + a cor `paper`,
+ * então basta INVERTER essas variáveis quando <html> tem a classe `dark`:
+ * `bg-stone-900 text-paper` (botão escuro) vira botão claro com texto escuro,
+ * `bg-paper` vira o fundo escuro da página, etc. — sem tocar nos componentes.
+ * O tema é escolhido em `hooks/useTheme.ts` (e aplicado antes do primeiro
+ * render por um script em index.html, pra não piscar claro ao carregar).
+ */
+html.dark {
+  color-scheme: dark;
+  /* Grafite azulado: fundo quase preto com um toque frio, painéis um degrau acima,
+     texto off-white (nunca branco puro, pra não ofuscar). */
+  --color-paper: #0d1015;
+
+  --color-stone-50: #141820;
+  --color-stone-100: #1a1f28;
+  --color-stone-200: #252b36;
+  --color-stone-300: #333b49;
+  --color-stone-400: #6b7585;
+  --color-stone-500: #8b95a5;
+  --color-stone-600: #a9b1be;
+  --color-stone-700: #c4cad4;
+  --color-stone-800: #dde1e8;
+  --color-stone-900: #eceff4;
+  --color-stone-950: #f6f8fb;
+
+  /* Fundos/bordas pastel viram tons escuros translúcidos; textos 700-800 ficam mais claros. */
+  --color-red-50: #231418;   --color-red-100: #2f1a20;   --color-red-200: #4d2630;   --color-red-300: #6e3342;
+  --color-red-600: #f0707e;  --color-red-700: #f58b97;   --color-red-800: #f8a8b1;
+  --color-emerald-50: #0f2420; --color-emerald-100: #12302a; --color-emerald-200: #1b4a40; --color-emerald-300: #26695a;
+  --color-emerald-700: #52d3b0; --color-emerald-800: #7de0c5;
+  --color-green-100: #12302a; --color-green-800: #7de0c5;
+  --color-amber-50: #241d10; --color-amber-100: #30250f; --color-amber-200: #4d3b17; --color-amber-300: #6e5420;
+  --color-amber-700: #f2bd63; --color-amber-800: #f6cd88;
+  --color-blue-50: #101c2e;  --color-blue-100: #142640;  --color-blue-200: #1f3d66;
+  --color-blue-700: #7fb2f5; --color-blue-800: #9ec6f8; --color-blue-900: #b8d5fa;
+}
+
+html.dark .bg-white { background-color: var(--color-stone-50); }
+html.dark .text-white { color: var(--color-stone-950); }
+html.dark ::selection { background: #2f4d7a; color: #fff; }
+html.dark .bg-emerald-600 .text-white,
+html.dark .bg-red-500 .text-white,
+html.dark .bg-emerald-600.text-white,
+html.dark .bg-red-500.text-white { color: #fff; }
+
+/* Artigos (@tailwindcss/typography): `prose-stone` usa variáveis próprias. */
+html.dark .prose {
+  --tw-prose-body: var(--color-stone-700);
+  --tw-prose-headings: var(--color-stone-900);
+  --tw-prose-lead: var(--color-stone-600);
+  --tw-prose-links: var(--color-stone-900);
+  --tw-prose-bold: var(--color-stone-900);
+  --tw-prose-counters: var(--color-stone-500);
+  --tw-prose-bullets: var(--color-stone-400);
+  --tw-prose-hr: var(--color-stone-200);
+  --tw-prose-quotes: var(--color-stone-800);
+  --tw-prose-quote-borders: var(--color-stone-300);
+  --tw-prose-captions: var(--color-stone-500);
+  --tw-prose-code: var(--color-stone-900);
+  --tw-prose-pre-bg: var(--color-stone-100);
+  --tw-prose-th-borders: var(--color-stone-300);
+  --tw-prose-td-borders: var(--color-stone-200);
+}

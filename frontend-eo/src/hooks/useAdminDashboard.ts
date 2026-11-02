@@ -16,7 +16,7 @@ async function contar(url: string, params?: Record<string, unknown>): Promise<nu
 
 /**
  * Números de visão geral do painel administrativo — só cobre o que já tem
- * endpoint de listagem hoje (conteúdo, ligas rastreadas, odds, perfis).
+ * endpoint de listagem hoje (conteúdo, ligas rastreadas, perfis).
  * Métricas de assinatura/receita ficam de fora por enquanto: o app
  * `billing` só expõe endpoints escopados ao próprio usuário
  * (`/my-subscription/`...), não um admin-wide de todas as assinaturas —
@@ -29,8 +29,6 @@ export function useAdminDashboard() {
       { queryKey: ["admin-count", "articles-publicados"], queryFn: () => contar("/content/articles/", { status: "publicado" }) },
       { queryKey: ["admin-count", "articles-rascunho"], queryFn: () => contar("/content/articles/", { status: "rascunho" }) },
       { queryKey: ["admin-count", "sofa-leagues"], queryFn: () => contar("/sofascore/leagues/") },
-      { queryKey: ["admin-count", "odds"], queryFn: () => contar("/odds/betting-opportunities/") },
-      { queryKey: ["admin-count", "odds-ativas"], queryFn: () => contar("/odds/betting-opportunities/", { status: "active" }) },
       { queryKey: ["admin-count", "usuarios"], queryFn: () => contar("/accounts/profiles/") },
     ],
     combine: (results) => ({
@@ -39,9 +37,7 @@ export function useAdminDashboard() {
       articlesPublicados: results[1].data ?? 0,
       articlesRascunho: results[2].data ?? 0,
       sofaLeagues: results[3].data ?? 0,
-      odds: results[4].data ?? 0,
-      oddsAtivas: results[5].data ?? 0,
-      usuarios: results[6].data ?? 0,
+      usuarios: results[4].data ?? 0,
     }),
   });
 }

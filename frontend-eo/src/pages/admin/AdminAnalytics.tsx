@@ -1,14 +1,13 @@
 import { clsx } from "clsx";
 import { useState } from "react";
 
-import { BacktestTab } from "@/pages/admin/analytics/BacktestTab";
 import { ComparatorTab } from "@/pages/admin/analytics/ComparatorTab";
 import { OverviewTab } from "@/pages/admin/analytics/OverviewTab";
 import { PatternsTab } from "@/pages/admin/analytics/PatternsTab";
 import { QueryBuilderTab } from "@/pages/admin/analytics/QueryBuilderTab";
 import { StatsToolkitTab } from "@/pages/admin/analytics/StatsToolkitTab";
 
-type Aba = "visao-geral" | "consultas" | "comparador" | "padroes" | "estatistica" | "backtest";
+type Aba = "visao-geral" | "consultas" | "comparador" | "padroes" | "estatistica";
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: "visao-geral", label: "Visão Geral" },
@@ -16,7 +15,6 @@ const ABAS: { id: Aba; label: string }[] = [
   { id: "comparador", label: "Comparador" },
   { id: "padroes", label: "Padrões" },
   { id: "estatistica", label: "Ferramentas Estatísticas" },
-  { id: "backtest", label: "Backtest" },
 ];
 
 /**
@@ -59,7 +57,6 @@ export default function AdminAnalytics() {
       {aba === "comparador" && <ComparatorTab />}
       {aba === "padroes" && <PatternsTab />}
       {aba === "estatistica" && <StatsToolkitTab />}
-      {aba === "backtest" && <BacktestTab />}
     </div>
   );
 }

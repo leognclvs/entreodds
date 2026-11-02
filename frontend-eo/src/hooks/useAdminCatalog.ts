@@ -26,8 +26,14 @@ interface Pagina<T> {
 }
 
 async function listarTudo<T>(url: string): Promise<T[]> {
-  const { data } = await api.get<Pagina<T>>(url);
-  return data.results;
+  let proxima: string | null = url;
+  const registros: T[] = [];
+  while (proxima) {
+    const { data }: { data: Pagina<T> } = await api.get<Pagina<T>>(proxima);
+    registros.push(...data.results);
+    proxima = data.next;
+  }
+  return registros;
 }
 
 // ─── Leitura (forma COMPLETA — `types/catalogAdmin.ts`) ────────────────────

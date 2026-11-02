@@ -7,7 +7,7 @@ import type { ReputationThresholds, ReputationWeights } from "@/hooks/useSiteCon
 
 const LABEL_PESO: Record<keyof ReputationWeights, string> = {
   roi: "ROI",
-  odds: "Odds médias",
+  odds: "Dificuldade dos palpites",
   consistency: "Consistência",
   tenure: "Tempo de casa",
   recent: "Desempenho recente (30d)",

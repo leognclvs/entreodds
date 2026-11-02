@@ -8,6 +8,7 @@ import { MatchHeadToHeadPanel } from "@/components/match/MatchHeadToHeadPanel";
 import { MatchLineups } from "@/components/match/MatchLineups";
 import { MatchPredictionsPanel } from "@/components/match/MatchPredictionsPanel";
 import { MatchStatsPanel } from "@/components/match/MatchStatsPanel";
+import { MatchFullStatistics } from "@/components/match/MatchFullStatistics";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
@@ -67,7 +68,7 @@ export default function MatchPage() {
           <span className={match.status === "live" ? "text-red-600" : ""}>{STATUS_LABEL[match.status]}</span>
         </div>
 
-        <div className="flex items-center justify-center gap-6 sm:gap-12">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 sm:gap-8">
           <TimeDoJogo id={match.home_team} nome={match.home_team_name} logo={match.home_team_logo} />
 
           <div className="flex flex-col items-center">
@@ -78,7 +79,7 @@ export default function MatchPage() {
             ) : (
               <span className="text-center">
                 <span className="block font-mono text-xl font-bold text-stone-900">{formatDataBR(match.date)}</span>
-                <span className="block font-mono text-sm text-stone-500">{formatHoraBR(match.date)} (Brasília)</span>
+                <span className="block font-mono text-sm text-stone-500">{match.kickoff_tbc ? "Horário a confirmar" : `${formatHoraBR(match.date)} (Brasília)`}</span>
               </span>
             )}
             {(match.home_penalties != null || match.away_penalties != null) && (
@@ -93,7 +94,7 @@ export default function MatchPage() {
 
         <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-stone-400">
           {match.venue_name && <span>{match.venue_name}{match.venue_city && `, ${match.venue_city}`}</span>}
-          {match.referee_name && <span>Árbitro: {match.referee_name}</span>}
+          {match.referee_name && <Link className="hover:underline" to={`/arbitros/${encodeURIComponent(match.referee_name)}`}>Árbitro: {match.referee_name}</Link>}
           {match.home_coach && <span>Téc. {match.home_team_name}: {match.home_coach}</span>}
           {match.away_coach && <span>Téc. {match.away_team_name}: {match.away_coach}</span>}
         </div>
@@ -125,7 +126,7 @@ export default function MatchPage() {
         ) : !stats ? (
           <EmptyState title="Estatísticas indisponíveis" description="Esta partida ainda não teve estatísticas coletadas." />
         ) : (
-          <MatchStatsPanel stats={stats} />
+          bundle?.data.statistics_periods?.length ? <MatchFullStatistics periods={bundle.data.statistics_periods} home={match.home_team_name} away={match.away_team_name} /> : <MatchStatsPanel stats={stats} />
         ))}
 
       {aba === "previsoes" &&
@@ -177,5 +178,5 @@ function TimeDoJogo({ id, nome, logo }: { id: string | null; nome: string; logo?
       <span className="max-w-28 text-sm font-bold text-stone-900 sm:max-w-40 sm:text-base">{nome}</span>
     </div>
   );
-  return id ? <Link to={`/times/${id}`}>{conteudo}</Link> : conteudo;
+  return id ? <Link className="min-w-0 justify-self-center" to={`/times/${id}`}>{conteudo}</Link> : conteudo;
 }

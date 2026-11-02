@@ -1,8 +1,17 @@
 # Backend EntreOdds
 
 API completa da plataforma EntreOdds, construída em **Django + Django REST
-Framework**, com **SQLite** em desenvolvimento e **PostgreSQL** em produção
-(veja [Deploy (Railway)](#9-deploy-railway) no final).
+Framework**, com **SQLite** em desenvolvimento e **PostgreSQL (Neon)** em
+produção (veja [3.4 Sofascore e Neon](#34-dados-do-sofascore-e-banco-no-neon) e
+[Deploy (Railway)](#9-deploy-railway)).
+
+> **Atualização — de odds para probabilidades.** O produto não trabalha mais
+> com odds nem casas de apostas: a interface mostra só probabilidades
+> (motor de previsão) e pontos virtuais. Os apps `odds` e `calculators` (e
+> as seções de fórmulas de EV/Kelly abaixo) continuam no código por
+> compatibilidade, mas não têm mais tela. Internamente, o "multiplicador"
+> usado nos pontos de palpites/bolões é 1 ÷ probabilidade. Os dados
+> esportivos vêm do **Sofascore** (`apps.sofascore`), não mais da SportMonks.
 
 Este documento é a porta de entrada: explica o que o projeto é, como rodar,
 como cada parte encaixa, e a matemática por trás das calculadoras e do motor
@@ -14,10 +23,9 @@ lendo só o código, e usar este README para ter a visão geral antes de mergulh
 
 ## 1. O que é o EntreOdds
 
-O EntreOdds é uma plataforma de conteúdo e ferramentas para apostas
-esportivas de futebol: catálogo de times/campeonatos/partidas com
-estatísticas, comparação de odds, calculadoras de valor esperado e Kelly, um
-motor de previsão estatístico próprio, diário de apostas pessoal, bolões
+O EntreOdds é uma plataforma de conteúdo e estatística de futebol: catálogo
+de campeonatos/times/partidas (dados do Sofascore), um motor de previsão
+estatístico próprio que gera probabilidades, palpites públicos, bolões
 entre amigos, um sistema de "Liga" geográfica com promoção/rebaixamento
 territorial (bairro → cidade → regional → estadual → nacional),
 gamificação (XP, níveis, reputação, ranking), uma loja com moeda virtual
@@ -45,7 +53,8 @@ vêm antes dele nesta lista):
 | `accounts` | Usuário customizado (login por email), perfil público, convites de cadastro fechado, configuração global do site. |
 | `content` | Editorial do site: autores e artigos. |
 | `catalog` | O catálogo esportivo: competições, times, jogadores, temporadas, partidas e todas as estatísticas coletadas. |
-| `odds` | Casas de apostas, catálogo de mercados/seleções, odds históricas, oportunidades de valor. |
+| `sofascore` | Download dos dados do Sofascore para o banco (`ApiCache`), ligas rastreadas, leitura/transformação para o frontend e previsões a partir desses dados. |
+| `odds` | (legado, sem tela) Casas de apostas, catálogo de mercados/seleções, odds históricas, oportunidades de valor. |
 | `calculators` | As fórmulas de apostas de valor (`formulas.py`) + diário de apostas, simulador de estratégia, apostas simuladas e palpites públicos. |
 | `predictions` | O motor de previsão estatístico (Poisson + geração de ~30 mercados) e sua configuração/calibração. |
 | `social` | Gamificação (XP/nível/reputação/conquistas), feed de atividades, seguir/bloquear, notificações, comentários. |
@@ -214,6 +223,65 @@ backend-eo/
       signals.py            # comunicação entre apps (quando existir)
       migrations/
 ```
+
+---
+
+### 3.4 Dados do Sofascore e banco no Neon
+
+A integração usa `curl_cffi` para ler somente HTML público do Sofascore,
+sem acessar APIs nem executar JavaScript. O conteúdo estruturado é preservado
+em `ApiCache`; a transformação para o frontend acontece na leitura.
+O escopo atual é somente Premier League 2026/27. O admin acompanha a fila,
+o progresso e os recursos indisponíveis. Veja o [guia operacional e os limites
+verificados](apps/sofascore/README.md).
+
+Os dados coletados também são projetados no Catálogo Esportivo (times,
+jogadores, competições, temporadas, partidas e dados relacionados disponíveis).
+Para preencher o catálogo com caches anteriores, após aplicar as migrations,
+execute `python manage.py project_sofascore_catalog`. O comando não faz chamadas
+ao Sofascore e pode ser repetido sem duplicar registros. Reinicie o worker ao
+atualizar o código.
+
+**Banco (Neon).** Defina `DATABASE_URL` no `.env`:
+
+```
+DATABASE_URL=postgresql://usuario:senha@ep-xxxx-pooler.<regiao>.aws.neon.tech/neondb?sslmode=require
+```
+
+`config/settings.py` já ativa `conn_health_checks` (o Neon suspende conexões
+ociosas) e desliga cursores no servidor (incompatíveis com o pooler). Depois
+rode `python manage.py migrate`. Para levar dados já existentes do SQLite:
+`python manage.py dumpdata --exclude contenttypes --exclude auth.permission > dados.json`
+(com `DATABASE_URL` vazia), troque a `DATABASE_URL` pela do Neon e rode
+`python manage.py loaddata dados.json`.
+
+**Download dos dados.**
+
+```bash
+python manage.py run_sofascore_worker             # serviço separado no servidor
+python manage.py run_sofascore_worker --once      # alternativa para cron
+python manage.py sync_sofascore --league <slug>   # execução manual
+python manage.py sync_sofascore --enqueue-only    # apenas coloca na fila
+python manage.py sync_sofascore --force           # revisita jogos consolidados
+```
+
+O worker usa o mesmo banco do serviço web. A linha `worker` do Procfile não
+cria um serviço Railway automaticamente: configure-o com o Start Command
+`python manage.py run_sofascore_worker`. O intervalo padrão por temporada é
+15 minutos, configurável no admin. Jogos identificados como encerrados têm
+seu cabeçalho atualizado e uma revisão adicional pelo menos 24 horas depois.
+
+O calendário integral vem dos PDFs oficiais e os resultados do CSV público.
+Recursos avançados ausentes do HTML permanecem indisponíveis; não se coletam outras temporadas. Dados ausentes
+são informados no admin; falhas preservam o cache anterior. HTTP 403/429
+interrompe o job sem contorno de desafios. Os scripts legados de exportação
+por API não fazem parte desta integração.
+
+**Modo só-banco.** Com `SOFASCORE_OFFLINE=True` o site nunca chama o Sofascore:
+serve o que foi gravado (sem olhar o TTL) e responde 502 "dado ainda não
+sincronizado" para o que faltar. `True` é o padrão. Com `False`, as telas
+podem buscar HTML quando o dado passa do TTL (`client.TTL`); APIs continuam
+desabilitadas.
 
 ---
 

@@ -1,31 +1,17 @@
-"""
-Cliente HTTP + camada de cache do Sofascore (API pública, sem chave).
+"""Loaders backed exclusively by public HTML and the local database cache.
 
-A API não é documentada nem oficial — protegida por Cloudflare, bloqueia
-qualquer cliente HTTP "normal" (`requests` puro leva 403 mesmo com headers
-de navegador). `curl_cffi` contorna isso imitando a impressão digital TLS
-de um Chrome de verdade (`impersonate="chrome120"`), sem precisar abrir
-navegador nenhum (bem mais leve que o scraper Playwright antigo).
-
-NENHUMA view chama a API direto: tudo passa por `get_cached`, que só gasta
-uma chamada quando o dado passou do TTL (ou num refresh manual do admin).
-Se a chamada falhar mas houver cópia no cache, devolve a antiga
-(`stale=True`) — a fonte pode ficar instável (Cloudflare pode endurecer a
-proteção a qualquer momento), então degradar pro último dado bom é melhor
-que quebrar a tela.
+Legacy resource paths are internal labels; they are never requested as URLs.
+All network traffic lives in public_pages.py, which rejects API addresses.
 """
 
 from datetime import timedelta
 
-from curl_cffi import requests as curl_requests
 from django.conf import settings
 from django.utils import timezone
 
-from .models import ApiCache
+from .models import ApiCache, TrackedLeague
+from . import public_pages
 
-BASE_URL = "https://api.sofascore.com/api/v1"
-TIMEOUT = 20
-IMPERSONATE = "chrome120"
 MAX_ROUNDS = 50  # trava de segurança ao varrer rodadas de uma temporada
 
 TTL = {
@@ -42,33 +28,26 @@ TTL = {
 }
 
 
-class SofascoreError(Exception):
-    """Erro amigável — as views capturam e devolvem 502 com mensagem clara."""
+SofascoreError = public_pages.Unavailable
 
 
 def _get(path: str, params: dict | None = None) -> dict:
-    try:
-        res = curl_requests.get(f"{BASE_URL}{path}", params=params or {}, impersonate=IMPERSONATE, timeout=TIMEOUT)
-    except Exception as exc:  # curl_cffi levanta seus próprios tipos de erro de rede
-        raise SofascoreError(f"Falha de rede ao chamar o Sofascore: {exc}") from exc
-
-    if res.status_code == 404:
-        raise SofascoreError("Não encontrado no Sofascore (id errado ou recurso não existe).")
-    if res.status_code == 403:
-        raise SofascoreError("Sofascore bloqueou a chamada (proteção anti-bot) — tente de novo em instantes.")
-    if res.status_code >= 400:
-        raise SofascoreError(f"Sofascore respondeu HTTP {res.status_code}.")
-
-    try:
-        return res.json()
-    except ValueError as exc:
-        raise SofascoreError(f"Resposta inesperada do Sofascore: {exc}") from exc
+    if getattr(settings, "SOFASCORE_JSON_ENABLED", False):
+        from .json_client import read
+        return read(path, params)
+    return public_pages.read_resource(path, params)
 
 
 # ── Cache-through ─────────────────────────────────────────────────────────────
 def get_cached(cache_key: str, loader, kind: str):
     """Devolve `(payload, fetched_at, stale)`. Serve do cache dentro do TTL de `kind`; passou, recarrega — se falhar e houver cópia antiga, devolve com `stale=True`."""
     row = ApiCache.objects.filter(cache_key=cache_key).first()
+    # Modo "só do banco" (SOFASCORE_OFFLINE=True): o site nunca chama o
+    # Sofascore — serve o que o `sync_sofascore` gravou, sem olhar o TTL.
+    if getattr(settings, "SOFASCORE_OFFLINE", False):
+        if row:
+            return row.payload, row.fetched_at, timezone.now() >= row.fetched_at + TTL[kind]
+        raise SofascoreError("Dado ainda não sincronizado — rode `python manage.py sync_sofascore`.")
     if row and timezone.now() < row.fetched_at + TTL[kind]:
         return row.payload, row.fetched_at, False
 
@@ -77,6 +56,8 @@ def get_cached(cache_key: str, loader, kind: str):
         row, _ = ApiCache.objects.update_or_create(
             cache_key=cache_key, defaults={"kind": kind, "payload": payload, "fetched_at": timezone.now()},
         )
+        from .catalog_sync import project_saved_cache
+        project_saved_cache(row)
         return payload, row.fetched_at, False
     except SofascoreError:
         if row:
@@ -86,26 +67,41 @@ def get_cached(cache_key: str, loader, kind: str):
 
 def force_refresh(cache_key: str, loader, kind: str):
     payload = loader()
-    ApiCache.objects.update_or_create(
+    row, _ = ApiCache.objects.update_or_create(
         cache_key=cache_key, defaults={"kind": kind, "payload": payload, "fetched_at": timezone.now()},
     )
+    from .catalog_sync import project_saved_cache
+    project_saved_cache(row)
     return payload
 
 
 # ── Loaders por recurso (payload cru; a transformação é na leitura) ──────────
 def search_tournaments(query: str) -> list:
     """`/search/all?q=` — usado pelo admin pra achar o `tournament_id` certo a partir de um nome."""
-    data = _get("/search/all", {"q": query})
-    return [r["entity"] for r in (data.get("results") or []) if r.get("type") == "uniqueTournament"]
+    if query.strip().startswith("https://"):
+        p = public_pages.read_page(query)["props"]
+        return [p["uniqueTournament"]] if p.get("uniqueTournament") else []
+    rows = TrackedLeague.objects.filter(name__icontains=query).order_by("tournament_id").values("tournament_id", "name", "country").distinct()
+    return [{"id": row["tournament_id"], "name": row["name"], "category": {"name": row["country"]}} for row in rows]
 
 
-def tournament_meta(tournament_id: int) -> dict:
+def tournament_meta(tournament_id: int, source_url: str = "") -> dict:
     """`{name, country, logo, seasons:[{id,name,year}]}` — pra montar/validar a TrackedLeague."""
-    ut = _get(f"/unique-tournament/{tournament_id}").get("uniqueTournament") or {}
+    if not source_url:
+        source_url = TrackedLeague.objects.filter(tournament_id=tournament_id).exclude(source_url="").values_list("source_url", flat=True).first() or ""
+    if source_url:
+        p = public_pages.read_page(source_url, metadata_only=True)["props"]
+        ut = p.get("uniqueTournament") or {}
+        if tournament_id and ut.get("id") != tournament_id:
+            raise SofascoreError("O link não corresponde ao campeonato informado.")
+        tournament_id = ut.get("id")
+    else:
+        ut = _get(f"/unique-tournament/{tournament_id}").get("uniqueTournament") or {}
     if not ut:
         raise SofascoreError(f"Torneio {tournament_id} não encontrado no Sofascore.")
-    seasons = sorted(tournament_seasons(tournament_id), key=lambda s: str(s.get("year") or s.get("name")), reverse=True)
+    seasons = sorted(p.get("seasons", []) if source_url else tournament_seasons(tournament_id), key=lambda s: str(s.get("year") or s.get("name")), reverse=True)
     return {
+        "tournament_id": tournament_id,
         "name": ut.get("name") or "",
         "country": (ut.get("category") or {}).get("name") or "",
         "logo": tournament_logo_url(tournament_id),
@@ -126,7 +122,7 @@ def load_top_scorers(tournament_id: int, season_id: int) -> dict:
     try:
         return _get(f"/unique-tournament/{tournament_id}/season/{season_id}/top-players/overall").get("topPlayers", {}) or {}
     except SofascoreError:
-        return {}
+        raise
 
 
 def load_rounds_info(tournament_id: int, season_id: int) -> dict:
@@ -134,7 +130,7 @@ def load_rounds_info(tournament_id: int, season_id: int) -> dict:
     try:
         return _get(f"/unique-tournament/{tournament_id}/season/{season_id}/rounds")
     except SofascoreError:
-        return {}
+        raise
 
 
 def load_round_events(tournament_id: int, season_id: int, round_number: int) -> list:
@@ -142,19 +138,8 @@ def load_round_events(tournament_id: int, season_id: int, round_number: int) -> 
 
 
 def load_all_fixtures(tournament_id: int, season_id: int) -> list:
-    """Varre todas as rodadas da temporada (via `rounds`) e concatena — uma chamada por rodada, cacheadas juntas como um payload só."""
-    info = load_rounds_info(tournament_id, season_id)
-    rounds = info.get("rounds") or []
-    total = max((r.get("round", 0) for r in rounds), default=0) or (info.get("currentRound") or {}).get("round", 0)
-    total = min(total or 1, MAX_ROUNDS)
-
-    eventos: list = []
-    for numero in range(1, total + 1):
-        try:
-            eventos.extend(load_round_events(tournament_id, season_id, numero))
-        except SofascoreError:
-            continue
-    return eventos
+    """Discover the subset of fixtures linked in public HTML; never an API crawl."""
+    return public_pages.discover_events(tournament_id, season_id)
 
 
 def load_event(event_id: int) -> dict:
@@ -165,32 +150,52 @@ def load_event_statistics(event_id: int) -> list:
     try:
         return _get(f"/event/{event_id}/statistics").get("statistics", []) or []
     except SofascoreError:
-        return []
+        raise
 
 
 def load_event_lineups(event_id: int) -> dict:
     try:
         return _get(f"/event/{event_id}/lineups")
     except SofascoreError:
-        return {}
+        raise
 
 
 def load_event_incidents(event_id: int) -> list:
     try:
         return _get(f"/event/{event_id}/incidents").get("incidents", []) or []
     except SofascoreError:
-        return []
+        raise
 
 
 def load_h2h(event_id: int) -> list:
-    try:
-        return _get(f"/event/{event_id}/h2h/events").get("events", []) or []
-    except SofascoreError:
-        return []
+    row = ApiCache.objects.filter(cache_key=f"event:{event_id}").first()
+    if not row:
+        raise SofascoreError("Partida ainda não coletada.")
+    team_ids = {(row.payload.get(side) or {}).get("id") for side in ("homeTeam", "awayTeam")}
+    return [ev for ev in _known_events() if {ev.get("homeTeam", {}).get("id"), ev.get("awayTeam", {}).get("id")} == team_ids]
 
 
 def load_live_events() -> list:
-    return _get("/sport/football/events/live").get("events", []) or []
+    return [ev for ev in _known_events() if ev.get("status", {}).get("type") == "inprogress"]
+
+
+def _known_events():
+    from .scope import allowed_pairs
+    pairs = allowed_pairs()
+    if pairs is not None:
+        from apps.catalog.models import Match
+        from django.db.models import Q
+        from apps.catalog.premier_league import match_event
+        query = Q(pk__in=[])
+        for t, s in pairs:
+            query |= Q(competition__sofascore_id=t, season__sofascore_id=s)
+        return [match_event(m) for m in Match.objects.filter(query).select_related("home_team", "away_team", "competition", "season")]
+    events = {}
+    for payload in ApiCache.objects.filter(cache_key__startswith="fixtures:").values_list("payload", flat=True).iterator():
+        for event in payload if isinstance(payload, list) else []:
+            if event.get("id"):
+                events[event["id"]] = event
+    return list(events.values())
 
 
 def load_team(team_id: int) -> dict:
@@ -202,11 +207,9 @@ def load_team_players(team_id: int) -> list:
 
 
 def load_team_events(team_id: int, upcoming: bool) -> list:
-    path = f"/team/{team_id}/events/{'next' if upcoming else 'last'}/0"
-    try:
-        return _get(path).get("events", []) or []
-    except SofascoreError:
-        return []
+    events = [ev for ev in _known_events() if team_id in ((ev.get("homeTeam") or {}).get("id"), (ev.get("awayTeam") or {}).get("id"))
+              and ((ev.get("status") or {}).get("type") == "notstarted") == upcoming]
+    return sorted(events, key=lambda ev: ev.get("startTimestamp", 0), reverse=not upcoming)
 
 
 def load_player(player_id: int) -> dict:
@@ -218,18 +221,12 @@ def load_player_events(player_id: int) -> list:
     try:
         return _get(f"/player/{player_id}/events/last/0").get("events", []) or []
     except SofascoreError:
-        return []
+        raise
 
 
 def fetch_image(path: str) -> tuple[bytes, str]:
-    """Busca uma imagem crua do Sofascore (`path` relativo, ex.: '/team/5981/image') — devolve `(bytes, content_type)`. Usado pelo proxy de imagens (ver `views.ImageProxyView`): o navegador do visitante NÃO consegue baixar direto do Sofascore (mesmo bloqueio anti-bot dos endpoints JSON), então o backend busca com `curl_cffi` e repassa."""
-    try:
-        res = curl_requests.get(f"{BASE_URL}{path}", impersonate=IMPERSONATE, timeout=TIMEOUT)
-    except Exception as exc:
-        raise SofascoreError(f"Falha de rede ao buscar imagem do Sofascore: {exc}") from exc
-    if res.status_code != 200:
-        raise SofascoreError(f"Sofascore respondeu HTTP {res.status_code} pra imagem.")
-    return res.content, res.headers.get("content-type", "image/png")
+    """Disabled: Sofascore image URLs are API endpoints as well."""
+    raise SofascoreError("Imagens do Sofascore usam endpoints de API e estão desabilitadas nesta integração.")
 
 
 #: URL pública do NOSSO backend (não do Sofascore) — usada só pra montar as
@@ -243,12 +240,23 @@ def _public_base_url() -> str:
 
 
 def team_logo_url(team_id: int) -> str:
-    return f"{_public_base_url()}/api/sofascore/image/team/{team_id}/"
+    return _catalog_image("team", team_id, "logo")
 
 
 def player_photo_url(player_id: int) -> str:
-    return f"{_public_base_url()}/api/sofascore/image/player/{player_id}/"
+    return _catalog_image("player", player_id, "photo")
 
 
 def tournament_logo_url(tournament_id: int) -> str:
-    return f"{_public_base_url()}/api/sofascore/image/tournament/{tournament_id}/"
+    return _catalog_image("competition", tournament_id, "logo")
+
+
+def _catalog_image(kind, rid, field):
+    from apps.catalog import models as catalog
+    model = {"team": catalog.Team, "player": catalog.Player, "competition": catalog.Competition}[kind]
+    obj = model.objects.filter(sofascore_id=rid).only(field).first()
+    image = getattr(obj, field, None) if obj else None
+    if not image:
+        return ""
+    url = image.url
+    return url if url.startswith(("https://", "http://")) else f"{_public_base_url().rstrip('/')}/{url.lstrip('/')}"

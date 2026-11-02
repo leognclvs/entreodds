@@ -43,7 +43,7 @@ export default function Premium() {
       <div className="mb-8 text-center">
         <Crown className="mx-auto mb-3 h-8 w-8 text-amber-600" />
         <h2 className="font-serif text-3xl font-bold text-stone-900">Assinatura Premium</h2>
-        <p className="mt-2 text-sm text-stone-500">Desbloqueie recursos avançados de análise e apostas.</p>
+        <p className="mt-2 text-sm text-stone-500">Desbloqueie recursos avançados de análise.</p>
       </div>
 
       {isAuthenticated && !carregandoAssinatura && (

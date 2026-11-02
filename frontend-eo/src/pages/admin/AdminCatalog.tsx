@@ -7,8 +7,10 @@ import { PlayersTab } from "@/pages/admin/catalog/PlayersTab";
 import { RegrasTab } from "@/pages/admin/catalog/RegrasTab";
 import { SeasonsTab } from "@/pages/admin/catalog/SeasonsTab";
 import { TeamsTab } from "@/pages/admin/catalog/TeamsTab";
+import { RelatedRecordsTab } from "@/pages/admin/catalog/RelatedRecordsTab";
+import { LogosTab } from "@/pages/admin/catalog/LogosTab";
 
-type Aba = "competicoes" | "times" | "jogadores" | "temporadas" | "regras" | "partidas";
+type Aba = "competicoes" | "times" | "jogadores" | "temporadas" | "regras" | "partidas" | "transferencias" | "vinculos" | "paises" | "escudos";
 
 const ABAS: { id: Aba; label: string }[] = [
   { id: "competicoes", label: "Competições" },
@@ -17,6 +19,10 @@ const ABAS: { id: Aba; label: string }[] = [
   { id: "temporadas", label: "Temporadas" },
   { id: "regras", label: "Regras" },
   { id: "partidas", label: "Partidas" },
+  { id: "transferencias", label: "Transferências" },
+  { id: "vinculos", label: "Vínculos por temporada" },
+  { id: "paises", label: "Países" },
+  { id: "escudos", label: "Escudos" },
 ];
 
 /**
@@ -51,7 +57,7 @@ export default function AdminCatalog() {
         <p className="text-sm text-stone-500">Competições, times, jogadores, temporadas e partidas.</p>
       </div>
 
-      <div className="mb-6 flex gap-1 border-b border-stone-200">
+      <div className="mb-6 flex flex-wrap gap-1 border-b border-stone-200">
         {ABAS.map((item) => (
           <button
             key={item.id}
@@ -72,6 +78,10 @@ export default function AdminCatalog() {
       {aba === "temporadas" && <SeasonsTab />}
       {aba === "regras" && <RegrasTab />}
       {aba === "partidas" && <MatchesTab />}
+      {aba === "transferencias" && <RelatedRecordsTab />}
+      {aba === "vinculos" && <RelatedRecordsTab memberships initial="team-seasons" />}
+      {aba === "paises" && <RelatedRecordsTab initial="countries" />}
+      {aba === "escudos" && <LogosTab />}
     </div>
   );
 }

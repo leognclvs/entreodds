@@ -2,6 +2,9 @@ from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from .views import (
+    CatalogFixtureDetailView,
+    CatalogFixtureH2HView,
+    CatalogFixtureUnavailableView,
     FixtureDetailView,
     FixtureH2HView,
     FixturePredictionView,
@@ -16,6 +19,9 @@ router = DefaultRouter()
 router.register("leagues", TrackedLeagueViewSet, basename="sofa-league")
 
 urlpatterns = [
+    path("fixtures/<uuid:catalog_id>/", CatalogFixtureDetailView.as_view()),
+    path("fixtures/<uuid:catalog_id>/predict/", CatalogFixtureUnavailableView.as_view()),
+    path("fixtures/<uuid:catalog_id>/head-to-head/", CatalogFixtureH2HView.as_view()),
     path("image/<str:kind>/<int:rid>/", ImageProxyView.as_view(), name="sofa-image"),
     path("livescores/", LiveScoresView.as_view(), name="sofa-livescores"),
     path("fixtures/<int:rid>/predict/", FixturePredictionView.as_view(), name="sofa-fixture-predict"),

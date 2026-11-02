@@ -35,7 +35,6 @@ function OutcomeRow({
         <span className={favorito ? "font-bold text-stone-900" : "text-stone-600"}>{outcome.label}</span>
         <span className="flex items-center gap-2">
           <span className="font-mono text-stone-500">{pct.toFixed(1)}%</span>
-          <span className="font-mono text-stone-400">odd {outcome.fair_odd}</span>
           {podePalpitar && (
             <button
               onClick={onPalpitar}
@@ -143,7 +142,7 @@ function BarraDePalpite({
         <div>
           <p className="text-[10px] font-bold tracking-wider text-stone-400 uppercase">Seu palpite público</p>
           <p className="text-sm font-bold text-stone-900">
-            {selecao.outcome.label} <span className="font-mono text-stone-500">· odd {selecao.outcome.fair_odd}</span>
+            {selecao.outcome.label} <span className="font-mono text-stone-500">· {(selecao.outcome.probability * 100).toFixed(1)}%</span>
           </p>
         </div>
         <button onClick={onFechar} className="text-xs text-stone-400 hover:text-stone-700">
@@ -168,7 +167,7 @@ function BarraDePalpite({
         {criar.isPending ? "Registrando..." : "Confirmar palpite"}
       </button>
       <p className="mt-2 text-center text-[10px] text-stone-400">
-        Vale pontos na sua <Link to="/comunidade" className="underline underline-offset-2">Liga</Link> só se acertar — sem odd real, sem dinheiro.
+        Vale ~{Math.round(10 * Number(selecao.outcome.fair_odd))} pontos na sua <Link to="/comunidade" className="underline underline-offset-2">Liga</Link> se acertar — quanto menos provável, mais pontos. Sem dinheiro envolvido.
       </p>
     </div>
   );
@@ -178,7 +177,7 @@ const ORDEM_CATEGORIAS: MarketCategory[] = ["resultado", "gols", "individuais", 
 
 /**
  * Aba "Previsões": mercados calculados pelo motor próprio (`apps.predictions`) —
- * probabilidade + odd justa de cada resultado possível, agrupados por
+ * probabilidade de cada resultado possível, agrupados por
  * categoria. Puramente estatístico, não é garantia de resultado.
  *
  * Cada seleção pode virar um PALPITE PÚBLICO (`apps.calculators.

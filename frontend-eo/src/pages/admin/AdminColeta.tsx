@@ -1,4 +1,4 @@
-import { Database, LineChart, Plus, Radar, Trash2 } from "lucide-react";
+import { Database, Plus, Radar, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -40,16 +40,10 @@ export default function AdminColeta() {
         </div>
         <div className="flex gap-2">
           <Link
-            to="/admin/coleta/automatica"
+            to="/admin/sofascore"
             className="flex items-center gap-1.5 border border-stone-300 px-4 py-2 text-xs font-bold tracking-wide text-stone-700 uppercase hover:bg-stone-100"
           >
             <Radar className="h-3.5 w-3.5" /> Coleta Automática
-          </Link>
-          <Link
-            to="/admin/coleta/oddspedia"
-            className="flex items-center gap-1.5 border border-stone-300 px-4 py-2 text-xs font-bold tracking-wide text-stone-700 uppercase hover:bg-stone-100"
-          >
-            <LineChart className="h-3.5 w-3.5" /> Odds Oddspedia
           </Link>
           <Link
             to="/admin/coleta/nova"
@@ -63,8 +57,7 @@ export default function AdminColeta() {
       <div className="mb-6 flex items-start gap-3 border border-stone-200 bg-stone-50 p-3">
         <Database className="mt-0.5 h-4 w-4 shrink-0 text-stone-400" />
         <p className="text-xs leading-relaxed text-stone-500">
-          A coleta automática do Sofascore roda em um processo separado e escreve nestes mesmos dados. A coleta do Oddspedia agora
-          fica disponível no botão ao lado, usando o mesmo servidor do scraper.
+          A coleta automática do Sofascore roda em um processo separado e escreve nestes mesmos dados.
         </p>
       </div>
 

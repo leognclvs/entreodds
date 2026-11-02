@@ -7,7 +7,7 @@ from rest_framework.viewsets import ModelViewSet
 from rest_framework.views import APIView
 
 from apps.core.image_urls import ImagemUrlInvalida, baixar_imagem_de_url
-from apps.core.permissions import IsStaffOrReadOnly
+from apps.core.permissions import IsStaffOnly, IsStaffOrReadOnly
 
 from . import standings as standings_lib
 from .models import (
@@ -70,6 +70,23 @@ class ImageFromUrlMixin:
 
     image_field_name = "logo"
 
+    @action(detail=True, methods=["post"], url_path="football-logo")
+    def football_logo(self, request, pk=None):
+        from .logos import LogoError, directory, save_logo
+        obj = self.get_object()
+        if self.image_field_name != "logo":
+            return Response({"detail": "Escudos são usados em times e competições."}, status=400)
+        try:
+            options = directory(request.data.get("country") or obj.country)
+            item = next((item for item in options if item["slug"] == request.data.get("slug")), None)
+            expected = "competition" if isinstance(obj, Competition) else "team"
+            if item is None or item["kind"] != expected:
+                raise LogoError("Selecione um escudo válido para este tipo de registro.")
+            save_logo(obj, item, replace=True)
+        except (LogoError, ValueError) as exc:
+            return Response({"detail": str(exc)}, status=400)
+        return Response(self.get_serializer(obj).data)
+
     def _salvar_imagem_de_url(self, request):
         serializer = ImageUrlSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -89,6 +106,20 @@ class CountryViewSet(ModelViewSet):
     serializer_class = CountrySerializer
     permission_classes = [IsStaffOrReadOnly]
     search_fields = ["name"]
+
+
+class FootballLogoDirectoryView(APIView):
+    permission_classes = [IsStaffOnly]
+
+    def get(self, request):
+        from .logos import LogoError, directory, canonical
+        try:
+            items = directory(request.query_params.get("country", ""))
+        except LogoError as exc:
+            return Response({"detail": str(exc)}, status=400)
+        query = canonical(request.query_params.get("q", ""))
+        kind = request.query_params.get("kind", "team")
+        return Response([item for item in items if item["kind"] == kind and (not query or query in canonical(item["name"]))])
 
 
 class CompetitionViewSet(ImageFromUrlMixin, ModelViewSet):
@@ -322,6 +353,11 @@ class CompetitionStandingsView(APIView):
     def get(self, request, pk):
         competition = get_object_or_404(Competition, pk=pk)
         season_id = request.query_params.get("season")
+        if competition.sofascore_id == 17:
+            season = Season.objects.filter(competition=competition, sofascore_id=96668).first()
+            if season and (not season_id or str(season.pk) == season_id):
+                from .premier_league import standings_data
+                return Response(standings_data(season))
 
         matches = Match.objects.filter(competition=competition, status="finished")
         if season_id:

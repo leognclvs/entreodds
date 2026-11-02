@@ -1,7 +1,11 @@
 from dataclasses import asdict
+from datetime import timedelta
 
 from django.http import HttpResponse
+from django.db.models import Count
+from django.urls import reverse
 from django.utils.text import slugify
+from django.utils import timezone
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import AllowAny
@@ -10,10 +14,12 @@ from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
 
 from apps.core.permissions import IsStaffOnly, IsStaffOrReadOnly
+from apps.catalog import models as catalog
 
-from . import client, transform
+from . import client, importer, transform
 from .client import SofascoreError
-from .models import ApiCache, TrackedLeague
+from .models import ApiCache, SyncRun, TrackedLeague
+from .sync import enqueue
 from .serializers import TrackedLeagueSerializer
 from .services import gerar_previsao_sofascore
 
@@ -49,10 +55,23 @@ class TrackedLeagueViewSet(ModelViewSet):
     def perform_create(self, serializer):
         tournament_id = serializer.validated_data["tournament_id"]
         season_id = serializer.validated_data["season_id"]
+        dados = serializer.validated_data
         try:
-            meta = client.tournament_meta(tournament_id)
+            meta = client.tournament_meta(tournament_id, dados.get("source_url", ""))
         except SofascoreError as exc:
-            raise ValidationError({"tournament_id": [str(exc)]})
+            # Cadastro MANUAL: se o Sofascore não responde (ex.: bloqueio anti-bot) mas o admin
+            # informou nome (e ids), grava com o que veio — a validação da temporada fica pra depois.
+            nome = (dados.get("name") or "").strip()
+            if not nome:
+                raise ValidationError({"tournament_id": [f"{exc} Use o cadastro manual (informe nome e IDs)."]})
+            slug = dados.get("slug") or slugify(f"{nome}-{dados.get('season_label') or season_id}")
+            league = serializer.save(
+                slug=slug, name=nome, country=dados.get("country") or "",
+                logo=client.tournament_logo_url(tournament_id),
+                season_label=str(dados.get("season_label") or season_id),
+            )
+            enqueue(league)
+            return
 
         season = next((s for s in meta["seasons"] if s["id"] == season_id), None)
         if season is None:
@@ -62,18 +81,31 @@ class TrackedLeagueViewSet(ModelViewSet):
             })
 
         slug = serializer.validated_data.get("slug") or slugify(f"{meta['name']}-{season.get('year') or season.get('name')}")
-        serializer.save(
+        league = serializer.save(
             slug=slug,
             name=meta["name"],
             country=meta["country"],
             logo=meta["logo"],
             season_label=str(season.get("year") or season.get("name") or ""),
         )
+        enqueue(league)
+
+    def perform_update(self, serializer):
+        league = serializer.save()
+        if any(k in serializer.validated_data for k in ("source_url", "sync_enabled", "sync_interval_minutes", "is_active")):
+            league.next_sync_at = None
+            league.save(update_fields=["next_sync_at"])
 
     # ── Leitura da tela de Estatísticas ──────────────────────────────────
     @action(detail=True, methods=["get"], permission_classes=[AllowAny])
     def standings(self, request, slug=None):
         lg = self.get_object()
+        if lg.tournament_id == 17 and lg.season_id == 96668:
+            season = catalog.Season.objects.filter(sofascore_id=96668).first()
+            if season:
+                from apps.catalog.premier_league import standings_data
+                ledger = ApiCache.objects.filter(cache_key="premier-official:96668").first()
+                return Response(_wrap(standings_data(season, provider_ids=True), ledger.fetched_at if ledger else None, not ledger or ledger.fetched_at < timezone.now() - timedelta(minutes=30)))
         try:
             return Response(_cached_read(
                 f"standings:{lg.tournament_id}:{lg.season_id}",
@@ -86,6 +118,12 @@ class TrackedLeagueViewSet(ModelViewSet):
     @action(detail=True, methods=["get"], permission_classes=[AllowAny])
     def fixtures(self, request, slug=None):
         lg = self.get_object()
+        if lg.tournament_id == 17 and lg.season_id == 96668:
+            from apps.catalog.premier_league import match_event
+            matches = catalog.Match.objects.filter(season__sofascore_id=96668).select_related("home_team", "away_team").order_by("date")
+            if matches.exists():
+                ledger = ApiCache.objects.filter(cache_key="premier-official:96668").first()
+                return Response(_wrap(transform.fixtures([match_event(m) for m in matches]), ledger.fetched_at if ledger else None, not ledger or ledger.fetched_at < timezone.now() - timedelta(minutes=30)))
         try:
             payload, fetched_at, stale = client.get_cached(
                 f"fixtures:{lg.tournament_id}:{lg.season_id}",
@@ -109,28 +147,84 @@ class TrackedLeagueViewSet(ModelViewSet):
             return Response({"detail": str(exc)}, status=502)
 
     # ── Admin ───────────────────────────────────────────────────────────
+    @action(detail=False, methods=["post"], permission_classes=[IsStaffOnly], url_path="test-connection")
+    def test_connection(self, request):
+        """One scoped request performed by this backend, not the visiting browser."""
+        from django.core.cache import cache
+        from .json_client import read
+        if not cache.add("sofascore:connection-test-lock", True, timeout=60):
+            return Response({"detail": "Aguarde um minuto entre os testes de conexão."}, status=429)
+        report = {"backend_host": request.get_host(), "tested_at": timezone.now().isoformat(), "accessible": False}
+        try:
+            payload = read("/event/16363904/statistics")
+            periods = payload.get("statistics")
+            if not isinstance(periods, list) or not periods:
+                report["detail"] = "O endpoint respondeu, mas não entregou estatísticas válidas."
+            else:
+                report.update(accessible=True, source_http_status=200, periods=[{
+                    "period": p.get("period"), "metrics": sum(len(g.get("statisticsItems", [])) for g in p.get("groups", [])),
+                } for p in periods])
+        except SofascoreError as exc:
+            import re
+            report["detail"] = str(exc)
+            status = re.search(r"HTTP (\d{3})", str(exc))
+            if status:
+                report["source_http_status"] = int(status[1])
+        return Response(report)
+
     @action(detail=True, methods=["post"], permission_classes=[IsStaffOnly])
     def refresh(self, request, slug=None):
         lg = self.get_object()
-        resultado = {}
-        jobs = {
-            "standings": (f"standings:{lg.tournament_id}:{lg.season_id}", lambda: client.load_standings(lg.tournament_id, lg.season_id), "standings"),
-            "fixtures": (f"fixtures:{lg.tournament_id}:{lg.season_id}", lambda: client.load_all_fixtures(lg.tournament_id, lg.season_id), "fixtures"),
-            "topscorers": (f"topscorers:{lg.tournament_id}:{lg.season_id}", lambda: client.load_top_scorers(lg.tournament_id, lg.season_id), "topscorers"),
-        }
-        for nome, (key, loader, kind) in jobs.items():
-            try:
-                client.force_refresh(key, loader, kind)
-                resultado[nome] = "ok"
-            except SofascoreError as exc:
-                resultado[nome] = str(exc)
-        return Response({"result": resultado})
+        run = enqueue(lg)
+        return Response({"run_id": run.pk, "status": run.status}, status=202)
+
+    @action(detail=True, methods=["get"], permission_classes=[IsStaffOnly], url_path="raw-data")
+    def raw_data(self, request, slug=None):
+        """Download full structured data for pages used in the latest sync."""
+        import hashlib
+        lg = self.get_object()
+        run = lg.sync_runs.exclude(status__in=["pending", "running"]).order_by("-created_at").first()
+        urls = (run.coverage.get("paginas", {}).get("urls", []) if run else [])
+        keys = ["page:" + hashlib.sha256(url.encode()).hexdigest() for url in urls]
+        return Response(list(ApiCache.objects.filter(cache_key__in=keys).values("payload", "fetched_at")))
+
+    @action(detail=False, methods=["post"], permission_classes=[IsStaffOnly], url_path="import")
+    def import_file(self, request):
+        """Importa um arquivo JSON exportado do navegador (lista de `{path, data}`) — ver `importer.py` e `scripts/sofascore_browser_export.js`."""
+        import json
+
+        arquivo = request.FILES.get("file")
+        if arquivo is None:
+            raise ValidationError({"file": ["Envie o arquivo .json exportado."]})
+        if arquivo.size > 50 * 1024 * 1024:
+            raise ValidationError({"file": ["O arquivo excede 50 MB. Exporte somente as requisições do Sofascore."]})
+        try:
+            itens = json.loads(arquivo.read().decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            raise ValidationError({"file": ["Arquivo inválido: não é um JSON."]})
+        try:
+            return Response(importer.importar_pacote(itens))
+        except ValueError as exc:
+            raise ValidationError({"file": [str(exc)]}) from exc
 
     @action(detail=False, methods=["get"], permission_classes=[IsStaffOnly])
     def status(self, request):
-        idades = {r.cache_key: r.fetched_at.isoformat() for r in ApiCache.objects.all()}
+        idades = {key: date.isoformat() for key, date in ApiCache.objects.filter(
+            kind__in=["standings", "fixtures", "topscorers"],
+        ).values_list("cache_key", "fetched_at")}
+        official = ApiCache.objects.filter(cache_key="premier-official:96668").first()
+        if official:
+            for kind in ("standings", "fixtures"):
+                idades[f"{kind}:17:96668"] = official.fetched_at.isoformat()
+        tracked = list(TrackedLeague.objects.all())
+        seasons = {s.sofascore_id: s for s in catalog.Season.objects.filter(sofascore_id__in=[lg.season_id for lg in tracked])}
+        season_ids = [s.pk for s in seasons.values()]
+        team_counts = dict(catalog.TeamSeason.objects.filter(season_id__in=season_ids).values("season_id").annotate(n=Count("team_id", distinct=True)).values_list("season_id", "n"))
+        player_counts = dict(catalog.PlayerSeason.objects.filter(season_id__in=season_ids).values("season_id").annotate(n=Count("player_id", distinct=True)).values_list("season_id", "n"))
+        match_counts = dict(catalog.Match.objects.filter(season_id__in=season_ids).values("season_id").annotate(n=Count("pk")).values_list("season_id", "n"))
         ligas = []
-        for lg in TrackedLeague.objects.all():
+        for lg in tracked:
+            season = seasons.get(lg.season_id)
             ligas.append({
                 "slug": lg.slug,
                 "name": lg.name,
@@ -138,18 +232,35 @@ class TrackedLeagueViewSet(ModelViewSet):
                     kind: idades.get(f"{kind}:{lg.tournament_id}:{lg.season_id}")
                     for kind in ("standings", "fixtures", "topscorers")
                 },
+                "last_run": None,
+                "next_sync_at": lg.next_sync_at,
+                "catalog": {
+                    "teams": team_counts.get(season.pk, 0) if season else 0,
+                    "players": player_counts.get(season.pk, 0) if season else 0,
+                    "matches": match_counts.get(season.pk, 0) if season else 0,
+                    "admin_url": request.build_absolute_uri(reverse("admin:catalog_season_change", args=[season.pk])) if season else None,
+                },
             })
-        return Response({"leagues": ligas})
+            run = lg.sync_runs.order_by("-created_at").first()
+            if run:
+                ligas[-1]["last_run"] = {k: getattr(run, k) for k in (
+                    "id", "status", "progress", "total", "current", "coverage", "error", "created_at", "finished_at",
+                )}
+        worker = ApiCache.objects.filter(cache_key="worker:heartbeat").first()
+        running = SyncRun.objects.filter(status="running", heartbeat_at__isnull=False).order_by("-heartbeat_at").first()
+        heartbeats = [stamp for stamp in (worker.fetched_at if worker else None, running.heartbeat_at if running else None) if stamp]
+        heartbeat = max(heartbeats) if heartbeats else None
+        return Response({"leagues": ligas, "worker_online": bool(heartbeat and heartbeat >= timezone.now() - timedelta(minutes=5)), "worker_heartbeat": heartbeat})
 
     @action(detail=False, methods=["get"], url_path="tournament-seasons", permission_classes=[IsStaffOnly])
     def tournament_seasons_lookup(self, request):
         """`?tournament_id=` → metadados do torneio + suas temporadas, pro formulário de cadastro."""
         try:
-            tournament_id = int(request.query_params.get("tournament_id", ""))
+            tournament_id = int(request.query_params.get("tournament_id") or "0")
         except ValueError:
             return Response({"detail": "Informe ?tournament_id=<int>."}, status=400)
         try:
-            return Response(client.tournament_meta(tournament_id))
+            return Response(client.tournament_meta(tournament_id, request.query_params.get("source_url", "")))
         except SofascoreError as exc:
             return Response({"detail": str(exc)}, status=502)
 
@@ -194,14 +305,65 @@ class FixtureDetailView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request, rid: int):
+        from apps.catalog.profiles import selected_matches
+        local = selected_matches().filter(sofascore_id=rid).select_related("home_team", "away_team", "competition", "season").first()
+        if local:
+            from apps.catalog.premier_league import fixture_bundle
+            return Response(_wrap(fixture_bundle(local), timezone.now(), False))
         try:
             event, fetched_at, stale = client.get_cached(f"event:{rid}", lambda: client.load_event(rid), "event")
-            stats, _, _ = client.get_cached(f"event-stats:{rid}", lambda: client.load_event_statistics(rid), "event")
-            lineups, _, _ = client.get_cached(f"event-lineups:{rid}", lambda: client.load_event_lineups(rid), "event")
-            incidents, _, _ = client.get_cached(f"event-incidents:{rid}", lambda: client.load_event_incidents(rid), "event")
         except SofascoreError as exc:
             return Response({"detail": str(exc)}, status=502)
-        return Response(_wrap(transform.match_bundle(event, stats, lineups, incidents), fetched_at, stale))
+        resources, coverage = {}, {}
+        for name, key, loader, empty in (
+            ("stats", "event-stats", client.load_event_statistics, []),
+            ("lineups", "event-lineups", client.load_event_lineups, {}),
+            ("incidents", "event-incidents", client.load_event_incidents, []),
+        ):
+            try:
+                resources[name], _, old = client.get_cached(f"{key}:{rid}", lambda loader=loader: loader(rid), "event")
+                coverage[name] = "stale" if old else "collected"
+                stale = stale or old
+            except SofascoreError:
+                resources[name] = empty
+                coverage[name] = "unavailable"
+                stale = True
+        result = _wrap(transform.match_bundle(event, resources["stats"], resources["lineups"], resources["incidents"]), fetched_at, stale)
+        result["coverage"] = coverage
+        return Response(result)
+
+
+class CatalogFixtureDetailView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, catalog_id):
+        from django.shortcuts import get_object_or_404
+        from apps.catalog.premier_league import fixture_bundle
+        from apps.catalog.profiles import selected_matches
+        match = get_object_or_404(selected_matches().select_related("home_team", "away_team", "competition", "season"), pk=catalog_id)
+        return Response(_wrap(fixture_bundle(match), timezone.now(), False))
+
+
+class CatalogFixtureUnavailableView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, catalog_id):
+        return Response({"detail": "Dados insuficientes desta temporada para este recurso."}, status=404)
+
+
+class CatalogFixtureH2HView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, catalog_id):
+        from django.shortcuts import get_object_or_404
+        from django.db.models import Q
+        from apps.catalog.premier_league import match_event
+        match = get_object_or_404(catalog.Match.objects.select_related("home_team", "away_team"), pk=catalog_id, season__sofascore_id=96668, competition__sofascore_id=17)
+        games = catalog.Match.objects.filter(season=match.season, status="finished", date__lt=match.date).filter(
+            Q(home_team=match.home_team, away_team=match.away_team) | Q(home_team=match.away_team, away_team=match.home_team)).select_related("home_team", "away_team")
+        data = transform.head_to_head([match_event(m) for m in games], match.home_team.sofascore_id, match.away_team.sofascore_id, match.home_team.name, match.away_team.name)
+        data["scope_notice"] = "Somente confrontos anteriores da Premier League 2026/27."
+        return Response(_wrap(data, None, False))
 
 
 class FixturePredictionView(APIView):
@@ -221,7 +383,10 @@ class FixturePredictionView(APIView):
         except SofascoreError as exc:
             return Response({"detail": str(exc)}, status=502)
 
-        previsao = gerar_previsao_sofascore(event)
+        try:
+            previsao = gerar_previsao_sofascore(event)
+        except SofascoreError as exc:
+            return Response({"detail": str(exc)}, status=502)
         if previsao is None:
             return Response({"detail": "Histórico insuficiente para gerar uma previsão confiável."}, status=404)
 
@@ -278,8 +443,8 @@ class TeamView(APIView):
         try:
             t, fetched_at, stale = client.get_cached(f"team:{rid}", lambda: client.load_team(rid), "team")
             players, _, _ = client.get_cached(f"team-players:{rid}", lambda: client.load_team_players(rid), "team")
-            recentes, _, _ = client.get_cached(f"team-last:{rid}", lambda: client.load_team_events(rid, upcoming=False), "fixtures")
-            proximas, _, _ = client.get_cached(f"team-next:{rid}", lambda: client.load_team_events(rid, upcoming=True), "fixtures")
+            recentes = client.load_team_events(rid, upcoming=False)
+            proximas = client.load_team_events(rid, upcoming=True)
         except SofascoreError as exc:
             return Response({"detail": str(exc)}, status=502)
         return Response(_wrap(transform.team_bundle(t, players, recentes, proximas), fetched_at, stale))

@@ -462,7 +462,7 @@ function ConfigGlobalPanel() {
           <input type="time" step={1} className={classeInput} value={horario} onChange={(e) => setHorario(e.target.value)} />
         </div>
         <div>
-          <label className={classeLabel}>Multiplicador da odd (pontos = odd × isto)</label>
+          <label className={classeLabel}>Multiplicador (pontos = isto ÷ probabilidade)</label>
           <input
             type="number" min={0} step={0.5} className={classeInput} value={multiplicadorOdd}
             onChange={(e) => setMultiplicadorOdd(Number(e.target.value))}

@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import { AdminLayout } from "@/layouts/AdminLayout";
 import { MainLayout } from "@/layouts/MainLayout";
@@ -18,8 +18,9 @@ import Login from "@/pages/Login";
 import MatchPage from "@/pages/MatchPage";
 import Noticias from "@/pages/Noticias";
 import NotFound from "@/pages/NotFound";
-import Odds from "@/pages/Odds";
 import PlayerPage from "@/pages/PlayerPage";
+import RefereePage from "@/pages/RefereePage";
+import Probabilidades from "@/pages/Probabilidades";
 import Premium from "@/pages/Premium";
 import Profile from "@/pages/Profile";
 import Register from "@/pages/Register";
@@ -34,10 +35,11 @@ import AdminBoloes from "@/pages/admin/AdminBoloes";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminLiga from "@/pages/admin/AdminLiga";
 import AdminLoja from "@/pages/admin/AdminLoja";
-import AdminOdds from "@/pages/admin/AdminOdds";
-import AdminOddsForm from "@/pages/admin/AdminOddsForm";
 import AdminRanking from "@/pages/admin/AdminRanking";
 import AdminSofascore from "@/pages/admin/AdminSofascore";
+import AdminCatalog from "@/pages/admin/AdminCatalog";
+import AdminColeta from "@/pages/admin/AdminColeta";
+import AdminMatchForm from "@/pages/admin/AdminMatchForm";
 
 export default function App() {
   return (
@@ -46,12 +48,14 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="noticias" element={<Noticias />} />
         <Route path="analises" element={<Analises />} />
+        <Route path="probabilidades" element={<Probabilidades />} />
+        <Route path="odds" element={<Navigate to="/probabilidades" replace />} />
         <Route path="estatisticas" element={<Estatisticas />} />
         <Route path="estatisticas/:competitionId" element={<Estatisticas />} />
         <Route path="times/:teamId" element={<TeamPage />} />
         <Route path="jogadores/:playerId" element={<PlayerPage />} />
+        <Route path="arbitros/:refereeName" element={<RefereePage />} />
         <Route path="partidas/:matchId" element={<MatchPage />} />
-        <Route path="odds" element={<Odds />} />
         <Route path="artigo/:slug" element={<ArticleDetail />} />
         <Route path="football/:category/:competitionSlug/:number" element={<ArticleDetailByPath />} />
         <Route path="entrar" element={<Login />} />
@@ -74,10 +78,13 @@ export default function App() {
           <Route path="conteudo" element={<AdminArticles />} />
           <Route path="conteudo/novo" element={<AdminArticleForm />} />
           <Route path="conteudo/:slug" element={<AdminArticleForm />} />
-          <Route path="odds" element={<AdminOdds />} />
-          <Route path="odds/nova" element={<AdminOddsForm />} />
-          <Route path="odds/:id" element={<AdminOddsForm />} />
           <Route path="sofascore" element={<AdminSofascore />} />
+          <Route path="catalogo" element={<AdminCatalog />} />
+          <Route path="partidas" element={<AdminColeta />} />
+          <Route path="coleta" element={<Navigate to="/admin/partidas" replace />} />
+          <Route path="coleta/nova" element={<AdminMatchForm />} />
+          <Route path="coleta/automatica" element={<Navigate to="/admin/sofascore" replace />} />
+          <Route path="coleta/:id" element={<AdminMatchForm />} />
           <Route path="analises" element={<AdminAnalytics />} />
           <Route path="loja" element={<AdminLoja />} />
           <Route path="boloes" element={<AdminBoloes />} />

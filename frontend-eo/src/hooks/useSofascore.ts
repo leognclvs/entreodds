@@ -47,6 +47,10 @@ export interface SofaLeague {
   is_active: boolean;
   sort_order: number;
   created_at: string;
+  source_url: string;
+  sync_enabled: boolean;
+  sync_interval_minutes: number;
+  next_sync_at: string | null;
 }
 
 /** Resposta dos endpoints de leitura: dado transformado + metadados do cache. */
@@ -161,6 +165,7 @@ export function useSofaTopScorers(slug: string | undefined) {
 
 /** Bundle de UMA partida — header + comparação de stats + escalação + eventos, tudo de uma chamada. */
 export interface SofaMatchBundle {
+  statistics_periods?: { period: string; groups: { name: string; items: { key: string; label: string; home: string | number | null; away: string | number | null; home_value: number | null; away_value: number | null }[] }[] }[];
   match: MatchDetail | null;
   stats: MatchStatsComparison | null;
   lineups: PlayerMatchStatRow[];
@@ -226,11 +231,25 @@ export function useSofaPlayer(playerId: number | string | undefined) {
 // ─── Admin (gerenciar ligas rastreadas) ───────────────────────────────────
 
 export interface SofaStatus {
-  leagues: { slug: string; name: string; caches: Record<"standings" | "fixtures" | "topscorers", string | null> }[];
+  worker_online: boolean;
+  worker_heartbeat: string | null;
+  leagues: {
+    slug: string; name: string;
+    caches: Record<"standings" | "fixtures" | "topscorers", string | null>;
+    next_sync_at: string | null;
+    catalog: { teams: number; players: number; matches: number; admin_url: string | null };
+    last_run: null | {
+      id: number; status: "pending" | "running" | "success" | "partial" | "failed";
+      progress: number; total: number; current: string; error: string;
+      coverage: Record<string, { collected?: number; unavailable?: number; detail?: string; urls?: string[] }>;
+      created_at: string; finished_at: string | null;
+    };
+  }[];
 }
 
 /** Metadados de um torneio do Sofascore + suas temporadas (pro formulário de cadastro). */
 export interface SofaTournamentMeta {
+  tournament_id: number;
   name: string;
   country: string;
   logo: string;
@@ -255,6 +274,7 @@ export function useSofaStatus() {
     queryKey: ["sofascore", "admin", "status"],
     queryFn: async () => (await api.get<SofaStatus>("/sofascore/leagues/status/")).data,
     staleTime: 30_000,
+    refetchInterval: 5_000,
   });
 }
 
@@ -269,12 +289,12 @@ export function useSofaSearch(query: string) {
 }
 
 /** Busca temporadas de um torneio sob demanda (id escolhido na busca). */
-export function useSofaTournamentSeasons(tournamentId: number | undefined) {
+export function useSofaTournamentSeasons(tournamentId: number | undefined, sourceUrl?: string) {
   return useQuery({
-    queryKey: ["sofascore", "tournament-seasons", tournamentId],
+    queryKey: ["sofascore", "tournament-seasons", tournamentId, sourceUrl],
     queryFn: async () =>
-      (await api.get<SofaTournamentMeta>("/sofascore/leagues/tournament-seasons/", { params: { tournament_id: tournamentId } })).data,
-    enabled: Boolean(tournamentId),
+      (await api.get<SofaTournamentMeta>("/sofascore/leagues/tournament-seasons/", { params: { tournament_id: tournamentId, source_url: sourceUrl } })).data,
+    enabled: Boolean(tournamentId || sourceUrl),
     retry: false,
   });
 }
@@ -283,8 +303,15 @@ export interface SofaLeagueInput {
   tournament_id: number;
   season_id: number;
   slug?: string;
+  /** Só no cadastro manual (Sofascore bloqueando a busca). */
+  name?: string;
+  country?: string;
+  season_label?: string;
   is_active?: boolean;
   sort_order?: number;
+  source_url?: string;
+  sync_enabled?: boolean;
+  sync_interval_minutes?: number;
 }
 
 export function useCreateSofaLeague() {
@@ -315,11 +342,26 @@ export function useDeleteSofaLeague() {
 }
 
 /** Força a re-busca (ignora o TTL) da liga. */
+/** Importa pacote JSON ou HAR com conteúdo, sem novas consultas ao Sofascore. */
+export function useImportSofaFile() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (file: File) => {
+      const form = new FormData();
+      form.append("file", file);
+      return (await api.post<{ importados: number; ignorados: string[]; catalogo?: { failures: { key: string; error: string }[] } }>("/sofascore/leagues/import/", form)).data;
+    },
+    onSuccess: async () => {
+      await Promise.all([qc.invalidateQueries({ queryKey: ["sofascore"] }), qc.invalidateQueries({ queryKey: ["catalog"] })]);
+    },
+  });
+}
+
 export function useRefreshSofaLeague() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (slug: string) =>
-      (await api.post<{ result: Record<string, string> }>(`/sofascore/leagues/${slug}/refresh/`)).data,
+      (await api.post<{ run_id: number; status: string }>(`/sofascore/leagues/${slug}/refresh/`)).data,
     onSuccess: () => qc.invalidateQueries({ queryKey: ["sofascore"] }),
   });
 }

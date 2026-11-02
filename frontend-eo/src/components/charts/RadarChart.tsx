@@ -16,12 +16,12 @@ export function RadarChart({ data, labelA, labelB, height = 280 }: { data: Radar
   return (
     <ResponsiveContainer width="100%" height={height}>
       <ReRadarChart data={data} outerRadius="70%">
-        <PolarGrid stroke="#e7e5e4" />
-        <PolarAngleAxis dataKey="metric" tick={{ fontSize: 11, fill: "#57534e" }} />
-        <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 9, fill: "#a8a29e" }} />
-        <Radar name={labelA} dataKey="a" stroke="#1c1917" fill="#1c1917" fillOpacity={0.25} />
+        <PolarGrid stroke="var(--color-stone-200)" />
+        <PolarAngleAxis dataKey="metric" tick={{ fontSize: 11, fill: "var(--color-stone-600)" }} />
+        <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 9, fill: "var(--color-stone-400)" }} />
+        <Radar name={labelA} dataKey="a" stroke="var(--color-stone-900)" fill="var(--color-stone-900)" fillOpacity={0.25} />
         <Radar name={labelB} dataKey="b" stroke="#b45309" fill="#b45309" fillOpacity={0.25} />
-        <Tooltip contentStyle={{ fontSize: 12, border: "1px solid #e7e5e4", borderRadius: 0 }} />
+        <Tooltip contentStyle={{ fontSize: 12, border: "1px solid var(--color-stone-200)", borderRadius: 0, backgroundColor: "var(--color-paper)", color: "var(--color-stone-900)" }} />
         <Legend wrapperStyle={{ fontSize: 11 }} />
       </ReRadarChart>
     </ResponsiveContainer>

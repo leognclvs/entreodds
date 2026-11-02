@@ -6,7 +6,7 @@ const SECOES = [
   { to: "/noticias", label: "Notícias" },
   { to: "/analises", label: "Análises" },
   { to: "/estatisticas", label: "Estatísticas" },
-  { to: "/odds", label: "Odds" },
+  { to: "/probabilidades", label: "Probabilidades" },
 ];
 
 const COMUNIDADE = [
@@ -68,6 +68,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col gap-2 border-t border-stone-200 pt-6 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Entre Odds. Todos os direitos reservados.</span>
+          <a href="https://football-logos.cc/" target="_blank" rel="noreferrer" className="hover:underline">Escudos: football-logos.cc. Marcas pertencem aos respectivos titulares.</a>
           <span>
             Pressione <kbd className="rounded border border-stone-300 px-1">Ctrl K</kbd> para buscar
           </span>

@@ -1,4 +1,4 @@
-import { FileText, Globe, Percent, Users } from "lucide-react";
+import { FileText, Globe, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -25,7 +25,7 @@ function CardMetrica({
   );
 }
 
-/** Visão geral do painel administrativo: números reais das áreas que já têm endpoint de listagem (conteúdo, ligas rastreadas, odds, perfis). */
+/** Visão geral do painel administrativo: números reais das áreas que já têm endpoint de listagem (conteúdo, ligas rastreadas, perfis). */
 export default function AdminDashboard() {
   const dados = useAdminDashboard();
 
@@ -51,13 +51,6 @@ export default function AdminDashboard() {
             valor={dados.sofaLeagues}
             detalhe="Campeonatos exibidos em Estatísticas"
             to="/admin/sofascore"
-          />
-          <CardMetrica
-            icon={Percent}
-            label="Oportunidades de Odds"
-            valor={dados.odds}
-            detalhe={`${dados.oddsAtivas} ativas agora`}
-            to="/admin/odds"
           />
           <CardMetrica icon={Users} label="Usuários" valor={dados.usuarios} detalhe="Perfis cadastrados" />
         </div>

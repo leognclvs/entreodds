@@ -95,6 +95,7 @@ export interface BracketRoundDef {
 }
 
 export interface MatchListItem {
+  kickoff_tbc?: boolean;
   id: string;
   competition: string | null;
   competition_name: string;
@@ -119,6 +120,9 @@ export interface MatchListItem {
 
 /** Uma linha da tabela de classificação — ver `apps.catalog.standings.TeamStanding`. Campos como `xg`/`possession`/`shots` são MÉDIA por jogo; `points`/`goals_for`/`played` são SOMA da temporada (ver docstring do backend). Os campos abaixo de `pass_accuracy` são derivados de `PlayerMatchStat` (ver `standings.CAMPOS_JOGADOR_SOMA`) — também média por jogo. */
 export interface TeamStanding {
+  tied?: boolean;
+  playoff_required?: boolean;
+  rules_notice?: string;
   team_id: string | null;
   team_name: string;
   /** Campos opcionais que o catálogo não preenche hoje (reservados para uma futura fonte de logos/forma). */
@@ -283,6 +287,7 @@ export interface PlayerStats {
 
 /** Detalhe completo de uma partida — `MatchDetailSerializer` (`fields = "__all__"`), só o subconjunto que a página de partida usa. */
 export interface MatchDetail {
+  kickoff_tbc?: boolean;
   id: string;
   competition: string | null;
   competition_name: string;
@@ -316,6 +321,7 @@ export interface MatchDetail {
 
 /** Comparação casa × fora de todas as estatísticas de UMA partida — mesma forma de `TeamStanding`, com `played` sempre 1. Ver `views.MatchStatsView`. */
 export interface MatchStatsComparison {
+  available_metrics?: string[];
   home: TeamStanding;
   away: TeamStanding;
 }
@@ -334,6 +340,10 @@ export interface MatchEvent {
 
 /** Uma linha de `PlayerMatchStat` — desempenho de UM jogador em UMA partida (escalação/estatísticas individuais). */
 export interface PlayerMatchStatRow {
+  metrics?: { key: string; label: string; value: number | string; unit: string }[];
+  extra_stats?: Record<string, unknown>;
+  heatmap?: { x: number; y: number }[];
+  photo?: string;
   id: string;
   match: string;
   player: string | null;

@@ -3,24 +3,7 @@ import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { useSofaCompetitions } from "@/hooks/useSofascore";
-
-const PAIS_PT: Record<string, string> = {
-  Brazil: "Brasil",
-  England: "Inglaterra",
-  Spain: "Espanha",
-  Germany: "Alemanha",
-  France: "França",
-  Italy: "Itália",
-  Portugal: "Portugal",
-  Netherlands: "Holanda",
-  Europe: "Europa",
-  "South America": "América do Sul",
-  World: "Internacional",
-};
-
-function nomePais(c: string): string {
-  return PAIS_PT[c] ?? c ?? "Outros";
-}
+import { nomePais } from "@/lib/countryNames";
 
 /**
  * Lista de campeonatos, agrupada por país com um cabeçalho leve e SEM

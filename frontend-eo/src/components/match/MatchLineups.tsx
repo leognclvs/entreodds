@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { PlayerMatchCard } from "./PlayerMatchCard";
 
 import type { PlayerMatchStatRow } from "@/types/catalog";
 
@@ -10,6 +11,7 @@ function corNota(nota: number): string {
 }
 
 function LinhaJogador({ jogador }: { jogador: PlayerMatchStatRow }) {
+  const [open, setOpen] = useState(false);
   const conteudo = (
     <div className="flex items-center gap-2 border-b border-stone-100 py-1.5 text-sm hover:bg-stone-50">
       <span className="w-6 shrink-0 text-center font-mono text-xs text-stone-400">{jogador.jersey_number ?? "–"}</span>
@@ -25,11 +27,7 @@ function LinhaJogador({ jogador }: { jogador: PlayerMatchStatRow }) {
       )}
     </div>
   );
-  return jogador.player ? (
-    <Link to={`/jogadores/${jogador.player}`}>{conteudo}</Link>
-  ) : (
-    conteudo
-  );
+  return <><button type="button" className="block w-full text-left" onClick={() => setOpen(true)} aria-label={`Estatísticas de ${jogador.player_name} nesta partida`}>{conteudo}</button>{open && <PlayerMatchCard player={jogador} onClose={() => setOpen(false)} />}</>;
 }
 
 function Escalacao({ titulo, formacao, jogadores }: { titulo: string; formacao: string | null; jogadores: PlayerMatchStatRow[] }) {

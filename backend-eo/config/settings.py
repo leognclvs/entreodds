@@ -199,7 +199,17 @@ WSGI_APPLICATION = "config.wsgi.application"
 # local), cai de volta pro SQLite de sempre. Nenhum model.py/view.py precisa
 # mudar entre os dois — o Django ORM abstrai o banco por trás.
 if env("DATABASE_URL", default=""):
-    DATABASES = {"default": dj_database_url.parse(env("DATABASE_URL"), conn_max_age=600)}
+    DATABASES = {
+        "default": dj_database_url.parse(
+            env("DATABASE_URL"),
+            conn_max_age=600,
+            # Neon: o servidor encerra conexões ociosas (scale-to-zero) — o health check
+            # reabre a conexão em vez de quebrar a requisição. Cursores no servidor não
+            # funcionam atrás do pooler (pgbouncer) do Neon (host "-pooler").
+            conn_health_checks=True,
+            disable_server_side_cursors=True,
+        )
+    }
 else:
     DATABASES = {
         "default": {
@@ -374,6 +384,11 @@ CORS_ALLOW_CREDENTIALS = True
 # `VITE_API_BASE_URL` usa no frontend (ex.: "https://algo.up.railway.app");
 # sem isso as imagens funcionam em dev mas quebram em produção.
 PUBLIC_BASE_URL = env("PUBLIC_BASE_URL", default="http://127.0.0.1:8000")
+
+# True = o site lê SOMENTE do banco (dados gravados por `manage.py sync_sofascore`) e nunca chama o Sofascore.
+SOFASCORE_OFFLINE = env.bool("SOFASCORE_OFFLINE", default=True)
+CATALOG_ALLOWED_SEASONS = ((17, 96668),)  # Seed; staff selections in TrackedLeague extend the scope.
+SOFASCORE_JSON_ENABLED = env.bool("SOFASCORE_JSON_ENABLED", default=True)
 
 
 # ─── Unfold (tema visual do Django Admin) ───────────────────────────────────

@@ -9,7 +9,7 @@ const CATEGORY_LABEL: Record<ArticleCategory, string> = {
   noticia: "Notícia",
   analise: "Análise",
   estatisticas: "Estatísticas",
-  odds: "Odds",
+  odds: "Probabilidades",
 };
 
 type ArticleCardVariant = "default" | "featured" | "compact";

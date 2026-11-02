@@ -595,7 +595,7 @@ def _generate_chance_dupla(m, home_team, away_team):
 def _generate_draw_no_bet(m, home_team, away_team):
     hw, aw = _home_win_prob(m), _away_win_prob(m)
     total = hw + aw
-    return MarketPrediction("draw-no-bet", "Draw No Bet", "resultado", [
+    return MarketPrediction("draw-no-bet", "Empate Anula", "resultado", [
         _outcome(home_team, hw / total if total > 0 else 0.5),
         _outcome(away_team, aw / total if total > 0 else 0.5),
     ])

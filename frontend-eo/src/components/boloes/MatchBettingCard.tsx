@@ -11,7 +11,7 @@ interface Props {
   apostando: boolean;
 }
 
-/** Um card de partida do bolão: odds agrupadas por mercado, com formulário de aposta por mercado (uma aposta por mercado, já feita = mostra o palpite em vez do formulário). */
+/** Um card de partida do bolão: probabilidades agrupadas por mercado, com formulário de aposta por mercado (uma aposta por mercado, já feita = mostra o palpite em vez do formulário). */
 export function MatchBettingCard({ match, meusPalpites, fichasDisponiveis, podeApostar, aoApostar, apostando }: Props) {
   const [mercadoSelecionado, setMercadoSelecionado] = useState<{ marketId: string; outcome: string } | null>(null);
   const [fichas, setFichas] = useState(50);
@@ -53,7 +53,7 @@ export function MatchBettingCard({ match, meusPalpites, fichasDisponiveis, podeA
                     Você apostou <strong className="text-stone-900">{palpite.fichas_wager} fichas</strong> em{" "}
                     <strong className="text-stone-900">{palpite.outcome_label}</strong>
                   </span>
-                  <span className="font-mono text-stone-400">odd {Number(palpite.odds_at_time).toFixed(2)}</span>
+                  <span className="font-mono text-stone-400">chance {(100 / Number(palpite.odds_at_time)).toFixed(0)}%</span>
                 </div>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
@@ -68,7 +68,7 @@ export function MatchBettingCard({ match, meusPalpites, fichasDisponiveis, podeA
                           : "border-stone-300 text-stone-700 hover:border-stone-900"
                       }`}
                     >
-                      {o.outcome_label} <span className="font-mono">{Number(o.odds).toFixed(2)}</span>
+                      {o.outcome_label} <span className="font-mono">{(100 / Number(o.odds)).toFixed(0)}%</span>
                     </button>
                   ))}
                 </div>

@@ -1,10 +1,11 @@
 import { clsx } from "clsx";
-import { ChevronDown, Crown, LayoutDashboard, LogOut, Menu, Rss, Search, Settings, ShoppingBag, Sliders, User, Users, X } from "lucide-react";
+import { ChevronDown, Crown, LayoutDashboard, LogOut, Menu, Moon, Rss, Search, Sun, Settings, ShoppingBag, Sliders, User, Users, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import { SearchModal } from "@/components/layout/SearchModal";
 import { useAuth } from "@/hooks/useAuth";
+import { useTheme } from "@/hooks/useTheme";
 import { isAdminEmail } from "@/lib/adminAccess";
 import { NAV_LINKS } from "@/lib/navigation";
 
@@ -29,6 +30,7 @@ export function Navbar() {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const { isAuthenticated, profile, logout } = useAuth();
+  const { tema, alternar: alternarTema } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const podeAcessarAdmin = isAdminEmail(profile?.email);
@@ -112,6 +114,15 @@ export function Navbar() {
               <kbd className="rounded border border-stone-300 px-1.5 py-0.5 text-[10px] text-stone-400">Ctrl K</kbd>
             </button>
 
+            <button
+              onClick={alternarTema}
+              aria-label={tema === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+              title={tema === "dark" ? "Tema claro" : "Tema escuro"}
+              className="text-stone-500 hover:text-stone-900"
+            >
+              {tema === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+
             {!isAuthenticated ? (
               <div className="flex items-center gap-2">
                 <Link to="/entrar" className="border border-stone-300 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-stone-700 hover:border-stone-900">
@@ -189,6 +200,9 @@ export function Navbar() {
           <div className="flex items-center gap-4">
             <button onClick={() => setSearchOpen(true)} className="text-stone-500">
               <Search className="h-5 w-5" />
+            </button>
+            <button onClick={alternarTema} aria-label="Alternar tema" className="text-stone-500">
+              {tema === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
             <button onClick={() => setMobileOpen((v) => !v)} className="text-stone-700">
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

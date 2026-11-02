@@ -1,0 +1,31 @@
+import time
+
+from django.core.management.base import BaseCommand
+from django.db import close_old_connections
+from django.utils import timezone
+
+from apps.sofascore.sync import process_next, schedule_due
+from apps.sofascore.models import ApiCache
+
+
+class Command(BaseCommand):
+    help = "Processa e agenda coletas de HTML público do Sofascore, sem API."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--once", action="store_true", help="Agenda e processa a fila atual, depois encerra (cron).")
+
+    def handle(self, *args, **options):
+        try:
+            while True:
+                close_old_connections()
+                ApiCache.objects.update_or_create(cache_key="worker:heartbeat", defaults={
+                    "kind": "worker", "payload": {}, "fetched_at": timezone.now(),
+                })
+                schedule_due()
+                while process_next():
+                    close_old_connections()
+                if options["once"]:
+                    break
+                time.sleep(30)
+        except KeyboardInterrupt:
+            self.stdout.write("Worker encerrado.")
