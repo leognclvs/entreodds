@@ -27,6 +27,7 @@ ALIASES = {
     "athletic club": "athletic club bilbao", "atletico de madrid": "atletico madrid",
     "athletico": "atletico paranaense", "athletico paranaense": "atletico paranaense",
     "internacional": "internacional porto alegre", "sport recife": "sport club do recife",
+    "botafogo": "botafogo fr", "remo": "clube do remo",
 }
 
 
