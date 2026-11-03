@@ -76,7 +76,7 @@ def fetch_recent_finished_events(team_id: int, limit: int = MAX_PARTIDAS_AMOSTRA
     return finalizados[:limit]
 
 
-def collect_team_stats(events: list[dict], team_id: int, team_name: str, decay_factor: float = 0.90) -> engine.TeamAggregatedStats:
+def collect_team_stats(events: list[dict], team_id: int, team_name: str, decay_factor: float = 0.90, stats_cache: dict | None = None) -> engine.TeamAggregatedStats:
     """Mesma forma de saída que `apps.predictions.collector.collect_team_stats`, só que a partir de eventos do Sofascore (já filtrados/ordenados pelo chamador — mais recente primeiro)."""
     resultado = engine.TeamAggregatedStats(team_name=team_name, matches_played=len(events))
     if not events:
@@ -99,10 +99,14 @@ def collect_team_stats(events: list[dict], team_id: int, team_name: str, decay_f
         gols_time = ((ev.get("homeScore") if em_casa else ev.get("awayScore")) or {}).get("current") or 0
         gols_adv = ((ev.get("awayScore") if em_casa else ev.get("homeScore")) or {}).get("current") or 0
 
-        try:
-            stats_brutas, _, _ = client.get_cached(f"event-stats:{ev['id']}", lambda ev=ev: client.load_event_statistics(ev["id"]), "event")
-        except client.SofascoreError:
-            stats_brutas = []
+        chave = f"event-stats:{ev['id']}"
+        if stats_cache is not None and chave in stats_cache:
+            stats_brutas = stats_cache[chave]  # pré-carregado em UMA consulta (ver services.gerar_previsao_sofascore)
+        else:
+            try:
+                stats_brutas, _, _ = client.get_cached(chave, lambda ev=ev: client.load_event_statistics(ev["id"]), "event")
+            except client.SofascoreError:
+                stats_brutas = []
         stats_time = _extrair_stats_time(stats_brutas, lado)
         stats_adv = _extrair_stats_time(stats_brutas, adversario_lado)
 

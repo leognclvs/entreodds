@@ -7,10 +7,14 @@ próprio (sem partida real gravada, não tem `Match` pra consultar).
 
 from dataclasses import dataclass
 
+from django.conf import settings
+from django.core.cache import cache
+
 from apps.predictions import engine
 from apps.predictions.models import PredictionSettings
 
 from . import collector
+from .models import ApiCache
 
 #: Mínimo de partidas encerradas anteriores, de cada time, pra coleta não
 #: virar "quase só zero" (mesmo critério do motor baseado em catálogo).
@@ -30,6 +34,21 @@ class PrevisaoPartida:
 
 
 def gerar_previsao_sofascore(event: dict) -> PrevisaoPartida | None:
+    """Com cache curto: a previsão só muda quando uma partida nova termina, e o cálculo é caro (consultas ao banco remoto)."""
+    home_id, away_id = (event.get("homeTeam") or {}).get("id"), (event.get("awayTeam") or {}).get("id")
+    ttl = getattr(settings, "PREDICTION_CACHE_SECONDS", 0)
+    key = f"previsao:{home_id}:{away_id}"
+    if ttl and home_id and away_id:
+        hit = cache.get(key, "ausente")
+        if hit != "ausente":
+            return hit
+    resultado = _calcular_previsao(event)
+    if ttl and home_id and away_id:
+        cache.set(key, resultado, ttl)
+    return resultado
+
+
+def _calcular_previsao(event: dict) -> PrevisaoPartida | None:
     home = event.get("homeTeam") or {}
     away = event.get("awayTeam") or {}
     home_id, away_id = home.get("id"), away.get("id")
@@ -48,10 +67,14 @@ def gerar_previsao_sofascore(event: dict) -> PrevisaoPartida | None:
     eventos_casa_mandante = [e for e in eventos_casa if (e.get("homeTeam") or {}).get("id") == home_id] or eventos_casa
     eventos_fora_visitante = [e for e in eventos_fora if (e.get("awayTeam") or {}).get("id") == away_id] or eventos_fora
 
-    home_stats = collector.collect_team_stats(eventos_casa, home_id, home_name)
-    away_stats = collector.collect_team_stats(eventos_fora, away_id, away_name)
-    home_context = collector.collect_team_stats(eventos_casa_mandante, home_id, home_name)
-    away_context = collector.collect_team_stats(eventos_fora_visitante, away_id, away_name)
+    # Estatísticas de todas as partidas da amostra em UMA consulta (antes: uma por partida, repetida 4 vezes).
+    chaves = {f"event-stats:{e['id']}" for e in eventos_casa + eventos_fora if e.get("id")}
+    stats_cache = dict(ApiCache.objects.filter(cache_key__in=chaves).values_list("cache_key", "payload"))
+
+    home_stats = collector.collect_team_stats(eventos_casa, home_id, home_name, stats_cache=stats_cache)
+    away_stats = collector.collect_team_stats(eventos_fora, away_id, away_name, stats_cache=stats_cache)
+    home_context = collector.collect_team_stats(eventos_casa_mandante, home_id, home_name, stats_cache=stats_cache)
+    away_context = collector.collect_team_stats(eventos_fora_visitante, away_id, away_name, stats_cache=stats_cache)
     league_avg = collector.collect_league_averages(eventos_casa + eventos_fora)
 
     settings_atual = PredictionSettings.carregar()

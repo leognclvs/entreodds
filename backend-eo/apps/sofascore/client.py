@@ -172,14 +172,15 @@ def load_h2h(event_id: int) -> list:
     if not row:
         raise SofascoreError("Partida ainda não coletada.")
     team_ids = {(row.payload.get(side) or {}).get("id") for side in ("homeTeam", "awayTeam")}
-    return [ev for ev in _known_events() if {ev.get("homeTeam", {}).get("id"), ev.get("awayTeam", {}).get("id")} == team_ids]
+    return [ev for ev in _known_events(team_ids) if {ev.get("homeTeam", {}).get("id"), ev.get("awayTeam", {}).get("id")} == team_ids]
 
 
 def load_live_events() -> list:
     return [ev for ev in _known_events() if ev.get("status", {}).get("type") == "inprogress"]
 
 
-def _known_events():
+def _known_events(team_ids=None, both=False):
+    """Eventos conhecidos. `team_ids` restringe no banco às partidas desses times (`both`: o confronto entre eles)."""
     from .scope import allowed_pairs
     pairs = allowed_pairs()
     if pairs is not None:
@@ -190,7 +191,16 @@ def _known_events():
         for t, s in pairs:
             query |= Q(competition__sofascore_id=t, season__sofascore_id=s)
         from apps.catalog.visibility import hide_superseded
-        return [match_event(m) for m in hide_superseded(Match.objects.filter(query)).select_related("home_team", "away_team", "competition", "season")]
+        games = Match.objects.filter(query)
+        if team_ids:
+            ids = list(team_ids)
+            if both:
+                games = games.filter(home_team__sofascore_id__in=ids, away_team__sofascore_id__in=ids)
+            else:
+                games = games.filter(Q(home_team__sofascore_id__in=ids) | Q(away_team__sofascore_id__in=ids))
+        # As colunas de estatísticas completas (JSON grande) não entram no formato de evento: não precisam trafegar.
+        games = hide_superseded(games).select_related("home_team", "away_team", "competition", "season").defer("stats_total", "stats_first_half", "stats_second_half")
+        return [match_event(m) for m in games]
     events = {}
     for payload in ApiCache.objects.filter(cache_key__startswith="fixtures:").values_list("payload", flat=True).iterator():
         for event in payload if isinstance(payload, list) else []:
@@ -208,7 +218,7 @@ def load_team_players(team_id: int) -> list:
 
 
 def load_team_events(team_id: int, upcoming: bool) -> list:
-    events = [ev for ev in _known_events() if team_id in ((ev.get("homeTeam") or {}).get("id"), (ev.get("awayTeam") or {}).get("id"))
+    events = [ev for ev in _known_events([team_id]) if team_id in ((ev.get("homeTeam") or {}).get("id"), (ev.get("awayTeam") or {}).get("id"))
               and ((ev.get("status") or {}).get("type") == "notstarted") == upcoming]
     return sorted(events, key=lambda ev: ev.get("startTimestamp", 0), reverse=not upcoming)
 
