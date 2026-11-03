@@ -8,11 +8,11 @@ import type { Bracket, BracketBlock, BracketParticipant, BracketRound, BracketTr
 
 type Jogos = Map<string, MatchListItem> | undefined;
 
-const SLOT = 68; // altura (px) do espaço de um confronto na primeira coluna; cada coluna seguinte dobra
-const SLOT_COMPACTO = 54; // idem, quando as primeiras fases foram ocultadas
+const SLOT = 120; // altura (px) do espaço de um confronto na primeira coluna; cada coluna seguinte dobra
+const SLOT_COMPACTO = SLOT; // preserva a mesma altura ao navegar entre fases
 const GAP = 28; // espaço entre colunas, onde passam os conectores
-const LARGURA = 224; // card normal
-const LARGURA_COMPACTA = 192; // card compacto
+const LARGURA = 344;
+const LARGURA_COMPACTA = LARGURA; // todos os confrontos têm o mesmo tamanho
 const ANIMACAO_MS = 320;
 const TRANSICAO = `${ANIMACAO_MS}ms cubic-bezier(0.4, 0, 0.2, 1)`;
 const ROTULO = ["Ida", "Volta"];
@@ -22,11 +22,11 @@ const DestaqueContext = createContext<{ id: string | null; definir: (id: string 
 
 /** Placar de um time em cada jogo do confronto (na ordem ida, volta). */
 function placaresPorJogo(bloco: BracketBlock, participante: BracketParticipant | undefined, jogos: Jogos) {
-  if (!participante || !jogos) return [];
-  return bloco.events
-    .map((id) => jogos.get(id))
-    .filter((m): m is MatchListItem => m !== undefined && m.status !== "scheduled")
-    .map((m) => ({ id: m.id, gols: m.home_team === participante.team_id ? m.home_score : m.away_score }));
+  return Array.from({ length: bloco.legs > 1 ? Math.max(bloco.legs, bloco.events.length) : 0 }, (_, i) => {
+    const id = bloco.events[i];
+    const partida = id ? jogos?.get(id) : undefined;
+    return { id, gols: !participante || !partida || partida.status === "scheduled" ? null : partida.home_team === participante.team_id ? partida.home_score : partida.away_score };
+  });
 }
 
 /** Pênaltis de um time, se o confronto foi decidido nessa disputa. */
@@ -39,35 +39,35 @@ function penaltisDoTime(bloco: BracketBlock, participante: BracketParticipant | 
   return null;
 }
 
-function Linha({ bloco, participante, placar, jogos, compacto, temPenaltis }: { bloco: BracketBlock; participante: BracketParticipant | undefined; placar: number | null | undefined; jogos: Jogos; compacto: boolean; temPenaltis: boolean }) {
+function Linha({ bloco, participante, placar, jogos }: { bloco: BracketBlock; participante: BracketParticipant | undefined; placar: number | null | undefined; jogos: Jogos }) {
   const { id: destaque, definir } = useContext(DestaqueContext);
-  const altura = compacto ? 24 : 28;
-  if (!participante) return <div className="flex items-center px-2 text-xs text-stone-400 italic" style={{ height: altura }}>A definir</div>;
-  const venceu = bloco.finished && participante.winner;
-  const perdeu = bloco.finished && !participante.winner;
+  const altura = 38;
+  if (!participante) return <div className="flex items-center gap-2.5 px-3 text-xs text-stone-400" style={{ height: altura }}><span className="h-5 w-5 rounded-full border border-dashed border-stone-300" />A definir</div>;
+  const decidido = bloco.finished && bloco.participants.some(p => p.winner);
+  const venceu = decidido && participante.winner;
+  const perdeu = decidido && !participante.winner;
   const jogosDoTime = bloco.legs > 1 ? placaresPorJogo(bloco, participante, jogos) : [];
   const penaltis = penaltisDoTime(bloco, participante, jogos);
+  // Sem agregado vindo da chave, soma os jogos já disputados (só quando todos têm placar).
+  const soma = jogosDoTime.length > 0 && jogosDoTime.every((j) => j.gols !== null) ? jogosDoTime.reduce((total, j) => total + (j.gols ?? 0), 0) : null;
+  const total = placar ?? soma;
   const marcado = destaque !== null && participante.team_id === destaque;
   return (
     <div
       onMouseEnter={() => definir(participante.team_id)}
       onMouseLeave={() => definir(null)}
-      className={clsx("flex items-center gap-1.5 px-2 text-[13px] transition-colors", marcado && "bg-amber-100", venceu ? "font-bold text-stone-900" : perdeu ? "text-stone-400" : "text-stone-800")}
+      className={clsx("relative flex items-center gap-3 px-3 text-sm transition-colors", marcado ? "bg-stone-100" : venceu && "bg-stone-50", venceu ? "font-semibold text-stone-900" : perdeu ? "text-stone-500" : "text-stone-700")}
       style={{ height: altura, transition: "height 320ms cubic-bezier(0.4, 0, 0.2, 1), background-color 120ms" }}
     >
-      <TeamLogo name={participante.name} logoUrl={participante.logo ?? undefined} size={16} />
-      <span className="min-w-0 flex-1 truncate">{participante.name}</span>
+      {venceu && <span aria-hidden="true" className="absolute inset-y-1 left-0 w-0.5 rounded-r bg-emerald-600" />}
+      <span className="flex min-w-0 flex-1 items-center gap-2"><span className="shrink-0"><TeamLogo name={participante.name} logoUrl={participante.logo ?? undefined} size={22} /></span><span className="truncate" title={participante.name}>{participante.name}</span></span>
+      <span className="flex shrink-0 items-center gap-2">
       {jogosDoTime.map((j, i) => (
-        <Link key={j.id} to={`/partidas/${j.id}`} title={ROTULO[i] ?? `Jogo ${i + 1}`} className="w-3 text-center font-mono text-[11px] font-normal text-stone-400 tabular-nums hover:text-stone-900">
-          {j.gols}
-        </Link>
+        j.id ? <Link key={j.id} to={`/partidas/${j.id}`} aria-label={`${participante.name}, ${ROTULO[i] ?? `jogo ${i + 1}`}: ${j.gols ?? "a disputar"}`} title={ROTULO[i] ?? `Jogo ${i + 1}`} className="w-8 shrink-0 rounded py-1 text-center font-mono text-[13px] font-normal text-stone-500 tabular-nums hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-stone-500">{j.gols ?? "–"}</Link> : <span key={i} className="w-8 shrink-0 text-center font-mono text-[13px] font-normal text-stone-300">–</span>
       ))}
-      <span className="w-5 text-right font-mono tabular-nums">{placar ?? ""}</span>
-      {temPenaltis && (
-        <span title="Pênaltis" className="w-6 text-left font-mono text-[10px] font-normal text-stone-500 tabular-nums">
-          {penaltis != null ? `(${penaltis})` : ""}
-        </span>
-      )}
+      <span title={bloco.legs > 1 ? "Placar agregado" : "Placar"} className="flex w-12 shrink-0 justify-center border-l border-stone-200 pl-2"><span className={clsx("flex h-7 w-8 items-center justify-center rounded-md font-mono text-base tabular-nums", venceu ? "bg-stone-900 font-bold text-paper" : "bg-stone-100 text-stone-600")}>{total ?? "–"}</span></span>
+      <span title={penaltis != null ? "Pênaltis" : undefined} aria-label={penaltis != null ? `${penaltis} pênaltis` : undefined} aria-hidden={penaltis == null} className="w-10 shrink-0 text-center font-mono text-xs font-normal text-stone-500 tabular-nums">{penaltis != null ? `(${penaltis})` : ""}</span>
+      </span>
     </div>
   );
 }
@@ -75,16 +75,28 @@ function Linha({ bloco, participante, placar, jogos, compacto, temPenaltis }: { 
 /** Confronto compacto: dois times, o placar de cada jogo (ida e volta) em cinza, o agregado em destaque e os pênaltis, se houve. */
 function Confronto({ bloco, jogos, compacto }: { bloco: BracketBlock; jogos: Jogos; compacto: boolean }) {
   const [casa, fora] = bloco.participants;
-  const unico = bloco.events.length === 1 ? bloco.events[0] : null;
+  const unico = bloco.legs === 1 && bloco.events.length === 1 ? bloco.events[0] : null;
   const temPenaltis = penaltisDoTime(bloco, casa, jogos) !== null;
+  const pernas = bloco.legs > 1 ? Math.max(bloco.legs, bloco.events.length) : 0;
   const caixa = (
-    <div className={clsx("border bg-paper", bloco.in_progress ? "border-red-500" : "border-stone-300", unico && "hover:border-stone-900")} style={{ width: compacto ? LARGURA_COMPACTA : LARGURA, transition: `width ${TRANSICAO}` }}>
-      <Linha bloco={bloco} participante={casa} placar={bloco.aggregate?.home} jogos={jogos} compacto={compacto} temPenaltis={temPenaltis} />
-      <div className="border-t border-stone-100" />
-      <Linha bloco={bloco} participante={fora} placar={bloco.aggregate?.away} jogos={jogos} compacto={compacto} temPenaltis={temPenaltis} />
+    <div className={clsx("overflow-hidden rounded-xl border bg-paper shadow-[0_2px_6px_-3px_rgb(0_0_0/0.18)] transition-colors", bloco.in_progress ? "border-red-400" : "border-stone-200", unico && "hover:border-stone-400 hover:shadow-sm")} style={{ width: compacto ? LARGURA_COMPACTA : LARGURA, transition: `width ${TRANSICAO}` }}>
+      <div className="flex h-7 items-center gap-3 border-b border-stone-100 px-3 text-[10px] font-medium uppercase tracking-wide text-stone-500">
+        <span className={clsx("flex min-w-0 flex-1 items-center gap-1", bloco.in_progress && "text-red-600")}>
+          {bloco.in_progress && <span aria-hidden="true" className="live-clock-pulse h-1 w-1 rounded-full bg-red-500" />}
+          {bloco.in_progress ? "Ao vivo" : bloco.finished ? "Encerrado" : bloco.starts_at ? formatDataBR(bloco.starts_at) : "A disputar"}
+        </span>
+        <span className="flex shrink-0 items-center gap-2 text-[11px] tracking-normal">
+          {Array.from({ length: pernas }, (_, i) => <span key={i} className="w-8 shrink-0 text-center">{ROTULO[i] ?? i + 1}</span>)}
+          <span className="w-12 shrink-0 border-l border-stone-200 pl-2 text-center font-semibold text-stone-600">{pernas ? "Total" : "Placar"}</span>
+          <span aria-hidden={!temPenaltis} className="w-10 shrink-0 text-center text-[10px]">{temPenaltis ? "Pên." : ""}</span>
+        </span>
+      </div>
+      <Linha bloco={bloco} participante={casa} placar={bloco.aggregate?.home} jogos={jogos} />
+      <div className="mx-3 border-t border-stone-100" />
+      <Linha bloco={bloco} participante={fora} placar={bloco.aggregate?.away} jogos={jogos} />
     </div>
   );
-  return unico ? <Link to={`/partidas/${unico}`}>{caixa}</Link> : caixa;
+  return unico ? <Link to={`/partidas/${unico}`} className="rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500" aria-label={`${casa?.name ?? "A definir"} contra ${fora?.name ?? "A definir"}`}>{caixa}</Link> : caixa;
 }
 
 /** Cada jogo da final em separado (ida e volta), com data, placar e pênaltis, e o campeão. */
@@ -95,7 +107,7 @@ function Final({ bloco, jogos }: { bloco: BracketBlock; jogos: Jogos }) {
   return (
     <div className="w-full max-w-xl space-y-3">
       {partidas.map((m, i) => (
-        <Link key={m.id} to={`/partidas/${m.id}`} className="block border border-stone-300 bg-paper px-4 py-3 hover:border-stone-900">
+        <Link key={m.id} to={`/partidas/${m.id}`} className="block rounded-xl border border-stone-200 bg-paper px-4 py-3 shadow-[0_2px_6px_-3px_rgb(0_0_0/0.18)] transition-colors hover:border-stone-400">
           <p className="mb-2 flex justify-between text-[10px] font-bold tracking-widest text-stone-400 uppercase">
             <span>{partidas.length > 1 ? (ROTULO[i] ?? `Jogo ${i + 1}`) : "Jogo único"}</span>
             <span>{formatDataBR(m.date)}</span>
@@ -109,11 +121,9 @@ function Final({ bloco, jogos }: { bloco: BracketBlock; jogos: Jogos }) {
             <span className="min-w-0 flex-1 truncate text-right font-semibold text-stone-900">{m.away_team_name}</span>
             <TeamLogo name={m.away_team_name} logoUrl={m.away_team_logo ?? undefined} size={24} />
           </div>
-          {m.home_penalties != null && m.away_penalties != null && (
-            <p className="mt-1 text-center text-xs text-stone-500">
-              Pênaltis: {m.home_penalties} x {m.away_penalties}
-            </p>
-          )}
+          <p aria-hidden={m.home_penalties == null || m.away_penalties == null} className="mt-1 min-h-4 text-center text-xs text-stone-500">
+            {m.home_penalties != null && m.away_penalties != null ? `Pênaltis: (${m.home_penalties}) x (${m.away_penalties})` : ""}
+          </p>
         </Link>
       ))}
       {campeao && (

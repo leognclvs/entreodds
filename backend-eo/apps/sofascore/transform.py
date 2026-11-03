@@ -149,15 +149,17 @@ def standings(payload: list) -> list[dict]:
 
 # ── Partidas ─────────────────────────────────────────────────────────────────
 def regular_goals(score: dict | None):
-    """Gols do jogo (tempo normal + prorrogação). Em alguns jogos decididos nos pênaltis a fonte repete o placar dos
-    pênaltis em `current` (ex.: 6–7 num 0–0); aí vale o `display`/`normaltime`."""
+    """Gols do jogo (tempo normal + prorrogação), sem os pênaltis. Em jogos decididos nos pênaltis a fonte soma a disputa
+    ao `current` (ex.: 1 gol + 4 pênaltis = 5; ou 0 gol + 5 pênaltis = 5); aí vale o `display`, ou o tempo normal."""
     score = score or {}
     current, penalties = score.get("current"), score.get("penalties")
-    if penalties is not None and current == penalties:
-        for key in ("display", "normaltime"):
-            if score.get(key) is not None:
-                return score[key]
-    return current
+    if penalties is None or current is None:
+        return current
+    if score.get("display") is not None:
+        return score["display"]
+    if score.get("normaltime") is not None:
+        return score["normaltime"] + (score.get("extra1") or 0) + (score.get("extra2") or 0)
+    return max(current - penalties, 0)
 
 
 def _event_to_match_item(item: dict) -> dict:
@@ -306,6 +308,10 @@ def fixtures(payload: list) -> list[dict]:
             item["round_label"] = stage_label(info) or item["round_label"]
             item["stage"] = stage_label(info)
         item["group"] = group
+        # Playoffs de acesso da Série D (REC 2026, art. 21): decididos por pontos nos dois jogos; empate em pontos ->
+        # saldo de gols -> melhor posição na classificação final ("vantagem do empate"), que também decide em casa.
+        if ph == "Playoffs de acesso" and re.search(r"Serie D", (raw.get("tournament") or {}).get("name") or "", re.I):
+            item["tie_rule"] = "pontos_campanha"
     _mark_legs(items)
     return items
 

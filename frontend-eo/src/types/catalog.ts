@@ -123,6 +123,8 @@ export interface MatchListItem {
   stage?: string | null;
   group?: string | null;
   /** "Ida" ou "Volta" nos confrontos de dois jogos; `tie_start` agrupa os dois jogos do mesmo confronto. */
+  /** Regra de desempate da fase, quando especial (ex.: "pontos_campanha" nos playoffs de acesso da Série D). */
+  tie_rule?: string | null;
   leg?: string | null;
   tie_start?: string | null;
   status: "scheduled" | "live" | "finished";

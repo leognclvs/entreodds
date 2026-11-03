@@ -59,6 +59,7 @@ class FixturesPhasesTests(TestCase):
         ])
         labels = {i["id"]: i["round_label"] for i in items}
         self.assertEqual(labels, {"1": "Final", "2": "Playoffs de acesso · Final"})
+        self.assertEqual({i["id"]: i.get("tie_rule") for i in items}, {"1": None, "2": "pontos_campanha"})
         rel = transform.fixtures([self.event(3, 29, "Serie C, Relegation play-offs", slug="final", ts=50), self.event(4, 29, "Serie C, Knockout Stage", slug="final", ts=60)])
         self.assertEqual({i["id"]: i["round_label"] for i in rel}, {"3": "Playoffs de rebaixamento · Final", "4": "Final"})
 
@@ -92,6 +93,8 @@ class BracketTreesTests(TestCase):
 class PenaltyScoreTests(TestCase):
     def test_placar_de_jogo_decidido_nos_penaltis_nao_usa_o_placar_dos_penaltis(self):
         self.assertEqual(transform.regular_goals({"current": 6, "display": 0, "penalties": 6, "normaltime": 0}), 0)
-        self.assertEqual(transform.regular_goals({"current": 1, "penalties": 4, "normaltime": 1}), 1)
+        self.assertEqual(transform.regular_goals({"current": 5, "display": 1, "penalties": 4, "normaltime": 1}), 1)
+        self.assertEqual(transform.regular_goals({"current": 5, "penalties": 4}), 1)
+        self.assertEqual(transform.regular_goals({"current": 3, "penalties": 4, "normaltime": 1, "extra1": 1, "extra2": 1}), 3)
         self.assertEqual(transform.regular_goals({"current": 2}), 2)
         self.assertIsNone(transform.regular_goals(None))
