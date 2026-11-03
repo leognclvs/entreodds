@@ -119,6 +119,9 @@ export interface MatchListItem {
   /** Fase da copa ("Oitavas de final") e grupo ("Grupo A"), quando existem. */
   stage?: string | null;
   group?: string | null;
+  /** "Ida" ou "Volta" nos confrontos de dois jogos; `tie_start` agrupa os dois jogos do mesmo confronto. */
+  leg?: string | null;
+  tie_start?: string | null;
   status: "scheduled" | "live" | "finished";
   group_name: string | null;
   oddspedia_url: string | null;

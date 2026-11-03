@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { CompetitionSidebar } from "@/components/stats/CompetitionSidebar";
-import { KnockoutBracket, type GrupoClassificado } from "@/components/stats/KnockoutBracket";
+import { KnockoutBracket } from "@/components/stats/KnockoutBracket";
 import { MatchesByRound } from "@/components/stats/MatchesByRound";
 import { ScorersTable } from "@/components/stats/ScorersTable";
 import { StandingsTable } from "@/components/stats/StandingsTable";
@@ -108,15 +108,8 @@ export default function Estatisticas() {
   const abaAtual = aba && abas.some((a) => a.id === aba) ? aba : abas[0].id;
   const faseAtual = abaAtual.startsWith("fase:") ? abaAtual.slice(5) : null;
 
-  // Chaveamento: jogos por id (placar de ida e volta) e classificados da última fase de grupos que alimenta a chave.
+  // Chaveamento: jogos por id (placar de cada partida de ida e volta).
   const jogos = useMemo(() => new Map((fixtures?.data ?? []).map((m) => [m.id, m])), [fixtures]);
-  const classificados = useMemo<GrupoClassificado[]>(() => {
-    const ultima = fases[fases.length - 1];
-    const linhas = (standings?.data ?? []).filter((s) => s.phase === ultima && s.group);
-    const grupos = Array.from(new Set(linhas.map((s) => s.group as string)));
-    if (!ultima || grupos.length < 2 || grupos.length > 8) return [];
-    return grupos.map((grupo) => ({ grupo, linhas: linhas.filter((s) => s.group === grupo && s.zone_color) }));
-  }, [fases, standings]);
 
   return (
     <div className="flex flex-col gap-8 sm:flex-row">
@@ -198,7 +191,7 @@ export default function Estatisticas() {
             {abaAtual === "chave" && chave?.data && (
               <>
                 <Atualizacao fetchedAt={chave.fetched_at} stale={chave.stale} />
-                <KnockoutBracket bracket={chave.data} jogos={jogos} classificados={classificados} />
+                <KnockoutBracket bracket={chave.data} jogos={jogos} />
               </>
             )}
 

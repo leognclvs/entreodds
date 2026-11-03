@@ -61,6 +61,18 @@ class FixturesPhasesTests(TestCase):
         self.assertEqual(labels, {"1": "Final", "2": "Playoffs de acesso · Final"})
 
 
+class LegsTests(TestCase):
+    def test_ida_e_volta_agrupados_por_confronto(self):
+        def ev(i, home, away, ts):
+            return {"id": i, "roundInfo": {"round": 29, "slug": "final", "name": "Final"}, "tournament": {"name": "Serie D, Promotion playoffs"},
+                    "startTimestamp": ts, "homeTeam": {"id": home, "name": str(home)}, "awayTeam": {"id": away, "name": str(away)}}
+        items = transform.fixtures([ev(1, 1, 2, 100), ev(2, 3, 4, 110), ev(3, 2, 1, 200), ev(4, 4, 3, 210)])
+        by_id = {i["id"]: i for i in items}
+        self.assertEqual([by_id[k]["leg"] for k in "1234"], ["Ida", "Ida", "Volta", "Volta"])
+        self.assertEqual(by_id["1"]["tie_start"], by_id["3"]["tie_start"])
+        self.assertNotEqual(by_id["1"]["tie_start"], by_id["2"]["tie_start"])
+
+
 class BracketTreesTests(TestCase):
     def test_varias_arvores_com_titulos(self):
         def tree(name):

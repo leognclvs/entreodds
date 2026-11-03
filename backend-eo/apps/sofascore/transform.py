@@ -9,6 +9,7 @@ Nada aqui chama a API — recebe o payload já cacheado (ver `client.py`).
 """
 
 import re
+import unicodedata
 from datetime import datetime, timezone as dt_timezone
 
 from .client import player_photo_url, team_logo_url
@@ -59,19 +60,31 @@ _ZONE_COLORS = [
     ("relegation", "#ef4444"),
     ("rebaixamento", "#ef4444"),
     ("promotion", "#10b981"),
+    ("main round", "#10b981"),
+    ("next round", "#10b981"),
+    ("segunda fase", "#10b981"),
+    ("2a fase", "#10b981"),
     ("play-off", "#f59e0b"),
     ("playoff", "#f59e0b"),
 ]
+
+_ZONE_INDIRECT_COLORS = {
+    "#10b981": "#84cc16",  # acesso/classificação: verde → lima
+    "#3b82f6": "#93c5fd",  # Europa/Sul-Americana: azul → azul claro
+    "#8b5cf6": "#c4b5fd",  # Conference: roxo → lavanda
+    "#ef4444": "#f59e0b",  # rebaixamento: vermelho → âmbar
+}
 
 
 def _zone(text: str | None):
     if not text:
         return None, None
-    low = text.lower()
+    low = "".join(char for char in unicodedata.normalize("NFKD", text.lower()) if not unicodedata.combining(char))
+    indirect = bool(re.search(r"play[\s-]*offs?|qualif|preliminar|repescagem|\bpre[\s-]", low))
     for palavra, cor in _ZONE_COLORS:
         if palavra in low:
-            return cor, text
-    return None, text
+            return _ZONE_INDIRECT_COLORS.get(cor, cor) if indirect else cor, text
+    return ("#f59e0b" if indirect else None), text
 
 
 #: Termos de zona da fonte, em português.
@@ -210,6 +223,22 @@ def _group_of(raw) -> str | None:
     return f"Grupo {match.group(1)}" if match else None
 
 
+def _mark_legs(items: list[dict]) -> None:
+    """Confrontos de ida e volta (mesmo par de times na mesma fase): marca `leg` e `tie_start` para a lista agrupá-los."""
+    ties: dict = {}
+    for item in items:
+        if item.get("stage") and not item.get("group") and item.get("home_team") and item.get("away_team"):
+            key = (item["matchday"], frozenset((item["home_team"], item["away_team"])))
+            ties.setdefault(key, []).append(item)
+    for games in ties.values():
+        if len(games) < 2:
+            continue
+        games.sort(key=lambda g: g["date"] or "")
+        for position, game in enumerate(games):
+            game["leg"] = "Ida" if position == 0 else "Volta" if position == len(games) - 1 else f"Jogo {position + 1}"
+            game["tie_start"] = games[0]["date"]
+
+
 def fixtures(payload: list) -> list[dict]:
     raws = payload or []
     items = [_event_to_match_item(item) for item in raws]
@@ -253,6 +282,7 @@ def fixtures(payload: list) -> list[dict]:
             item["round_label"] = stage_label(info) or item["round_label"]
             item["stage"] = stage_label(info)
         item["group"] = group
+    _mark_legs(items)
     return items
 
 

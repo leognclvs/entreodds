@@ -2,131 +2,166 @@ import { clsx } from "clsx";
 import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
-import type { Bracket, BracketBlock, BracketParticipant, BracketTree, MatchListItem, TeamStanding } from "@/types/catalog";
+import { formatDataBR } from "@/lib/format";
+import type { Bracket, BracketBlock, BracketParticipant, BracketRound, BracketTree, MatchListItem } from "@/types/catalog";
 
-/** Classificados de um grupo (fase de grupos que alimenta a chave). */
-export interface GrupoClassificado {
-  grupo: string;
-  linhas: TeamStanding[];
+type Jogos = Map<string, MatchListItem> | undefined;
+
+const SLOT = 68; // altura (px) do espaço de um confronto na primeira coluna; cada coluna seguinte dobra
+const GAP = 28; // espaço entre colunas, onde passam os conectores
+const ROTULO = ["Ida", "Volta"];
+
+/** Placar de um time em cada jogo do confronto (na ordem ida, volta). */
+function placaresPorJogo(bloco: BracketBlock, participante: BracketParticipant | undefined, jogos: Jogos) {
+  if (!participante || !jogos) return [];
+  return bloco.events
+    .map((id) => jogos.get(id))
+    .filter((m): m is MatchListItem => m !== undefined && m.status !== "scheduled")
+    .map((m) => ({ id: m.id, gols: m.home_team === participante.team_id ? m.home_score : m.away_score }));
 }
 
-function Linha({ participante, placar, decidido }: { participante: BracketParticipant | undefined; placar: number | null | undefined; decidido: boolean }) {
-  if (!participante) {
-    return <div className="flex items-center gap-2 px-3 py-2 text-sm text-stone-400 italic">A definir</div>;
-  }
-  const venceu = decidido && participante.winner;
-  const perdeu = decidido && !participante.winner;
+function Linha({ bloco, participante, placar, jogos }: { bloco: BracketBlock; participante: BracketParticipant | undefined; placar: number | null | undefined; jogos: Jogos }) {
+  if (!participante) return <div className="flex h-7 items-center px-2 text-xs text-stone-400 italic">A definir</div>;
+  const venceu = bloco.finished && participante.winner;
+  const perdeu = bloco.finished && !participante.winner;
+  const jogosDoTime = bloco.legs > 1 ? placaresPorJogo(bloco, participante, jogos) : [];
   return (
-    <div className={clsx("flex items-center gap-2 px-3 py-2 text-sm", venceu ? "font-bold text-stone-900" : perdeu ? "text-stone-400" : "text-stone-800")}>
-      <TeamLogo name={participante.name} logoUrl={participante.logo ?? undefined} size={20} />
+    <div className={clsx("flex h-7 items-center gap-1.5 px-2 text-[13px]", venceu ? "font-bold text-stone-900" : perdeu ? "text-stone-400" : "text-stone-800")}>
+      <TeamLogo name={participante.name} logoUrl={participante.logo ?? undefined} size={16} />
       <span className="min-w-0 flex-1 truncate">{participante.name}</span>
-      {placar != null && <span className="font-mono tabular-nums">{placar}</span>}
-    </div>
-  );
-}
-
-const ROTULO_JOGO = ["Ida", "Volta"];
-
-/** Placar de cada jogo do confronto (ida e volta), quando a partida está na lista de partidas da temporada. */
-function Jogos({ bloco, jogos }: { bloco: BracketBlock; jogos: Map<string, MatchListItem> | undefined }) {
-  if (!jogos || bloco.events.length === 0) return null;
-  const lista = bloco.events.map((id) => jogos.get(id)).filter((m): m is MatchListItem => Boolean(m));
-  if (lista.length === 0) return null;
-  return (
-    <ul className="border-t border-stone-100 px-3 py-1.5 text-xs text-stone-600">
-      {lista.map((m, i) => (
-        <li key={m.id}>
-          <Link to={`/partidas/${m.id}`} className="flex items-center justify-between gap-2 hover:underline">
-            <span className="text-stone-400">{lista.length > 1 ? (ROTULO_JOGO[i] ?? `Jogo ${i + 1}`) : "Jogo"}</span>
-            <span className="truncate">
-              {m.home_team_name} {m.status === "scheduled" ? "x" : `${m.home_score}–${m.away_score}`} {m.away_team_name}
-            </span>
-          </Link>
-        </li>
+      {jogosDoTime.map((j, i) => (
+        <Link key={j.id} to={`/partidas/${j.id}`} title={ROTULO[i] ?? `Jogo ${i + 1}`} className="w-3 text-center font-mono text-[11px] font-normal text-stone-400 tabular-nums hover:text-stone-900">
+          {j.gols}
+        </Link>
       ))}
-    </ul>
+      <span className="w-5 text-right font-mono tabular-nums">{placar ?? ""}</span>
+    </div>
   );
 }
 
-function Confronto({ bloco, jogos }: { bloco: BracketBlock; jogos?: Map<string, MatchListItem> }) {
+/** Confronto compacto: dois times, o placar de cada jogo (ida e volta) em cinza e o agregado em destaque. */
+function Confronto({ bloco, jogos }: { bloco: BracketBlock; jogos: Jogos }) {
   const [casa, fora] = bloco.participants;
-  const jogoUnico = bloco.legs <= 1;
-  return (
-    <div className={clsx("w-64 border bg-paper", bloco.in_progress ? "border-red-500" : "border-stone-300")}>
-      <Linha participante={casa} placar={bloco.aggregate?.home} decidido={bloco.finished} />
+  const unico = bloco.events.length === 1 ? bloco.events[0] : null;
+  const caixa = (
+    <div className={clsx("w-56 border bg-paper", bloco.in_progress ? "border-red-500" : "border-stone-300", unico && "hover:border-stone-900")}>
+      <Linha bloco={bloco} participante={casa} placar={bloco.aggregate?.home} jogos={jogos} />
       <div className="border-t border-stone-100" />
-      <Linha participante={fora} placar={bloco.aggregate?.away} decidido={bloco.finished} />
-      <Jogos bloco={bloco} jogos={jogos} />
-      <p className="border-t border-stone-100 px-3 py-1 text-[10px] tracking-wider text-stone-400 uppercase">
-        {bloco.in_progress ? <span className="text-red-600">Ao vivo</span> : jogoUnico ? "Jogo único" : "Ida e volta · placar agregado"}
-        {!bloco.finished && !bloco.in_progress && bloco.starts_at && ` · ${new Date(bloco.starts_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}`}
-      </p>
+      <Linha bloco={bloco} participante={fora} placar={bloco.aggregate?.away} jogos={jogos} />
     </div>
   );
+  return unico ? <Link to={`/partidas/${unico}`}>{caixa}</Link> : caixa;
 }
 
-function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos?: Map<string, MatchListItem> }) {
-  const fases = arvore.rounds.filter((r) => r.blocks.length > 0);
+/** Cada jogo da final em separado (ida e volta), com data e placar, e o campeão pelo agregado. */
+function Final({ bloco, jogos }: { bloco: BracketBlock; jogos: Jogos }) {
+  const partidas = bloco.events.map((id) => jogos?.get(id)).filter((m): m is MatchListItem => m !== undefined);
+  const campeao = bloco.finished ? bloco.participants.find((p) => p.winner) : undefined;
   return (
-    <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0">
-      <div className="flex min-w-max items-start gap-6">
-        {fases.map((fase) => (
-          <section key={fase.id} aria-label={fase.name}>
-            <h4 className="mb-3 text-xs font-bold tracking-widest text-stone-500 uppercase">
-              {fase.name} <span className="font-normal text-stone-400">({fase.blocks.length})</span>
-            </h4>
-            <div className="space-y-3">
-              {fase.blocks.map((bloco) => (
-                <Confronto key={bloco.id ?? bloco.order} bloco={bloco} jogos={jogos} />
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Quem chegou à chave: os classificados de cada grupo, com o motivo (zona) e os pontos. */
-function Classificados({ grupos }: { grupos: GrupoClassificado[] }) {
-  return (
-    <section className="mb-8">
-      <h3 className="mb-3 text-xs font-bold tracking-widest text-stone-500 uppercase">Classificados dos grupos</h3>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {grupos.map(({ grupo, linhas }) => (
-          <div key={grupo} className="border border-stone-300 bg-paper">
-            <p className="border-b border-stone-100 px-3 py-1.5 text-xs font-bold text-stone-700">{grupo}</p>
-            {linhas.map((l) => (
-              <div key={l.team_id ?? l.team_name} className="flex items-center gap-2 px-3 py-1.5 text-sm">
-                <span className="w-4 text-xs text-stone-400">{l.position}</span>
-                <TeamLogo name={l.team_name} logoUrl={l.team_logo ?? undefined} size={18} />
-                <span className="min-w-0 flex-1 truncate font-semibold text-stone-900">{l.team_name}</span>
-                <span className="font-mono text-xs tabular-nums text-stone-500">{l.points} pts</span>
-              </div>
-            ))}
-            {linhas[0]?.zone_description && <p className="border-t border-stone-100 px-3 py-1 text-[10px] tracking-wider text-stone-400 uppercase">{linhas[0].zone_description}</p>}
+    <div className="w-full max-w-xl space-y-3">
+      {partidas.map((m, i) => (
+        <Link key={m.id} to={`/partidas/${m.id}`} className="block border border-stone-300 bg-paper px-4 py-3 hover:border-stone-900">
+          <p className="mb-2 flex justify-between text-[10px] font-bold tracking-widest text-stone-400 uppercase">
+            <span>{partidas.length > 1 ? (ROTULO[i] ?? `Jogo ${i + 1}`) : "Jogo único"}</span>
+            <span>{formatDataBR(m.date)}</span>
+          </p>
+          <div className="flex items-center gap-3 text-sm">
+            <TeamLogo name={m.home_team_name} logoUrl={m.home_team_logo ?? undefined} size={24} />
+            <span className="min-w-0 flex-1 truncate font-semibold text-stone-900">{m.home_team_name}</span>
+            <span className="font-mono text-lg font-bold tabular-nums">{m.status === "scheduled" ? "–" : m.home_score}</span>
+            <span className="text-stone-300">x</span>
+            <span className="font-mono text-lg font-bold tabular-nums">{m.status === "scheduled" ? "–" : m.away_score}</span>
+            <span className="min-w-0 flex-1 truncate text-right font-semibold text-stone-900">{m.away_team_name}</span>
+            <TeamLogo name={m.away_team_name} logoUrl={m.away_team_logo ?? undefined} size={24} />
           </div>
-        ))}
-      </div>
-    </section>
+        </Link>
+      ))}
+      {campeao && (
+        <p className="flex items-center gap-2 border-t border-stone-300 pt-3 text-sm text-stone-600">
+          <TeamLogo name={campeao.name} logoUrl={campeao.logo ?? undefined} size={20} />
+          <span>
+            <strong className="text-stone-900">{campeao.name}</strong> venceu
+            {bloco.legs > 1 && bloco.aggregate ? ` (agregado ${bloco.aggregate.home}–${bloco.aggregate.away})` : ""}
+          </span>
+        </p>
+      )}
+    </div>
   );
 }
 
-/** Chaveamento: classificados dos grupos (quando há) e uma ou mais chaves, uma coluna por fase, roláveis na horizontal. */
-export function KnockoutBracket({ bracket, jogos, classificados }: { bracket: Bracket; jogos?: Map<string, MatchListItem>; classificados?: GrupoClassificado[] }) {
+/** A chave só ganha conectores quando cada fase tem metade dos confrontos da anterior (potências de dois). */
+function conectavel(fases: BracketRound[]) {
+  return fases.length > 1 && fases.every((f, i) => i === 0 || f.blocks.length * 2 === fases[i - 1].blocks.length);
+}
+
+function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
+  const fases = arvore.rounds.filter((r) => r.blocks.length > 0);
+  if (fases.length === 0) return null;
+  const ultima = fases[fases.length - 1];
+  const disputaFinal = ultima.blocks.length === 1 && /^final$/i.test(ultima.name);
+  const aoLado = disputaFinal ? fases.slice(0, -1) : fases;
+
+  const ligada = conectavel(aoLado);
+  const altura = (ligada ? aoLado[0].blocks.length : Math.max(...aoLado.map((f) => f.blocks.length), 0)) * SLOT;
+
+  return (
+    <div className="space-y-8">
+      {aoLado.length > 0 && (
+        <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0">
+          <div className="flex min-w-max" style={{ gap: GAP }}>
+            {aoLado.map((fase, coluna) => {
+              const slot = ligada ? SLOT * 2 ** coluna : altura / fase.blocks.length;
+              return (
+                <section key={fase.id} aria-label={fase.name} className="shrink-0">
+                  <h4 className="mb-3 text-xs font-bold tracking-widest text-stone-500 uppercase">
+                    {fase.name} <span className="font-normal text-stone-400">· {fase.blocks.length} {fase.blocks.length === 1 ? "confronto" : "confrontos"}</span>
+                  </h4>
+                  <div className="flex flex-col" style={{ height: altura }}>
+                    {fase.blocks.map((bloco, i) => (
+                      <div key={bloco.id ?? bloco.order} className="relative flex items-center" style={{ height: slot }}>
+                        <Confronto bloco={bloco} jogos={jogos} />
+                        {ligada && coluna > 0 && <span aria-hidden className="absolute top-1/2 border-t border-stone-300" style={{ left: -GAP / 2, width: GAP / 2 }} />}
+                        {ligada && coluna < aoLado.length - 1 && (
+                          <>
+                            <span aria-hidden className="absolute top-1/2 border-t border-stone-300" style={{ right: -GAP / 2, width: GAP / 2 }} />
+                            <span
+                              aria-hidden
+                              className="absolute border-l border-stone-300"
+                              style={{ right: -GAP / 2, height: "50%", ...(i % 2 === 0 ? { top: "50%" } : { bottom: "50%" }) }}
+                            />
+                          </>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      {disputaFinal && (
+        <section aria-label="Final">
+          {aoLado.length > 0 && <h4 className="mb-3 text-xs font-bold tracking-widest text-stone-500 uppercase">Final</h4>}
+          <Final bloco={ultima.blocks[0]} jogos={jogos} />
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** Chaveamento: uma ou mais chaves (ex.: mata-mata e playoffs de acesso), em árvore com conectores; a final mostra cada jogo. */
+export function KnockoutBracket({ bracket, jogos }: { bracket: Bracket; jogos?: Map<string, MatchListItem> }) {
   const arvores = (bracket.trees?.length ? bracket.trees : [{ name: bracket.name, title: "", rounds: bracket.rounds }]).filter((t) => t.rounds.some((r) => r.blocks.length > 0));
   if (arvores.length === 0) return <p className="py-8 text-center text-stone-400">A chave ainda não foi definida.</p>;
   return (
-    <div>
-      {classificados && classificados.length > 0 && <Classificados grupos={classificados} />}
-      <div className="space-y-8">
-        {arvores.map((arvore) => (
-          <section key={arvore.name || arvore.title}>
-            {(arvores.length > 1 || arvore.title) && <h3 className="mb-3 font-serif text-lg font-bold text-stone-900">{arvore.title || arvore.name}</h3>}
-            <Arvore arvore={arvore} jogos={jogos} />
-          </section>
-        ))}
-      </div>
+    <div className="space-y-10">
+      {arvores.map((arvore) => (
+        <section key={arvore.name || arvore.title}>
+          {(arvores.length > 1 || arvore.title) && <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">{arvore.title || arvore.name}</h3>}
+          <Arvore arvore={arvore} jogos={jogos} />
+        </section>
+      ))}
     </div>
   );
 }
