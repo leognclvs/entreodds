@@ -150,7 +150,7 @@ class Collector:
 
     def record(self, category, state, detail=""):
         item = self.coverage.setdefault(category, {"collected": 0, "unavailable": 0, "detail": ""})
-        item[state] += 1
+        item[state] = item.get(state, 0) + 1
         if detail:
             item["detail"] = str(detail)[:500]
         self.run.coverage = self.coverage
@@ -177,6 +177,9 @@ class Collector:
             return value
         except pages.PageBlocked:
             raise
+        except pages.NotProvided as exc:
+            self.record(category, "absent", exc)  # a fonte não tem o dado: não é falha nem deixa a coleta parcial
+            return None
         except pages.Unavailable as exc:
             # Keep the last good cache untouched; unavailable is never an empty success.
             self.record(category, "unavailable", exc)

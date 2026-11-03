@@ -22,6 +22,10 @@ class Unavailable(Exception):
     pass
 
 
+class NotProvided(Unavailable):
+    """A fonte respondeu 404 num recurso opcional da partida (ex.: momentum): o dado não existe, não é falha."""
+
+
 class PageBlocked(Unavailable):
     """Stop the current job on a challenge or rate limit, without retries."""
 

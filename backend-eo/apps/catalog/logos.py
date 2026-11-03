@@ -29,7 +29,11 @@ ALIASES = {
     "internacional": "internacional porto alegre", "sport recife": "sport club do recife",
     "botafogo": "botafogo fr", "remo": "clube do remo",
     "1. fc koln": "cologne", "bayer 04 leverkusen": "bayer leverkusen", "borussia m'gladbach": "borussia monchengladbach",
-    "brasileirao serie b": "brazilian serie b", "segunda liga": "liga portugal 2", "crb": "clube de regatas brasil", "operario pr": "operario ferroviario",
+    "brasileirao serie b": "brazilian serie b", "segunda liga": "liga portugal 2", "crb": "clube de regatas brasil",
+    "darmstadt 98": "sv darmstadt 98", "rot weiss essen": "essen", "vfl bochum 1848": "vfl bochum",
+    "academica coimbra": "academica de coimbra", "academico viseu fc": "academico de viseu", "cd nacional": "nacional da madeira",
+    "cf estrela amadora": "estrela da amadora", "chaves": "grupo desportivo de chaves", "torreense": "s c u torreense",
+    "vitoria sc": "vitoria de guimaraes", "wrexham": "wrexham afc", "operario pr": "operario ferroviario",
     "fc bayern munchen": "bayern munich", "sv 07 elversberg": "sv elversberg", "sv werder bremen": "werder bremen",
 }
 
@@ -173,6 +177,8 @@ def sync_logos(*, replace=False, dry_run=False, report=None):
                     raise LogoError(unavailable[country])
                 try:
                     items = directory(country)
+                    if country == "Wales":  # clubes galeses da pirâmide inglesa ficam na pasta da Inglaterra
+                        items = items + directory("England")
                 except LogoError as exc:
                     unavailable[country] = str(exc)
                     raise

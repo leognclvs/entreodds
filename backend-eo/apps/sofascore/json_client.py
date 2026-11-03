@@ -4,7 +4,7 @@ import time
 from threading import Lock
 from curl_cffi import requests
 from . import ratelimit, scope
-from .public_pages import Unavailable, PageBlocked
+from .public_pages import NotProvided, Unavailable, PageBlocked
 
 _last_request = 0.0
 _request_slot = Lock()
@@ -46,6 +46,8 @@ def read(path, params=None):
     if response.status_code in (403, 429):
         ratelimit.register_block()
         raise PageBlocked(f"JSON do Sofascore: HTTP {response.status_code}. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados.")
+    if response.status_code == 404 and re.fullmatch(r"/event/\d+/[a-z-]+(?:/[a-z]+)?", path):
+        raise NotProvided("A fonte não tem este recurso para a partida (HTTP 404).")
     if response.status_code != 200:
         raise Unavailable(f"JSON do Sofascore: HTTP {response.status_code}.")
     try:
