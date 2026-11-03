@@ -123,6 +123,10 @@ class Command(BaseCommand):
                 pass
             run = self.retry_db(lambda: SyncRun.objects.filter(league=league).order_by("-pk").first())
             self.save_state(current_run=run.pk, progress=f"{run.progress}/{run.total}")
+            if run.status in ("running", "pending"):
+                # Uma queda de rede/DNS (ou a máquina suspensa) interrompeu a coleta no meio: não está concluída.
+                self.log(f"{league.name}: coleta #{run.pk} ficou {run.status} ({run.progress}/{run.total}); retomando.")
+                continue
             self.log(f"{league.name}: coleta #{run.pk} terminou como {run.status} ({run.progress}/{run.total}).")
             if run.status == "failed" and BLOCK.search(run.error or ""):
                 blocks += 1
