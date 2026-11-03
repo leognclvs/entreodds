@@ -11,7 +11,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { api } from "@/lib/api";
-import type {
+import type { Bracket,
   HeadToHead,
   MatchDetail,
   MatchEvent,
@@ -139,6 +139,15 @@ export function useSofaStandings(slug: string | undefined) {
   return useQuery({
     queryKey: ["sofascore", "standings", slug],
     queryFn: async () => (await api.get<Cacheado<TeamStanding[]>>(`/sofascore/leagues/${slug}/standings/`)).data,
+    enabled: Boolean(slug),
+    staleTime: 60_000,
+  });
+}
+
+export function useSofaBracket(slug: string | undefined) {
+  return useQuery({
+    queryKey: ["sofascore", "bracket", slug],
+    queryFn: async () => (await api.get<Cacheado<Bracket | null>>(`/sofascore/leagues/${slug}/bracket/`)).data,
     enabled: Boolean(slug),
     staleTime: 60_000,
   });

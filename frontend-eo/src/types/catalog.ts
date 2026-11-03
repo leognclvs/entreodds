@@ -114,6 +114,9 @@ export interface MatchListItem {
   matchday: number;
   /** Rótulo da rodada/fase: "Rodada 5", "Oitavas de final", "Final"… */
   round_label?: string;
+  /** Fase da copa ("Oitavas de final") e grupo ("Grupo A"), quando existem. */
+  stage?: string | null;
+  group?: string | null;
   status: "scheduled" | "live" | "finished";
   group_name: string | null;
   oddspedia_url: string | null;
@@ -121,6 +124,8 @@ export interface MatchListItem {
 
 /** Uma linha da tabela de classificação — ver `apps.catalog.standings.TeamStanding`. Campos como `xg`/`possession`/`shots` são MÉDIA por jogo; `points`/`goals_for`/`played` são SOMA da temporada (ver docstring do backend). Os campos abaixo de `pass_accuracy` são derivados de `PlayerMatchStat` (ver `standings.CAMPOS_JOGADOR_SOMA`) — também média por jogo. */
 export interface TeamStanding {
+  /** Nome do grupo (fase de grupos); ausente em pontos corridos. */
+  group?: string | null;
   tied?: boolean;
   playoff_required?: boolean;
   rules_notice?: string;
@@ -396,3 +401,18 @@ export interface HeadToHead {
   };
   partidas: MatchListItem[];
 }
+
+/** Chave de mata-mata (copas e fases eliminatórias) — ver `apps.sofascore.transform.bracket`. */
+export interface BracketParticipant { team_id: string | null; name: string; logo: string | null; winner: boolean; source_block_id: number | null }
+export interface BracketBlock {
+  id: number | null; order: number; finished: boolean; in_progress: boolean;
+  /** Número de jogos do confronto (1 = jogo único, 2 = ida e volta). */
+  legs: number;
+  aggregate: { home: number | null; away: number | null } | null;
+  participants: BracketParticipant[];
+  /** IDs dos jogos (ida e volta, em ordem). */
+  events: string[];
+  starts_at: string | null;
+}
+export interface BracketRound { id: number; order: number; type: number | null; name: string; blocks: BracketBlock[] }
+export interface Bracket { name: string; rounds: BracketRound[] }

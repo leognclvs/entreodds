@@ -109,7 +109,7 @@ class Command(BaseCommand):
         slug = f"{item['key']}-{re.sub(r'[^0-9]', '', label)}"
         league = TrackedLeague.objects.create(
             tournament_id=item["tid"], season_id=season["id"], season_label=label, name=getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(item["tid"], meta["name"]), country=meta["country"] or item["country"],
-            slug=slug, is_active=True, sort_order=50, source_url=item["url"], sync_enabled=False, sync_interval_minutes=1440)
+            slug=slug, is_active=False, sort_order=50, source_url=item["url"], sync_enabled=False, sync_interval_minutes=1440)
         self.log(f"Liga cadastrada: {league.name} {label} (torneio {league.tournament_id}, temporada {league.season_id}).")
         return league
 
@@ -192,6 +192,7 @@ class Command(BaseCommand):
                     continue
                 self.collect(league)
                 self.assets()
+                self.retry_db(TrackedLeague.objects.filter(pk=league.pk).update, is_active=True)
                 self.save_state(done=self.state["done"] + [item["key"]], status="liga-concluida", current=None)
                 self.log(f"=== {item['key']} CONCLUÍDA ===")
             except CommandError as exc:
