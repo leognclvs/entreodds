@@ -62,7 +62,7 @@ export function CompetitionsTab() {
     setForm((f) => ({ ...f, [campo]: valor }));
   }
 
-  function atualizarFormatConfig<K extends "tiebreak_criteria" | "qualifiers_per_group" | "best_thirds" | "best_thirds_tiebreakers">(
+  function atualizarFormatConfig<K extends "tiebreak_criteria" | "qualifiers_per_group" | "best_thirds" | "best_thirds_tiebreakers" | "round_robin_legs" | "expected_teams">(
     campo: K,
     valor: NonNullable<CompetitionFormInput["format_config"]>[K],
   ) {
@@ -180,6 +180,12 @@ export function CompetitionsTab() {
               <label className={classeLabel}>Rótulo de temporada (legado, ex.: "2024/25")</label>
               <input className={classeInput} value={form.season_label} onChange={(e) => atualizarCampo("season_label", e.target.value)} />
             </div>
+
+            {form.format === "liga" && <div className="grid gap-3 border border-stone-200 p-3 sm:grid-cols-2">
+              <div><label className={classeLabel}>Turnos para a projeção</label><select className={classeInput} value={form.format_config.round_robin_legs ?? ""} onChange={e => atualizarFormatConfig("round_robin_legs", e.target.value ? Number(e.target.value) : undefined)}><option value="">Automático quando conhecido</option><option value="1">Turno único</option><option value="2">Turno e returno</option></select></div>
+              <div><label className={classeLabel}>Número de participantes</label><input className={classeInput} type="number" min={2} max={40} value={form.format_config.expected_teams ?? ""} placeholder="Automático quando conhecido" onChange={e => atualizarFormatConfig("expected_teams", e.target.value ? Number(e.target.value) : undefined)} /></div>
+              <p className="text-xs text-stone-500 sm:col-span-2">As probabilidades seguem as zonas cadastradas em Regras para a temporada. Sem zonas próprias, usam as faixas coletadas da classificação. Acesso direto e playoffs aparecem separados.</p>
+            </div>}
 
             <div className="border border-stone-200 p-3">
               <p className="mb-1 text-xs font-bold tracking-wide text-stone-700 uppercase">Critérios de desempate da tabela</p>

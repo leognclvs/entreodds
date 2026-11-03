@@ -6,6 +6,15 @@ from .public_pages import Unavailable, validate_url
 
 class TrackedLeagueSerializer(serializers.ModelSerializer):
     logo = serializers.SerializerMethodField()
+    competition_format = serializers.SerializerMethodField()
+
+    def get_competition_format(self, obj):
+        from apps.catalog.models import Competition, Season
+        if not hasattr(self, '_formats'):
+            self._formats = (dict(Season.objects.exclude(sofascore_id=None).values_list('sofascore_id', 'format')),
+                             dict(Competition.objects.exclude(sofascore_id=None).values_list('sofascore_id', 'format')))
+        seasons, competitions = self._formats
+        return seasons.get(obj.season_id) or competitions.get(obj.tournament_id)
 
     def get_logo(self, obj):
         from .client import tournament_logo_url
@@ -15,7 +24,7 @@ class TrackedLeagueSerializer(serializers.ModelSerializer):
         fields = [
             "id", "tournament_id", "season_id", "season_label",
             "name", "country", "logo", "slug", "is_active", "sort_order", "created_at",
-            "source_url", "sync_enabled", "sync_interval_minutes", "next_sync_at",
+            "source_url", "sync_enabled", "sync_interval_minutes", "next_sync_at", "competition_format",
         ]
         # name/country/season_label vêm do Sofascore na criação (ver views.py); só são
         # aceitos do cliente no cadastro MANUAL (quando o Sofascore está bloqueando a busca).

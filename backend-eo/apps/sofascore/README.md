@@ -170,6 +170,45 @@ Um CSV incompleto não transforma partidas encerradas em futuras.
 
 ## Verificação
 
+### Probabilidades da classificação
+
+A opção Probabilidades da tabela de pontos corridos consulta
+`/api/sofascore/leagues/<slug>/season-probabilities/`. Ela substitui os totais
+por chances de título e das zonas da temporada. Regras cadastradas no admin
+têm prioridade; na ausência delas, usa as faixas do snapshot de classificação.
+Acesso direto e participação em playoffs são eventos separados. Copas externas
+e vagas condicionais não são simuladas como se estivessem garantidas.
+
+São 3.000 simulações Poisson com gols marcados/sofridos, mando e regularização
+para pouca amostra. Resultados conhecidos, pontos e ajustes são preservados.
+Turno e returno recompõe os pares ainda não disputados; turno único exige
+calendário completo para conhecer o mando. O histórico de jogos precisa
+coincidir com jogos, vitórias e gols da classificação. Sem essa consistência,
+o endpoint explica a indisponibilidade. Não consulta o Sofascore durante o cálculo.
+
+O formato da temporada sobrescreve o da competição. Em Admin > Catálogo >
+Competições configure turnos, participantes e ordem de desempate; em Regras
+configure as zonas por temporada. Há perfis por edição para as cinco ligas
+já carregadas, documentados em `season_forecast.py`, com referências oficiais.
+Critérios sem modelo (cartões futuros, sorteio e jogo extra) deixam a chance
+compartilhada entre os empatados; essa limitação aparece na metodologia.
+O cache é invalidado pelo conteúdo da classificação, jogos, formato ou regras
+e dura até cinco minutos. As visitas consultam novamente a cada minuto.
+
+0%/100% exigem prova independente das simulações: limites conservadores de
+pontos, vitórias e posições finais. O tooltip informa os limites usados;
+se um empate ainda puder mudar a situação, não se declara certeza.
+As demais probabilidades próximas dos extremos continuam como <0,1%/>99,9%.
+
+Os workers `run_live_scores_worker` e `run_sofascore_worker` detectam cada
+novo resultado encerrado, correção de placar, reabertura/remoção de resultado
+e ajuste de pontos. Atualizam a classificação, se necessário, e recalculam
+a projeção sem depender de uma visita. O resultado fica compartilhado no
+Neon em `season-forecast:v2:<torneio>:<temporada>`. Uma falha da fonte mantém
+a tarefa pendente em `forecast-job:<torneio>:<temporada>`, com nova tentativa
+após 60 segundos. A detecção acompanha os ciclos do worker e a disponibilidade
+do resultado na fonte; a página aberta consulta novamente a cada minuto.
+
     python manage.py test apps.catalog apps.sofascore --settings=config.test_settings --noinput
     python manage.py check --settings=config.test_settings
 

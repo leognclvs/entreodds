@@ -7,6 +7,7 @@ import { KnockoutBracket } from "@/components/stats/KnockoutBracket";
 import { MatchesByRound } from "@/components/stats/MatchesByRound";
 import { ScorersTable } from "@/components/stats/ScorersTable";
 import { StandingsTable } from "@/components/stats/StandingsTable";
+import { LeagueStandings } from "@/components/stats/LeagueStandings";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import type { TeamStanding } from "@/types/catalog";
@@ -151,7 +152,7 @@ export default function Estatisticas() {
               ) : (
                 <>
                   <Atualizacao fetchedAt={standings.fetched_at} stale={standings.stale} />
-                  <StandingsPorGrupo standings={standings.data} />
+                  {league.competition_format === "liga" && !standings.data.some(s => s.group) ? <LeagueStandings key={slug} slug={slug} standings={standings.data} /> : <StandingsPorGrupo standings={standings.data} />}
                 </>
               ))}
 

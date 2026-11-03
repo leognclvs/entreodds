@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { TeamLogo } from "@/components/ui/TeamLogo";
 import { useTeamLogoMap } from "@/hooks/useCatalog";
 import type { TeamStanding } from "@/types/catalog";
+import type { SeasonProbabilities } from "@/hooks/useSofascore";
 
 /**
  * Tabela de classificação. Cada linha tem uma borda esquerda colorida
@@ -22,7 +23,7 @@ import type { TeamStanding } from "@/types/catalog";
  * grupo) — destaca as primeiras N posições como fallback visual de "quem
  * classifica", réplica de `groupPositionColor` do original.
  */
-export function StandingsTable({ standings, qualifyingCount }: { standings: TeamStanding[]; qualifyingCount?: number }) {
+export function StandingsTable({ standings, qualifyingCount, probabilities }: { standings: TeamStanding[]; qualifyingCount?: number; probabilities?: SeasonProbabilities }) {
   const logos = useTeamLogoMap();
   const zonas = Array.from(
     new Map(standings.filter((s) => s.zone_description).map((s) => [s.zone_description, s.zone_color])).entries(),
@@ -36,6 +37,7 @@ export function StandingsTable({ standings, qualifyingCount }: { standings: Team
             <tr className="border-b-2 border-stone-900 text-xs font-bold text-stone-900">
               <th className="w-8 py-2 text-left">#</th>
               <th className="py-2 text-left">Time</th>
+              {probabilities ? probabilities.columns?.map(column => <th key={column.id} className="min-w-28 px-3 py-2 text-center" title={`Posições: ${column.positions.join(", ")}`}><span className="inline-block border-b-2 pb-1" style={{ borderColor: column.color ?? undefined }}>{column.label}</span></th>) : <>
               <th className="w-10 py-2 text-center">J</th>
               <th className="w-10 py-2 text-center">V</th>
               <th className="w-10 py-2 text-center">E</th>
@@ -44,6 +46,7 @@ export function StandingsTable({ standings, qualifyingCount }: { standings: Team
               <th className="w-10 py-2 text-center">GC</th>
               <th className="w-10 py-2 text-center">SG</th>
               <th className="w-12 py-2 text-center">Pts</th>
+              </>}
             </tr>
           </thead>
           <tbody>
@@ -73,6 +76,13 @@ export function StandingsTable({ standings, qualifyingCount }: { standings: Team
                     </span>
                   )}
                 </td>
+                {probabilities ? probabilities.columns?.map(column => {
+                  const team = probabilities.teams?.find(team => team.team_id === String(s.team_id));
+                  const p = team?.probabilities[column.id];
+                  const proof = team?.certainties?.[column.id];
+                  const label = proof ? `${100 * proof.value}%` : p == null ? "—" : p < .001 ? "<0,1%" : p > .999 ? ">99,9%" : `${(100 * p).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
+                  return <td key={column.id} className="px-3 py-3 text-center font-mono font-semibold text-stone-900" title={proof ? `Matematicamente comprovado para a faixa atual. ${proof.reason}` : p == null ? "Sem dados" : `${(p * 100).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}% nas simulações`}>{label}</td>;
+                }) : <>
                 <td className="text-center text-stone-600">{s.played}</td>
                 <td className="text-center text-stone-600">{s.wins}</td>
                 <td className="text-center text-stone-600">{s.draws}</td>
@@ -88,6 +98,7 @@ export function StandingsTable({ standings, qualifyingCount }: { standings: Team
                   {s.goal_diff > 0 ? `+${s.goal_diff}` : s.goal_diff}
                 </td>
                 <td className="text-center font-mono font-bold text-stone-900">{s.points}</td>
+                </>}
               </tr>
             ))}
           </tbody>

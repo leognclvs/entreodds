@@ -36,6 +36,7 @@ interface Pagina<T> {
 
 /** Uma liga+temporada rastreada no Sofascore (espelha `TrackedLeagueSerializer`). */
 export interface SofaLeague {
+  competition_format?: "liga" | "copa" | "misto" | null;
   id: string;
   tournament_id: number;
   season_id: number;
@@ -59,6 +60,33 @@ export interface Cacheado<T> {
   data: T;
   fetched_at: string | null;
   stale: boolean;
+}
+
+export interface SeasonProbabilities {
+  available: boolean;
+  supported?: boolean;
+  reason?: string;
+  columns?: { id: string; label: string; positions: number[]; color: string | null; kind: string }[];
+  teams?: { team_id: string; probabilities: Record<string, number>; certainties?: Record<string, { value: 0 | 1; best_position: number; worst_position: number; reason: string }> }[];
+  simulations?: number;
+  remaining_matches?: number;
+  fetched_at?: string | null;
+  generated_at?: string;
+  stale?: boolean;
+  notes?: string[];
+  regulation_url?: string | null;
+}
+
+export function useSeasonProbabilities(slug: string | undefined, enabled: boolean) {
+  return useQuery({
+    queryKey: ["sofascore", "season-probabilities", slug],
+    queryFn: async () => (await api.get<SeasonProbabilities>(`/sofascore/leagues/${slug}/season-probabilities/`)).data,
+    enabled: Boolean(slug && enabled),
+    staleTime: 60_000,
+    refetchInterval: enabled ? 60_000 : false,
+    refetchIntervalInBackground: false,
+    retry: false,
+  });
 }
 
 async function listarTudoPaginado<T>(url: string): Promise<T[]> {
@@ -141,6 +169,8 @@ export function useSofaStandings(slug: string | undefined) {
     queryFn: async () => (await api.get<Cacheado<TeamStanding[]>>(`/sofascore/leagues/${slug}/standings/`)).data,
     enabled: Boolean(slug),
     staleTime: 60_000,
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
   });
 }
 

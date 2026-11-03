@@ -107,6 +107,11 @@ class TrackedLeagueViewSet(ModelViewSet):
         except SofascoreError:
             return Response(_wrap(None, None, False))
 
+    @action(detail=True, methods=["get"], permission_classes=[AllowAny], url_path="season-probabilities")
+    def season_probabilities(self, request, slug=None):
+        from .season_forecast import forecast
+        return Response(forecast(self.get_object()))
+
     @action(detail=True, methods=["get"], permission_classes=[AllowAny])
     def standings(self, request, slug=None):
         lg = self.get_object()

@@ -1,0 +1,19 @@
+import { useState } from "react";
+import { useSeasonProbabilities } from "@/hooks/useSofascore";
+import type { TeamStanding } from "@/types/catalog";
+import { StandingsTable } from "./StandingsTable";
+
+export function LeagueStandings({ slug, standings }: { slug: string; standings: TeamStanding[] }) {
+  const [mode, setMode] = useState("table");
+  const { data, isLoading, isError } = useSeasonProbabilities(slug, mode === "probabilities");
+  return <div>
+    <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Visualização da classificação">
+      {[{ id: "table", label: "Pontos e resultados" }, { id: "probabilities", label: "Probabilidades" }].map(item => <button key={item.id} type="button" aria-pressed={mode === item.id} onClick={() => setMode(item.id)} className={`border px-3 py-2 text-xs font-semibold uppercase ${mode === item.id ? "border-stone-900 bg-stone-900 text-paper" : "border-stone-200 text-stone-500 hover:border-stone-500"}`}>{item.label}</button>)}
+    </div>
+    {mode === "table" ? <StandingsTable standings={standings} /> : isLoading ? <p role="status" className="py-8 text-center text-sm text-stone-500">Calculando as probabilidades da temporada…</p> : isError || !data?.available ? <p role="status" className="border border-stone-200 p-4 text-sm text-stone-500">{isError ? "Não foi possível carregar as probabilidades. Tente novamente em instantes." : data?.reason ?? "Projeção indisponível."}</p> : <>
+      <p className="mb-3 text-xs text-stone-500">{data.simulations?.toLocaleString("pt-BR")} simulações · {data.remaining_matches} partidas restantes{data.fetched_at && ` · Dados de ${new Date(data.fetched_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}`}{data.stale && " · Dados possivelmente desatualizados"}</p>
+      <StandingsTable standings={standings} probabilities={data} />
+      <details className="mt-4 text-xs leading-relaxed text-stone-500"><summary className="cursor-pointer font-semibold">Como são calculadas as probabilidades</summary><div className="mt-2 space-y-2">{data.notes?.map(note => <p key={note}>{note}</p>)}{data.regulation_url && <a href={data.regulation_url} target="_blank" rel="noreferrer" className="inline-block underline">Consultar regulamento</a>}</div></details>
+    </>}
+  </div>;
+}

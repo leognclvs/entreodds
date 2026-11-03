@@ -7,6 +7,7 @@ from django.utils import timezone
 from apps.sofascore.sync import process_next, schedule_due
 from apps.sofascore.models import ApiCache
 from apps.sofascore.live import refresh_live_if_due
+from apps.sofascore.forecast_worker import process_season_forecasts
 
 
 class Command(BaseCommand):
@@ -24,9 +25,11 @@ class Command(BaseCommand):
                 })
                 schedule_due()
                 refresh_live_if_due()
+                process_season_forecasts()
                 while process_next():
                     close_old_connections()
                     refresh_live_if_due()
+                    process_season_forecasts()
                 if options["once"]:
                     break
                 time.sleep(30)

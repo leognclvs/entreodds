@@ -63,6 +63,8 @@ export type TiebreakCriterion =
  * em `lib/standings.ts`.
  */
 export interface FormatConfig {
+  round_robin_legs?: number;
+  expected_teams?: number;
   qualifiers_per_group?: number;
   best_thirds?: number;
   best_thirds_tiebreakers?: TiebreakCriterion[];
