@@ -1,0 +1,70 @@
+from django.test import TestCase
+
+from . import transform
+
+
+def table(name, teams, text=None, tid=1281):
+    rows = [{"team": {"id": i + 1, "name": n}, "position": i + 1, "points": 10 - i, "promotion": {"text": text} if text and i < 2 else None} for i, n in enumerate(teams)]
+    return {"name": name, "rows": rows, "tournament": {"uniqueTournament": {"id": tid}}}
+
+
+class StandingsPhasesTests(TestCase):
+    def test_tabela_unica_seguida_de_grupos_vira_primeira_e_segunda_fase(self):
+        rows = transform.standings([
+            table("Brasileiro Serie C 2026", ["A", "B", "C"], "Main round"),
+            table("Brasileiro Serie C 2026, Main Round, Group B", ["D", "E"], "Playoffs"),
+            table("Brasileiro Serie C 2026, Main Round, Group C", ["F", "G"], "Playoffs"),
+        ])
+        phases = [(r["phase"], r["group"]) for r in rows]
+        self.assertEqual(phases[0], ("Primeira fase", "Primeira fase"))
+        self.assertIn(("Segunda fase", "Grupo B"), phases)
+        self.assertEqual({r["zone_description"] for r in rows if r["phase"] == "Segunda fase" and r["zone_description"]}, {"Acesso à Série B (os líderes dos grupos disputam o título)"})
+        self.assertIn("Classificado à 2ª fase", {r["zone_description"] for r in rows})
+
+    def test_grupos_em_ordem_natural(self):
+        names = [f"Brasileiro Serie D 2026, Group A{n}" for n in (1, 10, 11, 2, 3)]
+        rows = transform.standings([table(n, ["X", "Y"], tid=10326) for n in names])
+        ordem = list(dict.fromkeys(r["group"] for r in rows))
+        self.assertEqual(ordem, ["Grupo A1", "Grupo A2", "Grupo A3", "Grupo A10", "Grupo A11"])
+        self.assertEqual({r["phase"] for r in rows}, {"Primeira fase"})
+
+    def test_pontos_corridos_nao_tem_fase(self):
+        rows = transform.standings([table("Liga", ["A", "B"])])
+        self.assertIsNone(rows[0]["phase"])
+
+
+class FixturesPhasesTests(TestCase):
+    @staticmethod
+    def event(i, rnd, tournament, slug=None, ts=0):
+        info = {"round": rnd, **({"slug": slug, "name": "Final"} if slug else {})}
+        return {"id": i, "roundInfo": info, "tournament": {"name": tournament}, "startTimestamp": ts or i,
+                "homeTeam": {"id": 1, "name": "A"}, "awayTeam": {"id": 2, "name": "B"}}
+
+    def test_grupos_reaproveitando_numero_de_rodada_viram_segunda_fase(self):
+        items = transform.fixtures([
+            self.event(1, 1, "Serie C 2026", ts=100), self.event(2, 1, "Serie C 2026, Main Round, Group B", ts=900),
+            self.event(3, 2, "Serie C 2026", ts=200), self.event(4, 9, "Serie C 2026", slug="final", ts=999),
+        ])
+        by_id = {i["id"]: i for i in items}
+        self.assertEqual(by_id["1"]["round_label"], "Primeira fase · Rodada 1")
+        self.assertEqual(by_id["2"]["round_label"], "Segunda fase · Rodada 1")
+        self.assertNotEqual(by_id["1"]["matchday"], by_id["2"]["matchday"])
+        self.assertEqual(by_id["4"]["round_label"], "Final")
+        self.assertLess(by_id["3"]["matchday"], by_id["2"]["matchday"])
+
+    def test_playoffs_de_acesso_nao_se_misturam_com_a_final(self):
+        items = transform.fixtures([
+            self.event(1, 29, "Serie D, Knockout Stage", slug="final", ts=300),
+            self.event(2, 29, "Serie D, Promotion playoffs", slug="final", ts=100),
+        ])
+        labels = {i["id"]: i["round_label"] for i in items}
+        self.assertEqual(labels, {"1": "Final", "2": "Playoffs de acesso · Final"})
+
+
+class BracketTreesTests(TestCase):
+    def test_varias_arvores_com_titulos(self):
+        def tree(name):
+            return {"name": name, "rounds": [{"id": 1, "order": 1, "description": "Final", "blocks": [{"order": 1, "participants": []}]}]}
+        out = transform.bracket([tree("Brasileiro Serie D 2026, Knockout stage"), tree("Playoffs")])
+        self.assertEqual([t["title"] for t in out["trees"]], ["Mata-mata", "Playoffs de acesso"])
+        self.assertEqual(out["rounds"], out["trees"][0]["rounds"])

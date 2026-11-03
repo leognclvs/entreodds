@@ -74,15 +74,39 @@ def _zone(text: str | None):
     return None, text
 
 
+#: Termos de zona da fonte, em português.
+_ZONE_TEXT = {"main round": "Classificado à 2ª fase", "relegation": "Rebaixamento", "promotion": "Acesso",
+              "playoffs": "Classificado ao mata-mata", "play-offs": "Classificado ao mata-mata"}
+#: Regra específica por competição e fase (conferida no regulamento): (torneio, fase) -> texto da zona.
+_ZONE_OVERRIDES = {(1281, "Segunda fase"): "Acesso à Série B (os líderes dos grupos disputam o título)"}
+
+
+def _natural(value: str):
+    """'Grupo A2' antes de 'Grupo A10': ordena as partes numéricas como número."""
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", value or "")]
+
+
+def _phase_of(name, has_ungrouped: bool) -> str:
+    """Fase da tabela: se existe uma tabela sem grupo (pontos corridos) e outras com grupo, os grupos são a 2ª fase."""
+    grouped = bool(re.search(r"Group\s", str(name or "")))
+    return "Segunda fase" if grouped and has_ungrouped else "Primeira fase"
+
+
 def standings(payload: list) -> list[dict]:
     """`payload` = `standings` cru (uma ou mais tabelas — grupos; achata todas numa lista só, ordenada por posição)."""
     out = []
     grouped = len(payload or []) > 1  # várias tabelas = fase de grupos
+    has_ungrouped = any(not re.search(r"Group\s", str(t.get("name") or "")) for t in payload or [])
     for tabela in payload or []:
         group = _group_label(tabela.get("name")) if grouped else None
+        phase = _phase_of(tabela.get("name"), has_ungrouped) if grouped else None
+        tid_comp = ((tabela.get("tournament") or {}).get("uniqueTournament") or {}).get("id")
         for row in tabela.get("rows", []) or []:
             team = row.get("team") or {}
-            cor, desc = _zone((row.get("promotion") or {}).get("text"))
+            raw_zone = (row.get("promotion") or {}).get("text")
+            cor, desc = _zone(raw_zone)
+            if desc:
+                desc = _ZONE_OVERRIDES.get((tid_comp, phase)) or _ZONE_TEXT.get(desc.strip().lower(), desc)
             gf = row.get("scoresFor") or 0
             ga = row.get("scoresAgainst") or 0
             tid = team.get("id")
@@ -101,11 +125,12 @@ def standings(payload: list) -> list[dict]:
                 "form": "",
                 "position": row.get("position") or 999,
                 "group": group,
+                "phase": phase,
                 "zone_color": cor,
                 "zone_description": desc,
                 **_empty_advanced(),
             })
-    out.sort(key=lambda r: (r["group"] or "", r["position"]))
+    out.sort(key=lambda r: (r["phase"] != "Primeira fase" if r.get("phase") else False, _natural(r["group"] or ""), r["position"]))
     return out
 
 
@@ -146,7 +171,8 @@ def _group_label(name) -> str | None:
     if not name:
         return None
     m = re.search(r"Group\s+([A-Za-z0-9]+)", str(name))
-    return f"Grupo {m.group(1)}" if m else str(name)
+    # Sem "Group X" no nome: é a tabela única da primeira fase (ex.: Série C, 20 clubes, antes dos quadrangulares).
+    return f"Grupo {m.group(1)}" if m else "Primeira fase"
 
 
 def stage_label(info: dict | str | None) -> str | None:
@@ -179,34 +205,69 @@ def _competition_name(tournament: dict) -> str:
     return getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(tid) or tournament.get("name") or ""
 
 
+def _group_of(raw) -> str | None:
+    match = re.search(r"Group\s+([A-Za-z0-9]+)", (raw.get("tournament") or {}).get("name") or "")
+    return f"Grupo {match.group(1)}" if match else None
+
+
 def fixtures(payload: list) -> list[dict]:
-    items = [_event_to_match_item(item) for item in payload or []]
-    if not any((e.get("roundInfo") or {}).get("slug") for e in payload or []):
+    raws = payload or []
+    items = [_event_to_match_item(item) for item in raws]
+    slugged = [bool((e.get("roundInfo") or {}).get("slug")) for e in raws]
+    # Tabela única seguida de grupos (ex.: Série C): os grupos são a 2ª fase e reaproveitam os números das rodadas.
+    mixed = any(_group_of(e) for e in raws) and any(not _group_of(e) and not sl for e, sl in zip(raws, slugged))
+    if not any(slugged) and not mixed and not any(_group_of(e) for e in raws):
         return items
-    # Copa: a mesma "rodada" numérica pode ser duas fases (ex.: "Round 5" e "Oitavas"). Cada fase vira um passo,
+
+    def phase(raw, sl):
+        if sl:
+            return "Playoffs de acesso" if "Promotion playoffs" in ((raw.get("tournament") or {}).get("name") or "") else None
+        return "Segunda fase" if mixed and _group_of(raw) else "Primeira fase"
+
+    # A mesma "rodada" numérica pode ser fases diferentes (ex.: "Round 5" e "Oitavas"). Cada fase vira um passo,
     # na ordem do primeiro jogo, com o nome em português.
     first = {}
-    for raw in payload:
+    for raw, sl in zip(raws, slugged):
         info = raw.get("roundInfo") or {}
-        key = (info.get("round"), info.get("slug") or "")
+        key = (phase(raw, sl), info.get("round"), info.get("slug") or "")
         first[key] = min(first.get(key, 10**12), raw.get("startTimestamp") or 10**12)
-    order = {key: i + 1 for i, key in enumerate(sorted(first, key=lambda k: (first[k], k[0] or 0)))}
-    for raw, item in zip(payload, items):
+    # Fases de pontos corridos/grupos em ordem de rodada (um jogo adiado não troca a ordem); as eliminatórias, pela data.
+    rank = {None: 2, "Playoffs de acesso": 2, "Primeira fase": 0, "Segunda fase": 1}
+    order = {key: i + 1 for i, key in enumerate(sorted(first, key=lambda k: (rank[k[0]], (k[1] or 0) if rank[k[0]] < 2 else first[k])))}
+    for raw, item, sl in zip(raws, items, slugged):
         info = raw.get("roundInfo") or {}
-        item["matchday"] = order[(info.get("round"), info.get("slug") or "")]
-        item["round_label"] = stage_label(info) or item["round_label"]
-        item["stage"] = stage_label(info)
-        match = re.search(r"Group\s+([A-Za-z0-9]+)", (raw.get("tournament") or {}).get("name") or "")
-        item["group"] = f"Grupo {match.group(1)}" if match else None
+        ph = phase(raw, sl)
+        item["matchday"] = order[(ph, info.get("round"), info.get("slug") or "")]
+        group = _group_of(raw)
+        if sl:
+            label = stage_label(info)
+            if ph:  # repescagem de acesso (ex.: Série D): "Playoffs de acesso · Final"
+                label = f"{ph} · {label}" if label else ph
+            item["round_label"] = label or item["round_label"]
+            item["stage"] = label
+        elif group or mixed:
+            number = info.get("round")
+            item["round_label"] = f"{ph} · Rodada {number}" if number else ph
+            item["stage"] = ph
+        else:
+            item["round_label"] = stage_label(info) or item["round_label"]
+            item["stage"] = stage_label(info)
+        item["group"] = group
     return items
 
 
-def bracket(payload: list) -> dict | None:
-    """Chave de mata-mata (`cupTrees` cru) no formato do site: fases com confrontos, agregado e quem avançou."""
-    trees = [t for t in payload or [] if t.get("rounds")]
-    if not trees:
-        return None
-    tree = trees[0]
+_TREE_TITLES = [(r"Serie D.*Knockout", "Mata-mata"), (r"Serie D.*Playoffs", "Playoffs de acesso à Série C"),
+                (r"Serie C.*Playoffs", "Final"), (r"Knockout", "Mata-mata"), (r"Playoffs", "Playoffs")]
+
+
+def _tree_title(name: str) -> str:
+    for pattern, title in _TREE_TITLES:
+        if re.search(pattern, name or "", re.I):
+            return title
+    return name or "Chave"
+
+
+def _tree(tree: dict) -> dict:
     rounds = []
     for rnd in sorted(tree["rounds"], key=lambda r: r.get("order") or 0):
         blocks = []
@@ -231,7 +292,20 @@ def bracket(payload: list) -> dict | None:
             })
         rounds.append({"id": rnd.get("id"), "order": rnd.get("order") or 0, "type": rnd.get("type"),
                        "name": stage_label(rnd.get("description")) or rnd.get("description") or "", "blocks": blocks})
-    return {"name": tree.get("name") or "", "rounds": rounds}
+    return {"name": tree.get("name") or "", "title": _tree_title(tree.get("name") or ""), "rounds": rounds}
+
+
+def bracket(payload: list) -> dict | None:
+    """Chaves de mata-mata (`cupTrees` cru) no formato do site: fases com confrontos, agregado e quem avançou.
+    `rounds` é a primeira chave (compatível com o que já existia); `trees` traz todas (ex.: mata-mata e playoffs de acesso)."""
+    trees = [_tree(t) for t in payload or [] if t.get("rounds")]
+    if not trees:
+        return None
+    if len(trees) > 1:  # ao lado de um mata-mata, "Playoffs" é a repescagem de acesso
+        for tree in trees:
+            if tree["title"] == "Playoffs":
+                tree["title"] = "Playoffs de acesso"
+    return {"name": trees[0]["name"], "rounds": trees[0]["rounds"], "trees": trees}
 
 
 def _int_or_none(value):

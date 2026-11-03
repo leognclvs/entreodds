@@ -128,6 +128,8 @@ export interface MatchListItem {
 export interface TeamStanding {
   /** Nome do grupo (fase de grupos); ausente em pontos corridos. */
   group?: string | null;
+  /** Fase da competição ("Primeira fase", "Segunda fase"); ausente em pontos corridos. */
+  phase?: string | null;
   tied?: boolean;
   playoff_required?: boolean;
   rules_notice?: string;
@@ -417,4 +419,5 @@ export interface BracketBlock {
   starts_at: string | null;
 }
 export interface BracketRound { id: number; order: number; type: number | null; name: string; blocks: BracketBlock[] }
-export interface Bracket { name: string; rounds: BracketRound[] }
+export interface BracketTree { name: string; title: string; rounds: BracketRound[] }
+export interface Bracket { name: string; rounds: BracketRound[]; /** Todas as chaves (ex.: mata-mata e playoffs de acesso). */ trees?: BracketTree[] }

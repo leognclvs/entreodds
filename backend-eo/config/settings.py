@@ -167,7 +167,7 @@ PUBLIC_CACHE_SECONDS = env.int("PUBLIC_CACHE_SECONDS", default=30)
 # Pedidos por segundo ao Sofascore (1 = padrão seguro). Ao primeiro bloqueio o processo volta sozinho para 1.
 SOFASCORE_REQUESTS_PER_SECOND = env.float("SOFASCORE_REQUESTS_PER_SECOND", default=1.0)
 COMPETITION_NAME_OVERRIDES = {
-    325: "Brasileirão Série A", 390: "Brasileirão Série B",
+    325: "Brasileirão Série A", 390: "Brasileirão Série B", 1281: "Brasileirão Série C", 10326: "Brasileirão Série D",
     238: "Primeira Liga", 239: "Segunda Liga",
     18: "EFL Championship", 24: "EFL League One", 25: "EFL League Two",
 }

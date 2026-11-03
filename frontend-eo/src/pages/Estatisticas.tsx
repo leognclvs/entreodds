@@ -1,9 +1,9 @@
 import { clsx } from "clsx";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { CompetitionSidebar } from "@/components/stats/CompetitionSidebar";
-import { KnockoutBracket } from "@/components/stats/KnockoutBracket";
+import { KnockoutBracket, type GrupoClassificado } from "@/components/stats/KnockoutBracket";
 import { MatchesByRound } from "@/components/stats/MatchesByRound";
 import { ScorersTable } from "@/components/stats/ScorersTable";
 import { StandingsTable } from "@/components/stats/StandingsTable";
@@ -20,27 +20,41 @@ import {
   useSofaTopScorers,
 } from "@/hooks/useSofascore";
 
-type Aba = "classificacao" | "chave" | "partidas" | "artilheiros";
+/** `classificacao` (pontos corridos), `fase:<nome>` (cada fase da competição), `chave`, `partidas` ou `artilheiros`. */
+type Aba = string;
 
-const ABAS: { id: Aba; label: string }[] = [
-  { id: "classificacao", label: "Classificação" },
-  { id: "chave", label: "Chave" },
-  { id: "partidas", label: "Partidas" },
-  { id: "artilheiros", label: "Artilheiros" },
-];
-
-/** Fase de grupos: uma tabela por grupo. Pontos corridos (sem grupo): a tabela única de sempre. */
+/** Uma fase da competição: uma tabela por grupo (com filtro quando há muitos grupos) ou a tabela única da fase. */
 function StandingsPorGrupo({ standings }: { standings: TeamStanding[] }) {
   const grupos = Array.from(new Set(standings.map((s) => s.group ?? "")));
+  const [escolhido, setEscolhido] = useState<string | null>(null);
   if (grupos.length <= 1) return <StandingsTable standings={standings} />;
+  const visiveis = escolhido && grupos.includes(escolhido) ? [escolhido] : grupos;
   return (
-    <div className="space-y-8">
-      {grupos.map((grupo) => (
-        <section key={grupo}>
-          <h3 className="mb-2 font-serif text-lg font-bold text-stone-900">{grupo || "Demais"}</h3>
-          <StandingsTable standings={standings.filter((s) => (s.group ?? "") === grupo)} />
-        </section>
-      ))}
+    <div>
+      {grupos.length > 4 && (
+        <div className="mb-5 flex flex-wrap gap-1.5">
+          {[null, ...grupos].map((g) => (
+            <button
+              key={g ?? "todos"}
+              onClick={() => setEscolhido(g)}
+              className={clsx(
+                "border px-2.5 py-1 text-xs font-semibold",
+                (escolhido ?? null) === g ? "border-stone-800 bg-stone-800 text-paper" : "border-stone-200 text-stone-600 hover:border-stone-400",
+              )}
+            >
+              {g ? g.replace(/^Grupo /, "") : "Todos"}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="space-y-8">
+        {visiveis.map((grupo) => (
+          <section key={grupo}>
+            <h3 className="mb-2 font-serif text-lg font-bold text-stone-900">{grupo || "Demais"}</h3>
+            <StandingsTable standings={standings.filter((s) => (s.group ?? "") === grupo)} />
+          </section>
+        ))}
+      </div>
     </div>
   );
 }
@@ -66,7 +80,7 @@ function Atualizacao({ fetchedAt, stale }: { fetchedAt: string | null; stale: bo
 export default function Estatisticas() {
   const { competitionId: slug } = useParams<{ competitionId: string }>();
   const navigate = useNavigate();
-  const [aba, setAba] = useState<Aba>("classificacao");
+  const [aba, setAba] = useState<Aba | null>(null);
 
   const league = useSofaLeague(slug);
   const temporadas = useSofaSeasonsDoCampeonato(slug);
@@ -77,13 +91,32 @@ export default function Estatisticas() {
   const temChave = Boolean(chave?.data?.rounds?.length);
   const temClassificacao = Boolean(standings?.data?.length);
 
-  useEffect(() => setAba("classificacao"), [slug]);
-  // Copa sem tabela: abre direto na chave.
-  useEffect(() => {
-    if (standings && !temClassificacao && temChave) setAba("chave");
-  }, [standings, temClassificacao, temChave]);
+  useEffect(() => setAba(null), [slug]);
 
-  const abas = ABAS.filter((item) => (item.id === "chave" ? temChave : item.id === "classificacao" ? temClassificacao || !temChave : true));
+  // Fases da competição na ordem oficial (Primeira fase, Segunda fase…); pontos corridos não têm fases.
+  const fases = useMemo(() => Array.from(new Set((standings?.data ?? []).map((s) => s.phase).filter((p): p is string => Boolean(p)))), [standings]);
+  const abas: { id: Aba; label: string }[] = [
+    ...(fases.length > 0
+      ? fases.map((f) => ({ id: `fase:${f}`, label: f }))
+      : temClassificacao || !temChave
+        ? [{ id: "classificacao", label: "Classificação" }]
+        : []),
+    ...(temChave ? [{ id: "chave", label: fases.length > 0 ? "Chaveamento" : "Chave" }] : []),
+    { id: "partidas", label: "Partidas" },
+    { id: "artilheiros", label: "Artilheiros" },
+  ];
+  const abaAtual = aba && abas.some((a) => a.id === aba) ? aba : abas[0].id;
+  const faseAtual = abaAtual.startsWith("fase:") ? abaAtual.slice(5) : null;
+
+  // Chaveamento: jogos por id (placar de ida e volta) e classificados da última fase de grupos que alimenta a chave.
+  const jogos = useMemo(() => new Map((fixtures?.data ?? []).map((m) => [m.id, m])), [fixtures]);
+  const classificados = useMemo<GrupoClassificado[]>(() => {
+    const ultima = fases[fases.length - 1];
+    const linhas = (standings?.data ?? []).filter((s) => s.phase === ultima && s.group);
+    const grupos = Array.from(new Set(linhas.map((s) => s.group as string)));
+    if (!ultima || grupos.length < 2 || grupos.length > 8) return [];
+    return grupos.map((grupo) => ({ grupo, linhas: linhas.filter((s) => s.group === grupo && s.zone_color) }));
+  }, [fases, standings]);
 
   return (
     <div className="flex flex-col gap-8 sm:flex-row">
@@ -134,7 +167,7 @@ export default function Estatisticas() {
                   onClick={() => setAba(item.id)}
                   className={clsx(
                     "px-4 py-2 text-sm font-semibold uppercase",
-                    aba === item.id
+                    abaAtual === item.id
                       ? "border-b-2 border-stone-900 text-stone-900"
                       : "text-stone-400 hover:text-stone-700",
                   )}
@@ -144,7 +177,7 @@ export default function Estatisticas() {
               ))}
             </div>
 
-            {aba === "classificacao" &&
+            {(abaAtual === "classificacao" || faseAtual) &&
               (carregandoStandings ? (
                 <LoadingState />
               ) : !standings || standings.data.length === 0 ? (
@@ -152,18 +185,24 @@ export default function Estatisticas() {
               ) : (
                 <>
                   <Atualizacao fetchedAt={standings.fetched_at} stale={standings.stale} />
-                  {league.competition_format === "liga" && !standings.data.some(s => s.group) ? <LeagueStandings key={slug} slug={slug} standings={standings.data} /> : <StandingsPorGrupo standings={standings.data} />}
+                  {faseAtual ? (
+                    <StandingsPorGrupo key={faseAtual} standings={standings.data.filter((s) => s.phase === faseAtual)} />
+                  ) : league.competition_format === "liga" && !standings.data.some((s) => s.group) ? (
+                    <LeagueStandings key={slug} slug={slug} standings={standings.data} />
+                  ) : (
+                    <StandingsPorGrupo standings={standings.data} />
+                  )}
                 </>
               ))}
 
-            {aba === "chave" && chave?.data && (
+            {abaAtual === "chave" && chave?.data && (
               <>
                 <Atualizacao fetchedAt={chave.fetched_at} stale={chave.stale} />
-                <KnockoutBracket bracket={chave.data} />
+                <KnockoutBracket bracket={chave.data} jogos={jogos} classificados={classificados} />
               </>
             )}
 
-            {aba === "partidas" &&
+            {abaAtual === "partidas" &&
               (carregandoFixtures ? (
                 <LoadingState />
               ) : !fixtures || fixtures.data.length === 0 ? (
@@ -175,7 +214,7 @@ export default function Estatisticas() {
                 </>
               ))}
 
-            {aba === "artilheiros" &&
+            {abaAtual === "artilheiros" &&
               (carregandoScorers ? (
                 <LoadingState />
               ) : (

@@ -31,6 +31,8 @@ QUEUE = [
     {"key": "efl-league-one", "tid": 24, "url": f"{BASE}/england/league-one/24", "country": "England"},
     {"key": "efl-league-two", "tid": 25, "url": f"{BASE}/england/league-two/25", "country": "England"},
     {"key": "3-liga", "tid": 491, "url": f"{BASE}/germany/3-liga/491", "country": "Germany"},
+    {"key": "brasileirao-serie-c", "tid": 1281, "url": f"{BASE}/brazil/brasileirao-serie-c/1281", "country": "Brazil"},
+    {"key": "brasileirao-serie-d", "tid": 10326, "url": f"{BASE}/brazil/brasileirao-serie-d/10326", "country": "Brazil"},
 ]
 BLOCK = re.compile(r"HTTP (403|429)|bloque", re.I)
 
