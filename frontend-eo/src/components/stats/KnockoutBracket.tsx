@@ -231,7 +231,7 @@ function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
                     }}
                   >
                     <h4 className="mb-3 text-xs font-bold tracking-widest whitespace-nowrap text-stone-500 uppercase">
-                      {fase.name} <span className="font-normal text-stone-400">· {fase.blocks.length} {fase.blocks.length === 1 ? "confronto" : "confrontos"}</span>
+                      {fase.name}
                     </h4>
                     <div className="flex flex-col" style={{ height: altura, transition: `height ${TRANSICAO}` }}>
                       {fase.blocks.map((bloco, i) => (
