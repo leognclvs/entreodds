@@ -168,6 +168,8 @@ PUBLIC_CACHE_SECONDS = env.int("PUBLIC_CACHE_SECONDS", default=30)
 SOFASCORE_REQUESTS_PER_SECOND = env.float("SOFASCORE_REQUESTS_PER_SECOND", default=1.0)
 COMPETITION_NAME_OVERRIDES = {
     325: "Brasileirão Série A", 390: "Brasileirão Série B", 1281: "Brasileirão Série C", 10326: "Brasileirão Série D",
+    19: "FA Cup", 21: "EFL Cup", 217: "DFB Pokal", 336: "Taça de Portugal",
+    7: "Champions League", 679: "Europa League", 17015: "Conference League", 384: "Libertadores", 480: "Sudamericana",
     238: "Primeira Liga", 239: "Segunda Liga",
     18: "EFL Championship", 24: "EFL League One", 25: "EFL League Two",
 }

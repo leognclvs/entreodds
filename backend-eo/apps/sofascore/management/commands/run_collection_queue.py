@@ -33,6 +33,16 @@ QUEUE = [
     {"key": "3-liga", "tid": 491, "url": f"{BASE}/germany/3-liga/491", "country": "Germany"},
     {"key": "brasileirao-serie-c", "tid": 1281, "url": f"{BASE}/brazil/brasileirao-serie-c/1281", "country": "Brazil"},
     {"key": "brasileirao-serie-d", "tid": 10326, "url": f"{BASE}/brazil/brasileirao-serie-d/10326", "country": "Brazil"},
+    {"key": "copa-do-brasil", "tid": 373, "url": f"{BASE}/brazil/copa-do-brasil/373", "country": "Brazil"},
+    {"key": "fa-cup", "tid": 19, "url": f"{BASE}/england/fa-cup/19", "country": "England"},
+    {"key": "efl-cup", "tid": 21, "url": f"{BASE}/england/efl-cup/21", "country": "England"},
+    {"key": "dfb-pokal", "tid": 217, "url": f"{BASE}/germany/dfb-pokal/217", "country": "Germany"},
+    {"key": "taca-de-portugal", "tid": 336, "url": f"{BASE}/portugal/taca-de-portugal/336", "country": "Portugal"},
+    {"key": "champions-league", "tid": 7, "url": f"{BASE}/europe/uefa-champions-league/7", "country": "Europe"},
+    {"key": "europa-league", "tid": 679, "url": f"{BASE}/europe/uefa-europa-league/679", "country": "Europe"},
+    {"key": "conference-league", "tid": 17015, "url": f"{BASE}/europe/uefa-conference-league/17015", "country": "Europe"},
+    {"key": "libertadores", "tid": 384, "url": f"{BASE}/south-america/copa-libertadores/384", "country": "South America"},
+    {"key": "sudamericana", "tid": 480, "url": f"{BASE}/south-america/copa-sudamericana/480", "country": "South America"},
 ]
 BLOCK = re.compile(r"HTTP (403|429)|bloque", re.I)
 
@@ -43,7 +53,10 @@ def start_year(season):
     m = re.search(r"(\d{4})|(\d{2})/(\d{2})", label)
     if not m:
         return 0
-    return int(m.group(1)) if m.group(1) else 2000 + int(m.group(2))
+    if m.group(1):
+        return int(m.group(1))
+    yy = int(m.group(2))
+    return (2000 + yy) if yy < 70 else (1900 + yy)  # "99/00" é 1999, não 2099
 
 
 class Command(BaseCommand):
