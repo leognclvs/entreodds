@@ -33,7 +33,7 @@ function PartidaCard({ partida }: { partida: MatchListItem }) {
   const maior = Math.max(...probs);
 
   return (
-    <Link to={`/partidas/${partida.id}`} className="block border border-stone-300 p-4 transition-colors hover:border-stone-900">
+    <Link to={`/partidas/${partida.id}?aba=previsoes`} className="block border border-stone-300 p-4 transition-colors hover:border-stone-900">
       <p className="mb-1 text-[10px] tracking-wider text-stone-400 uppercase">{formatarData(partida.date)}</p>
       <p className="mb-3 text-sm font-bold text-stone-900">
         {partida.home_team_name} <span className="font-normal text-stone-400">x</span> {partida.away_team_name}

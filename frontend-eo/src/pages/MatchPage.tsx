@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
 import { BarChart3, Clock, History, Sparkles, Users } from "lucide-react";
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import { MatchEventsTimeline } from "@/components/match/MatchEventsTimeline";
 import { MatchHeadToHeadPanel } from "@/components/match/MatchHeadToHeadPanel";
@@ -40,7 +40,9 @@ const STATUS_LABEL: Record<string, string> = {
  */
 export default function MatchPage() {
   const { matchId } = useParams<{ matchId: string }>();
-  const [aba, setAba] = useState<Aba>("estatisticas");
+  const [params] = useSearchParams();
+  const pedida = params.get("aba");
+  const [escolhida, setAba] = useState<Aba | null>(ABAS.some((a) => a.id === pedida) ? (pedida as Aba) : null);
 
   const { data: bundle, isLoading: carregandoMatch } = useSofaFixtureDetail(matchId);
   const { data: h2h, isLoading: carregandoH2h } = useSofaFixtureH2H(matchId);
@@ -55,6 +57,8 @@ export default function MatchPage() {
   if (!match) return <EmptyState title="Partida não encontrada" />;
 
   const disputada = match.status === "finished" || match.status === "live";
+  // Partida que ainda não terminou não tem estatísticas para mostrar: abre na previsão (ou na aba pedida pelo link).
+  const aba: Aba = escolhida ?? (match.status === "finished" ? "estatisticas" : "previsoes");
 
   return (
     <div className="mx-auto max-w-3xl">
