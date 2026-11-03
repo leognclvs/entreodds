@@ -59,6 +59,8 @@ class FixturesPhasesTests(TestCase):
         ])
         labels = {i["id"]: i["round_label"] for i in items}
         self.assertEqual(labels, {"1": "Final", "2": "Playoffs de acesso · Final"})
+        rel = transform.fixtures([self.event(3, 29, "Serie C, Relegation play-offs", slug="final", ts=50), self.event(4, 29, "Serie C, Knockout Stage", slug="final", ts=60)])
+        self.assertEqual({i["id"]: i["round_label"] for i in rel}, {"3": "Playoffs de rebaixamento · Final", "4": "Final"})
 
 
 class LegsTests(TestCase):
@@ -79,6 +81,11 @@ class BracketTreesTests(TestCase):
             return {"name": name, "rounds": [{"id": 1, "order": 1, "description": "Final", "blocks": [{"order": 1, "participants": []}]}]}
         out = transform.bracket([tree("Brasileiro Serie D 2026, Knockout stage"), tree("Playoffs")])
         self.assertEqual([t["title"] for t in out["trees"]], ["Mata-mata", "Playoffs de acesso"])
+        self.assertEqual([t["kind"] for t in out["trees"]], ["chave", "playoffs"])
+        unica = transform.bracket([tree("Brasileiro Serie C 2026, Playoffs")])
+        self.assertEqual((unica["trees"][0]["title"], unica["trees"][0]["kind"]), ("Final", "chave"))
+        rebaixamento = transform.bracket([tree("Brasileiro Serie C 2026, Relegation play-offs")])
+        self.assertEqual((rebaixamento["trees"][0]["title"], rebaixamento["trees"][0]["kind"]), ("Playoffs de rebaixamento", "playoffs"))
         self.assertEqual(out["rounds"], out["trees"][0]["rounds"])
 
 

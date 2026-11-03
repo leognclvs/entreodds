@@ -422,5 +422,6 @@ export interface BracketBlock {
   starts_at: string | null;
 }
 export interface BracketRound { id: number; order: number; type: number | null; name: string; blocks: BracketBlock[] }
-export interface BracketTree { name: string; title: string; rounds: BracketRound[] }
+/** `kind`: "chave" (mata-mata principal, decisão do título) ou "playoffs" (acesso/rebaixamento — menu próprio). */
+export interface BracketTree { name: string; title: string; kind?: string; rounds: BracketRound[] }
 export interface Bracket { name: string; rounds: BracketRound[]; /** Todas as chaves (ex.: mata-mata e playoffs de acesso). */ trees?: BracketTree[] }

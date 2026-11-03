@@ -230,6 +230,16 @@ def _competition_name(tournament: dict) -> str:
     return getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(tid) or tournament.get("name") or ""
 
 
+def playoff_kind(tournament_name) -> str | None:
+    """'Promotion playoffs' -> 'Playoffs de acesso'; 'Relegation play-offs' -> 'Playoffs de rebaixamento'."""
+    low = str(tournament_name or "").lower()
+    if re.search(r"promotion\s+play-?offs?", low):
+        return "Playoffs de acesso"
+    if re.search(r"relegation\s+play-?offs?", low):
+        return "Playoffs de rebaixamento"
+    return None
+
+
 def _group_of(raw) -> str | None:
     match = re.search(r"Group\s+([A-Za-z0-9]+)", (raw.get("tournament") or {}).get("name") or "")
     return f"Grupo {match.group(1)}" if match else None
@@ -262,7 +272,7 @@ def fixtures(payload: list) -> list[dict]:
 
     def phase(raw, sl):
         if sl:
-            return "Playoffs de acesso" if "Promotion playoffs" in ((raw.get("tournament") or {}).get("name") or "") else None
+            return playoff_kind((raw.get("tournament") or {}).get("name"))
         return "Segunda fase" if mixed and _group_of(raw) else "Primeira fase"
 
     # A mesma "rodada" numérica pode ser fases diferentes (ex.: "Round 5" e "Oitavas"). Cada fase vira um passo,
@@ -273,7 +283,7 @@ def fixtures(payload: list) -> list[dict]:
         key = (phase(raw, sl), info.get("round"), info.get("slug") or "")
         first[key] = min(first.get(key, 10**12), raw.get("startTimestamp") or 10**12)
     # Fases de pontos corridos/grupos em ordem de rodada (um jogo adiado não troca a ordem); as eliminatórias, pela data.
-    rank = {None: 2, "Playoffs de acesso": 2, "Primeira fase": 0, "Segunda fase": 1}
+    rank = {None: 2, "Playoffs de acesso": 2, "Playoffs de rebaixamento": 2, "Primeira fase": 0, "Segunda fase": 1}
     order = {key: i + 1 for i, key in enumerate(sorted(first, key=lambda k: (rank[k[0]], (k[1] or 0) if rank[k[0]] < 2 else first[k])))}
     for raw, item, sl in zip(raws, items, slugged):
         info = raw.get("roundInfo") or {}
@@ -298,8 +308,8 @@ def fixtures(payload: list) -> list[dict]:
     return items
 
 
-_TREE_TITLES = [(r"Serie D.*Knockout", "Mata-mata"), (r"Serie D.*Playoffs", "Playoffs de acesso à Série C"),
-                (r"Serie C.*Playoffs", "Final"), (r"Knockout", "Mata-mata"), (r"Playoffs", "Playoffs")]
+_TREE_TITLES = [(r"Promotion\s+play-?offs?", "Playoffs de acesso"), (r"Relegation\s+play-?offs?", "Playoffs de rebaixamento"),
+                (r"Knockout", "Mata-mata"), (r"Play-?offs?", "Playoffs")]
 
 
 def _tree_title(name: str) -> str:
@@ -343,10 +353,14 @@ def bracket(payload: list) -> dict | None:
     trees = [_tree(t) for t in payload or [] if t.get("rounds")]
     if not trees:
         return None
-    if len(trees) > 1:  # ao lado de um mata-mata, "Playoffs" é a repescagem de acesso
-        for tree in trees:
-            if tree["title"] == "Playoffs":
-                tree["title"] = "Playoffs de acesso"
+    # Uma única chave chamada "Playoffs" é a decisão do título (ex.: a final da Série C); ao lado de um mata-mata,
+    # "Playoffs" é uma repescagem. Playoffs de acesso/rebaixamento ganham menu próprio no site (`kind`).
+    for tree in trees:
+        if tree["title"] == "Playoffs" and len(trees) > 1:
+            tree["title"] = "Playoffs de acesso"
+        elif tree["title"] == "Playoffs":
+            tree["title"] = "Final" if len(tree["rounds"]) == 1 else "Mata-mata"
+        tree["kind"] = "playoffs" if tree["title"].startswith("Playoffs") else "chave"
     return {"name": trees[0]["name"], "rounds": trees[0]["rounds"], "trees": trees}
 
 

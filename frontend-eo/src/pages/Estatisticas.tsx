@@ -5,6 +5,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { CompetitionSidebar } from "@/components/stats/CompetitionSidebar";
 import { KnockoutBracket } from "@/components/stats/KnockoutBracket";
 import { MatchesByRound } from "@/components/stats/MatchesByRound";
+import { Playoffs } from "@/components/stats/Playoffs";
 import { ScorersTable } from "@/components/stats/ScorersTable";
 import { StandingsTable } from "@/components/stats/StandingsTable";
 import { LeagueStandings } from "@/components/stats/LeagueStandings";
@@ -88,7 +89,13 @@ export default function Estatisticas() {
   const { data: fixtures, isLoading: carregandoFixtures } = useSofaFixtures(slug);
   const { data: scorers, isLoading: carregandoScorers } = useSofaTopScorers(slug);
   const { data: chave } = useSofaBracket(slug);
-  const temChave = Boolean(chave?.data?.rounds?.length);
+  // Playoffs (de acesso ou de rebaixamento) têm menu próprio; o Chaveamento fica só com o mata-mata principal.
+  const arvores = chave?.data?.trees ?? (chave?.data ? [{ name: chave.data.name, title: "", kind: "chave", rounds: chave.data.rounds }] : []);
+  const arvoresChave = arvores.filter((t) => t.kind !== "playoffs" && t.rounds.some((r) => r.blocks.length > 0));
+  const arvoresPlayoffs = arvores.filter((t) => t.kind === "playoffs" && t.rounds.some((r) => r.blocks.length > 0));
+  const partidasPlayoffs = useMemo(() => (fixtures?.data ?? []).filter((m) => m.stage?.startsWith("Playoffs")), [fixtures]);
+  const temChave = arvoresChave.length > 0;
+  const temPlayoffs = arvoresPlayoffs.length > 0 || partidasPlayoffs.length > 0;
   const temClassificacao = Boolean(standings?.data?.length);
 
   useEffect(() => setAba(null), [slug]);
@@ -102,6 +109,7 @@ export default function Estatisticas() {
         ? [{ id: "classificacao", label: "Classificação" }]
         : []),
     ...(temChave ? [{ id: "chave", label: fases.length > 0 ? "Chaveamento" : "Chave" }] : []),
+    ...(temPlayoffs ? [{ id: "playoffs", label: "Playoffs" }] : []),
     { id: "partidas", label: "Partidas" },
     { id: "artilheiros", label: "Artilheiros" },
   ];
@@ -191,7 +199,18 @@ export default function Estatisticas() {
             {abaAtual === "chave" && chave?.data && (
               <>
                 <Atualizacao fetchedAt={chave.fetched_at} stale={chave.stale} />
-                <KnockoutBracket bracket={chave.data} jogos={jogos} />
+                <KnockoutBracket bracket={{ ...chave.data, trees: arvoresChave }} jogos={jogos} />
+              </>
+            )}
+
+            {abaAtual === "playoffs" && (
+              <>
+                {chave && <Atualizacao fetchedAt={chave.fetched_at} stale={chave.stale} />}
+                {partidasPlayoffs.length > 0 ? (
+                  <Playoffs partidas={partidasPlayoffs} />
+                ) : (
+                  chave?.data && <KnockoutBracket bracket={{ ...chave.data, trees: arvoresPlayoffs }} jogos={jogos} />
+                )}
               </>
             )}
 

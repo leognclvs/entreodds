@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { TeamLogo } from "@/components/ui/TeamLogo";
@@ -23,13 +23,13 @@ function placaresPorJogo(bloco: BracketBlock, participante: BracketParticipant |
 }
 
 function Linha({ bloco, participante, placar, jogos, compacto }: { bloco: BracketBlock; participante: BracketParticipant | undefined; placar: number | null | undefined; jogos: Jogos; compacto: boolean }) {
-  const altura = compacto ? "h-6" : "h-7";
-  if (!participante) return <div className={clsx("flex items-center px-2 text-xs text-stone-400 italic", altura)}>A definir</div>;
+  const altura = compacto ? 24 : 28;
+  if (!participante) return <div className="flex items-center px-2 text-xs text-stone-400 italic" style={{ height: altura }}>A definir</div>;
   const venceu = bloco.finished && participante.winner;
   const perdeu = bloco.finished && !participante.winner;
   const jogosDoTime = bloco.legs > 1 ? placaresPorJogo(bloco, participante, jogos) : [];
   return (
-    <div className={clsx("flex items-center gap-1.5 px-2 text-[13px]", altura, venceu ? "font-bold text-stone-900" : perdeu ? "text-stone-400" : "text-stone-800")}>
+    <div className={clsx("flex items-center gap-1.5 px-2 text-[13px]", venceu ? "font-bold text-stone-900" : perdeu ? "text-stone-400" : "text-stone-800")} style={{ height: altura, transition: "height 320ms cubic-bezier(0.4, 0, 0.2, 1)" }}>
       <TeamLogo name={participante.name} logoUrl={participante.logo ?? undefined} size={16} />
       <span className="min-w-0 flex-1 truncate">{participante.name}</span>
       {jogosDoTime.map((j, i) => (
@@ -47,7 +47,7 @@ function Confronto({ bloco, jogos, compacto }: { bloco: BracketBlock; jogos: Jog
   const [casa, fora] = bloco.participants;
   const unico = bloco.events.length === 1 ? bloco.events[0] : null;
   const caixa = (
-    <div className={clsx(compacto ? "w-48" : "w-56", "border bg-paper", bloco.in_progress ? "border-red-500" : "border-stone-300", unico && "hover:border-stone-900")}>
+    <div className={clsx("border bg-paper", bloco.in_progress ? "border-red-500" : "border-stone-300", unico && "hover:border-stone-900")} style={{ width: compacto ? 192 : 224, transition: "width 320ms cubic-bezier(0.4, 0, 0.2, 1)" }}>
       <Linha bloco={bloco} participante={casa} placar={bloco.aggregate?.home} jogos={jogos} compacto={compacto} />
       <div className="border-t border-stone-100" />
       <Linha bloco={bloco} participante={fora} placar={bloco.aggregate?.away} jogos={jogos} compacto={compacto} />
@@ -97,120 +97,164 @@ function conectavel(fases: BracketRound[]) {
   return fases.length > 1 && fases.every((f, i) => i === 0 || f.blocks.length * 2 === fases[i - 1].blocks.length);
 }
 
+const LARGURA = 224; // card normal (w-56)
+const LARGURA_COMPACTA = 192; // card compacto (w-48)
+const ANIMACAO_MS = 320;
+const TRANSICAO = `${ANIMACAO_MS}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+
 function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
   const fases = arvore.rounds.filter((r) => r.blocks.length > 0);
   const ultima = fases[fases.length - 1];
   const disputaFinal = Boolean(ultima) && ultima.blocks.length === 1 && /^final$/i.test(ultima.name);
   const aoLado = disputaFinal ? fases.slice(0, -1) : fases;
 
-  // Ao arrastar para a direita e revelar a 4ª fase visível, a primeira some e o resto fica mais compacto;
-  // ao voltar ao início da rolagem, tudo volta ao normal.
+  // Ao arrastar para a direita e revelar a 4ª fase visível, a primeira encolhe até sumir e o resto fica mais compacto;
+  // ao voltar ao início da rolagem, tudo volta ao normal. As colunas continuam no DOM: só mudam largura, altura e opacidade
+  // (transições de CSS), e a rolagem acompanha a coluna-âncora para o conteúdo não pular.
   const [ocultas, setOcultas] = useState(0);
   const rolagem = useRef<HTMLDivElement>(null);
   const colunas = useRef<(HTMLElement | null)[]>([]);
-  const ajuste = useRef<number | null>(null);
+  const animando = useRef(false);
+  const pendente = useRef(false);
   const ultimoX = useRef(0);
   const maxOcultas = Math.max(0, aoLado.length - 3);
   const compacto = ocultas > 0;
-  const visiveis = aoLado.slice(ocultas);
-  const larguraColuna = compacto ? 192 : 224;
 
-  useLayoutEffect(() => {
+  /** Mantém a coluna-âncora parada na tela enquanto as colunas ocultas encolhem (ou reaparecem). */
+  function acompanhar(ancora: number, esquerda: number) {
     const el = rolagem.current;
-    if (el && ajuste.current !== null) {
-      el.scrollLeft = ajuste.current;
-      ultimoX.current = el.scrollLeft;
-      ajuste.current = null;
-    }
-  }, [ocultas]);
+    if (!el) return;
+    animando.current = true;
+    const inicio = performance.now();
+    const passo = () => {
+      const coluna = colunas.current[ancora];
+      if (coluna) el.scrollLeft += coluna.getBoundingClientRect().left - el.getBoundingClientRect().left - esquerda;
+      if (performance.now() - inicio < ANIMACAO_MS + 60) {
+        requestAnimationFrame(passo);
+      } else {
+        animando.current = false;
+        ultimoX.current = el.scrollLeft;
+      }
+    };
+    requestAnimationFrame(passo);
+  }
 
-  function restaurar() {
-    if (ocultas === 0) return;
-    ajuste.current = 0;
-    setOcultas(0);
+  function mudar(novas: number) {
+    const el = rolagem.current;
+    if (!el || novas === ocultas) return;
+    const ancora = Math.max(ocultas, novas);
+    const coluna = colunas.current[ancora];
+    const esquerda = coluna ? coluna.getBoundingClientRect().left - el.getBoundingClientRect().left : 0;
+    setOcultas(novas);
+    if (novas > ocultas) acompanhar(ancora, esquerda);
+    else {
+      animando.current = true;
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      window.setTimeout(() => {
+        animando.current = false;
+        ultimoX.current = el.scrollLeft;
+      }, ANIMACAO_MS + 60);
+    }
   }
 
   function aoRolar() {
-    const el = rolagem.current;
-    if (!el) return;
-    const x = el.scrollLeft;
-    const delta = x - ultimoX.current;
-    ultimoX.current = x;
-    const borda = el.getBoundingClientRect().left;
-    let ultimaVisivel = ocultas;
-    colunas.current.forEach((coluna, k) => {
-      if (coluna && k >= ocultas && coluna.getBoundingClientRect().left - borda + 48 < el.clientWidth) ultimaVisivel = k;
+    // uma checagem por quadro, só medindo a 4ª coluna visível (barato e sem forçar layout em todas)
+    if (pendente.current || animando.current) return;
+    pendente.current = true;
+    requestAnimationFrame(() => {
+      pendente.current = false;
+      const el = rolagem.current;
+      if (!el || animando.current) return;
+      const x = el.scrollLeft;
+      const delta = x - ultimoX.current;
+      ultimoX.current = x;
+      const quarta = colunas.current[ocultas + 3];
+      if (ocultas < maxOcultas && x > 8 && quarta && quarta.getBoundingClientRect().left - el.getBoundingClientRect().left + 48 < el.clientWidth) {
+        mudar(ocultas + 1);
+      } else if (ocultas > 0 && x <= 8 && delta < 0) {
+        mudar(0);
+      }
     });
-    if (x > 8 && ultimaVisivel - ocultas >= 3 && ocultas < maxOcultas) {
-      ajuste.current = Math.max(0, x - (larguraColuna + GAP) + 36);
-      setOcultas(ocultas + 1);
-    } else if (ocultas > 0 && x <= 8 && delta < 0) {
-      restaurar();
-    }
   }
 
   if (fases.length === 0) return null;
+  const visiveis = aoLado.slice(ocultas);
   const ligada = conectavel(visiveis);
   const slotBase = compacto ? SLOT_COMPACTO : SLOT;
   const altura = (ligada ? visiveis[0].blocks.length : Math.max(...visiveis.map((f) => f.blocks.length), 0)) * slotBase;
+  const largura = compacto ? LARGURA_COMPACTA : LARGURA;
 
   return (
     <div className="space-y-8">
       {aoLado.length > 0 && (
-        <div
-          ref={rolagem}
-          onScroll={aoRolar}
-          onWheel={(e) => {
-            if (ocultas > 0 && e.deltaX < 0 && (rolagem.current?.scrollLeft ?? 0) <= 0) restaurar();
-          }}
-          className="-mx-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0"
-        >
-          <div className="flex min-w-max" style={{ gap: GAP }}>
-            {compacto && (
-              <button
-                type="button"
-                onClick={restaurar}
-                title="Mostrar as primeiras fases"
-                className="w-7 shrink-0 self-stretch border border-stone-200 text-[10px] font-bold tracking-widest text-stone-400 uppercase hover:border-stone-900 hover:text-stone-900"
-              >
-                <span className="[writing-mode:vertical-rl]">‹ {aoLado.slice(0, ocultas).map((f) => f.name).join(" · ")}</span>
-              </button>
-            )}
-            {visiveis.map((fase, coluna) => {
-              const slot = ligada ? slotBase * 2 ** coluna : altura / fase.blocks.length;
-              return (
-                <section
-                  key={fase.id}
-                  aria-label={fase.name}
-                  className="shrink-0"
-                  ref={(el) => {
-                    colunas.current[ocultas + coluna] = el;
-                  }}
-                >
-                  <h4 className="mb-3 text-xs font-bold tracking-widest text-stone-500 uppercase">
-                    {fase.name} <span className="font-normal text-stone-400">· {fase.blocks.length} {fase.blocks.length === 1 ? "confronto" : "confrontos"}</span>
-                  </h4>
-                  <div className="flex flex-col" style={{ height: altura }}>
-                    {fase.blocks.map((bloco, i) => (
-                      <div key={bloco.id ?? bloco.order} className="relative flex items-center" style={{ height: slot }}>
-                        <Confronto bloco={bloco} jogos={jogos} compacto={compacto} />
-                        {ligada && coluna > 0 && <span aria-hidden className="absolute top-1/2 border-t border-stone-300" style={{ left: -GAP / 2, width: GAP / 2 }} />}
-                        {ligada && coluna < visiveis.length - 1 && (
-                          <>
-                            <span aria-hidden className="absolute top-1/2 border-t border-stone-300" style={{ right: -GAP / 2, width: GAP / 2 }} />
-                            <span
-                              aria-hidden
-                              className="absolute border-l border-stone-300"
-                              style={{ right: -GAP / 2, height: "50%", ...(i % 2 === 0 ? { top: "50%" } : { bottom: "50%" }) }}
-                            />
-                          </>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
+        <div className="relative -mx-4 sm:mx-0">
+          <button
+            type="button"
+            onClick={() => mudar(0)}
+            title="Mostrar as primeiras fases"
+            aria-hidden={!compacto}
+            tabIndex={compacto ? 0 : -1}
+            className="absolute top-8 bottom-4 left-4 z-10 w-7 border border-stone-200 bg-paper text-[10px] font-bold tracking-widest text-stone-400 uppercase hover:border-stone-900 hover:text-stone-900 sm:left-0"
+            style={{ opacity: compacto ? 1 : 0, pointerEvents: compacto ? "auto" : "none", transition: `opacity ${TRANSICAO}` }}
+          >
+            <span className="[writing-mode:vertical-rl]">‹ {aoLado.slice(0, ocultas).map((f) => f.name).join(" · ")}</span>
+          </button>
+          <div
+            ref={rolagem}
+            onScroll={aoRolar}
+            onWheel={(e) => {
+              if (ocultas > 0 && e.deltaX < 0 && (rolagem.current?.scrollLeft ?? 0) <= 0) mudar(0);
+            }}
+            className="overflow-x-auto px-4 pb-4 sm:px-0"
+            style={{ scrollbarWidth: "thin" }}
+          >
+            <div className="flex min-w-max" style={{ gap: GAP, paddingLeft: compacto ? 36 : 0, transition: `padding-left ${TRANSICAO}` }}>
+              {aoLado.map((fase, k) => {
+                const oculta = k < ocultas;
+                const coluna = k - ocultas;
+                const slot = oculta ? slotBase : ligada ? slotBase * 2 ** coluna : altura / fase.blocks.length;
+                return (
+                  <section
+                    key={fase.id}
+                    aria-label={fase.name}
+                    aria-hidden={oculta}
+                    className={clsx("shrink-0", oculta && "overflow-hidden")}
+                    ref={(el) => {
+                      colunas.current[k] = el;
+                    }}
+                    style={{
+                      width: oculta ? 0 : largura,
+                      marginRight: oculta ? -GAP : 0,
+                      opacity: oculta ? 0 : 1,
+                      height: oculta ? altura + 28 : undefined,
+                      transition: `width ${TRANSICAO}, margin-right ${TRANSICAO}, opacity ${TRANSICAO}, height ${TRANSICAO}`,
+                    }}
+                  >
+                    <h4 className="mb-3 text-xs font-bold tracking-widest whitespace-nowrap text-stone-500 uppercase">
+                      {fase.name} <span className="font-normal text-stone-400">· {fase.blocks.length} {fase.blocks.length === 1 ? "confronto" : "confrontos"}</span>
+                    </h4>
+                    <div className="flex flex-col" style={{ height: altura, transition: `height ${TRANSICAO}` }}>
+                      {fase.blocks.map((bloco, i) => (
+                        <div key={bloco.id ?? bloco.order} className="relative flex items-center" style={{ height: slot, transition: `height ${TRANSICAO}` }}>
+                          <Confronto bloco={bloco} jogos={jogos} compacto={compacto} />
+                          {ligada && coluna > 0 && <span aria-hidden className="absolute top-1/2 border-t border-stone-300" style={{ left: -GAP / 2, width: GAP / 2 }} />}
+                          {ligada && !oculta && coluna < visiveis.length - 1 && (
+                            <>
+                              <span aria-hidden className="absolute top-1/2 border-t border-stone-300" style={{ right: -GAP / 2, width: GAP / 2 }} />
+                              <span
+                                aria-hidden
+                                className="absolute border-l border-stone-300"
+                                style={{ right: -GAP / 2, height: "50%", ...(i % 2 === 0 ? { top: "50%" } : { bottom: "50%" }) }}
+                              />
+                            </>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
