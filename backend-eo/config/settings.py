@@ -164,7 +164,11 @@ CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"
 PUBLIC_CACHE_SECONDS = env.int("PUBLIC_CACHE_SECONDS", default=30)
 # Memória curta do escopo de coleta (ligas selecionadas no admin) — ver apps/sofascore/scope.py.
 # Nome de exibição por torneio (ID do Sofascore). A coleta e as telas usam este nome no lugar do da fonte.
-COMPETITION_NAME_OVERRIDES = {325: "Brasileirão Série A", 390: "Brasileirão Série B"}
+COMPETITION_NAME_OVERRIDES = {
+    325: "Brasileirão Série A", 390: "Brasileirão Série B",
+    238: "Primeira Liga", 239: "Segunda Liga",
+    18: "EFL Championship", 24: "EFL League One", 25: "EFL League Two",
+}
 # Quanto tempo a previsão de uma partida fica em memória (muda só quando outra partida termina).
 PREDICTION_CACHE_SECONDS = env.int("PREDICTION_CACHE_SECONDS", default=600)
 SCOPE_CACHE_SECONDS = env.int("SCOPE_CACHE_SECONDS", default=5)

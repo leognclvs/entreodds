@@ -10,6 +10,7 @@ import time
 from datetime import timedelta
 from pathlib import Path
 
+from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import OperationalError, close_old_connections
@@ -107,7 +108,7 @@ class Command(BaseCommand):
         label = str(season.get("year") or season.get("name"))
         slug = f"{item['key']}-{re.sub(r'[^0-9]', '', label)}"
         league = TrackedLeague.objects.create(
-            tournament_id=item["tid"], season_id=season["id"], season_label=label, name=meta["name"], country=meta["country"] or item["country"],
+            tournament_id=item["tid"], season_id=season["id"], season_label=label, name=getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(item["tid"], meta["name"]), country=meta["country"] or item["country"],
             slug=slug, is_active=True, sort_order=50, source_url=item["url"], sync_enabled=False, sync_interval_minutes=1440)
         self.log(f"Liga cadastrada: {league.name} {label} (torneio {league.tournament_id}, temporada {league.season_id}).")
         return league
