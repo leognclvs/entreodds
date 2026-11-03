@@ -112,6 +112,9 @@ export interface MatchListItem {
   away_team_logo?: string | null;
   home_score: number;
   away_score: number;
+  /** Pênaltis (disputa decisiva), quando houve. */
+  home_penalties?: number | null;
+  away_penalties?: number | null;
   date: string;
   matchday: number;
   /** Rótulo da rodada/fase: "Rodada 5", "Oitavas de final", "Final"… */

@@ -1,100 +1,75 @@
-import { Link } from "react-router-dom";
+import { useMemo } from "react";
 
-import { TeamLogo } from "@/components/ui/TeamLogo";
-import { formatDataBR } from "@/lib/format";
-import type { MatchListItem } from "@/types/catalog";
-
-interface Confronto {
-  chave: string;
-  jogos: MatchListItem[];
-}
+import { KnockoutBracket } from "@/components/stats/KnockoutBracket";
+import type { Bracket, BracketBlock, BracketRound, BracketTree, MatchListItem } from "@/types/catalog";
 
 /** Agrupa os jogos de um mesmo confronto (mesmo par de times) em ida e volta, na ordem da data. */
-function confrontos(partidas: MatchListItem[]): Confronto[] {
+function confrontos(partidas: MatchListItem[]): MatchListItem[][] {
   const mapa = new Map<string, MatchListItem[]>();
   for (const m of [...partidas].sort((a, b) => a.date.localeCompare(b.date))) {
     const chave = [m.home_team ?? m.home_team_name, m.away_team ?? m.away_team_name].sort().join("|");
     mapa.set(chave, [...(mapa.get(chave) ?? []), m]);
   }
-  return Array.from(mapa, ([chave, jogos]) => ({ chave, jogos }));
+  return Array.from(mapa.values());
 }
 
-function gols(jogos: MatchListItem[], time: string | null, nome: string) {
-  return jogos
-    .filter((j) => j.status !== "scheduled")
-    .reduce((soma, j) => soma + ((j.home_team ?? j.home_team_name) === (time ?? nome) ? j.home_score : j.away_score), 0);
-}
-
-function Cartao({ confronto }: { confronto: Confronto }) {
-  const primeiro = confronto.jogos[0];
-  const a = { id: primeiro.home_team, nome: primeiro.home_team_name, logo: primeiro.home_team_logo };
-  const b = { id: primeiro.away_team, nome: primeiro.away_team_name, logo: primeiro.away_team_logo };
-  const encerrado = confronto.jogos.every((j) => j.status === "finished");
-  const ga = gols(confronto.jogos, a.id, a.nome);
-  const gb = gols(confronto.jogos, b.id, b.nome);
-  const lado = (time: typeof a, total: number, vence: boolean) => (
-    <div className={`flex items-center gap-2 px-3 py-2 text-sm ${vence ? "font-bold text-stone-900" : encerrado && ga !== gb ? "text-stone-400" : "text-stone-800"}`}>
-      <TeamLogo name={time.nome} logoUrl={time.logo ?? undefined} size={20} />
-      <span className="min-w-0 flex-1 truncate">{time.nome}</span>
-      <span className="font-mono tabular-nums">{total}</span>
-    </div>
-  );
-  return (
-    <div className="w-full border border-stone-300 bg-paper sm:w-80">
-      {lado(a, ga, encerrado && ga > gb)}
-      <div className="border-t border-stone-100" />
-      {lado(b, gb, encerrado && gb > ga)}
-      <ul className="border-t border-stone-100 px-3 py-1.5 text-xs text-stone-600">
-        {confronto.jogos.map((j, i) => (
-          <li key={j.id}>
-            <Link to={`/partidas/${j.id}`} className="flex items-center justify-between gap-2 hover:underline">
-              <span className="text-stone-400">
-                {confronto.jogos.length > 1 ? (j.leg ?? (i === 0 ? "Ida" : "Volta")) : "Jogo único"} · {formatDataBR(j.date)}
-              </span>
-              <span className="truncate">
-                {j.home_team_name} {j.status === "scheduled" ? "x" : `${j.home_score}–${j.away_score}`} {j.away_team_name}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** Aba "Playoffs": repescagens de acesso e de rebaixamento, cada confronto com seus jogos de ida e volta. */
-export function Playoffs({ partidas }: { partidas: MatchListItem[] }) {
-  const porTipo = new Map<string, MatchListItem[]>();
-  for (const m of partidas) {
-    const tipo = (m.stage ?? "Playoffs").split(" · ")[0];
-    porTipo.set(tipo, [...(porTipo.get(tipo) ?? []), m]);
+/** Um confronto de ida e volta no formato dos blocos da chave: agregado, quem avançou (pelo agregado ou pelos pênaltis) e os jogos. */
+function paraBloco(jogos: MatchListItem[], ordem: number): BracketBlock {
+  const primeiro = jogos[0];
+  const times = [
+    { id: primeiro.home_team, nome: primeiro.home_team_name, logo: primeiro.home_team_logo },
+    { id: primeiro.away_team, nome: primeiro.away_team_name, logo: primeiro.away_team_logo },
+  ];
+  const jogados = jogos.filter((j) => j.status !== "scheduled");
+  const gols = times.map((t) => jogados.reduce((soma, j) => soma + ((j.home_team ?? j.home_team_name) === (t.id ?? t.nome) ? j.home_score : j.away_score), 0));
+  const encerrado = jogos.every((j) => j.status === "finished");
+  let vencedor = -1;
+  if (encerrado) {
+    if (gols[0] !== gols[1]) vencedor = gols[0] > gols[1] ? 0 : 1;
+    else {
+      const decisivo = [...jogos].reverse().find((j) => j.home_penalties != null && j.away_penalties != null);
+      if (decisivo) {
+        const casaPrimeiro = (decisivo.home_team ?? decisivo.home_team_name) === (times[0].id ?? times[0].nome);
+        const [p0, p1] = casaPrimeiro ? [decisivo.home_penalties!, decisivo.away_penalties!] : [decisivo.away_penalties!, decisivo.home_penalties!];
+        if (p0 !== p1) vencedor = p0 > p1 ? 0 : 1;
+      }
+    }
   }
-  return (
-    <div className="space-y-10">
-      {Array.from(porTipo, ([tipo, lista]) => {
-        const porFase = new Map<string, MatchListItem[]>();
-        for (const m of lista) {
-          const fase = (m.stage ?? "").split(" · ")[1] ?? "";
-          porFase.set(fase, [...(porFase.get(fase) ?? []), m]);
-        }
-        return (
-          <section key={tipo}>
-            <h3 className="mb-4 font-serif text-lg font-bold text-stone-900">{tipo}</h3>
-            <div className="space-y-6">
-              {Array.from(porFase, ([fase, jogos]) => (
-                <div key={fase}>
-                  {fase && <h4 className="mb-2 text-xs font-bold tracking-widest text-stone-500 uppercase">{fase}</h4>}
-                  <div className="flex flex-wrap gap-4">
-                    {confrontos(jogos).map((c) => (
-                      <Cartao key={c.chave} confronto={c} />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        );
-      })}
-    </div>
-  );
+  return {
+    id: null,
+    order: ordem,
+    finished: encerrado,
+    in_progress: jogos.some((j) => j.status === "live"),
+    legs: jogos.length,
+    aggregate: jogados.length > 0 ? { home: gols[0], away: gols[1] } : null,
+    participants: times.map((t, i) => ({ team_id: t.id, name: t.nome, logo: t.logo ?? null, winner: vencedor === i, source_block_id: null })),
+    events: jogos.map((j) => j.id),
+    starts_at: primeiro.date,
+  };
+}
+
+/** Aba "Playoffs": repescagens de acesso e de rebaixamento, no mesmo formato de chaveamento (confrontos com ida e volta). */
+export function Playoffs({ partidas }: { partidas: MatchListItem[] }) {
+  const chave = useMemo<Bracket>(() => {
+    const porTipo = new Map<string, Map<string, MatchListItem[]>>();
+    for (const m of partidas) {
+      const [tipo, fase = "Confrontos"] = (m.stage ?? "Playoffs").split(" · ");
+      const fases = porTipo.get(tipo) ?? new Map<string, MatchListItem[]>();
+      fases.set(fase, [...(fases.get(fase) ?? []), m]);
+      porTipo.set(tipo, fases);
+    }
+    const arvores: BracketTree[] = Array.from(porTipo, ([tipo, fases]) => {
+      const rounds: BracketRound[] = Array.from(fases, ([nome, jogos], i) => ({
+        id: i + 1,
+        order: i + 1,
+        type: null,
+        name: nome,
+        blocks: confrontos(jogos).map((c, k) => paraBloco(c, k + 1)),
+      })).sort((a, b) => (a.blocks[0]?.starts_at ?? "").localeCompare(b.blocks[0]?.starts_at ?? ""));
+      return { name: tipo, title: tipo, kind: "playoffs", rounds };
+    });
+    return { name: "Playoffs", rounds: arvores[0]?.rounds ?? [], trees: arvores };
+  }, [partidas]);
+  const jogos = useMemo(() => new Map(partidas.map((m) => [m.id, m])), [partidas]);
+  return <KnockoutBracket bracket={chave} jogos={jogos} />;
 }

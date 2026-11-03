@@ -181,6 +181,8 @@ def _event_to_match_item(item: dict) -> dict:
         "away_team_logo": team_logo_url(aid) if aid else None,
         "home_score": hs if hs is not None else 0,
         "away_score": as_ if as_ is not None else 0,
+        "home_penalties": (item.get("homeScore") or {}).get("penalties"),
+        "away_penalties": (item.get("awayScore") or {}).get("penalties"),
         "date": _iso(item.get("startTimestamp")),
         "matchday": (item.get("roundInfo") or {}).get("round") or 0,
         "status": _match_status(item.get("status")),
