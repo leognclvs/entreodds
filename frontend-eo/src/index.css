@@ -16,6 +16,15 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@keyframes live-clock-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+.live-clock-pulse { animation: live-clock-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .live-clock-pulse { animation: none; }
+}
+
 @theme {
   /* Fundo "papel" — usado no body e em qualquer superfície que deva parecer
      o fundo da página (header, navbar), não um cartão "flutuando" por cima. */

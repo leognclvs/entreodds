@@ -234,6 +234,7 @@ export default function AdminSofascore() {
       <p className="mb-4 border border-stone-200 p-3 text-sm text-stone-600">
         <strong className="mb-1 block">{status?.worker_online ? "Worker do servidor ativo" : "Worker do servidor não detectado"}</strong>
         {status?.database_provider && <span className="mb-1 block text-xs">Banco de dados: {status.database_provider}</span>}
+        {status?.live_feed && <span className="mb-1 block text-xs">Placar ao vivo: {status.live_feed.ok ? `${status.live_feed.matches ?? 0} partidas na última consulta` : status.live_feed.detail} · {formatarData(status.live_feed.checked_at)}</span>}
         Dados do JSON autorizado do Sofascore, HTML público, calendário oficial e resultados do arquivo CSV da temporada. Estatísticas ausentes não são preenchidas como se tivessem sido coletadas.
         O worker do servidor precisa estar ativo para executar a fila. Jogos encerrados são revisados novamente após 24 horas.
       </p>

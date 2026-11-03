@@ -148,14 +148,51 @@ def fixtures(payload: list) -> list[dict]:
     return [_event_to_match_item(item) for item in payload or []]
 
 
+def live_clock(item, now=None):
+    """Use the provider period clock; kickoff alone cannot account for halftime."""
+    status = item.get("status") or {}
+    if status.get("type") != "inprogress":
+        return None
+    code = status.get("code")
+    description = str(status.get("description") or "").lower()
+    if code == 31 or description in {"halftime", "half time", "interval", "intervalo"}:
+        return "INT"
+    if code == 50 or "penalt" in description or "pênalti" in description:
+        return "PÊN"
+    if code in {32, 33} or "break" in description:
+        return "PAUSA"
+    clock = item.get("time") or {}
+    minute = None
+    start = clock.get("currentPeriodStartTimestamp")
+    initial = clock.get("initial")
+    if isinstance(start, (int, float)) and not isinstance(start, bool):
+        current = now if now is not None else datetime.now(dt_timezone.utc).timestamp()
+        offsets = {6: 0, 7: 2700, 41: 5400, 42: 6300}
+        initial = initial if isinstance(initial, (int, float)) else offsets.get(code)
+        elapsed = current - start
+        if initial is not None and 0 <= elapsed < 7200:
+            minute = int((initial + elapsed) // 60)
+    if minute is None:
+        explicit = item.get("minute", clock.get("played"))
+        if isinstance(explicit, (int, float)) and 0 <= explicit <= 180:
+            minute = int(explicit)
+    if minute is None:
+        return "AO VIVO"
+    boundary = {6: 45, 7: 90, 41: 105, 42: 120}.get(code)
+    return f"{boundary}+{minute - boundary}′" if boundary is not None and minute > boundary else f"{minute}′"
+
+
 def live_matches(payload: list, allowed_tournament_ids: set | None = None) -> list[dict]:
     out = []
     for item in payload or []:
+        if (item.get("status") or {}).get("type") != "inprogress":
+            continue
         tid = ((item.get("tournament") or {}).get("uniqueTournament") or {}).get("id")
         if allowed_tournament_ids is not None and tid not in allowed_tournament_ids:
             continue
         row = _event_to_match_item(item)
         row["status"] = "live"
+        row["live_time"] = live_clock(item)
         out.append(row)
     return out
 

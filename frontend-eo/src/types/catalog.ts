@@ -95,6 +95,7 @@ export interface BracketRoundDef {
 }
 
 export interface MatchListItem {
+  live_time?: string | null;
   kickoff_tbc?: boolean;
   id: string;
   competition: string | null;
@@ -289,6 +290,7 @@ export interface PlayerStats {
 
 /** Detalhe completo de uma partida — `MatchDetailSerializer` (`fields = "__all__"`), só o subconjunto que a página de partida usa. */
 export interface MatchDetail {
+  live_time?: string | null;
   kickoff_tbc?: boolean;
   id: string;
   competition: string | null;

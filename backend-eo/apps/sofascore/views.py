@@ -251,7 +251,9 @@ class TrackedLeagueViewSet(ModelViewSet):
         heartbeat = max(heartbeats) if heartbeats else None
         from django.conf import settings
         provider = "Neon" if settings.DATABASES["default"].get("HOST", "").endswith(".neon.tech") else "Banco de testes"
-        return Response({"leagues": ligas, "database_provider": provider, "worker_online": bool(heartbeat and heartbeat >= timezone.now() - timedelta(minutes=5)), "worker_heartbeat": heartbeat})
+        live_attempt = ApiCache.objects.filter(cache_key="live:attempt").first()
+        live_feed = {**live_attempt.payload, "checked_at": live_attempt.fetched_at} if live_attempt else None
+        return Response({"leagues": ligas, "database_provider": provider, "live_feed": live_feed, "worker_online": bool(heartbeat and heartbeat >= timezone.now() - timedelta(minutes=5)), "worker_heartbeat": heartbeat})
 
     @action(detail=False, methods=["get"], url_path="tournament-seasons", permission_classes=[IsStaffOnly])
     def tournament_seasons_lookup(self, request):
@@ -292,12 +294,9 @@ class LiveScoresView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
-        ligas = set(TrackedLeague.objects.filter(is_active=True).values_list("tournament_id", flat=True))
-        try:
-            payload, fetched_at, stale = client.get_cached("live", client.load_live_events, "live")
-        except SofascoreError as exc:
-            return Response({"detail": str(exc)}, status=502)
-        return Response(_wrap(transform.live_matches(payload, ligas or None), fetched_at, stale))
+        from .live import read_live_scores
+        payload, fetched_at, stale = read_live_scores()
+        return Response(_wrap(transform.live_matches(payload), fetched_at, stale))
 
 
 class FixtureDetailView(APIView):
@@ -310,7 +309,11 @@ class FixtureDetailView(APIView):
         local = selected_matches().filter(sofascore_id=rid).select_related("home_team", "away_team", "competition", "season").first()
         if local:
             from apps.catalog.premier_league import fixture_bundle
-            return Response(_wrap(fixture_bundle(local), timezone.now(), False))
+            from .live_details import fixture_freshness
+            stamp, stale, resources = fixture_freshness(local)
+            result = _wrap(fixture_bundle(local), stamp, stale)
+            result["resources"] = resources
+            return Response(result)
         try:
             event, fetched_at, stale = client.get_cached(f"event:{rid}", lambda: client.load_event(rid), "event")
         except SofascoreError as exc:
@@ -342,7 +345,11 @@ class CatalogFixtureDetailView(APIView):
         from apps.catalog.premier_league import fixture_bundle
         from apps.catalog.profiles import selected_matches
         match = get_object_or_404(selected_matches().select_related("home_team", "away_team", "competition", "season"), pk=catalog_id)
-        return Response(_wrap(fixture_bundle(match), timezone.now(), False))
+        from .live_details import fixture_freshness
+        stamp, stale, resources = fixture_freshness(match)
+        result = _wrap(fixture_bundle(match), stamp, stale)
+        result["resources"] = resources
+        return Response(result)
 
 
 class CatalogFixtureUnavailableView(APIView):
@@ -350,6 +357,20 @@ class CatalogFixtureUnavailableView(APIView):
 
     def get(self, request, catalog_id):
         return Response({"detail": "Dados insuficientes desta temporada para este recurso."}, status=404)
+
+
+class CatalogFixturePredictionView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, catalog_id):
+        from django.shortcuts import get_object_or_404
+        from apps.catalog.profiles import selected_matches
+        from .match_predictions import prediction_for_match
+        match = get_object_or_404(selected_matches().select_related("home_team", "away_team", "competition", "season"), pk=catalog_id)
+        result = prediction_for_match(match)
+        if result is None:
+            return Response({"detail": "Histórico ou relógio do jogo insuficiente para atualizar esta previsão."}, status=404)
+        return Response(result)
 
 
 class CatalogFixtureH2HView(APIView):
@@ -379,6 +400,14 @@ class FixturePredictionView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request, rid: int):
+        from apps.catalog.profiles import selected_matches
+        from .match_predictions import prediction_for_match
+        match = selected_matches().filter(sofascore_id=rid).select_related("home_team", "away_team", "competition", "season").first()
+        if match:
+            result = prediction_for_match(match)
+            if result is None:
+                return Response({"detail": "Histórico ou relógio do jogo insuficiente para atualizar esta previsão."}, status=404)
+            return Response(result)
         try:
             event, _, _ = client.get_cached(f"event:{rid}", lambda: client.load_event(rid), "event")
         except SofascoreError as exc:

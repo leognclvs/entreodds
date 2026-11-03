@@ -176,6 +176,8 @@ def load_h2h(event_id: int) -> list:
 
 
 def load_live_events() -> list:
+    if getattr(settings, "SOFASCORE_JSON_ENABLED", False):
+        return _get("/sport/football/events/live").get("events", [])
     return [ev for ev in _known_events() if ev.get("status", {}).get("type") == "inprogress"]
 
 

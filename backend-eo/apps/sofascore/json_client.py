@@ -12,7 +12,11 @@ BASE = "https://www.sofascore.com/api/v1"
 def read(path, params=None):
     global _last_request
     permitted = False
-    if match := re.fullmatch(r"/unique-tournament/(\d+)/season/(\d+)/(?:standings/total|top-players/overall|rounds|events/round/\d{1,3})", path):
+    live_request = path == "/sport/football/events/live"
+    if live_request:
+        from .models import TrackedLeague
+        permitted = TrackedLeague.objects.filter(is_active=True).exists()
+    elif match := re.fullmatch(r"/unique-tournament/(\d+)/season/(\d+)/(?:standings/total|top-players/overall|rounds|events/round/\d{1,3})", path):
         permitted = scope.allows(int(match[1]), int(match[2]))
     elif match := re.fullmatch(r"/event/(\d+)(?:/(?:statistics|lineups|incidents|shotmap|average-positions|graph/momentum|player/\d+/heatmap))?", path):
         from apps.catalog.models import Match
@@ -45,8 +49,14 @@ def read(path, params=None):
         raise Unavailable("A fonte não devolveu um JSON válido.") from exc
     if not isinstance(data, dict):
         raise Unavailable("Formato JSON inesperado.")
+    if live_request and not isinstance(data.get("events"), list):
+        raise Unavailable("O JSON ao vivo não trouxe uma lista válida de partidas.")
     if data.get("event") and not scope.event_allowed(data["event"]):
         raise Unavailable("O JSON da partida pertence a outra competição/temporada.")
-    if isinstance(data.get("events"), list) and any(not scope.event_allowed(e) for e in data["events"]):
-        raise Unavailable("O JSON contém partidas de outra competição/temporada.")
+    if isinstance(data.get("events"), list):
+        if live_request:
+            pairs = set(TrackedLeague.objects.filter(is_active=True).values_list("tournament_id", "season_id"))
+            data["events"] = [e for e in data["events"] if (e.get("tournament", {}).get("uniqueTournament", {}).get("id"), e.get("season", {}).get("id")) in pairs]
+        elif any(not scope.event_allowed(e) for e in data["events"]):
+            raise Unavailable("O JSON contém partidas de outra competição/temporada.")
     return data

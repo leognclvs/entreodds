@@ -55,6 +55,7 @@ export interface SofaLeague {
 
 /** Resposta dos endpoints de leitura: dado transformado + metadados do cache. */
 export interface Cacheado<T> {
+  resources?: Record<string, { available: boolean; fetched_at: string | null; error?: string }>;
   data: T;
   fetched_at: string | null;
   stale: boolean;
@@ -177,15 +178,22 @@ export function useSofaFixtureDetail(fixtureId: number | string | undefined) {
     queryKey: ["sofascore", "fixture", fixtureId],
     queryFn: async () => (await api.get<Cacheado<SofaMatchBundle>>(`/sofascore/fixtures/${fixtureId}/`)).data,
     enabled: Boolean(fixtureId),
+    refetchInterval: query => query.state.data?.data.match?.status === "finished" ? 60_000 : 15_000,
+    refetchIntervalInBackground: false,
+    refetchOnWindowFocus: true,
+    staleTime: 5_000,
   });
 }
 
 /** Previsão gerada pelo motor próprio (`apps.predictions.engine`) a partir do histórico recente dos dois times (coletado do cache do Sofascore) — ver `apps.sofascore.services.gerar_previsao_sofascore`. 404 = histórico insuficiente. */
-export function useSofaFixturePrediction(fixtureId: number | string | undefined) {
+export function useSofaFixturePrediction(fixtureId: number | string | undefined, status?: "scheduled" | "live" | "finished", revision?: string) {
   return useQuery({
-    queryKey: ["sofascore", "prediction", fixtureId],
+    queryKey: ["sofascore", "prediction", fixtureId, revision],
     queryFn: async () => (await api.get<MatchPrediction>(`/sofascore/fixtures/${fixtureId}/predict/`)).data,
-    enabled: Boolean(fixtureId),
+    enabled: Boolean(fixtureId && status),
+    placeholderData: (previous, previousQuery) => previousQuery?.queryKey[2] === fixtureId ? previous : undefined,
+    refetchInterval: status === "live" ? 15_000 : status === "scheduled" ? 60_000 : false,
+    refetchIntervalInBackground: false,
     retry: false,
   });
 }
@@ -231,6 +239,7 @@ export function useSofaPlayer(playerId: number | string | undefined) {
 // ─── Admin (gerenciar ligas rastreadas) ───────────────────────────────────
 
 export interface SofaStatus {
+  live_feed?: { ok: boolean; detail?: string; matches?: number; checked_at: string } | null;
   database_provider?: string;
   worker_online: boolean;
   worker_heartbeat: string | null;

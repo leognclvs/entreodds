@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 
 import { ArticleCard } from "@/components/articles/ArticleCard";
 import { EditorialGrid } from "@/components/articles/EditorialGrid";
-import { LiveGamesSection } from "@/components/home/LiveGamesSection";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { Tag } from "@/components/ui/Tag";
 import { useArticles } from "@/hooks/useArticles";
@@ -29,7 +28,6 @@ export default function Home() {
 
   return (
     <div>
-      <LiveGamesSection />
 
       {mainFeatured && (
         <section className="mb-12 border-b-2 border-stone-800 pb-10">

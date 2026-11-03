@@ -44,9 +44,10 @@ export default function MatchPage() {
   const pedida = params.get("aba");
   const [escolhida, setAba] = useState<Aba | null>(ABAS.some((a) => a.id === pedida) ? (pedida as Aba) : null);
 
-  const { data: bundle, isLoading: carregandoMatch } = useSofaFixtureDetail(matchId);
+  const { data: bundle, isLoading: carregandoMatch, isError: erroAtualizacao } = useSofaFixtureDetail(matchId);
   const { data: h2h, isLoading: carregandoH2h } = useSofaFixtureH2H(matchId);
-  const { data: prediction, isLoading: carregandoPrevisao } = useSofaFixturePrediction(matchId);
+  const revision = bundle ? `${bundle.data.match?.status}:${bundle.data.match?.home_score}:${bundle.data.match?.away_score}:${bundle.fetched_at ?? ""}` : undefined;
+  const { data: prediction, isLoading: carregandoPrevisao } = useSofaFixturePrediction(matchId, bundle?.data.match?.status, revision);
 
   const match = bundle?.data.match;
   const stats = bundle?.data.stats;
@@ -70,6 +71,7 @@ export default function MatchPage() {
           <span>Rodada {match.matchday}</span>
           <span className="text-stone-300">·</span>
           <span className={match.status === "live" ? "text-red-600" : ""}>{STATUS_LABEL[match.status]}</span>
+          {match.status === "live" && match.live_time && <span className="live-clock-pulse font-mono tabular-nums text-red-600">{match.live_time}</span>}
         </div>
 
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 sm:gap-8">
@@ -103,6 +105,9 @@ export default function MatchPage() {
           {match.away_coach && <span>Téc. {match.away_team_name}: {match.away_coach}</span>}
         </div>
       </div>
+
+      {match.status === "live" && <p role="status" className="mb-4 text-center text-xs text-stone-500">{bundle?.stale || erroAtualizacao ? "Atualização ao vivo interrompida. Exibindo os últimos dados recebidos." : "Atualização automática durante a partida"}{bundle?.fetched_at && ` · Última atualização ${new Date(bundle.fetched_at).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo" })}`}</p>}
+      {Object.values(bundle?.resources ?? {}).some(resource => resource.error) && <p className="mb-4 text-center text-xs text-stone-500">Alguns recursos ainda não foram atualizados pela fonte. Os últimos dados disponíveis foram preservados.</p>}
 
       {/* Abas */}
       <div className="mb-6 flex flex-wrap justify-center gap-1 border-b border-stone-200">

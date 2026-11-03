@@ -18,7 +18,14 @@ interface Cacheado<T> {
 export function useLiveMatches() {
   return useQuery({
     queryKey: ["sofascore", "livescores"],
-    queryFn: async () => (await api.get<Cacheado<MatchListItem[]>>("/sofascore/livescores/")).data.data,
-    refetchInterval: 30_000,
+    queryFn: async () => {
+      const response = (await api.get<Cacheado<MatchListItem[]>>("/sofascore/livescores/")).data;
+      return response.stale ? [] : response.data.filter(match => match.status === "live");
+    },
+    staleTime: 10_000,
+    refetchInterval: 15_000,
+    refetchIntervalInBackground: false,
+    refetchOnWindowFocus: true,
+    retry: false,
   });
 }

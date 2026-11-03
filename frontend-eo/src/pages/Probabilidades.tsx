@@ -27,7 +27,7 @@ function Celula({ rotulo, p, destaque }: { rotulo: string; p: number; destaque: 
 }
 
 function PartidaCard({ partida }: { partida: MatchListItem }) {
-  const { data, isLoading, isError } = useSofaFixturePrediction(partida.id);
+  const { data, isLoading, isError } = useSofaFixturePrediction(partida.id, partida.status);
   const resultado = data?.markets.find((m) => m.id === "1x2");
   const probs = [0, 1, 2].map((i) => resultado?.outcomes[i]?.probability ?? 0);
   const maior = Math.max(...probs);

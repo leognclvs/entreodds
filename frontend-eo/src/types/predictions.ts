@@ -15,6 +15,9 @@ export interface Market {
 }
 
 export interface MatchPrediction {
+  mode?: "prematch" | "live" | "finished";
+  model_note?: string;
+  live_context?: { clock: string; elapsed_minutes: number; remaining_minutes_estimated: number; home_score: number; away_score: number; inputs_used: string[]; stale: boolean; updated_at: string };
   home_team: string;
   away_team: string;
   matches_used: { home: number; away: number };

@@ -6,6 +6,7 @@ from django.utils import timezone
 
 from apps.sofascore.sync import process_next, schedule_due
 from apps.sofascore.models import ApiCache
+from apps.sofascore.live import refresh_live_if_due
 
 
 class Command(BaseCommand):
@@ -22,8 +23,10 @@ class Command(BaseCommand):
                     "kind": "worker", "payload": {}, "fetched_at": timezone.now(),
                 })
                 schedule_due()
+                refresh_live_if_due()
                 while process_next():
                     close_old_connections()
+                    refresh_live_if_due()
                 if options["once"]:
                     break
                 time.sleep(30)

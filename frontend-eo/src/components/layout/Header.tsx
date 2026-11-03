@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import { formatLongDate } from "@/lib/format";
 import { findActiveNavLink } from "@/lib/navigation";
+import { LiveMatchCapsules } from "./LiveMatchCapsules";
 
 /** Ponteiro do relógio analógico — um `<line>` cuja rotação é recalculada a cada segundo em `AnalogClock`. */
 function ClockHand({ angleDeg, length, width }: { angleDeg: number; length: number; width: number }) {
@@ -70,9 +71,10 @@ export function Header() {
 
   return (
     <header className="border-b border-stone-300">
-      <div className="mx-auto flex max-w-7xl items-center justify-between border-b border-stone-200 px-4 py-2 text-[10px] tracking-wider text-stone-500 sm:px-6 sm:text-[11px] lg:px-8">
-        <span className="uppercase">Curitiba, Brasil • {formatLongDate(now).toUpperCase()}</span>
-        <span className="flex items-center gap-2">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-b border-stone-200 px-4 py-2 text-[10px] tracking-wider text-stone-500 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-6 sm:text-[11px] lg:px-8">
+        <span className="min-w-0 uppercase">Curitiba, Brasil • {formatLongDate(now).toUpperCase()}</span>
+        <LiveMatchCapsules />
+        <span className="col-start-2 row-start-1 flex shrink-0 items-center gap-2 sm:col-start-3">
           <AnalogClock date={now} />
           <span className="font-mono tabular-nums">
             {now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })} GMT-3

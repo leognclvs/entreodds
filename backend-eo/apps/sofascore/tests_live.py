@@ -1,0 +1,135 @@
+from datetime import timedelta
+from unittest.mock import patch
+from types import SimpleNamespace
+from django.test import TestCase, SimpleTestCase, override_settings
+from django.utils import timezone
+from rest_framework.test import APIRequestFactory
+from . import transform
+from .models import ApiCache, TrackedLeague
+from .live import refresh_live_scores, refresh_live_if_due
+from .public_pages import PageBlocked
+from .views import LiveScoresView
+from .live_details import refresh_fixture_resources, fixture_freshness
+
+
+def event(eid=1, tournament=17, season=96668, state="inprogress"):
+    return {"id": eid, "season": {"id": season}, "tournament": {"uniqueTournament": {"id": tournament}},
+            "status": {"type": state, "code": 7}, "time": {"initial": 2700, "currentPeriodStartTimestamp": 10000},
+            "homeTeam": {"id": 35, "name": "Home"}, "awayTeam": {"id": 38, "name": "Away"}, "homeScore": {"current": 2}, "awayScore": {"current": 1}}
+
+
+class LiveClockTests(SimpleTestCase):
+    def test_second_half_clock_accounts_for_the_period_not_the_kickoff(self):
+        self.assertEqual(transform.live_clock(event(), now=10000 + 22 * 60), "67′")
+
+    def test_first_half_added_time_and_interval(self):
+        game = event()
+        game["status"]["code"] = 6
+        game["time"]["initial"] = 0
+        self.assertEqual(transform.live_clock(game, now=10000 + 48 * 60), "45+3′")
+        game["status"]["code"] = 31
+        self.assertEqual(transform.live_clock(game, now=20000), "INT")
+
+    def test_missing_period_clock_does_not_invent_minutes_from_kickoff(self):
+        game = event()
+        game["time"] = {}
+        game["startTimestamp"] = 1
+        self.assertEqual(transform.live_clock(game, now=20000), "AO VIVO")
+        game["status"]["type"] = "finished"
+        self.assertIsNone(transform.live_clock(game))
+
+
+@override_settings(SOFASCORE_OFFLINE=True, CATALOG_ALLOWED_SEASONS=((17, 96668),))
+class LiveScoresTests(TestCase):
+    def setUp(self):
+        TrackedLeague.objects.create(name="Premier League", tournament_id=17, season_id=96668, slug="premier")
+
+    def test_global_live_response_is_filtered_before_it_can_be_persisted(self):
+        from .json_client import read
+        payload = {"events": [event(), event(2, season=1), event(3, tournament=325)]}
+        with patch("apps.sofascore.json_client.requests.get", return_value=SimpleNamespace(status_code=200, json=lambda: payload)), patch("apps.sofascore.json_client.time.sleep"):
+            result = read("/sport/football/events/live")
+        self.assertEqual([game["id"] for game in result["events"]], [1])
+
+    def test_invalid_live_response_cannot_be_treated_as_an_empty_success(self):
+        from .json_client import read
+        from .public_pages import Unavailable
+        with patch("apps.sofascore.json_client.requests.get", return_value=SimpleNamespace(status_code=200, json=lambda: {"error": "unavailable"})), patch("apps.sofascore.json_client.time.sleep"):
+            with self.assertRaises(Unavailable):
+                read("/sport/football/events/live")
+
+    def test_only_fresh_live_games_from_selected_season_reach_header(self):
+        values = [event(), event(2, season=1), event(3, tournament=325), event(4, state="finished")]
+        ApiCache.objects.create(cache_key="live", kind="live", payload=values, fetched_at=timezone.now())
+        response = LiveScoresView.as_view()(APIRequestFactory().get("/"))
+        self.assertEqual([m["id"] for m in response.data["data"]], ["1"])
+        self.assertEqual(response.data["data"][0]["home_score"], 2)
+        self.assertFalse(response.data["stale"])
+
+    def test_stale_or_missing_cache_does_not_show_old_games_as_live(self):
+        response = LiveScoresView.as_view()(APIRequestFactory().get("/"))
+        self.assertEqual(response.data["data"], [])
+        ApiCache.objects.create(cache_key="live", kind="live", payload=[event()], fetched_at=timezone.now() - timedelta(minutes=2))
+        response = LiveScoresView.as_view()(APIRequestFactory().get("/"))
+        self.assertEqual(response.data["data"], [])
+        self.assertTrue(response.data["stale"])
+
+    def test_refresh_persists_only_selected_events_and_empty_snapshot_removes_capsules(self):
+        with patch("apps.sofascore.client.load_live_events", return_value=[event(), event(2, tournament=325)]), patch("apps.sofascore.live.project_cache") as project:
+            self.assertEqual(len(refresh_live_scores()), 1)
+            self.assertEqual(project.call_count, 1)
+        self.assertFalse(ApiCache.objects.filter(cache_key="event:2").exists())
+        with patch("apps.sofascore.client.load_live_events", return_value=[]):
+            refresh_live_scores()
+        self.assertEqual(ApiCache.objects.get(cache_key="live").payload, [])
+
+    def test_block_is_reported_and_does_not_erase_last_good_snapshot_or_retry_immediately(self):
+        ApiCache.objects.create(cache_key="live", kind="live", payload=[event()], fetched_at=timezone.now())
+        with patch("apps.sofascore.client.load_live_events", side_effect=PageBlocked("HTTP 403")) as load:
+            refresh_live_if_due()
+            refresh_live_if_due()
+        self.assertEqual(load.call_count, 1)
+        self.assertEqual(len(ApiCache.objects.get(cache_key="live").payload), 1)
+        self.assertIn("403", ApiCache.objects.get(cache_key="live:attempt").payload["detail"])
+
+    def test_departed_live_game_is_finalized_and_missing_resources_are_retried(self):
+        ApiCache.objects.create(cache_key="live", kind="live", payload=[event()], fetched_at=timezone.now())
+        finished = event(state="finished")
+        with patch("apps.sofascore.client.load_live_events", return_value=[]), patch("apps.sofascore.client.load_event", return_value=finished), patch("apps.sofascore.live.project_cache"), patch("apps.sofascore.live_details.refresh_fixture_resources", return_value={"statistics": {"error": "pending"}}) as details:
+            refresh_live_scores()
+            details.assert_called_once_with(1, force=True)
+        self.assertEqual(ApiCache.objects.get(cache_key="event:1").payload["status"]["type"], "finished")
+        self.assertEqual(ApiCache.objects.get(cache_key="live:pending-finish").payload["ids"], [1])
+        with patch("apps.sofascore.client.load_live_events", return_value=[]), patch("apps.sofascore.client.load_event", return_value=finished), patch("apps.sofascore.live.project_cache"), patch("apps.sofascore.live_details.refresh_fixture_resources", return_value={"statistics": {"available": True}}):
+            refresh_live_scores()
+        self.assertEqual(ApiCache.objects.get(cache_key="live:pending-finish").payload["ids"], [])
+
+
+class LiveResourceTests(TestCase):
+    def test_failed_projection_preserves_last_valid_resource(self):
+        previous = ApiCache.objects.create(cache_key="event-stats:1", kind="event", payload=[{"old": True}], fetched_at=timezone.now() - timedelta(minutes=5))
+        with patch("apps.sofascore.live_details.RESOURCES", (("statistics", "event-stats", lambda eid: [{"new": True}], 30),)), patch("apps.sofascore.live_details.project_cache", side_effect=ValueError("invalid")):
+            coverage = refresh_fixture_resources(1)
+        previous.refresh_from_db()
+        self.assertEqual(previous.payload, [{"old": True}])
+        self.assertTrue(coverage["statistics"]["available"])
+        self.assertIn("invalid", coverage["statistics"]["error"])
+
+    def test_recent_resource_is_reused_and_empty_event_list_is_valid(self):
+        from unittest.mock import Mock
+        loader = Mock(return_value=[])
+        ApiCache.objects.create(cache_key="event-incidents:1", kind="event", payload=[{"old": True}], fetched_at=timezone.now())
+        with patch("apps.sofascore.live_details.RESOURCES", (("incidents", "event-incidents", loader, 30),)), patch("apps.sofascore.live_details.project_cache"):
+            refresh_fixture_resources(1)
+            loader.assert_not_called()
+            refresh_fixture_resources(1, force=True)
+        self.assertEqual(ApiCache.objects.get(cache_key="event-incidents:1").payload, [])
+
+    def test_freshness_uses_provider_snapshot_time(self):
+        match = SimpleNamespace(sofascore_id=1, status="live")
+        self.assertTrue(fixture_freshness(match)[1])
+        row = ApiCache.objects.create(cache_key="event:1", kind="event", payload=event(), fetched_at=timezone.now())
+        self.assertFalse(fixture_freshness(match)[1])
+        row.fetched_at -= timedelta(minutes=2)
+        row.save()
+        self.assertTrue(fixture_freshness(match)[1])

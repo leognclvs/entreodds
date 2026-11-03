@@ -365,6 +365,11 @@ def standings_data(season, provider_ids=False):
 
 def fixture_bundle(match):
     from apps.sofascore import transform
+    from apps.sofascore.models import ApiCache
+    header = ApiCache.objects.filter(cache_key=f"event:{match.sofascore_id}").first() if match.sofascore_id else None
+    event_header = match_event(match)
+    if header:
+        event_header = {**header.payload, **event_header, "status": {**header.payload.get("status", {}), **event_header["status"]}}
     columns = set(match.source_coverage.get("results_csv", {}).get("columns", []))
     statistics, available = [], ["goals_for", "goals_against"]
     items = []
@@ -399,7 +404,7 @@ def fixture_bundle(match):
                          "statistics": stat.extra_stats})
         if rows:
             lineups[side] = {"players": rows, "formation": getattr(match, f"{side}_formation")}
-    bundle = transform.match_bundle(match_event(match), statistics, lineups, events)
+    bundle = transform.match_bundle(event_header, statistics, lineups, events)
     from .metrics import periods, player_metrics
     bundle["statistics_periods"] = periods(match)
     rows = list(match.estatisticas_jogadores.select_related("player"))
@@ -411,5 +416,6 @@ def fixture_bundle(match):
     if bundle["stats"]:
         bundle["stats"]["available_metrics"] = available
     bundle["match"]["source_coverage"] = match.source_coverage
+    bundle["match"]["live_time"] = transform.live_clock(event_header)
     bundle["match"]["kickoff_tbc"] = not match.source_coverage.get("official_calendar", {}).get("kickoff_confirmed", True) and match.status == "scheduled"
     return bundle

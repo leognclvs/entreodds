@@ -214,19 +214,24 @@ export function MatchPredictionsPanel({
 
   return (
     <div>
+      {prediction.live_context && <div className="mb-4 border border-stone-200 px-4 py-3 text-center text-xs text-stone-600"><p className="font-semibold text-stone-900">{prediction.mode === "finished" ? "Partida encerrada" : `Previsão ao vivo · ${prediction.live_context.clock}`} · {prediction.live_context.home_score}–{prediction.live_context.away_score}</p>{prediction.mode === "live" && <p className="mt-1">Aproximadamente {Math.ceil(prediction.live_context.remaining_minutes_estimated)} minutos restantes. {prediction.live_context.stale && "Dados ao vivo sem atualização; previsão mantida no último snapshot."}</p>}</div>}
+      {prediction.mode !== "finished" && <>
       <div className="mb-6 flex items-center justify-center gap-8 border border-stone-200 py-5">
         <div className="text-center">
           <p className="text-xs font-bold text-stone-900">{prediction.home_team}</p>
           <p className="font-mono text-2xl font-black text-stone-900">{prediction.lambda_home.toFixed(2)}</p>
-          <p className="text-[10px] tracking-wider text-stone-400 uppercase">Gols Esperados</p>
+          <p className="text-[10px] tracking-wider text-stone-400 uppercase">{prediction.mode === "live" ? "Gols adicionais esperados" : "Gols Esperados"}</p>
         </div>
         <Sparkles className="h-5 w-5 text-stone-300" />
         <div className="text-center">
           <p className="text-xs font-bold text-stone-900">{prediction.away_team}</p>
           <p className="font-mono text-2xl font-black text-stone-900">{prediction.lambda_away.toFixed(2)}</p>
-          <p className="text-[10px] tracking-wider text-stone-400 uppercase">Gols Esperados</p>
+          <p className="text-[10px] tracking-wider text-stone-400 uppercase">{prediction.mode === "live" ? "Gols adicionais esperados" : "Gols Esperados"}</p>
         </div>
       </div>
+      </>}
+
+      {prediction.mode === "live" && prediction.model_note && <p className="mb-4 text-center text-xs text-stone-500">{prediction.model_note} Primeiro gol, mercados por tempo e estatísticas sem modelo ao vivo não são projetados neste recorte.</p>}
 
       <p className="mb-4 text-center text-xs text-stone-400">
         Baseado em {prediction.matches_used.home} partidas de {prediction.home_team} e {prediction.matches_used.away} de{" "}
@@ -239,7 +244,7 @@ export function MatchPredictionsPanel({
         </p>
       )}
 
-      {ORDEM_CATEGORIAS.filter((c) => porCategoria.has(c)).map((categoria, i) => (
+      {prediction.mode !== "finished" && ORDEM_CATEGORIAS.filter((c) => porCategoria.has(c)).map((categoria, i) => (
         <CategoryGroup
           key={categoria}
           categoria={categoria}

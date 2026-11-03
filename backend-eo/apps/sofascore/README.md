@@ -75,6 +75,43 @@ O arquivo também pode ser importado no servidor com:
 
 ## Operação
 
+### Cápsulas ao vivo no cabeçalho
+
+O cabeçalho consulta /api/sofascore/livescores/ a cada 15 segundos enquanto a
+página está visível. Mostra apenas escudos, placar e o relógio do período
+informado pela fonte, incluindo intervalo e acréscimos. Não calcula o minuto
+somente a partir do horário de início. O pulso respeita a preferência de
+movimento reduzido do navegador. Partidas de ligas/temporadas não ativas são
+filtradas e snapshots sem atualização por 90 segundos deixam de ser exibidos.
+
+O worker normal atualiza os placares entre as coletas. Para manter a frequência
+de 30 segundos mesmo durante jobs longos, execute um serviço separado no Railway
+com o mesmo código e NEON_DATABASE_URL do backend:
+
+    python manage.py run_live_scores_worker
+
+A linha live do Procfile documenta esse processo; configure o serviço no Railway.
+Com SOFASCORE_OFFLINE=True, visitantes leem apenas os dados já gravados no Neon.
+Um HTTP 403/429 da fonte é registrado em live:attempt, sem criar dados simulados.
+O indicador não garante acesso à fonte se o Sofascore bloquear a conexão do servidor.
+
+### Página da partida ao vivo
+
+O mesmo worker renova estatísticas e eventos a cada ciclo de 30 segundos e
+escalações/estatísticas individuais a cada 60 segundos. A página consulta o
+Neon a cada 15 segundos, preservando a aba selecionada e os cards abertos.
+Depois do apito final, o worker tenta novamente os detalhes que falharam;
+a página continua consultando a cada 60 segundos para receber correções.
+Os intervalos são alvos: latência e bloqueios da fonte podem atrasá-los.
+
+A previsão ao vivo usa o histórico anterior da mesma competição/temporada,
+o placar atual, o tempo restante estimado e xG ao vivo quando disponível.
+O modelo calcula gols adicionais e condiciona os mercados ao placar atual.
+Mercados de primeiro gol, períodos e contagens sem modelo ao vivo são omitidos.
+Sem histórico mínimo ou relógio válido, a previsão fica indisponível. O modelo
+não cobre prorrogação/disputa de pênaltis. Uma falha preserva os últimos dados
+e informa a desatualização; não cria estatísticas ausentes na fonte.
+
 ### Banco único no Neon
 
 O site, o admin e os workers usam o mesmo Neon por NEON_DATABASE_URL. Defina
