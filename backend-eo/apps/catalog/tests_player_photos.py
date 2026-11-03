@@ -2,7 +2,7 @@ import io
 import tempfile
 from unittest.mock import patch
 
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
 from PIL import Image
 
@@ -53,5 +53,6 @@ class PlayerPhotoTests(TestCase):
     def test_stops_at_first_block(self):
         with tempfile.TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media), \
                 patch.object(photos, "fetch", side_effect=photos.Blocked("HTTP 403")) as fetch, patch.object(photos.time, "sleep"):
-            call_command("download_player_photos", "--no-export", verbosity=0)
+            with self.assertRaises(CommandError):  # a fila de coleta usa esse erro para pausar
+                call_command("download_player_photos", "--no-export", verbosity=0)
         self.assertEqual(fetch.call_count, 1)

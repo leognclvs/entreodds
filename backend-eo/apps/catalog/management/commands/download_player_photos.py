@@ -85,6 +85,7 @@ class Command(BaseCommand):
             return
         export_dir = Path(settings.BASE_DIR) / "data/catalog-images/players"
         saved = no_photo = failed = 0
+        blocked = False
         last = 0.0
         for index, player in enumerate(todo, 1):
             time.sleep(max(0, 1.0 - (time.monotonic() - last)))
@@ -92,6 +93,7 @@ class Command(BaseCommand):
                 content = fetch(player.sofascore_id)
             except Blocked as exc:
                 self.stdout.write(self.style.ERROR(f"Sofascore bloqueou ({exc}). Parando; as fotos já baixadas ficam salvas."))
+                blocked = True
                 break
             except (ConnectionError, ValueError) as exc:
                 failed += 1
@@ -119,3 +121,6 @@ class Command(BaseCommand):
             if index % 50 == 0:
                 self.stdout.write(f"{index}/{len(todo)} — {saved} fotos, {no_photo} sem foto, {failed} falhas")
         self.stdout.write(self.style.SUCCESS(f"Concluído: {saved} fotos salvas, {no_photo} jogadores sem foto na fonte, {failed} falhas."))
+        if blocked:
+            from django.core.management.base import CommandError
+            raise CommandError("Sofascore bloqueou o download de fotos.")
