@@ -17,7 +17,7 @@ from django.utils import timezone
 from PIL import Image, UnidentifiedImageError
 
 from apps.catalog.models import Player
-from apps.sofascore import scope
+from apps.sofascore import ratelimit, scope
 from apps.sofascore.models import ApiCache
 
 IMAGE_URL = "https://img.sofascore.com/api/v1/player/{id}/image"
@@ -88,10 +88,11 @@ class Command(BaseCommand):
         blocked = False
         last = 0.0
         for index, player in enumerate(todo, 1):
-            time.sleep(max(0, 1.0 - (time.monotonic() - last)))
+            time.sleep(max(0, ratelimit.interval() - (time.monotonic() - last)))
             try:
                 content = fetch(player.sofascore_id)
             except Blocked as exc:
+                ratelimit.register_block()
                 self.stdout.write(self.style.ERROR(f"Sofascore bloqueou ({exc}). Parando; as fotos já baixadas ficam salvas."))
                 blocked = True
                 break

@@ -164,6 +164,8 @@ CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"
 PUBLIC_CACHE_SECONDS = env.int("PUBLIC_CACHE_SECONDS", default=30)
 # Memória curta do escopo de coleta (ligas selecionadas no admin) — ver apps/sofascore/scope.py.
 # Nome de exibição por torneio (ID do Sofascore). A coleta e as telas usam este nome no lugar do da fonte.
+# Pedidos por segundo ao Sofascore (1 = padrão seguro). Ao primeiro bloqueio o processo volta sozinho para 1.
+SOFASCORE_REQUESTS_PER_SECOND = env.float("SOFASCORE_REQUESTS_PER_SECOND", default=1.0)
 COMPETITION_NAME_OVERRIDES = {
     325: "Brasileirão Série A", 390: "Brasileirão Série B",
     238: "Primeira Liga", 239: "Segunda Liga",

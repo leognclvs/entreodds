@@ -2,7 +2,7 @@
 import re
 import time
 from curl_cffi import requests
-from . import scope
+from . import ratelimit, scope
 from .public_pages import Unavailable, PageBlocked
 
 _last_request = 0.0
@@ -31,7 +31,7 @@ def read(path, params=None):
             permitted = permitted and scope.allows(int(match[2]), int(match[3]))
     if not permitted:
         raise Unavailable("Recurso JSON fora das ligas selecionadas no admin ou identificador ainda não verificado.")
-    time.sleep(max(0, 1 - (time.monotonic() - _last_request)))
+    time.sleep(max(0, ratelimit.interval() - (time.monotonic() - _last_request)))
     try:
         response = requests.get(BASE + path, params=params, impersonate="chrome", timeout=30, allow_redirects=False,
                                 headers={"Accept": "application/json", "Referer": "https://www.sofascore.com/football/tournament/england/premier-league/17"})
@@ -40,6 +40,7 @@ def read(path, params=None):
     finally:
         _last_request = time.monotonic()
     if response.status_code in (403, 429):
+        ratelimit.register_block()
         raise PageBlocked(f"JSON do Sofascore: HTTP {response.status_code}. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados.")
     if response.status_code != 200:
         raise Unavailable(f"JSON do Sofascore: HTTP {response.status_code}.")

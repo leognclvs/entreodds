@@ -121,6 +121,7 @@ def round_specs(rounds):
     return sorted(specs) if not any(slug for _, slug, _ in specs) else specs
 
 
+PREFETCH_AHEAD = 3  # partidas baixadas à frente da que está sendo gravada
 FLUSH_SECONDS = 5  # progresso/heartbeat no banco no máximo a cada N s (cada gravação no Neon custa ~200 ms)
 
 
@@ -340,8 +341,8 @@ class Collector:
             for index, (eid, reviewed) in enumerate(todo):
                 # Enquanto esta partida é gravada no banco, a thread já baixa a próxima (1 req/s mantido).
                 prefetch.submit(eid)
-                if index + 1 < len(todo):
-                    prefetch.submit(todo[index + 1][0])
+                for ahead, _ in todo[index + 1:index + 1 + PREFETCH_AHEAD]:
+                    prefetch.submit(ahead)
                 got = prefetch.result(eid)
                 event = self.resource("detalhes_partidas", f"event:{eid}", lambda got=got: got.replay("event"), "event")
                 if not event or event.get("status", {}).get("type") != "finished":
