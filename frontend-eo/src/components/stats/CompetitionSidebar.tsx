@@ -5,6 +5,19 @@ import { TeamLogo } from "@/components/ui/TeamLogo";
 import { useSofaCompetitions } from "@/hooks/useSofascore";
 import { nomePais } from "@/lib/countryNames";
 
+/** Ids do Sofascore em ordem de importância dentro de cada país: divisões de cima para baixo, depois as copas. */
+const ORDEM_IMPORTANCIA = [
+  17, 18, 24, 25, 19, 21, // Inglaterra: Premier League, Championship, League One, League Two, FA Cup, EFL Cup
+  35, 44, 491, 217, // Alemanha: Bundesliga, 2. Bundesliga, 3. Liga, DFB Pokal
+  325, 390, 1281, 10326, 373, // Brasil: Séries A, B, C, D e Copa do Brasil
+  238, 239, // Portugal: Primeira Liga, Segunda Liga
+];
+
+function importancia(tournamentId: number) {
+  const posicao = ORDEM_IMPORTANCIA.indexOf(tournamentId);
+  return posicao === -1 ? ORDEM_IMPORTANCIA.length : posicao;
+}
+
 /**
  * Lista de campeonatos, agrupada por país com um cabeçalho leve e SEM
  * colapsar. Cada campeonato aparece UMA vez (mesmo tendo várias temporadas
@@ -22,7 +35,8 @@ export function CompetitionSidebar({ selectedSlug }: { selectedSlug?: string }) 
       grupos.get(pais)!.push(c);
     }
     for (const lista of grupos.values()) {
-      lista.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+      // Dentro do país: por importância (divisão e depois copas); o que não estiver na lista vai ao final, por nome.
+      lista.sort((a, b) => importancia(a.tournament_id) - importancia(b.tournament_id) || a.name.localeCompare(b.name, "pt-BR"));
     }
     return Array.from(grupos.entries()).sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
   }, [competicoes]);
