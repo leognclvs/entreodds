@@ -50,7 +50,9 @@ function Linha({ bloco, participante, placar, jogos }: { bloco: BracketBlock; pa
   const penaltis = penaltisDoTime(bloco, participante, jogos);
   // Sem agregado vindo da chave, soma os jogos já disputados (só quando todos têm placar).
   const soma = jogosDoTime.length > 0 && jogosDoTime.every((j) => j.gols !== null) ? jogosDoTime.reduce((total, j) => total + (j.gols ?? 0), 0) : null;
-  const total = placar ?? soma;
+  const jogoUnico = bloco.legs === 1 ? jogos?.get(bloco.events[0]) : undefined;
+  const placarUnico = jogoUnico && jogoUnico.status !== "scheduled" ? jogoUnico.home_team === participante.team_id ? jogoUnico.home_score : jogoUnico.away_score : null;
+  const total = placar ?? soma ?? placarUnico;
   const marcado = destaque !== null && participante.team_id === destaque;
   return (
     <div
@@ -99,47 +101,6 @@ function Confronto({ bloco, jogos, compacto }: { bloco: BracketBlock; jogos: Jog
   return unico ? <Link to={`/partidas/${unico}`} className="rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500" aria-label={`${casa?.name ?? "A definir"} contra ${fora?.name ?? "A definir"}`}>{caixa}</Link> : caixa;
 }
 
-/** Cada jogo da final em separado (ida e volta), com data, placar e pênaltis, e o campeão. */
-function Final({ bloco, jogos }: { bloco: BracketBlock; jogos: Jogos }) {
-  const partidas = bloco.events.map((id) => jogos?.get(id)).filter((m): m is MatchListItem => m !== undefined);
-  const campeao = bloco.finished ? bloco.participants.find((p) => p.winner) : undefined;
-  const decididaNosPenaltis = partidas.some((m) => m.home_penalties != null && m.away_penalties != null);
-  return (
-    <div className="w-full max-w-xl space-y-3">
-      {partidas.map((m, i) => (
-        <Link key={m.id} to={`/partidas/${m.id}`} className="block rounded-xl border border-stone-200 bg-paper px-4 py-3 shadow-[0_2px_6px_-3px_rgb(0_0_0/0.18)] transition-colors hover:border-stone-400">
-          <p className="mb-2 flex justify-between text-[10px] font-bold tracking-widest text-stone-400 uppercase">
-            <span>{partidas.length > 1 ? (ROTULO[i] ?? `Jogo ${i + 1}`) : "Jogo único"}</span>
-            <span>{formatDataBR(m.date)}</span>
-          </p>
-          <div className="flex items-center gap-3 text-sm">
-            <TeamLogo name={m.home_team_name} logoUrl={m.home_team_logo ?? undefined} size={24} />
-            <span className="min-w-0 flex-1 truncate font-semibold text-stone-900">{m.home_team_name}</span>
-            <span className="font-mono text-lg font-bold tabular-nums">{m.status === "scheduled" ? "–" : m.home_score}</span>
-            <span className="text-stone-300">x</span>
-            <span className="font-mono text-lg font-bold tabular-nums">{m.status === "scheduled" ? "–" : m.away_score}</span>
-            <span className="min-w-0 flex-1 truncate text-right font-semibold text-stone-900">{m.away_team_name}</span>
-            <TeamLogo name={m.away_team_name} logoUrl={m.away_team_logo ?? undefined} size={24} />
-          </div>
-          <p aria-hidden={m.home_penalties == null || m.away_penalties == null} className="mt-1 min-h-4 text-center text-xs text-stone-500">
-            {m.home_penalties != null && m.away_penalties != null ? `Pênaltis: (${m.home_penalties}) x (${m.away_penalties})` : ""}
-          </p>
-        </Link>
-      ))}
-      {campeao && (
-        <p className="flex items-center gap-2 border-t border-stone-300 pt-3 text-sm text-stone-600">
-          <TeamLogo name={campeao.name} logoUrl={campeao.logo ?? undefined} size={20} />
-          <span>
-            <strong className="text-stone-900">{campeao.name}</strong> venceu
-            {!decididaNosPenaltis && bloco.legs > 1 && bloco.aggregate ? ` (agregado ${bloco.aggregate.home}–${bloco.aggregate.away})` : ""}
-            {decididaNosPenaltis ? " nos pênaltis" : ""}
-          </span>
-        </p>
-      )}
-    </div>
-  );
-}
-
 /** A chave só ganha conectores quando cada fase tem metade dos confrontos da anterior (potências de dois). */
 function conectavel(fases: BracketRound[]) {
   return fases.length > 1 && fases.every((f, i) => i === 0 || f.blocks.length * 2 === fases[i - 1].blocks.length);
@@ -147,22 +108,19 @@ function conectavel(fases: BracketRound[]) {
 
 function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
   const fases = arvore.rounds.filter((r) => r.blocks.length > 0);
-  const ultima = fases[fases.length - 1];
-  const disputaFinal = Boolean(ultima) && ultima.blocks.length === 1 && /^final$/i.test(ultima.name);
-  const aoLado = disputaFinal ? fases.slice(0, -1) : fases;
+  const aoLado = fases;
 
-  // Ao arrastar para a direita e revelar a 4ª fase visível, a primeira encolhe até sumir e o resto fica mais compacto;
-  // ao voltar ao início da rolagem, tudo volta ao normal. As colunas continuam no DOM: só mudam largura, altura e opacidade
+  // Ao avançar, fases anteriores colapsam e a altura acompanha a primeira fase visível.
+  // Ao voltar ao início da rolagem, tudo volta ao normal. As colunas continuam no DOM: só mudam largura, altura e opacidade
   // (transições de CSS), e a rolagem acompanha a coluna-âncora para o conteúdo não pular.
   const [ocultas, setOcultas] = useState(0);
   const rolagem = useRef<HTMLDivElement>(null);
   const cabecalho = useRef<HTMLDivElement>(null);
-  const finalRef = useRef<HTMLElement>(null);
   const colunas = useRef<(HTMLElement | null)[]>([]);
   const animando = useRef(false);
   const pendente = useRef(false);
   const ultimoX = useRef(0);
-  const maxOcultas = Math.max(0, aoLado.length - 3);
+  const maxOcultas = Math.max(0, aoLado.length - 1);
   const compacto = ocultas > 0;
 
   function travar(ms: number) {
@@ -210,7 +168,7 @@ function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
   function irPara(k: number) {
     const el = rolagem.current;
     if (!el) return;
-    const alvo = Math.min(Math.max(k - 2, 0), maxOcultas);
+    const alvo = Math.min(Math.max(k, 0), maxOcultas);
     const espera = alvo !== ocultas ? ANIMACAO_MS + 80 : 0;
     travar(espera + 700);
     if (alvo !== ocultas) {
@@ -264,18 +222,13 @@ function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
     <div className="space-y-8">
       {aoLado.length > 0 && (
         <div>
-          {(aoLado.length > 1 || disputaFinal) && (
+          {aoLado.length > 1 && (
             <nav aria-label="Ir para a fase" className="mb-3 flex flex-wrap gap-1.5">
               {aoLado.map((fase, k) => (
-                <button key={fase.id} type="button" onClick={() => irPara(k)} className="border border-stone-200 px-2.5 py-1 text-xs font-semibold text-stone-600 hover:border-stone-800 hover:text-stone-900">
+                <button key={fase.id} type="button" aria-pressed={k === ocultas} onClick={() => irPara(k)} className={clsx("border px-2.5 py-1 text-xs font-semibold", k === ocultas ? "border-stone-900 bg-stone-900 text-paper" : "border-stone-200 text-stone-600 hover:border-stone-800 hover:text-stone-900")}>
                   {fase.name}
                 </button>
               ))}
-              {disputaFinal && (
-                <button type="button" onClick={() => finalRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })} className="border border-stone-200 px-2.5 py-1 text-xs font-semibold text-stone-600 hover:border-stone-800 hover:text-stone-900">
-                  Final
-                </button>
-              )}
             </nav>
           )}
 
@@ -297,12 +250,13 @@ function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
               type="button"
               onClick={() => mudar(0)}
               title="Mostrar as primeiras fases"
+              aria-label="Mostrar as primeiras fases"
               aria-hidden={!compacto}
               tabIndex={compacto ? 0 : -1}
               className="absolute top-3 bottom-4 left-0 z-10 w-7 border border-stone-200 bg-paper text-[10px] font-bold tracking-widest text-stone-400 uppercase hover:border-stone-900 hover:text-stone-900"
               style={{ opacity: compacto ? 1 : 0, pointerEvents: compacto ? "auto" : "none", transition: `opacity ${TRANSICAO}` }}
             >
-              <span className="[writing-mode:vertical-rl]">‹ {aoLado.slice(0, ocultas).map((f) => f.name).join(" · ")}</span>
+              <span className="[writing-mode:vertical-rl]">‹ Voltar</span>
             </button>
             <div
               ref={rolagem}
@@ -323,6 +277,7 @@ function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
                       key={fase.id}
                       aria-label={fase.name}
                       aria-hidden={oculta}
+                      inert={oculta}
                       className={clsx("shrink-0", oculta && "overflow-hidden")}
                       ref={(el) => {
                         colunas.current[k] = el;
@@ -355,17 +310,11 @@ function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
           </div>
         </div>
       )}
-      {disputaFinal && (
-        <section aria-label="Final" ref={finalRef}>
-          {aoLado.length > 0 && <h4 className="mb-3 text-xs font-bold tracking-widest text-stone-500 uppercase">Final</h4>}
-          <Final bloco={ultima.blocks[0]} jogos={jogos} />
-        </section>
-      )}
     </div>
   );
 }
 
-/** Chaveamento: uma ou mais chaves (ex.: mata-mata e playoffs), em árvore com conectores; a final mostra cada jogo. */
+/** Chaveamento completo, com a final na mesma árvore e navegação por fase. */
 export function KnockoutBracket({ bracket, jogos }: { bracket: Bracket; jogos?: Map<string, MatchListItem> }) {
   const [destaque, definir] = useState<string | null>(null);
   const arvores = (bracket.trees?.length ? bracket.trees : [{ name: bracket.name, title: "", rounds: bracket.rounds }]).filter((t) => t.rounds.some((r) => r.blocks.length > 0));
