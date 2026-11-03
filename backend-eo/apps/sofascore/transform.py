@@ -148,11 +148,23 @@ def standings(payload: list) -> list[dict]:
 
 
 # ── Partidas ─────────────────────────────────────────────────────────────────
+def regular_goals(score: dict | None):
+    """Gols do jogo (tempo normal + prorrogação). Em alguns jogos decididos nos pênaltis a fonte repete o placar dos
+    pênaltis em `current` (ex.: 6–7 num 0–0); aí vale o `display`/`normaltime`."""
+    score = score or {}
+    current, penalties = score.get("current"), score.get("penalties")
+    if penalties is not None and current == penalties:
+        for key in ("display", "normaltime"):
+            if score.get(key) is not None:
+                return score[key]
+    return current
+
+
 def _event_to_match_item(item: dict) -> dict:
     home = item.get("homeTeam") or {}
     away = item.get("awayTeam") or {}
-    hs = (item.get("homeScore") or {}).get("current")
-    as_ = (item.get("awayScore") or {}).get("current")
+    hs = regular_goals(item.get("homeScore"))
+    as_ = regular_goals(item.get("awayScore"))
     tournament = item.get("tournament") or {}
     hid = home.get("id")
     aid = away.get("id")
@@ -510,8 +522,8 @@ def match_bundle(event: dict, statistics: list, lineups: dict, incidents: list) 
     home = event.get("homeTeam") or {}
     away = event.get("awayTeam") or {}
     hid, aid = home.get("id"), away.get("id")
-    hs = (event.get("homeScore") or {}).get("current") or 0
-    as_ = (event.get("awayScore") or {}).get("current") or 0
+    hs = regular_goals(event.get("homeScore")) or 0
+    as_ = regular_goals(event.get("awayScore")) or 0
     venue = event.get("venue") or {}
     tournament = event.get("tournament") or {}
 

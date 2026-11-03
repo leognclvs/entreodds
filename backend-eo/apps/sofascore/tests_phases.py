@@ -80,3 +80,11 @@ class BracketTreesTests(TestCase):
         out = transform.bracket([tree("Brasileiro Serie D 2026, Knockout stage"), tree("Playoffs")])
         self.assertEqual([t["title"] for t in out["trees"]], ["Mata-mata", "Playoffs de acesso"])
         self.assertEqual(out["rounds"], out["trees"][0]["rounds"])
+
+
+class PenaltyScoreTests(TestCase):
+    def test_placar_de_jogo_decidido_nos_penaltis_nao_usa_o_placar_dos_penaltis(self):
+        self.assertEqual(transform.regular_goals({"current": 6, "display": 0, "penalties": 6, "normaltime": 0}), 0)
+        self.assertEqual(transform.regular_goals({"current": 1, "penalties": 4, "normaltime": 1}), 1)
+        self.assertEqual(transform.regular_goals({"current": 2}), 2)
+        self.assertIsNone(transform.regular_goals(None))

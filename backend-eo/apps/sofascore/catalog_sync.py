@@ -13,7 +13,7 @@ from django.utils import timezone
 
 from apps.catalog import models as c
 from .models import ApiCache, CatalogImportState, TrackedLeague
-from .transform import _STAT_KEY_MAP
+from .transform import _STAT_KEY_MAP, regular_goals
 from . import scope
 
 VERSION = 2
@@ -293,7 +293,7 @@ class Projection:
             values["group_name"] = f"Grupo {group.group(1)}"
         for side in ("home", "away"):
             score = raw.get(f"{side}Score") or {}
-            values[f"{side}_score"] = score.get("current")
+            values[f"{side}_score"] = regular_goals(score)
             values[f"{side}_penalties"] = score.get("penalties")
             values[f"{side}_coach"] = ((raw.get(f"{side}Team") or {}).get("manager") or {}).get("name")
         if existing and existing.source_coverage.get("result_verified") and status != "finished":
