@@ -117,7 +117,7 @@ def _event_to_match_item(item: dict) -> dict:
     return {
         "id": str(item.get("id")),
         "competition": None,
-        "competition_name": tournament.get("name") or "",
+        "competition_name": _competition_name(tournament),
         "season": (item.get("season") or {}).get("year") or None,
         "home_team": str(hid) if hid is not None else None,
         "away_team": str(aid) if aid is not None else None,
@@ -135,6 +135,13 @@ def _event_to_match_item(item: dict) -> dict:
         "oddspedia_url": None,
         "kickoff_tbc": not item.get("source_coverage", {}).get("official_calendar", {}).get("kickoff_confirmed", True) and (item.get("status") or {}).get("type") != "finished",
     }
+
+
+def _competition_name(tournament: dict) -> str:
+    """Nome de exibição do campeonato: o definido em COMPETITION_NAME_OVERRIDES, senão o da fonte."""
+    from django.conf import settings
+    tid = (tournament.get("uniqueTournament") or {}).get("id")
+    return getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(tid) or tournament.get("name") or ""
 
 
 def fixtures(payload: list) -> list[dict]:
@@ -275,7 +282,7 @@ def match_bundle(event: dict, statistics: list, lineups: dict, incidents: list) 
     match = {
         "id": str(event.get("id")),
         "competition": None,
-        "competition_name": tournament.get("name") or "",
+        "competition_name": _competition_name(tournament),
         "season": (event.get("season") or {}).get("year") or None,
         "group_name": None,
         "home_team": str(hid) if hid is not None else None,

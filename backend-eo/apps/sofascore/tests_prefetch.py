@@ -84,3 +84,17 @@ class PlannedTotalTests(TestCase):
         self.assertEqual((collector.run.total, collector.run.progress, collector.planned), (3, 3, 0))
         collector.resource("teste", "extra", lambda: {"ok": True}, "test")  # fora do previsto: o total acompanha
         self.assertEqual((collector.run.total, collector.progress), (4, 4))
+
+
+from django.test import override_settings
+
+from . import transform
+
+
+class CompetitionNameOverrideTests(SimpleTestCase):
+    @override_settings(COMPETITION_NAME_OVERRIDES={325: "Brasileirão Série A"})
+    def test_display_name_comes_from_override_and_falls_back_to_source(self):
+        brasil = {"name": "Campeonato Brasileiro Série A", "uniqueTournament": {"id": 325}}
+        outro = {"name": "Premier League", "uniqueTournament": {"id": 17}}
+        self.assertEqual(transform._competition_name(brasil), "Brasileirão Série A")
+        self.assertEqual(transform._competition_name(outro), "Premier League")

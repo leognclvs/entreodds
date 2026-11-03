@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import datetime, timezone as dt_timezone
 from decimal import Decimal, InvalidOperation
 
+from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
@@ -138,7 +139,7 @@ class Projection:
             return None
         country = (raw.get("category") or {}).get("name") or ""
         self.country(country)
-        name = raw["name"][:200]
+        name = getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(raw["id"], raw["name"])[:200]
         # Competition.name is globally unique in the existing schema.
         conflict = c.Competition.objects.filter(name=name).exclude(sofascore_id=raw["id"]).first()
         adopt = c.Competition.objects.filter(name=name, sofascore_id__isnull=True)
