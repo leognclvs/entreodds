@@ -29,7 +29,7 @@ ALIASES = {
     "internacional": "internacional porto alegre", "sport recife": "sport club do recife",
     "botafogo": "botafogo fr", "remo": "clube do remo",
     "1. fc koln": "cologne", "bayer 04 leverkusen": "bayer leverkusen", "borussia m'gladbach": "borussia monchengladbach",
-    "crb": "clube de regatas brasil", "operario pr": "operario ferroviario",
+    "brasileirao serie b": "brazilian serie b", "segunda liga": "liga portugal 2", "crb": "clube de regatas brasil", "operario pr": "operario ferroviario",
     "fc bayern munchen": "bayern munich", "sv 07 elversberg": "sv elversberg", "sv werder bremen": "werder bremen",
 }
 
