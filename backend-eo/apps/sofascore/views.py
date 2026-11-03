@@ -304,7 +304,7 @@ class TrackedLeagueViewSet(ModelViewSet):
 
 # ── Endpoints de dados "extra" (detalhe de partida, time, jogador) ──────────
 class LiveScoresView(APIView):
-    """Partidas em andamento agora, só das ligas rastreadas — faixa "AO VIVO" da Home. Cache curto (45s)."""
+    """Último placar conhecido das ligas ativas, mantido até confirmar o término."""
 
     permission_classes = [AllowAny]
 

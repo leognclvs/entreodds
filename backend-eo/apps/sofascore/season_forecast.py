@@ -6,7 +6,7 @@ from django.core.cache import cache
 from django.utils import timezone
 from apps.catalog import models as c
 from apps.catalog.standings import resolve_season_rules
-from apps.predictions.season_forecast import simulate, mathematical_certainties
+from apps.predictions.season_forecast import simulate, mathematical_certainties, remaining_point_limits, MODEL_VERSION
 from .models import ApiCache
 from .transform import standings as present_standings, _zone
 
@@ -149,26 +149,37 @@ def forecast(league):
     if config.get('points', {'win': 3, 'draw': 1, 'loss': 0}) != {'win': 3, 'draw': 1, 'loss': 0}:
         return dict(available=False, reason='Este sistema de pontuação ainda não é suportado pelo modelo.')
     columns = zone_columns(competition, season, source_payload, n)
-    fingerprint = hashlib.sha256(json.dumps([rows, results, remaining, config, columns], sort_keys=True, default=str).encode()).hexdigest()
-    key = f'season-forecast:v2:{fingerprint}'
+    fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, rows, results, remaining, config, columns], sort_keys=True, default=str).encode()).hexdigest()
+    key = f'season-forecast:{MODEL_VERSION}:{fingerprint}'
+    metadata = dict(model_version=MODEL_VERSION, experimental=True,
+                    league_points_remaining_min=2 * len(remaining), league_points_remaining_max=3 * len(remaining),
+                    sample_games_min=min(row['played'] for row in rows), sample_games_max=max(row['played'] for row in rows), season_games_per_team=legs * (n - 1),
+                    fetched_at=stamp.isoformat() if stamp else None,
+                    stale=not stamp or (timezone.now() - stamp).total_seconds() > 1800)
+    limits = {str(row['team_id']): limit for row, limit in zip(rows, remaining_point_limits(rows, remaining))}
+    def decorate(data):
+        return {**data, **metadata, 'teams': [{**team, **limits.get(str(team['team_id']), {})} for team in data['teams']]}
     cached = cache.get(key)
     if cached:
-        return cached
-    stored_key = f'season-forecast:v2:{league.tournament_id}:{league.season_id}'
+        return decorate(cached)
+    stored_key = f'season-forecast:v3:{league.tournament_id}:{league.season_id}'
     stored = ApiCache.objects.filter(cache_key=stored_key).first()
     if stored and stored.payload.get('fingerprint') == fingerprint:
         cache.set(key, stored.payload['data'], 300)
-        return stored.payload['data']
+        return decorate(stored.payload['data'])
     values, unresolved = simulate(rows, results, remaining, columns, criteria, seed=int(fingerprint[:12], 16), h2h_two_only=config.get('h2h_two_only', False))
     certainties = mathematical_certainties(rows, results, remaining, columns, proof_criteria, h2h_two_only=config.get('h2h_two_only', False))
     for probabilities, proofs in zip(values, certainties):
         probabilities.update({key: proof['value'] for key, proof in proofs.items()})
-    output = dict(available=True, supported=True, columns=columns,
+    output = dict(available=True, supported=True, columns=columns, model_version=MODEL_VERSION,
                   teams=[dict(team_id=row['team_id'], probabilities=value, certainties=proof) for row, value, proof in zip(rows, values, certainties)],
                   simulations=3000 if remaining else 1, remaining_matches=len(remaining),
+                  sample_games_min=min(row['played'] for row in rows), sample_games_max=max(row['played'] for row in rows), season_games_per_team=legs * (n - 1),
                   fetched_at=stamp.isoformat() if stamp else None, generated_at=timezone.now().isoformat(),
                   stale=not stamp or (timezone.now() - stamp).total_seconds() > 1800,
                   notes=['Estimativas por simulação dos jogos restantes, com gols, desempenho da temporada e mando de campo. Não são garantias.',
+                         'A força ofensiva e defensiva é ajustada pelos adversários enfrentados e varia entre as temporadas simuladas, considerando a incerteza da amostra. Não usamos reputação do clube nem resultados de outras temporadas.',
+                         'Modelo Gamma-Poisson aproximado, ainda sem validação histórica de calibração. As porcentagens expressam estimativas deste modelo.',
                          '0% e 100% só aparecem quando comprovados por limites matemáticos de pontos, vitórias e posições, considerando os resultados e ajustes atuais. Sem comprovação, extremos da amostra aparecem como <0,1% ou >99,9%. Alterações de regulamento ou novas punições podem modificar essas conclusões.',
                          'No turno e returno, os confrontos restantes são reconstruídos a partir dos participantes e dos jogos encerrados, sem depender de datas já publicadas.',
                          'Vagas em copas representam as faixas atuais da tabela e podem mudar por títulos em outras competições, elegibilidade e regulamento.',
@@ -176,6 +187,7 @@ def forecast(league):
                          'Desempates por cartões, sorteio ou jogo extra não são previstos: empates remanescentes dividem a probabilidade entre os clubes.',
                          'Jogos ao vivo são tratados como partidas ainda não encerradas.'],
                   regulation_url=config.get('regulation_url'), unresolved_ties=unresolved)
+    output = decorate(output)
     cache.set(key, output, 300)
     ApiCache.objects.update_or_create(cache_key=stored_key, defaults={'kind': 'forecast', 'fetched_at': timezone.now(), 'payload': {'fingerprint': fingerprint, 'data': output}})
     return output

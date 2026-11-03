@@ -1,8 +1,10 @@
 """Monte Carlo for league finishing positions. No HTTP or database access."""
-from bisect import bisect_left
 from collections import Counter
 import math
 import random
+
+MODEL_VERSION = '3-opponent-adjusted-gamma-poisson'
+PRIOR_GAMES = 6
 
 
 def poisson_cdf(rate):
@@ -14,6 +16,55 @@ def poisson_cdf(rate):
         values.append(total)
     values[-1] = 1.0
     return values
+
+
+def fit_strengths(standings, results):
+    """Approximate Gamma-Poisson posteriors, adjusted for observed opponents.
+
+    Opponent exposures use regularized iterative means; posterior draws are
+    independent approximations, not a calibrated joint posterior. A draw is
+    held for a whole simulated season so uncertainty does not average away.
+    """
+    played = sum(s['played'] for s in standings)
+    average = max(.5, sum(s['goals_for'] for s in standings) / played) if played else 1.35
+    home_goals = sum(hg for h, a, hg, ag in results)
+    away_goals = sum(ag for h, a, hg, ag in results)
+    prior_goals = PRIOR_GAMES * average
+    home_factor = min(1.4, max(.8, math.sqrt((home_goals + prior_goals * 1.12) / (away_goals + prior_goals / 1.12))))
+    attack_shapes = [s['goals_for'] + prior_goals for s in standings]
+    defense_shapes = [s['goals_against'] + prior_goals for s in standings]
+    rates = [prior_goals + s['played'] * average for s in standings]
+    attack = [shape / rate for shape, rate in zip(attack_shapes, rates)]
+    defense = [shape / rate for shape, rate in zip(defense_shapes, rates)]
+    attack_rates, defense_rates = rates[:], rates[:]
+    appearances = Counter(side for h, a, hg, ag in results for side in (h, a))
+    for _ in range(16):
+        # Unspecified opponents (pure-engine callers) retain league-average exposure.
+        attack_rates = [prior_goals + max(0, s['played'] - appearances[i]) * average for i, s in enumerate(standings)]
+        defense_rates = attack_rates[:]
+        for h, a, hg, ag in results:
+            attack_rates[h] += average * home_factor * defense[a]
+            attack_rates[a] += average / home_factor * defense[h]
+            defense_rates[h] += average / home_factor * attack[a]
+            defense_rates[a] += average * home_factor * attack[h]
+        attack = [(.5 * old + .5 * shape / rate) for old, shape, rate in zip(attack, attack_shapes, attack_rates)]
+        defense = [(.5 * old + .5 * shape / rate) for old, shape, rate in zip(defense, defense_shapes, defense_rates)]
+    return dict(average=average, home_factor=home_factor, attack_shapes=attack_shapes,
+                defense_shapes=defense_shapes, attack_rates=attack_rates, defense_rates=defense_rates)
+
+
+def draw_strengths(model, rng):
+    return ([rng.gammavariate(shape, 1 / rate) for shape, rate in zip(model['attack_shapes'], model['attack_rates'])],
+            [rng.gammavariate(shape, 1 / rate) for shape, rate in zip(model['defense_shapes'], model['defense_rates'])])
+
+
+def sample_goals(rng, rate):
+    # Direct Poisson sampling avoids rebuilding a CDF for every posterior draw.
+    limit, product, count = math.exp(min(5, max(.15, rate)) * -1), 1.0, 0
+    while product > limit:
+        product *= rng.random()
+        count += 1
+    return count - 1
 
 
 def rank_groups(rows, results, criteria, *, h2h_two_only=False):
@@ -65,22 +116,17 @@ def rank_groups(rows, results, criteria, *, h2h_two_only=False):
 
 def simulate(standings, results, remaining, columns, criteria, *, simulations=3000, seed=0, h2h_two_only=False):
     rng = random.Random(seed)
-    n = len(standings)
-    played = sum(s['played'] for s in standings)
-    # Six league-average games of shrinkage reduce early-season overconfidence.
-    avg = max(.5, sum(s['goals_for'] for s in standings) / max(1, played))
-    attack = [(s['goals_for'] + 6 * avg) / (s['played'] + 6) / avg for s in standings]
-    defense = [(s['goals_against'] + 6 * avg) / (s['played'] + 6) / avg for s in standings]
-    distributions = [(h, a, poisson_cdf(min(5, max(.15, avg * 1.12 * attack[h] * defense[a]))),
-                      poisson_cdf(min(5, max(.15, avg / 1.12 * attack[a] * defense[h])))) for h, a in remaining]
+    model = fit_strengths(standings, results)
     totals = [Counter() for _ in standings]
     unresolved = 0
     count = simulations if remaining else 1
     for _ in range(count):
+        attack, defense = draw_strengths(model, rng)
         rows = [dict(s, away_goals=sum(ag for h, a, hg, ag in results if a == i)) for i, s in enumerate(standings)]
         games = list(results)
-        for h, a, hc, ac in distributions:
-            hg, ag = bisect_left(hc, rng.random()), bisect_left(ac, rng.random())
+        for h, a in remaining:
+            hg = sample_goals(rng, model['average'] * model['home_factor'] * attack[h] * defense[a])
+            ag = sample_goals(rng, model['average'] / model['home_factor'] * attack[a] * defense[h])
             games.append((h, a, hg, ag))
             for side, gf, ga in ((h, hg, ag), (a, ag, hg)):
                 row = rows[side]
@@ -104,6 +150,14 @@ def simulate(standings, results, remaining, columns, criteria, *, simulations=30
     return [{k: v / count for k, v in total.items()} for total in totals], unresolved
 
 
+def remaining_point_limits(standings, remaining):
+    """Individual ceilings; teams cannot all attain these at the same time."""
+    games = Counter(side for h, a in remaining for side in (h, a))
+    return [dict(games_remaining=games[i], points_current=s['points'],
+                 points_remaining=3 * games[i], points_maximum=s['points'] + 3 * games[i])
+            for i, s in enumerate(standings)]
+
+
 def mathematical_certainties(standings, results, remaining, columns, criteria, *, h2h_two_only=False):
     """Safe outer bounds, independent of simulations and their score cutoff.
 
@@ -112,9 +166,10 @@ def mathematical_certainties(standings, results, remaining, columns, criteria, *
     provable cases unclassified rather than making a false certainty claim.
     """
     n = len(standings)
-    games_left = Counter(side for h, a in remaining for side in (h, a))
-    minimum = [s['points'] for s in standings]
-    maximum = [s['points'] + 3 * games_left[i] for i, s in enumerate(standings)]
+    limits = remaining_point_limits(standings, remaining)
+    games_left = [item['games_remaining'] for item in limits]
+    minimum = [item['points_current'] for item in limits]
+    maximum = [item['points_maximum'] for item in limits]
     def definitely_above(i, j):
         if minimum[i] != maximum[j]:
             return minimum[i] > maximum[j]

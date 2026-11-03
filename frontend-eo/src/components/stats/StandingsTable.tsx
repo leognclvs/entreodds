@@ -37,6 +37,7 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
             <tr className="border-b-2 border-stone-900 text-xs font-bold text-stone-900">
               <th className="w-8 py-2 text-left">#</th>
               <th className="py-2 text-left">Time</th>
+              {probabilities && <><th className="min-w-24 px-3 py-2 text-center" title="Jogos restantes e máximo de pontos que o time ainda pode conquistar">A disputar</th><th className="px-3 py-2 text-center" title="Pontos atuais mais três pontos por jogo restante">Máx. pts</th></>}
               {probabilities ? probabilities.columns?.map(column => <th key={column.id} className="min-w-28 px-3 py-2 text-center" title={`Posições: ${column.positions.join(", ")}`}><span className="inline-block border-b-2 pb-1" style={{ borderColor: column.color ?? undefined }}>{column.label}</span></th>) : <>
               <th className="w-10 py-2 text-center">J</th>
               <th className="w-10 py-2 text-center">V</th>
@@ -76,6 +77,10 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
                     </span>
                   )}
                 </td>
+                {probabilities && (() => {
+                  const team = probabilities.teams?.find(item => item.team_id === String(s.team_id));
+                  return <><td className="px-3 py-2 text-center text-xs text-stone-500">{team?.games_remaining != null ? <><span className="block">{team.games_remaining} jogos</span><span className="block font-mono">{team.points_remaining} pts</span></> : "—"}</td><td className="px-3 py-2 text-center font-mono font-semibold text-stone-900" title={team?.points_current != null ? `${team.points_current} pontos atuais + ${team.points_remaining} pontos possíveis` : undefined}>{team?.points_maximum ?? "—"}</td></>;
+                })()}
                 {probabilities ? probabilities.columns?.map(column => {
                   const team = probabilities.teams?.find(team => team.team_id === String(s.team_id));
                   const p = team?.probabilities[column.id];

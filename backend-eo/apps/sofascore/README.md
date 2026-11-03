@@ -77,15 +77,18 @@ O arquivo também pode ser importado no servidor com:
 
 ### Cápsulas ao vivo no cabeçalho
 
-O cabeçalho consulta /api/sofascore/livescores/ a cada 15 segundos enquanto a
+O cabeçalho consulta /api/sofascore/livescores/ a cada 5 segundos enquanto a
 página está visível. Mostra apenas escudos, placar e o relógio do período
 informado pela fonte, incluindo intervalo e acréscimos. Não calcula o minuto
 somente a partir do horário de início. O pulso respeita a preferência de
 movimento reduzido do navegador. Partidas de ligas/temporadas não ativas são
-filtradas e snapshots sem atualização por 90 segundos deixam de ser exibidos.
+filtradas. O último placar conhecido permanece visível, sem avisos na faixa,
+até confirmação explícita de encerramento, cancelamento ou adiamento. Se os
+dados ficarem antigos, o relógio fica no último minuto confirmado. O navegador
+guarda o snapshot para conservá-lo também após recarregar durante uma interrupção.
 
 O worker normal atualiza os placares entre as coletas. Para manter a frequência
-de 30 segundos mesmo durante jobs longos, execute um serviço separado no Railway
+de 10 segundos mesmo durante jobs longos, execute um serviço separado no Railway
 com o mesmo código e NEON_DATABASE_URL do backend:
 
     python manage.py run_live_scores_worker
@@ -94,6 +97,19 @@ A linha live do Procfile documenta esse processo; configure o serviço no Railwa
 Com SOFASCORE_OFFLINE=True, visitantes leem apenas os dados já gravados no Neon.
 Um HTTP 403/429 da fonte é registrado em live:attempt, sem criar dados simulados.
 O indicador não garante acesso à fonte se o Sofascore bloquear a conexão do servidor.
+
+A faixa desliza em sequência somente se o conteúdo ultrapassar a largura
+disponível; redimensionamentos e novos jogos recalculam isso. Pausa com mouse
+e foco de teclado; movimento reduzido usa rolagem manual. Falhas HTTP não
+removem as cápsulas já conhecidas, e respostas sem determinado jogo iniciam
+a confirmação individual em vez de apagá-lo imediatamente.
+
+No monitor dedicado, placares e confirmação individual têm ciclos de 10s,
+independentes da thread de detalhes e previsões. A atualização rápida grava
+o snapshot e enfileira jogos que saíram
+do ao vivo para finalização. O processamento pesado não segura o próximo ciclo
+do placar. A fila de finalização usa bloqueio transacional para não perder
+novos jogos enquanto outro ciclo conclui os anteriores.
 
 ### Página da partida ao vivo
 
@@ -179,8 +195,21 @@ têm prioridade; na ausência delas, usa as faixas do snapshot de classificaçã
 Acesso direto e participação em playoffs são eventos separados. Copas externas
 e vagas condicionais não são simuladas como se estivessem garantidas.
 
-São 3.000 simulações Poisson com gols marcados/sofridos, mando e regularização
-para pouca amostra. Resultados conhecidos, pontos e ajustes são preservados.
+São 3.000 simulações Gamma-Poisson aproximadas com gols marcados/sofridos,
+mando observado na liga e ajuste dos adversários enfrentados. As exposições
+de ataque/defesa são estimadas por 16 iterações regularizadas, com prior
+equivalente a seis jogos médios. Cada temporada sorteia forças de ataque e
+defesa, mantidas durante seus jogos restantes: incerteza sobre a força não
+desaparece por simular muitos jogos. As taxas de gols ficam entre 0,15 e 5.
+Não há reputação do time nem dados de temporadas não selecionadas. Este é um
+modelo experimental, sem calibração histórica de probabilidades de temporada;
+a interface informa isso e mostra o tamanho da amostra. Resultados conhecidos,
+pontos e ajustes são preservados. A metodologia vale para todos os campeonatos.
+Cada jogo restante soma 3/0 pontos em vitória/derrota ou 1/1 em empate.
+Os pontos atuais são o ponto de partida de todos os cenários. Para cada time,
+o limite é pontos atuais + 3 × seus confrontos restantes, incluindo atrasados.
+Esses limites individuais não são simultaneamente atingíveis: os confrontos
+são compartilhados. A tabela mostra jogos/pontos a disputar e pontuação máxima.
 Turno e returno recompõe os pares ainda não disputados; turno único exige
 calendário completo para conhecer o mando. O histórico de jogos precisa
 coincidir com jogos, vitórias e gols da classificação. Sem essa consistência,
@@ -204,7 +233,9 @@ Os workers `run_live_scores_worker` e `run_sofascore_worker` detectam cada
 novo resultado encerrado, correção de placar, reabertura/remoção de resultado
 e ajuste de pontos. Atualizam a classificação, se necessário, e recalculam
 a projeção sem depender de uma visita. O resultado fica compartilhado no
-Neon em `season-forecast:v2:<torneio>:<temporada>`. Uma falha da fonte mantém
+Neon em `season-forecast:v3:<torneio>:<temporada>`. A versão do modelo participa
+da chave de conteúdo e da revisão do worker, evitando reaproveitar estimativas
+da versão anterior. Uma falha da fonte mantém
 a tarefa pendente em `forecast-job:<torneio>:<temporada>`, com nova tentativa
 após 60 segundos. A detecção acompanha os ciclos do worker e a disponibilidade
 do resultado na fonte; a página aberta consulta novamente a cada minuto.

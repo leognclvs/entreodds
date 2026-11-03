@@ -6,7 +6,7 @@ from django.utils import timezone
 from rest_framework.test import APIRequestFactory
 from . import transform
 from .models import ApiCache, TrackedLeague
-from .live import refresh_live_scores, refresh_live_if_due
+from .live import refresh_live_scores, refresh_live_if_due, refresh_live_details, refresh_live_statuses, _pending_update, _store_header
 from .public_pages import PageBlocked
 from .views import LiveScoresView
 from .live_details import refresh_fixture_resources, fixture_freshness
@@ -66,22 +66,73 @@ class LiveScoresTests(TestCase):
         self.assertEqual(response.data["data"][0]["home_score"], 2)
         self.assertFalse(response.data["stale"])
 
-    def test_stale_or_missing_cache_does_not_show_old_games_as_live(self):
+    def test_missing_cache_is_empty_but_old_known_live_games_are_retained(self):
         response = LiveScoresView.as_view()(APIRequestFactory().get("/"))
         self.assertEqual(response.data["data"], [])
         ApiCache.objects.create(cache_key="live", kind="live", payload=[event()], fetched_at=timezone.now() - timedelta(minutes=2))
         response = LiveScoresView.as_view()(APIRequestFactory().get("/"))
-        self.assertEqual(response.data["data"], [])
+        self.assertEqual([m['id'] for m in response.data['data']], ['1'])
         self.assertTrue(response.data["stale"])
 
-    def test_refresh_persists_only_selected_events_and_empty_snapshot_removes_capsules(self):
+    def test_refresh_persists_only_selected_events_and_empty_snapshot_retains_capsules(self):
         with patch("apps.sofascore.client.load_live_events", return_value=[event(), event(2, tournament=325)]), patch("apps.sofascore.live.project_cache") as project:
             self.assertEqual(len(refresh_live_scores()), 1)
             self.assertEqual(project.call_count, 1)
         self.assertFalse(ApiCache.objects.filter(cache_key="event:2").exists())
         with patch("apps.sofascore.client.load_live_events", return_value=[]):
             refresh_live_scores()
-        self.assertEqual(ApiCache.objects.get(cache_key="live").payload, [])
+        self.assertEqual(ApiCache.objects.get(cache_key="live").payload[0]['id'], 1)
+        self.assertTrue(ApiCache.objects.get(cache_key="live").payload[0]['_live_missing'])
+
+    def test_missing_game_survives_restart_and_a_failed_status_request(self):
+        old = timezone.now() - timedelta(hours=2)
+        ApiCache.objects.create(cache_key='live', kind='live', payload=[event()], fetched_at=old)
+        with patch('apps.sofascore.client.load_live_events', return_value=[]):
+            refresh_live_scores(include_details=False)
+        with patch('apps.sofascore.client.load_event', side_effect=PageBlocked('HTTP 403')):
+            refresh_live_statuses()
+        response = LiveScoresView.as_view()(APIRequestFactory().get('/'))
+        self.assertEqual(len(response.data['data']), 1)
+        self.assertEqual(response.data['data'][0]['home_score'], 2)
+        self.assertEqual(ApiCache.objects.get(cache_key='live').payload[0]['_live_confirmed_at'], old.isoformat())
+
+    def test_final_whistle_removes_capsule_without_waiting_for_heavy_details(self):
+        ApiCache.objects.create(cache_key='live', kind='live', payload=[{**event(), '_live_missing': True}], fetched_at=timezone.now())
+        with patch('apps.sofascore.client.load_event', return_value=event(state='finished')), patch('apps.sofascore.live.project_cache'):
+            refresh_live_statuses()
+        self.assertEqual(ApiCache.objects.get(cache_key='live').payload, [])
+        self.assertEqual(ApiCache.objects.get(cache_key='live:pending-finish').payload['ids'], [1])
+
+    def test_absent_but_still_running_game_is_refreshed_in_place(self):
+        ApiCache.objects.create(cache_key='live', kind='live', payload=[{**event(), '_live_missing': True}], fetched_at=timezone.now())
+        changed = event()
+        changed['homeScore']['current'] = 3
+        with patch('apps.sofascore.client.load_event', return_value=changed), patch('apps.sofascore.live.project_cache'):
+            refresh_live_statuses()
+        payload = ApiCache.objects.get(cache_key='live').payload
+        self.assertEqual(payload[0]['homeScore']['current'], 3)
+        self.assertFalse(payload[0]['_live_missing'])
+
+    def test_expired_snapshot_freezes_last_known_clock_without_hiding_match(self):
+        stamp = timezone.now() - timedelta(minutes=5)
+        game = event()
+        game['time']['currentPeriodStartTimestamp'] = stamp.timestamp() - 22 * 60
+        ApiCache.objects.create(cache_key='live', kind='live', payload=[game], fetched_at=stamp)
+        response = LiveScoresView.as_view()(APIRequestFactory().get('/'))
+        self.assertEqual(response.data['data'][0]['live_time'], '67′')
+
+    def test_refresh_interval_is_ten_seconds(self):
+        ApiCache.objects.create(cache_key='live:attempt', kind='live_status', payload={'ok': True}, fetched_at=timezone.now()-timedelta(seconds=11))
+        with patch('apps.sofascore.live.refresh_live_scores', return_value=[]) as load:
+            refresh_live_if_due(include_details=False)
+        load.assert_called_once_with(include_details=False)
+
+    def test_delayed_detail_sweep_cannot_reopen_a_confirmed_final_result(self):
+        now = timezone.now()
+        _store_header(event(state='finished'), now)
+        row, changed = _store_header(event(), now - timedelta(seconds=20))
+        self.assertFalse(changed)
+        self.assertEqual(row.payload['status']['type'], 'finished')
 
     def test_block_is_reported_and_does_not_erase_last_good_snapshot_or_retry_immediately(self):
         ApiCache.objects.create(cache_key="live", kind="live", payload=[event()], fetched_at=timezone.now())
@@ -103,6 +154,30 @@ class LiveScoresTests(TestCase):
         with patch("apps.sofascore.client.load_live_events", return_value=[]), patch("apps.sofascore.client.load_event", return_value=finished), patch("apps.sofascore.live.project_cache"), patch("apps.sofascore.live_details.refresh_fixture_resources", return_value={"statistics": {"available": True}}):
             refresh_live_scores()
         self.assertEqual(ApiCache.objects.get(cache_key="live:pending-finish").payload["ids"], [])
+
+    def test_fast_feed_never_waits_for_catalog_projection_or_details(self):
+        with patch('apps.sofascore.client.load_live_events', return_value=[event()]), patch('apps.sofascore.live.project_cache') as project, patch('apps.sofascore.live.refresh_live_details') as details:
+            refresh_live_if_due(include_details=False)
+        project.assert_not_called()
+        details.assert_not_called()
+        self.assertEqual(ApiCache.objects.get(cache_key='live').payload[0]['id'], 1)
+        self.assertTrue(ApiCache.objects.get(cache_key='live:attempt').payload['ok'])
+
+    def test_fast_feed_queues_final_whistle_for_independent_detail_worker(self):
+        ApiCache.objects.create(cache_key='live', kind='live', payload=[event()], fetched_at=timezone.now())
+        with patch('apps.sofascore.client.load_live_events', return_value=[]):
+            refresh_live_scores(include_details=False)
+        self.assertEqual(ApiCache.objects.get(cache_key='live:pending-finish').payload['ids'], [1])
+        with patch('apps.sofascore.client.load_event', return_value=event(state='finished')), patch('apps.sofascore.live.project_cache'), patch('apps.sofascore.live_details.refresh_fixture_resources', return_value={'statistics': {'available': True}}):
+            refresh_live_details()
+        self.assertEqual(ApiCache.objects.get(cache_key='event:1').payload['status']['type'], 'finished')
+        self.assertEqual(ApiCache.objects.get(cache_key='live:pending-finish').payload['ids'], [])
+
+    def test_detail_completion_does_not_erase_newly_queued_finishes(self):
+        _pending_update(add={1})
+        _pending_update(add={2})
+        _pending_update(remove={1})
+        self.assertEqual(ApiCache.objects.get(cache_key='live:pending-finish').payload['ids'], [2])
 
 
 class LiveResourceTests(TestCase):

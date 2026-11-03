@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { api } from "@/lib/api";
+import { api, API_BASE_URL } from "@/lib/api";
 import type { MatchListItem } from "@/types/catalog";
 
 interface Cacheado<T> {
@@ -9,23 +9,37 @@ interface Cacheado<T> {
   stale: boolean;
 }
 
+const STORAGE_KEY = `eo-live-matches:${API_BASE_URL}`;
+function savedSnapshot(): Cacheado<MatchListItem[]> | undefined {
+  try {
+    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
+    if (value && Array.isArray(value.data) && value.data.every((match: MatchListItem) => typeof match.id === "string" && typeof match.home_team_name === "string" && typeof match.away_team_name === "string")) return value;
+  } catch { /* Storage may be disabled. The network query still works. */ }
+}
+
 /**
  * Partidas em andamento agora (faixa "AO VIVO" no topo da Home), do
  * Sofascore via `apps.sofascore` (`/livescores/`, filtrado pelas ligas
- * rastreadas, cache de 45s no backend). O `refetchInterval` de 30s mantém
+ * rastreadas. Conserva o último snapshot até confirmação do encerramento.
+ * O `refetchInterval` de 5s mantém
  * placar e status quase em tempo real sem WebSocket.
  */
 export function useLiveMatches() {
-  return useQuery({
+  const query = useQuery({
     queryKey: ["sofascore", "livescores"],
+    initialData: savedSnapshot,
+    initialDataUpdatedAt: 0,
     queryFn: async () => {
       const response = (await api.get<Cacheado<MatchListItem[]>>("/sofascore/livescores/")).data;
-      return response.stale ? [] : response.data.filter(match => match.status === "live");
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(response)); } catch { /* Optional offline snapshot. */ }
+      return response;
     },
-    staleTime: 10_000,
-    refetchInterval: 15_000,
+    staleTime: 2_000,
+    refetchInterval: 5_000,
     refetchIntervalInBackground: false,
     refetchOnWindowFocus: true,
     retry: false,
   });
+  const snapshot = query.data;
+  return { ...query, data: snapshot?.data.filter(match => match.status === "live") ?? [] };
 }

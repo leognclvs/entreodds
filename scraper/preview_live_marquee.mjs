@@ -1,0 +1,74 @@
+/** Browser-only fixtures. No sporting data is written to the backend. */
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1365, height: 768 } });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+await page.clock.install();
+let count = 2;
+let fail = false;
+await page.route('**/*', async route => {
+  const url = new URL(route.request().url());
+  if (url.hostname === '127.0.0.1' && url.port === '5175') return route.continue();
+  if (!url.pathname.includes('/api/')) return route.abort();
+  if (url.pathname.endsWith('/livescores/')) {
+    if (fail) return route.fulfill({ status: 503, json: { detail: 'Temporary test error' } });
+    const fetched_at = await page.evaluate(() => new Date().toISOString());
+    return route.fulfill({ json: { stale: false, fetched_at, data: Array.from({ length: count }, (_, i) => ({ id: `preview-${i}`, status: 'live', home_team_name: `Home ${i}`, away_team_name: `Away ${i}`, home_score: i % 3, away_score: 0, live_time: '28′' })) } });
+  }
+  return route.fulfill({ json: { results: [], count: 0, next: null } });
+});
+  const tick = async (ms = 5100) => { await page.clock.runFor(ms); await page.waitForTimeout(100); };
+try {
+  await page.goto('http://127.0.0.1:5175/');
+  const nav = page.getByRole('navigation', { name: 'Jogos ao vivo' });
+  await nav.waitFor();
+  assert.equal(await nav.getByRole('link').count(), 2);
+  assert.equal(await nav.locator('.live-capsules-track').evaluate(el => getComputedStyle(el).animationName), 'none');
+  count = 11;
+  await tick();
+  await page.waitForFunction(() => document.querySelector('.live-capsules-overflow'));
+  assert.equal(await nav.getByRole('link').count(), 11);
+  assert.equal(await nav.locator('a').count(), 22);
+  assert.equal(await nav.locator('.live-capsules-track').evaluate(el => getComputedStyle(el).animationName), 'live-capsules-loop');
+  assert.equal(await nav.locator('.live-capsules-copy a').first().getAttribute('href'), '/partidas/preview-0');
+  assert.equal(await nav.locator('.live-capsules-copy a').first().getAttribute('tabindex'), '-1');
+  await nav.locator('.live-capsules-track').evaluate(el => { el.getAnimations()[0].currentTime = 2000; });
+  assert.notEqual(await nav.locator('.live-capsules-track').evaluate(el => getComputedStyle(el).transform), 'matrix(1, 0, 0, 1, 0, 0)');
+  await nav.hover();
+  assert.equal(await nav.locator('.live-capsules-track').evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
+  await nav.getByRole('link').first().focus();
+  assert.equal(await nav.locator('.live-capsules-track').evaluate(el => getComputedStyle(el).animationName), 'none');
+  await page.evaluate(() => document.activeElement.blur());
+  await page.mouse.move(0, 0);
+  mkdirSync('cache/live-marquee', { recursive: true });
+  await page.screenshot({ path: 'cache/live-marquee/desktop.png' });
+  await page.setViewportSize({ width: 375, height: 667 });
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await nav.locator('.live-capsules-track').evaluate(el => getComputedStyle(el).animationName), 'none');
+  assert.equal(await nav.locator('.live-capsules-copy').evaluate(el => getComputedStyle(el).display), 'none');
+  await page.screenshot({ path: 'cache/live-marquee/mobile.png' });
+  fail = true;
+  await tick();
+  assert(await nav.isVisible(), 'A temporary request error must retain a still-fresh snapshot');
+  await tick(76000);
+  assert(await nav.isVisible(), 'The last known snapshot must survive a long outage');
+  await page.reload();
+  await nav.waitFor();
+  assert.equal(await nav.getByRole('link').count(), 11, 'Reloading during an outage must preserve saved capsules');
+  assert.equal(await page.getByText(/atualização interrompida|aguardando atualização|desatualizado/i).count(), 0);
+  fail = false;
+  count = 1;
+  await tick();
+  await nav.waitFor();
+  assert.equal(await nav.getByRole('link').count(), 1);
+  assert.equal(await nav.locator('.live-capsules-copy').count(), 0);
+  count = 0;
+  await tick();
+  assert.equal(await nav.count(), 0);
+  assert.deepEqual(errors, [], 'Resizing and removal must not cause runtime errors');
+  console.log('OK: overflow-only loop, clickable copies, hover/focus pause, reduced motion, mobile, fast polling, silent outage retention, reload persistence, recovery and confirmed empty feed.');
+} finally { await browser.close(); }

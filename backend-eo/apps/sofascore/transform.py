@@ -285,7 +285,9 @@ def live_matches(payload: list, allowed_tournament_ids: set | None = None) -> li
             continue
         row = _event_to_match_item(item)
         row["status"] = "live"
-        row["live_time"] = live_clock(item)
+        from django.utils.dateparse import parse_datetime
+        stamp = parse_datetime(item['_live_confirmed_at']) if item.get('_live_confirmed_at') else None
+        row["live_time"] = live_clock(item, now=stamp.timestamp() if stamp else None)
         out.append(row)
     return out
 

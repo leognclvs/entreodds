@@ -12,7 +12,9 @@ export function LeagueStandings({ slug, standings }: { slug: string; standings: 
     </div>
     {mode === "table" ? <StandingsTable standings={standings} /> : isLoading ? <p role="status" className="py-8 text-center text-sm text-stone-500">Calculando as probabilidades da temporada…</p> : isError || !data?.available ? <p role="status" className="border border-stone-200 p-4 text-sm text-stone-500">{isError ? "Não foi possível carregar as probabilidades. Tente novamente em instantes." : data?.reason ?? "Projeção indisponível."}</p> : <>
       <p className="mb-3 text-xs text-stone-500">{data.simulations?.toLocaleString("pt-BR")} simulações · {data.remaining_matches} partidas restantes{data.fetched_at && ` · Dados de ${new Date(data.fetched_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}`}{data.stale && " · Dados possivelmente desatualizados"}</p>
+      <p className="mb-3 text-xs text-stone-500">Projeções experimentais. O modelo ainda não tem validação histórica de calibração.</p>
       <StandingsTable standings={standings} probabilities={data} />
+      {data.sample_games_min != null && <p className="mt-3 text-xs text-stone-500">Base atual: {data.sample_games_min === data.sample_games_max ? data.sample_games_min : `${data.sample_games_min} a ${data.sample_games_max}`} de {data.season_games_per_team} jogos por time. As estimativas consideram a incerteza do desempenho observado.</p>}
       <details className="mt-4 text-xs leading-relaxed text-stone-500"><summary className="cursor-pointer font-semibold">Como são calculadas as probabilidades</summary><div className="mt-2 space-y-2">{data.notes?.map(note => <p key={note}>{note}</p>)}{data.regulation_url && <a href={data.regulation_url} target="_blank" rel="noreferrer" className="inline-block underline">Consultar regulamento</a>}</div></details>
     </>}
   </div>;

@@ -8,6 +8,7 @@ from apps.catalog import models as c
 from . import client
 from .models import ApiCache, TrackedLeague
 from .season_forecast import forecast
+from apps.predictions.season_forecast import MODEL_VERSION
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +22,7 @@ def process_season_forecasts():
         # Detect final whistles, corrected scores and removal/reopening of results.
         scores = list(c.Match.objects.filter(season=season, competition=competition, status='finished').order_by('pk').values_list('pk', 'home_team_id', 'away_team_id', 'home_score', 'away_score'))
         adjustments = list(c.StandingsAdjustment.objects.filter(season=season, competition=competition).order_by('pk').values_list('team_id', 'points_delta'))
-        revision = hashlib.sha256(json.dumps([scores, adjustments], default=str).encode()).hexdigest()
+        revision = hashlib.sha256(json.dumps([MODEL_VERSION, scores, adjustments], default=str).encode()).hexdigest()
         key = f'forecast-job:{league.tournament_id}:{league.season_id}'
         previous = ApiCache.objects.filter(cache_key=key).first()
         if previous and previous.payload.get('revision') == revision:

@@ -63,11 +63,14 @@ export interface Cacheado<T> {
 }
 
 export interface SeasonProbabilities {
+  sample_games_min?: number;
+  sample_games_max?: number;
+  season_games_per_team?: number;
   available: boolean;
   supported?: boolean;
   reason?: string;
   columns?: { id: string; label: string; positions: number[]; color: string | null; kind: string }[];
-  teams?: { team_id: string; probabilities: Record<string, number>; certainties?: Record<string, { value: 0 | 1; best_position: number; worst_position: number; reason: string }> }[];
+  teams?: { team_id: string; games_remaining?: number; points_current?: number; points_remaining?: number; points_maximum?: number; probabilities: Record<string, number>; certainties?: Record<string, { value: 0 | 1; best_position: number; worst_position: number; reason: string }> }[];
   simulations?: number;
   remaining_matches?: number;
   fetched_at?: string | null;

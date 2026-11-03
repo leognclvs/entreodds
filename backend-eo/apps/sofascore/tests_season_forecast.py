@@ -25,6 +25,14 @@ class SeasonForecastTests(TestCase):
         self.assertEqual(data['remaining_matches'], 2)
         self.assertEqual([x['label'] for x in data['columns']], ['Campeão', 'Acesso direto', 'Rebaixamento direto'])
         self.assertAlmostEqual(sum(t['probabilities']['champion'] for t in data['teams']), 1)
+        self.assertTrue(data['experimental'])
+        self.assertEqual(data['sample_games_min'], 0)
+        self.assertEqual(data['season_games_per_team'], 2)
+        self.assertEqual(data['teams'][0]['games_remaining'], 2)
+        self.assertEqual(data['teams'][0]['points_remaining'], 6)
+        self.assertEqual(data['teams'][0]['points_maximum'], 6)
+        self.assertEqual(data['league_points_remaining_min'], 4)
+        self.assertEqual(data['league_points_remaining_max'], 6)
 
     def test_incomplete_history_cannot_generate_a_forecast(self):
         self.source.payload[0]['rows'][0]['matches'] = 1

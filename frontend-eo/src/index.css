@@ -21,8 +21,20 @@
   50% { opacity: .35; }
 }
 .live-clock-pulse { animation: live-clock-pulse 1.4s ease-in-out infinite; }
+@keyframes live-capsules-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--live-distance))); }
+}
+.live-capsules-overflow { overflow-x: hidden; }
+.live-capsules-overflow .live-capsules-track { animation: live-capsules-loop var(--live-duration) linear infinite; }
+.live-capsules:hover .live-capsules-track { animation-play-state: paused; }
+.live-capsules:focus-within { overflow-x: auto; }
+.live-capsules:focus-within .live-capsules-track { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .live-clock-pulse { animation: none; }
+  .live-capsules-overflow { overflow-x: auto; }
+  .live-capsules-overflow .live-capsules-track { animation: none; }
+  .live-capsules-copy { display: none; }
 }
 
 @theme {

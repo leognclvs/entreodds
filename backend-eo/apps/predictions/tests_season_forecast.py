@@ -1,5 +1,5 @@
 from django.test import SimpleTestCase
-from .season_forecast import simulate, rank_groups, mathematical_certainties
+from .season_forecast import simulate, rank_groups, mathematical_certainties, fit_strengths, draw_strengths, remaining_point_limits
 
 
 def row(points=0, wins=0, gf=0, ga=0, played=0):
@@ -7,6 +7,58 @@ def row(points=0, wins=0, gf=0, ga=0, played=0):
 
 
 class SeasonSimulationTests(SimpleTestCase):
+    def test_remaining_points_use_each_teams_actual_fixture_count(self):
+        limits = remaining_point_limits([row(19), row(24), row(10)], [(0, 1), (0, 2), (1, 0)])
+        self.assertEqual(limits[0], {'games_remaining': 3, 'points_current': 19, 'points_remaining': 9, 'points_maximum': 28})
+        self.assertEqual(limits[1]['points_remaining'], 6)
+        self.assertEqual(limits[2]['points_remaining'], 3)
+
+    def test_twenty_nine_remaining_games_mean_eighty_seven_available_points(self):
+        rows = [row(19)] + [row() for _ in range(29)]
+        limit = remaining_point_limits(rows, [(0, away) for away in range(1, 30)])[0]
+        self.assertEqual(limit['points_remaining'], 87)
+        self.assertEqual(limit['points_maximum'], 106)
+
+    def test_simulation_preserves_current_points_and_shares_each_fixtures_points(self):
+        from unittest.mock import patch
+        from . import season_forecast
+        with patch.object(season_forecast, 'sample_goals', side_effect=[2, 1, 0, 0]), patch.object(season_forecast, 'rank_groups', wraps=rank_groups) as rank:
+            simulate([row(19), row(24)], [], [(0, 1), (1, 0)], [{'id': 'title', 'positions': [1]}], ['points'], simulations=1)
+        final = rank.call_args.args[0]
+        self.assertEqual([r['points'] for r in final], [23, 25])
+        self.assertEqual(sum(r['points'] for r in final) - 43, 5)  # one win + one draw
+
+    def test_strength_uncertainty_decreases_with_more_observations(self):
+        import random
+        import statistics
+        def coefficient_of_variation(played):
+            model = fit_strengths([row(gf=played*2, ga=played, played=played)], [])
+            rng = random.Random(7)
+            draws = [draw_strengths(model, rng)[0][0] for _ in range(3000)]
+            return statistics.stdev(draws) / statistics.mean(draws)
+        self.assertGreater(coefficient_of_variation(3), coefficient_of_variation(30))
+
+    def test_strengths_are_sampled_once_for_every_simulated_season(self):
+        from unittest.mock import patch
+        from . import season_forecast
+        with patch.object(season_forecast, 'draw_strengths', wraps=draw_strengths) as draw:
+            simulate([row(), row()], [], [(0, 1), (1, 0)], [{'id': 'title', 'positions': [1]}], ['points'], simulations=20)
+        self.assertEqual(draw.call_count, 20)
+
+    def test_opponent_difficulty_changes_strength_at_the_same_goal_totals(self):
+        rows = [row(gf=8, ga=4, played=4), row(gf=8, ga=4, played=4), row(gf=2, ga=12, played=4), row(gf=12, ga=2, played=4)]
+        # Teams 0/1 have identical aggregates, but 0 faced a weak defense and
+        # 1 faced a strong defense. Those performances must not rate equally.
+        model = fit_strengths(rows, [(0, 2, 2, 1), (2, 0, 1, 2), (1, 3, 2, 1), (3, 1, 1, 2)])
+        means = [s/r for s, r in zip(model['attack_shapes'], model['attack_rates'])]
+        self.assertGreater(means[1], means[0])
+
+    def test_zero_game_prior_is_exchangeable_without_team_reputation(self):
+        model = fit_strengths([row(), row()], [])
+        self.assertEqual(model['attack_shapes'][0], model['attack_shapes'][1])
+        self.assertEqual(model['attack_rates'][0], model['attack_rates'][1])
+        self.assertEqual(model['defense_shapes'][0], model['defense_shapes'][1])
+
     def test_relegation_is_proved_before_the_last_games(self):
         rows = [row(p) for p in [60, 55, 50, 45, 20, 10]]
         remaining = [(0, 1), (2, 3), (4, 5)]
