@@ -98,6 +98,16 @@ class TrackedLeagueViewSet(ModelViewSet):
 
     # ── Leitura da tela de Estatísticas ──────────────────────────────────
     @action(detail=True, methods=["get"], permission_classes=[AllowAny])
+    def bracket(self, request, slug=None):
+        """Chave de mata-mata da temporada (copas, fases eliminatórias). `data: null` quando o campeonato não tem chave."""
+        lg = self.get_object()
+        try:
+            return Response(_cached_read(f"cuptrees:{lg.tournament_id}:{lg.season_id}", lambda: client.load_cuptrees(lg.tournament_id, lg.season_id),
+                                         "cuptrees", transform.bracket))
+        except SofascoreError:
+            return Response(_wrap(None, None, False))
+
+    @action(detail=True, methods=["get"], permission_classes=[AllowAny])
     def standings(self, request, slug=None):
         lg = self.get_object()
         if lg.tournament_id == 17 and lg.season_id == 96668:

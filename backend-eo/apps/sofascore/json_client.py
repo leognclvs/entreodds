@@ -16,7 +16,7 @@ def read(path, params=None):
     if live_request:
         from .models import TrackedLeague
         permitted = TrackedLeague.objects.filter(is_active=True).exists()
-    elif match := re.fullmatch(r"/unique-tournament/(\d+)/season/(\d+)/(?:standings/total|top-players/overall|rounds|events/round/\d{1,3})", path):
+    elif match := re.fullmatch(r"/unique-tournament/(\d+)/season/(\d+)/(?:standings/total|top-players/overall|rounds|cuptrees|events/round/\d{1,3}(?:/slug/[a-z0-9-]+)?(?:/prefix/[A-Za-z0-9._-]+)?)", path):
         permitted = scope.allows(int(match[1]), int(match[2]))
     elif match := re.fullmatch(r"/event/(\d+)(?:/(?:statistics|lineups|incidents|shotmap|average-positions|graph/momentum|player/\d+/heatmap))?", path):
         from apps.catalog.models import Match

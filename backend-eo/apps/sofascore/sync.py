@@ -106,6 +106,21 @@ class MatchPrefetcher:
         self.pool.shutdown(wait=True)
 
 
+def round_specs(rounds):
+    """Rodadas a buscar, na ordem da fonte: `(número, slug, prefixo)`. Ligas têm só o número; copas têm nome e, às
+    vezes, prefixo — e o mesmo número pode aparecer em fases diferentes."""
+    seen, specs = set(), []
+    for entry in rounds or []:
+        number = entry.get("round")
+        if not isinstance(number, int) or not 0 < number <= 200:
+            continue
+        spec = (number, entry.get("slug") or "", entry.get("prefix") or "")
+        if spec not in seen:
+            seen.add(spec)
+            specs.append(spec)
+    return sorted(specs) if not any(slug for _, slug, _ in specs) else specs
+
+
 FLUSH_SECONDS = 5  # progresso/heartbeat no banco no máximo a cada N s (cada gravação no Neon custa ~200 ms)
 
 
@@ -287,15 +302,19 @@ class Collector:
         if not discovered or catalog.Match.objects.filter(competition__sofascore_id=t, season__sofascore_id=s, sofascore_id__isnull=True).exists():
             self.expect(1)
             info = self.resource("rodadas", f"rounds:{t}:{s}", lambda: client.load_rounds_info(t, s), "rounds")
-            rounds = sorted({r["round"] for r in (info or {}).get("rounds", []) if isinstance(r.get("round"), int) and 0 < r["round"] <= 200})
+            rounds = round_specs((info or {}).get("rounds", []))
             if not rounds:
                 raise pages.Unavailable("A fonte não informou as rodadas desta temporada; o calendário não foi presumido.")
             self.expect(len(rounds))
-            for round_number in rounds:
-                self.resource("rodadas", f"json-round:{t}:{s}:{round_number}",
-                              lambda r=round_number: self.save_round(r), "fixtures")
+            for round_number, slug, prefix in rounds:
+                key = f"json-round:{t}:{s}:{round_number}" + (f":{slug}" if slug else "")
+                self.resource("rodadas", key, lambda r=round_number, sl=slug, pf=prefix: self.save_round(r, sl, pf), "fixtures")
             ApiCache.objects.update_or_create(cache_key=f"json-calendar:{t}:{s}", defaults={"kind": "official", "payload": {}, "fetched_at": timezone.now()})
         self.resource("artilharia", f"topscorers:{t}:{s}", lambda: client.load_top_scorers(t, s), "topscorers")
+        rounds_row = ApiCache.objects.filter(cache_key=f"rounds:{t}:{s}").first()
+        if any(r.get("slug") for r in ((rounds_row.payload if rounds_row else {}) or {}).get("rounds", [])):
+            self.expect(1)  # chave de mata-mata (copas e fases eliminatórias)
+            self.resource("mata_mata", f"cuptrees:{t}:{s}", lambda: client.load_cuptrees(t, s), "cuptrees")
         matches = catalog.Match.objects.filter(competition__sofascore_id=t, season__sofascore_id=s, sofascore_id__isnull=False).order_by("-date")
         reviewed_all = {row.cache_key: row for row in ApiCache.objects.filter(cache_key__startswith="postmatch-json:")}
         todo = []
@@ -341,9 +360,9 @@ class Collector:
             self.resource("times", f"team:{tid}", lambda tid=tid: client.load_team(tid), "team")
             self.resource("elencos", f"team-players:{tid}", lambda tid=tid: client.load_team_players(tid), "team")
 
-    def save_round(self, round_number):
+    def save_round(self, round_number, slug="", prefix=""):
         t, s = self.run.league.tournament_id, self.run.league.season_id
-        events = client.load_round_events(t, s, round_number)
+        events = client.load_round_events(t, s, round_number, slug, prefix)
         key = f"fixtures:{t}:{s}"
         previous = ApiCache.objects.filter(cache_key=key).first()
         merged = {e["id"]: e for e in previous.payload if e.get("id")} if previous else {}

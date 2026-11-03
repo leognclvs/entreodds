@@ -287,7 +287,10 @@ class Projection:
         coverage = dict(existing.source_coverage) if existing else {}
         coverage["event"] = True
         coverage["provider_status"] = raw.get("status") or {}
+        coverage["round_info"] = raw.get("roundInfo") or {}  # fase da copa (nome, tipo) — o número da rodada se repete entre fases
         values["source_coverage"] = coverage
+        if group := re.search(r"Group\s+([A-Za-z0-9]+)", (raw.get("tournament") or {}).get("name") or ""):
+            values["group_name"] = f"Grupo {group.group(1)}"
         for side in ("home", "away"):
             score = raw.get(f"{side}Score") or {}
             values[f"{side}_score"] = score.get("current")

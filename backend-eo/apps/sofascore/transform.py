@@ -8,6 +8,7 @@ veio (mesma convenção usada quando a fonte era a SportMonks).
 Nada aqui chama a API — recebe o payload já cacheado (ver `client.py`).
 """
 
+import re
 from datetime import datetime, timezone as dt_timezone
 
 from .client import player_photo_url, team_logo_url
@@ -76,7 +77,9 @@ def _zone(text: str | None):
 def standings(payload: list) -> list[dict]:
     """`payload` = `standings` cru (uma ou mais tabelas — grupos; achata todas numa lista só, ordenada por posição)."""
     out = []
+    grouped = len(payload or []) > 1  # várias tabelas = fase de grupos
     for tabela in payload or []:
+        group = _group_label(tabela.get("name")) if grouped else None
         for row in tabela.get("rows", []) or []:
             team = row.get("team") or {}
             cor, desc = _zone((row.get("promotion") or {}).get("text"))
@@ -97,11 +100,12 @@ def standings(payload: list) -> list[dict]:
                 "points": row.get("points") or 0,
                 "form": "",
                 "position": row.get("position") or 999,
+                "group": group,
                 "zone_color": cor,
                 "zone_description": desc,
                 **_empty_advanced(),
             })
-    out.sort(key=lambda r: r["position"])
+    out.sort(key=lambda r: (r["group"] or "", r["position"]))
     return out
 
 
@@ -137,6 +141,37 @@ def _event_to_match_item(item: dict) -> dict:
     }
 
 
+def _group_label(name) -> str | None:
+    """'Group A' -> 'Grupo A'."""
+    if not name:
+        return None
+    m = re.search(r"Group\s+([A-Za-z0-9]+)", str(name))
+    return f"Grupo {m.group(1)}" if m else str(name)
+
+
+def stage_label(info: dict | str | None) -> str | None:
+    """Nome da fase de uma copa em português (a partir de `roundInfo.name` ou da descrição da chave)."""
+    name = (info.get("name") if isinstance(info, dict) else info) or ""
+    low = name.strip().lower()
+    if not low:
+        return None
+    fixed = {"final": "Final", "semifinals": "Semifinais", "semifinal": "Semifinal", "quarterfinals": "Quartas de final",
+             "quarterfinal": "Quartas de final", "round of 16": "Oitavas de final", "round of 32": "16-avos de final",
+             "round of 64": "32-avos de final", "round of 128": "64-avos de final", "3rd place": "Disputa do 3º lugar",
+             "match for 3rd place": "Disputa do 3º lugar", "play-offs": "Playoffs", "playoffs": "Playoffs",
+             "knockout round play-offs": "Playoffs", "knockout phase play-offs": "Playoffs", "league phase": "Fase de liga",
+             "preliminary round": "Fase preliminar"}
+    if low in fixed:
+        return fixed[low]
+    if m := re.fullmatch(r"round (\d+)", low):
+        return f"{m.group(1)}ª fase"
+    if m := re.fullmatch(r"(?:qualification|qualifying) round (\d+)", low):
+        return f"Qualificação {m.group(1)}"
+    if m := re.fullmatch(r"(\d+)(?:st|nd|rd|th) round(?: proper)?", low):
+        return f"{m.group(1)}ª fase"
+    return name
+
+
 def _competition_name(tournament: dict) -> str:
     """Nome de exibição do campeonato: o definido em COMPETITION_NAME_OVERRIDES, senão o da fonte."""
     from django.conf import settings
@@ -145,7 +180,65 @@ def _competition_name(tournament: dict) -> str:
 
 
 def fixtures(payload: list) -> list[dict]:
-    return [_event_to_match_item(item) for item in payload or []]
+    items = [_event_to_match_item(item) for item in payload or []]
+    if not any((e.get("roundInfo") or {}).get("slug") for e in payload or []):
+        return items
+    # Copa: a mesma "rodada" numérica pode ser duas fases (ex.: "Round 5" e "Oitavas"). Cada fase vira um passo,
+    # na ordem do primeiro jogo, com o nome em português.
+    first = {}
+    for raw in payload:
+        info = raw.get("roundInfo") or {}
+        key = (info.get("round"), info.get("slug") or "")
+        first[key] = min(first.get(key, 10**12), raw.get("startTimestamp") or 10**12)
+    order = {key: i + 1 for i, key in enumerate(sorted(first, key=lambda k: (first[k], k[0] or 0)))}
+    for raw, item in zip(payload, items):
+        info = raw.get("roundInfo") or {}
+        item["matchday"] = order[(info.get("round"), info.get("slug") or "")]
+        item["round_label"] = stage_label(info) or item["round_label"]
+        item["stage"] = stage_label(info)
+        match = re.search(r"Group\s+([A-Za-z0-9]+)", (raw.get("tournament") or {}).get("name") or "")
+        item["group"] = f"Grupo {match.group(1)}" if match else None
+    return items
+
+
+def bracket(payload: list) -> dict | None:
+    """Chave de mata-mata (`cupTrees` cru) no formato do site: fases com confrontos, agregado e quem avançou."""
+    trees = [t for t in payload or [] if t.get("rounds")]
+    if not trees:
+        return None
+    tree = trees[0]
+    rounds = []
+    for rnd in sorted(tree["rounds"], key=lambda r: r.get("order") or 0):
+        blocks = []
+        for block in sorted(rnd.get("blocks") or [], key=lambda b: b.get("order") or 0):
+            participants = []
+            for part in sorted(block.get("participants") or [], key=lambda p: p.get("order") or 0):
+                team = part.get("team") or {}
+                tid = team.get("id")
+                participants.append({
+                    "team_id": str(tid) if tid is not None else None, "name": team.get("name") or "",
+                    "logo": team_logo_url(tid) if tid else None, "winner": bool(part.get("winner")),
+                    "source_block_id": part.get("sourceBlockId"),
+                })
+            home, away = block.get("homeTeamScore"), block.get("awayTeamScore")
+            blocks.append({
+                "id": block.get("blockId") or block.get("id"), "order": block.get("order") or 0,
+                "finished": bool(block.get("finished")), "in_progress": bool(block.get("eventInProgress")),
+                "legs": block.get("matchesInRound") or 1,
+                "aggregate": {"home": _int_or_none(home), "away": _int_or_none(away)} if home is not None and away is not None else None,
+                "participants": participants, "events": [str(e) for e in block.get("events") or []],
+                "starts_at": _iso(block.get("seriesStartDateTimestamp")),
+            })
+        rounds.append({"id": rnd.get("id"), "order": rnd.get("order") or 0, "type": rnd.get("type"),
+                       "name": stage_label(rnd.get("description")) or rnd.get("description") or "", "blocks": blocks})
+    return {"name": tree.get("name") or "", "rounds": rounds}
+
+
+def _int_or_none(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
 
 
 def live_clock(item, now=None):

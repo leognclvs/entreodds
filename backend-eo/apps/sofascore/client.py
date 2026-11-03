@@ -20,6 +20,7 @@ TTL = {
     "fixtures": timedelta(hours=1),
     "topscorers": timedelta(hours=6),
     "rounds": timedelta(days=1),
+    "cuptrees": timedelta(hours=1),
     "event": timedelta(minutes=15),
     "live": timedelta(seconds=45),
     "team": timedelta(days=2),
@@ -133,8 +134,19 @@ def load_rounds_info(tournament_id: int, season_id: int) -> dict:
         raise
 
 
-def load_round_events(tournament_id: int, season_id: int, round_number: int) -> list:
-    return _get(f"/unique-tournament/{tournament_id}/season/{season_id}/events/round/{round_number}").get("events", []) or []
+def load_round_events(tournament_id: int, season_id: int, round_number: int, slug: str = "", prefix: str = "") -> list:
+    """Jogos de uma rodada. Fases de copa têm nome (`slug`) e, nas eliminatórias, um `prefix` (ex.: 'Qualification')."""
+    path = f"/unique-tournament/{tournament_id}/season/{season_id}/events/round/{round_number}"
+    if slug:
+        path += f"/slug/{slug}"
+        if prefix:
+            path += f"/prefix/{prefix}"
+    return _get(path).get("events", []) or []
+
+
+def load_cuptrees(tournament_id: int, season_id: int) -> list:
+    """Chaves de mata-mata da temporada (`cupTrees`): fases, confrontos, agregado e quem avançou."""
+    return _get(f"/unique-tournament/{tournament_id}/season/{season_id}/cuptrees").get("cupTrees", []) or []
 
 
 def load_all_fixtures(tournament_id: int, season_id: int) -> list:
