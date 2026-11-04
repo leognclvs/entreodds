@@ -86,7 +86,7 @@ export interface SeasonProbabilities {
 
 export interface MixedProjection extends SeasonProbabilities {
   mixed?: boolean;
-  groups?: Record<string, string>;
+  groups?: Record<string, string | null>;
   team_names?: Record<string, string>;
   rounds?: { id: string; name: string; ties: string[] }[];
   ties?: Record<string, { first: string; second: string; probability: number; advance_first: number }[]>;

@@ -19,6 +19,28 @@ from .models import ApiCache
 from .transform import regular_goals
 
 PROFILES = {
+    372: dict(
+        name='Campeonato Paulista Série A1',
+        spec=dict(
+            table=dict(criteria=['points', 'wins', 'goal_diff', 'goals_for'], advance={None: 8}, relegation=2,
+                       relegation_label='Rebaixado', label='Classificado às quartas'),
+            rounds=[
+                dict(id='QF', name='Quartas de final', legs=1, second_leg_home='best_points',
+                     pairs=[('S2', 'S7'), ('S3', 'S6'), ('S1', 'S8'), ('S4', 'S5')]),  # ordem da chave do Sofascore (posição no chaveamento)
+                dict(id='SF', name='Semifinal', legs=1, second_leg_home='best_points',
+                     pairs=[('C2:QF', 'C3:QF'), ('C1:QF', 'C4:QF')]),
+                dict(id='F', name='Final', legs=2, rule='points_pens', second_leg_home='best_points', pairs=[('W:SF1', 'W:SF2')]),
+            ],
+            champion_round='F',
+        ),
+        trees={'main': ['QF', 'SF', 'F']},
+        backtest_points=(0, 16, 32, 48, 64, 'QF', 'SF'),
+        tiebreak_note='Desempate da primeira fase conforme o regulamento: vitórias, saldo de gols e gols pró; cartões e sorteio não são modelados (empates restantes são sorteados).',
+        rule_note=('16 clubes jogam turno único (8 jogos cada); os 8 primeiros vão às quartas e os 2 últimos caem. Quartas (1º x 8º, 2º x 7º, '
+                   '3º x 6º, 4º x 5º) e semifinal (melhores campanhas contra as piores) são em jogo único, com mando do melhor colocado; '
+                   'empate vai direto aos pênaltis. A final pode ser em jogo único ou ida e volta; em ida e volta vence quem somar mais pontos '
+                   'e, empatando, o jogo de volta é decidido nos pênaltis. Fonte: Regulamento Específico do Paulistão A1 2026 da FPF, arts. 9 a 16.'),
+    ),
     382: dict(
         name='Campeonato Paranaense',
         spec=dict(
@@ -94,13 +116,18 @@ def _known_tie(block, round_spec, index, events):
     legs.sort(key=lambda leg: leg[0])
     winner = next((index[str(p['team']['id'])] for p in players if p.get('winner')), None)
     if winner is None and len(legs) == round_spec.get('legs', 1):
-        total = {a: 0, b: 0}
+        total, points = {a: 0, b: 0}, {a: 0, b: 0}
         for _, h, v, hg, ag, _ in legs:
             total[h] += hg
             total[v] += ag
-        if total[a] != total[b]:
+            points[h] += 3 if hg > ag else 1 if hg == ag else 0
+            points[v] += 3 if ag > hg else 1 if hg == ag else 0
+        rule = round_spec.get('rule')
+        if points[a] != points[b] and rule in ('points_gd_pens', 'points_pens'):
+            winner = a if points[a] > points[b] else b
+        elif rule != 'points_pens' and total[a] != total[b]:
             winner = a if total[a] > total[b] else b
-        else:  # empate no agregado: pênaltis do último jogo
+        else:  # empate pela regra da rodada: pênaltis do último jogo
             hp, ap = _penalties(legs[-1][5])
             if hp is not None and ap is not None and hp != ap:
                 winner = legs[-1][1] if hp > ap else legs[-1][2]
@@ -121,7 +148,7 @@ def load_inputs(league):
         group = _group_of(table.get('name'))
         for row in table.get('rows') or []:
             team = row.get('team') or {}
-            if team.get('id') is None or group is None:
+            if team.get('id') is None:
                 continue
             index[str(team['id'])] = len(teams)
             provider_order.setdefault(group, []).append((row.get('position') or 99, len(teams)))
@@ -132,12 +159,17 @@ def load_inputs(league):
     fixed_order = {g: [i for _, i in sorted(pairs)] for g, pairs in provider_order.items()}
 
     league_events, events = _events_by_id(league.tournament_id, league.season_id)
-    results, remaining, seen = [], [], set()
+    results, remaining = [], []
+    # Jogo adiado e remarcado aparece duas vezes no Sofascore (o adiado e o disputado): vale o encerrado, senão o mais recente.
+    chosen = {}
     for event in sorted(league_events, key=lambda e: e.get('startTimestamp') or 0):
         h, a = index.get(str((event.get('homeTeam') or {}).get('id'))), index.get(str((event.get('awayTeam') or {}).get('id')))
-        if h is None or a is None or (h, a) in seen:
+        if h is None or a is None:
             continue
-        seen.add((h, a))
+        finished = (event.get('status') or {}).get('type') == 'finished'
+        if (h, a) not in chosen or finished or not (chosen[(h, a)].get('status') or {}).get('type') == 'finished':
+            chosen[(h, a)] = event
+    for (h, a), event in chosen.items():
         hg, ag = _score(event)
         if (event.get('status') or {}).get('type') == 'finished' and hg is not None:
             results.append((h, a, hg, ag))
@@ -160,7 +192,7 @@ def load_inputs(league):
     trees = ApiCache.objects.filter(cache_key=f'cuptrees:{league.tournament_id}:{league.season_id}').first()
     for tree in (trees.payload if trees and isinstance(trees.payload, list) else []):
         kind = 'relegation' if 'relegation' in str(tree.get('name', '')).lower() else 'main'
-        for round_info, round_id in zip(sorted(tree.get('rounds') or [], key=lambda r: r.get('order', 0)), profile['trees'][kind]):
+        for round_info, round_id in zip(sorted(tree.get('rounds') or [], key=lambda r: r.get('order', 0)), profile['trees'].get(kind, [])):
             round_spec = next(r for r in spec['rounds'] if r['id'] == round_id)
             blocks = sorted([b for b in round_info.get('blocks') or [] if b.get('participants')], key=lambda b: b.get('order', 0))
             for number, block in enumerate(blocks, 1):
@@ -220,7 +252,7 @@ def forecast_mixed(league):
         sample_games_min=min(t['played'] for t in teams), sample_games_max=max(t['played'] for t in teams),
         fetched_at=stamp.isoformat() if stamp else None,
         notes=['Estimativas por simulação da fase de grupos e do mata-mata. ' + data['profile']['rule_note'],
-               'Os critérios de desempate da tabela dos grupos remetem ao Regulamento Geral (RGCP) e ainda não foram confirmados: usamos pontos, vitórias, saldo e gols pró.',
+               data['profile'].get('tiebreak_note', 'Os critérios de desempate da tabela dos grupos remetem ao Regulamento Geral (RGCP) e ainda não foram confirmados: usamos pontos, vitórias, saldo e gols pró.'),
                'Modelo experimental, sem validação histórica de calibração. As porcentagens não são garantias.',
                '0% e 100% só aparecem quando o resultado já está definido; caso contrário os extremos aparecem como <0,1% ou >99,9%.'])
 
@@ -233,6 +265,7 @@ def backtest(league, *, simulations=1500, checkpoints=(0, 12, 24, 36, 'QF', 'SF'
     if data is None:
         return dict(error=reason)
     spec, teams, results, known = data['spec'], data['teams'], data['results'], data['known']
+    checkpoints = data['profile'].get('backtest_points', checkpoints)
     full = simulate_tournament(teams, results, [], spec, known_ties=known, fixed_table=data['fixed_order'], simulations=1)
     if not full['deterministic']:
         return dict(error='A temporada ainda não terminou: não há desfecho real para comparar.')

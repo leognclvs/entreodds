@@ -121,3 +121,40 @@ class DescensoTests(SimpleTestCase):
         model = fit_strengths([equipe(), equipe()], [])
         tie = dict(legs=2, second_leg_home='best_points')
         self.assertEqual(leg_order(tie, 0, 1), [(1, 0), (0, 1)])
+
+
+class TabelaUnicaTests(SimpleTestCase):
+    def formato(self, final_rule):
+        spec = dict(
+            table=dict(advance={None: 8}, relegation=2, relegation_label='Rebaixado'),
+            rounds=[
+                dict(id='QF', name='Quartas', legs=1, second_leg_home='best_points', pairs=[('S2', 'S7'), ('S3', 'S6'), ('S1', 'S8'), ('S4', 'S5')]),
+                dict(id='SF', name='Semifinal', legs=1, second_leg_home='best_points', pairs=[('C2:QF', 'C3:QF'), ('C1:QF', 'C4:QF')]),
+                dict(id='F', name='Final', legs=2, rule=final_rule, second_leg_home='best_points', pairs=[('W:SF1', 'W:SF2')]),
+            ],
+            champion_round='F',
+        )
+        return spec
+
+    def test_tabela_unica_com_rebaixamento_campanha_e_final(self):
+        teams = [equipe(None) for _ in range(16)]
+        remaining = [(a, b) for a in range(16) for b in range(a + 1, 16)]
+        out = simulate_tournament(teams, [], remaining, self.formato('points_pens'), simulations=300, seed=4)
+        soma = lambda chave: sum(t.get(chave, 0) for t in out['teams'])
+        self.assertAlmostEqual(soma('qualify'), 8, places=6)
+        self.assertAlmostEqual(soma('relegated'), 2, places=6)
+        self.assertAlmostEqual(soma('r:SF'), 4, places=6)
+        self.assertAlmostEqual(soma('r:F'), 2, places=6)
+        self.assertAlmostEqual(soma('champion'), 1, places=6)
+        self.assertEqual([c['id'] for c in out['columns']], ['qualify', 'r:QF', 'r:SF', 'r:F', 'champion', 'relegated'])
+
+    def test_final_com_empate_em_pontos_vai_aos_penaltis_sem_olhar_o_saldo(self):
+        rng = random.Random(3)
+        model = fit_strengths([equipe(), equipe()], [])
+        flat = ([1.0, 1.0], [1.0, 1.0])
+        # b vence a ida (1 x 0) e a vence a volta em casa por 3 x 0: 3 pontos para cada; saldo favorece a
+        legs = [(1, 0, 1, 0), (0, 1, 3, 0)]
+        por_saldo = {play_tie(rng, model, *flat, dict(legs=2, rule='points_gd_pens', second_leg_home='best_points'), 0, 1, legs) for _ in range(120)}
+        so_pontos = {play_tie(rng, model, *flat, dict(legs=2, rule='points_pens', second_leg_home='best_points'), 0, 1, legs) for _ in range(120)}
+        self.assertEqual(por_saldo, {0})
+        self.assertEqual(so_pontos, {0, 1})

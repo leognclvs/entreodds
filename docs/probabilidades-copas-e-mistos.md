@@ -15,6 +15,16 @@ volta sem gol fora, "pontos → saldo" e "agregado de gols" escolhem sempre o me
 Não confirmado: desempate da tabela dos grupos (remete ao RGCP; usamos pontos, vitórias, saldo, gols pró).
 Backtest (`tournament_forecast.backtest`): erro de Brier médio cai de 0,17 (antes dos jogos) para 0,02 (antes da final).
 
+### Paulistão Série A1 2026 (REC oficial da FPF, arts. 9 a 16, conferido no PDF)
+16 clubes, turno único (8 jogos cada); 8 primeiros às quartas, 2 últimos rebaixados. Desempate: vitórias, saldo, gols pró,
+cartões (menos vermelhos, menos amarelos) e sorteio — cartões e sorteio não são modelados. Quartas em jogo único (1º×8º, 2º×7º,
+3º×6º, 4º×5º; melhor colocado em casa); semifinal em jogo único por **melhor campanha** (pontos de todas as fases): 1ª×4ª e 2ª×3ª;
+empate em quartas/semifinal vai direto aos pênaltis. Final em jogo único ou ida e volta ("conforme alinhamento FPF–CBF"): em ida e
+volta vence quem somar mais pontos e, empatando, o jogo de volta é decidido nos pênaltis (sem saldo). O melhor campanha joga a
+primeira partida fora e a segunda em casa. Validação: a partir só da tabela, o motor reproduz os 4 confrontos de quartas reais
+de 2026; o resultado final (campeão Palmeiras, rebaixados Velo Clube e Ponte Preta) sai do mesmo motor. Obs.: o Sofascore lista
+o jogo adiado e o remarcado; o código usa o disputado.
+
 ## 1. O que existe hoje
 `apps/predictions/season_forecast.py` + `apps/sofascore/season_forecast.py` projetam **apenas ligas de pontos corridos**:
 forças ofensiva e defensiva por time (Gamma-Poisson, ajustada pelos adversários, `PRIOR_GAMES = 6`), 3000 simulações dos jogos

@@ -18,14 +18,14 @@ function Calor({ valor, provado }: { valor: number; provado: boolean }) {
   );
 }
 
-function Grupo({ nome, data, ids }: { nome: string; data: MixedProjection; ids: string[] }) {
+function Grupo({ nome, data, ids }: { nome: string; data: MixedProjection; ids: string[] }) {  // nome vazio = tabela única
   const nomes = data.team_names ?? {};
   const linhas = (data.teams ?? [])
     .filter((t) => ids.includes(t.team_id))
     .sort((a, b) => (b.probabilities.champion ?? 0) - (a.probabilities.champion ?? 0) || (b.probabilities.qualify ?? 0) - (a.probabilities.qualify ?? 0));
   return (
     <section className="mb-8">
-      <h3 className="mb-2 text-xs font-bold tracking-widest text-stone-500 uppercase">Grupo {nome}</h3>
+      <h3 className="mb-2 text-xs font-bold tracking-widest text-stone-500 uppercase">{nome ? `Grupo ${nome}` : "Fase de pontos"}</h3>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
@@ -86,7 +86,7 @@ export function MixedStandings({ slug, children }: { slug: string; children: Rea
   const [modo, setModo] = useState("tabela");
   const { data, isLoading, isError } = useMixedProjection(slug, modo === "probabilidades");
   const grupos = new Map<string, string[]>();
-  for (const [id, grupo] of Object.entries(data?.groups ?? {})) grupos.set(grupo, [...(grupos.get(grupo) ?? []), id]);
+  for (const [id, grupo] of Object.entries(data?.groups ?? {})) grupos.set(grupo ?? "", [...(grupos.get(grupo ?? "") ?? []), id]);
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Visualização da classificação">
@@ -104,7 +104,7 @@ export function MixedStandings({ slug, children }: { slug: string; children: Rea
       ) : (
         <>
           <p className="mb-3 text-xs text-stone-500">
-            {data.simulations?.toLocaleString("pt-BR")} {data.simulations === 1 ? "cenário (resultado definido)" : "simulações"} · {data.remaining_matches} partidas da fase de grupos restantes · Projeção experimental, sem validação histórica de calibração.
+            {data.simulations?.toLocaleString("pt-BR")} {data.simulations === 1 ? "cenário (resultado definido)" : "simulações"} · {data.remaining_matches} partidas da fase de pontos restantes · Projeção experimental, sem validação histórica de calibração.
           </p>
           {Array.from(grupos.entries()).sort(([a], [b]) => a.localeCompare(b)).map(([nome, ids]) => <Grupo key={nome} nome={nome} data={data} ids={ids} />)}
           <Confrontos data={data} />

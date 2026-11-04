@@ -80,3 +80,32 @@ class ProjecaoMistaTests(TestCase):
     def test_liga_publica_flag_de_projecao_mista(self):
         from .serializers import TrackedLeagueSerializer
         self.assertTrue(TrackedLeagueSerializer(self.league).data['mixed_projection'])
+
+
+class PaulistaoTests(TestCase):
+    def setUp(self):
+        self.league = TrackedLeague.objects.create(name='Paulistão', tournament_id=372, season_id=2, slug='paulista-a1-2')
+        ids = list(range(101, 117))
+        rows = [dict(position=i + 1, team={'id': tid, 'name': f'T{tid}'}, matches=8) for i, tid in enumerate(ids)]
+        ApiCache.objects.create(cache_key='standings:372:2', kind='standings', payload=[dict(name='Paulista, Serie A1 2026', rows=rows)], fetched_at=timezone.now())
+
+    def test_tabela_unica_e_jogo_adiado_remarcado_vale_o_disputado(self):
+        from .tournament_forecast import load_inputs
+        adiado = evento(1, 101, 102, 0, 0, status='postponed', ts=1)
+        adiado['homeScore'], adiado['awayScore'] = {}, {}
+        remarcado = evento(2, 101, 102, 3, 0, ts=2)
+        ApiCache.objects.create(cache_key='json-round:372:2:6', kind='json-round', payload=[adiado, remarcado, evento(3, 103, 104, 1, 1, ts=3)], fetched_at=timezone.now())
+        data, reason = load_inputs(self.league)
+        self.assertIsNone(reason)
+        self.assertEqual(len(data['teams']), 16)
+        self.assertEqual(sorted(data['results']), [(0, 1, 3, 0), (2, 3, 1, 1)])
+        self.assertEqual(data['remaining'], [])
+
+    def test_projecao_do_paulistao_inclui_rebaixamento(self):
+        ApiCache.objects.create(cache_key='json-round:372:2:1', kind='json-round', payload=[evento(1, 101, 102, 1, 0, ts=1), evento(2, 103, 104, 0, 0, status='notstarted', ts=5)], fetched_at=timezone.now())
+        out = forecast(self.league)
+        self.assertTrue(out['available'])
+        total = lambda col: sum(t['probabilities'][col] for t in out['teams'])
+        self.assertAlmostEqual(total('qualify'), 8, places=6)
+        self.assertAlmostEqual(total('relegated'), 2, places=6)
+        self.assertAlmostEqual(total('champion'), 1, places=6)

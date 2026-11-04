@@ -189,12 +189,12 @@ export default function Estatisticas() {
                   <Atualizacao fetchedAt={standings.fetched_at} stale={standings.stale} />
                   {faseAtual ? (
                     <StandingsPorGrupo key={faseAtual} standings={standings.data.filter((s) => s.phase === faseAtual)} />
-                  ) : league.competition_format === "liga" && !standings.data.some((s) => s.group) ? (
-                    <LeagueStandings key={slug} slug={slug} standings={standings.data} />
                   ) : league.mixed_projection ? (
                     <MixedStandings key={slug} slug={slug}>
-                      <StandingsPorGrupo standings={standings.data} />
+                      {standings.data.some((s) => s.group) ? <StandingsPorGrupo standings={standings.data} /> : <StandingsTable standings={standings.data} />}
                     </MixedStandings>
+                  ) : league.competition_format === "liga" && !standings.data.some((s) => s.group) ? (
+                    <LeagueStandings key={slug} slug={slug} standings={standings.data} />
                   ) : (
                     <StandingsPorGrupo standings={standings.data} />
                   )}

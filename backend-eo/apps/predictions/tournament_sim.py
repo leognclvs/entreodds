@@ -71,9 +71,11 @@ def play_tie(rng, model, attack, defense, tie, a, b, known_legs=(), points_out=N
     if points_out is not None:
         points_out[a], points_out[b] = points[a], points[b]
     rule = tie.get('rule', 'aggregate_pens')
-    if tie.get('legs', 1) == 2 and rule == 'points_gd_pens':
+    if tie.get('legs', 1) == 2 and rule in ('points_gd_pens', 'points_pens'):
         if points[a] != points[b]:
             return a if points[a] > points[b] else b
+        if rule == 'points_pens':  # empate em pontos: vai direto aos pênaltis, sem olhar o saldo
+            return _penalty_winner(rng, attack, defense, a, b)
     if scores[a] != scores[b]:
         return a if scores[a] > scores[b] else b
     if tie.get('extra_time') and (tie.get('legs', 1) == 1 or rule == 'aggregate_et_pens'):
@@ -126,6 +128,8 @@ def simulate_tournament(teams, results, remaining, spec, *, known_ties=None, fix
     for i, team in enumerate(teams):
         members.setdefault(team.get('group'), []).append(i)
     rounds = spec['rounds']
+    tie_ids = {r['id']: [f"{r['id']}{n}" for n in range(1, len(r['pairs']) + 1)] for r in rounds}
+    relegation = table_spec.get('relegation') or 0
     reach = [Counter() for _ in teams]
     pair_stats = {}
     decided = not remaining and all(t.get('winner') is not None for t in known_ties.values()) and len(known_ties) == sum(len(r['pairs']) for r in rounds)
@@ -157,12 +161,23 @@ def simulate_tournament(teams, results, remaining, spec, *, known_ties=None, fix
         pool = [table[g][p - 1] for g, positions in (table_spec.get('bottom') or {}).items() for p in positions]
         bottom = sorted(pool, key=lambda i: tuple(-rows[i][k] for k in seed_criteria) + (rng.random(),))
         cumulative = {i: rows[i]['points'] for i in range(len(teams))}  # pontos acumulados: decidem o mando da volta
+        seed_pos = {i: n for n, i in enumerate(seeds)}
+        for ids in table.values():
+            for i in ids[len(ids) - relegation:] if relegation else ():
+                reach[i]['relegated'] += 1
+
+        def token(t):
+            if isinstance(t, str) and t.startswith('C') and ':' in t:  # 'C2:QF' = 2º de melhor campanha entre os vencedores de QF
+                n, round_id = t[1:].split(':')
+                ranked = sorted((winners[x] for x in tie_ids[round_id]), key=lambda i: (-cumulative[i], seed_pos.get(i, 99)))
+                return ranked[int(n) - 1]
+            return _resolve(t, table, seeds, winners, bottom)
         winners = {}
         for round_spec in rounds:
             for number, (left, right) in enumerate(round_spec['pairs'], 1):
                 tie_id = f"{round_spec['id']}{number}"
                 known = known_ties.get(tie_id)
-                a, b = known['pair'] if known else (_resolve(left, table, seeds, winners, bottom), _resolve(right, table, seeds, winners, bottom))
+                a, b = known['pair'] if known else (token(left), token(right))
                 if not known and round_spec.get('second_leg_home') == 'best_points' and cumulative[b] > cumulative[a]:
                     a, b = b, a  # o melhor ranqueado (quem somou mais pontos até aqui) é o 1º citado e joga a volta em casa
                 reach[a][f"r:{round_spec['id']}"] += 1
@@ -188,6 +203,8 @@ def simulate_tournament(teams, results, remaining, spec, *, known_ties=None, fix
     columns = [dict(id='qualify', label=table_spec.get('label', 'Classificado ao mata-mata'), kind='qualify')]
     columns += [dict(id=f"r:{r['id']}", label=f"Disputa: {r['name']}", kind='round') for r in rounds if not r.get('loser_column')]
     columns.append(dict(id='champion', label='Campeão', kind='champion'))
+    if relegation and not any(r.get('loser_column') == 'relegated' for r in rounds):
+        columns.append(dict(id='relegated', label=table_spec.get('relegation_label', 'Rebaixado'), kind='relegated'))
     columns += [dict(id=r['loser_column'], label=r.get('loser_label', 'Eliminado'), kind='relegated') for r in rounds if r.get('loser_column')]
     output_teams = [{key: value / count for key, value in counter.items()} for counter in reach]
     ties = {}
