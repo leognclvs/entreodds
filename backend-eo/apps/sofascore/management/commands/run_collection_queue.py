@@ -89,13 +89,11 @@ for _key, _tid, _path, _country in (
     ("supercopa-do-brasil", 14602, "brazil/supercopa-do-brasil/14602", "Brazil"),
     ("copa-sul-sudeste", 33495, "brazil/copa-sul-sudeste/33495", "Brazil"),
     ("paulista-a3", 1614, "brazil/paulista-serie-a3/1614", "Brazil"),
-    ("paranaense-3", 28750, "brazil/paranaense-3-divisao/28750", "Brazil"),  # verificar: existe também 21143
+    ("paranaense-3", 28750, "brazil/paranaense-3-divisao/28750", "Brazil"),
     ("carioca", 92, "brazil/carioca/92", "Brazil"),
     ("carioca-a2", 18644, "brazil/carioca-serie-a2/18644", "Brazil"),
-    ("carioca-b1", 20902, "brazil/carioca-serie-b1/20902", "Brazil"),  # verificar: existe também 20915
     ("mineiro-modulo-1", 379, "brazil/mineiro-modulo-i/379", "Brazil"),
     ("mineiro-modulo-2", 20069, "brazil/mineiro-modulo-ii/20069", "Brazil"),
-    ("mineiro-segunda-divisao", 20750, "brazil/mineiro-segunda-divisao/20750", "Brazil"),  # "Terceirinha"; verificar: existe também 28732
     ("gaucho-a1", 377, "brazil/gaucho/377", "Brazil"),
     ("gaucho-a2", 18643, "brazil/gaucho-serie-a2/18643", "Brazil"),
     ("gaucho-b", 21133, "brazil/gaucho-serie-b/21133", "Brazil"),
@@ -110,7 +108,7 @@ for _key, _tid, _path, _country in (
     ("supercopa-uefa", 465, "europe/uefa-super-cup/465", "Europe"),
     # França
     ("trophee-des-champions", 339, "france/trophee-des-champions/339", "France"),
-    ("national", 183, "france/national-1/183", "France"),  # verificar: hoje "Ligue 3" (3ª divisão)
+    ("national", 183, "france/national-1/183", "France"),  # confirmado pelo usuário (national-1/183)
     ("national-2", 28153, "france/national-2/28153", "France"),
     # Inglaterra
     ("community-shield", 346, "england/community-shield/346", "England"),
@@ -140,7 +138,8 @@ for _key, _tid, _path, _country in (
     ("mundial-de-clubes", 357, "world/club-world-championship/357", "World"),
     ("copa-intercontinental", 23674, "world/fifa-intercontinental-cup/23674", "World"),
     ("copa-do-mundo", 16, "world/world-championship/16", "World"),
-    # Portugal (Supertaça Cândido de Oliveira: ID do Sofascore ainda não encontrado)
+    # Portugal
+    ("supertaca", 345, "portugal/supertaca/345", "Portugal"),
     ("taca-da-liga", 327, "portugal/taca-da-liga/327", "Portugal"),
     ("liga-3", 17101, "portugal/liga-3/17101", "Portugal"),
     ("campeonato-de-portugal", 10093, "portugal/campeonato-de-portugal/10093", "Portugal"),
