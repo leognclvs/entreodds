@@ -1,0 +1,2668 @@
+{
+  "artifact_kind": "documentation_sample_only",
+  "model_version": "draft-0.1",
+  "prepared_on": "2026-11-04",
+  "numeric_encoding": "decimal strings; no binary floating-point",
+  "coverage": "Selected historical snapshots; not a complete edition and not live-certified",
+  "id_policy": "All IDs except published codes and source identifiers are research-local, not production or provider IDs. No person identity is merged across editions.",
+  "sources": [
+    {
+      "id": "athletics-100m",
+      "url": "https://worldathletics.org/results/olympic-games/2024/the-xxxiii-olympic-games-7153115/men/100-metres/final/result",
+      "retrieved_at": "2026-11-04T18:16:55.893677+00:00",
+      "sha256": "c07851bbde35861d2fd3f1a72e7488856dcb6af4f0c031e648a07a92c547b51a",
+      "local_cache": ".collector/olympics-source-audit/athletics-100m.html",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "athletics-tokyo",
+      "url": "https://worldathletics.org/results/olympic-games/2021/the-xxxii-olympic-games-7132391/men/100-metres/final/result",
+      "retrieved_at": "2026-11-04T18:19:49.172311+00:00",
+      "sha256": "131412b15908c30b92c246c3cd1024d0ec672930c7591822132f9c56702f2aab",
+      "local_cache": ".collector/olympics-source-audit/athletics-tokyo.html",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "swimming-report",
+      "url": "https://resources.fina.org/fina/document/2024/10/03/fbd120cc-9c34-4a55-ac29-ad778d159b0e/Paris-2024-Swimming-Results-Report.pdf",
+      "retrieved_at": "2026-11-04T18:17:02.692697+00:00",
+      "sha256": "e29f959a18231841404754e47721082ef348a639905b7990a03a90ab96b62d7f",
+      "local_cache": ".collector/olympics-source-audit/swimming-report.pdf",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "swimming-final-olympedia",
+      "url": "https://www.olympedia.org/results/2001598",
+      "retrieved_at": "2026-11-04T18:37:21.544324+00:00",
+      "sha256": "4ff99624d83ff848680d02812264754fa9cb148ce1ba7bd0d00893d6b814f676",
+      "local_cache": ".collector/olympics-source-audit/swimming-final-olympedia.html",
+      "source_kind": "historical_research"
+    },
+    {
+      "id": "swimming-silver-teamgb",
+      "url": "https://www.teamgb.com/article/peaty-at-peace-with-near-miss-silver/2Hku4IPOUt8GQbeyAezwKF",
+      "retrieved_at": "2026-11-04T18:37:30.827513+00:00",
+      "sha256": "b8035b44665445a0edd0ddc0e4f43951517756241811758b3c636d7d90046a31",
+      "local_cache": ".collector/olympics-source-audit/swimming-silver-teamgb.html",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "gymnastics-artistic-results",
+      "url": "https://static.usagym.org/PDFs/Results/2024/mw_24olympics.pdf",
+      "retrieved_at": "2026-11-04T18:35:52.999016+00:00",
+      "sha256": "51b234f5414e92bd4f9c28959114a129f9a484450a4b9c91517e5c43b7848e64",
+      "local_cache": ".collector/olympics-source-audit/gymnastics-artistic-results.pdf",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "isu-men",
+      "url": "https://www.isuresults.com/results/season2526/owg2026/CAT001RS.htm",
+      "retrieved_at": "2026-11-04T18:19:38.921763+00:00",
+      "sha256": "76d0abeeafd7601a4e0f31a9b6c7621270efda9b2eff70043244a62ac1cc5cec",
+      "local_cache": ".collector/olympics-source-audit/isu-men.html",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "isu-men-short",
+      "url": "https://www.isuresults.com/results/season2526/owg2026/SEG001.htm",
+      "retrieved_at": "2026-11-04T18:35:47.711722+00:00",
+      "sha256": "f1364fea6d7e47184bd741a15d4f26fb41a4f4097ac46f7c9fc5518ac6159102",
+      "local_cache": ".collector/olympics-source-audit/isu-men-short.html",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "isu-men-free",
+      "url": "https://www.isuresults.com/results/season2526/owg2026/SEG002.htm",
+      "retrieved_at": "2026-11-04T18:35:50.061497+00:00",
+      "sha256": "e1bc710f24e33d1f1fb6d1ab1537d2173a7cabf1edd56b9ae9c04c36a7cbdc8a",
+      "local_cache": ".collector/olympics-source-audit/isu-men-free.html",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "isu-team",
+      "url": "https://www.isuresults.com/results/season2526/owg2026/TEC001RS.htm",
+      "retrieved_at": "2026-11-04T18:19:41.198194+00:00",
+      "sha256": "571a7f03f9b449d0f6ab500fe42d6e8398b3b4a5b67ba990762f9b43db276553",
+      "local_cache": ".collector/olympics-source-audit/isu-team.html",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "isu-beijing",
+      "url": "https://www.isuresults.com/events/owg2022_Men.htm",
+      "retrieved_at": "2026-11-04T18:19:51.724112+00:00",
+      "sha256": "5369b56b73006ea43a1a12c984314fca9ce354b2fb631acbb3dff8aab2855b9f",
+      "local_cache": ".collector/olympics-source-audit/isu-beijing.html",
+      "source_kind": "federation_or_noc_publication"
+    },
+    {
+      "id": "isu-beijing-team-revision",
+      "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/images/press/pressreleases/ISU_Statement_-_OWG_Beijing_2022_%E2%80%93_Final_ranking_confirmed.pdf",
+      "retrieved_at": "2026-11-04T18:40:32.884560+00:00",
+      "sha256": "b1a87c8f23f084c699b0e8af79f092e6209c93d8a0ea688dd8bec206638cf41e",
+      "local_cache": ".collector/olympics-source-audit/isu-beijing-team-revision.pdf",
+      "source_kind": "federation_or_noc_publication"
+    }
+  ],
+  "editions": [
+    {
+      "id": "paris-2024",
+      "label": "Paris 2024",
+      "official_year": 2024,
+      "season_type": "summer",
+      "edition_dates": null,
+      "date_coverage": "only dates explicitly supplied for sampled units"
+    },
+    {
+      "id": "tokyo-2020",
+      "label": "Tokyo 2020",
+      "official_year": 2020,
+      "season_type": "summer",
+      "edition_dates": null,
+      "date_coverage": "only dates explicitly supplied for sampled units"
+    },
+    {
+      "id": "milano-cortina-2026",
+      "label": "Milano Cortina 2026",
+      "official_year": 2026,
+      "season_type": "winter",
+      "edition_dates": null,
+      "date_coverage": "only dates explicitly supplied for sampled units"
+    },
+    {
+      "id": "beijing-2022",
+      "label": "Beijing 2022",
+      "official_year": 2022,
+      "season_type": "winter",
+      "edition_dates": null,
+      "date_coverage": "only dates explicitly supplied for sampled units"
+    }
+  ],
+  "events": [
+    {
+      "id": "paris-ath-100m-men",
+      "edition_id": "paris-2024",
+      "modality": "Atletismo",
+      "published_discipline_code": "ATH",
+      "label_pt": "100 m masculino",
+      "category": "men",
+      "entry_kind": "individual",
+      "metric_id": "running_100m_elapsed_time",
+      "measurement_unit": "s",
+      "better_direction": "lower",
+      "rules_version": null,
+      "catalogue_coverage": "sample_only",
+      "parameters": {
+        "distance_m": 100,
+        "event_type": "track_sprint"
+      }
+    },
+    {
+      "id": "tokyo-ath-100m-men",
+      "edition_id": "tokyo-2020",
+      "modality": "Atletismo",
+      "published_discipline_code": "ATH",
+      "label_pt": "100 m masculino",
+      "category": "men",
+      "entry_kind": "individual",
+      "metric_id": "running_100m_elapsed_time",
+      "measurement_unit": "s",
+      "better_direction": "lower",
+      "rules_version": null,
+      "catalogue_coverage": "sample_only",
+      "parameters": {
+        "distance_m": 100,
+        "event_type": "track_sprint"
+      }
+    },
+    {
+      "id": "paris-swm-100br-men",
+      "edition_id": "paris-2024",
+      "modality": "Natação",
+      "published_discipline_code": "SWM",
+      "label_pt": "100 m peito masculino",
+      "category": "men",
+      "entry_kind": "individual",
+      "metric_id": "swimming_100m_breaststroke_elapsed_time",
+      "measurement_unit": "s",
+      "better_direction": "lower",
+      "rules_version": null,
+      "catalogue_coverage": "sample_only",
+      "parameters": {
+        "distance_m": 100,
+        "stroke": "breaststroke",
+        "pool_length_m": null
+      }
+    },
+    {
+      "id": "paris-gar-aa-women",
+      "edition_id": "paris-2024",
+      "modality": "Ginástica artística",
+      "published_discipline_code": "GAR",
+      "label_pt": "Individual geral feminino",
+      "category": "women",
+      "entry_kind": "individual",
+      "metric_id": "gymnastics_womens_all_around_points",
+      "measurement_unit": "points",
+      "better_direction": "higher",
+      "rules_version": null,
+      "catalogue_coverage": "sample_only",
+      "parameters": {
+        "apparatus": [
+          "vault",
+          "uneven_bars",
+          "balance_beam",
+          "floor"
+        ],
+        "competition_type": "individual_all_around"
+      }
+    },
+    {
+      "id": "milano-fsk-men",
+      "edition_id": "milano-cortina-2026",
+      "modality": "Patinação artística",
+      "published_discipline_code": "FSK",
+      "label_pt": "Individual masculino",
+      "category": "men",
+      "entry_kind": "individual",
+      "metric_id": "figure_skating_individual_points",
+      "measurement_unit": "points",
+      "better_direction": "higher",
+      "rules_version": null,
+      "catalogue_coverage": "sample_only",
+      "parameters": {
+        "competition_type": "individual",
+        "segments": [
+          "short",
+          "free"
+        ]
+      }
+    },
+    {
+      "id": "milano-fsk-team",
+      "edition_id": "milano-cortina-2026",
+      "modality": "Patinação artística",
+      "published_discipline_code": "FSK",
+      "label_pt": "Prova por equipes",
+      "category": "mixed",
+      "entry_kind": "team",
+      "metric_id": "figure_skating_team_placement_points",
+      "measurement_unit": "placement_points",
+      "better_direction": "higher",
+      "rules_version": null,
+      "catalogue_coverage": "sample_only",
+      "parameters": {
+        "competition_type": "team",
+        "segments": null
+      }
+    },
+    {
+      "id": "beijing-fsk-men",
+      "edition_id": "beijing-2022",
+      "modality": "Patinação artística",
+      "published_discipline_code": "FSK",
+      "label_pt": "Individual masculino",
+      "category": "men",
+      "entry_kind": "individual",
+      "metric_id": "figure_skating_individual_points",
+      "measurement_unit": "points",
+      "better_direction": "higher",
+      "rules_version": null,
+      "catalogue_coverage": "sample_only",
+      "parameters": {
+        "competition_type": "individual",
+        "segments": [
+          "short",
+          "free"
+        ]
+      }
+    },
+    {
+      "id": "beijing-fsk-team",
+      "edition_id": "beijing-2022",
+      "modality": "Patinação artística",
+      "published_discipline_code": "FSK",
+      "label_pt": "Prova por equipes",
+      "category": "mixed",
+      "entry_kind": "team",
+      "metric_id": "figure_skating_team_placement_points",
+      "measurement_unit": "placement_points",
+      "better_direction": "higher",
+      "rules_version": null,
+      "catalogue_coverage": "revision_reference_only",
+      "parameters": {
+        "competition_type": "team",
+        "segments": null
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "paris-ath-100m-men-final",
+      "event_id": "paris-ath-100m-men",
+      "label_pt": "Final",
+      "kind": "race",
+      "state": "published_result_snapshot",
+      "local_date": "2024-08-04",
+      "scheduled_start": null,
+      "actual_start": null,
+      "source_id": "athletics-100m",
+      "source_locator": "Final result table, all 8 starters",
+      "source_entry_count": 8,
+      "sample_entry_count": 8,
+      "coverage": "complete_for_sampled_unit",
+      "live_verified": false
+    },
+    {
+      "id": "tokyo-ath-100m-men-final",
+      "event_id": "tokyo-ath-100m-men",
+      "label_pt": "Final",
+      "kind": "race",
+      "state": "published_result_snapshot",
+      "local_date": "2021-08-01",
+      "scheduled_start": null,
+      "actual_start": null,
+      "source_id": "athletics-tokyo",
+      "source_locator": "Final result table, all 8 starters",
+      "source_entry_count": 8,
+      "sample_entry_count": 8,
+      "coverage": "complete_for_sampled_unit",
+      "live_verified": false
+    },
+    {
+      "id": "paris-swm-100br-men-final",
+      "event_id": "paris-swm-100br-men",
+      "label_pt": "Final",
+      "kind": "race",
+      "state": "published_result_snapshot",
+      "local_date": "2024-07-28",
+      "scheduled_start": null,
+      "actual_start": null,
+      "source_id": "swimming-final-olympedia",
+      "source_locator": "Event results summary: Final column, first 8 entries",
+      "source_entry_count": 8,
+      "sample_entry_count": 8,
+      "coverage": "complete_for_sampled_unit",
+      "live_verified": false
+    },
+    {
+      "id": "paris-gar-aa-women-final",
+      "event_id": "paris-gar-aa-women",
+      "label_pt": "Final do individual geral",
+      "kind": "aggregate",
+      "state": "published_result_snapshot",
+      "local_date": "2024-08-01",
+      "scheduled_start": null,
+      "actual_start": null,
+      "source_id": "gymnastics-artistic-results",
+      "source_locator": "PDF physical page 179 (zero-based 178), report GARW1AA---------------FNL---------_73H v1.0, page 1/2, 1 Aug 2024 20:29",
+      "source_entry_count": 24,
+      "sample_entry_count": 4,
+      "coverage": "partial",
+      "live_verified": false
+    },
+    {
+      "id": "milano-fsk-men-classification",
+      "event_id": "milano-fsk-men",
+      "label_pt": "Classificação geral",
+      "kind": "aggregate",
+      "state": "published_result_snapshot",
+      "local_date": "2026-02-13",
+      "scheduled_start": null,
+      "actual_start": null,
+      "source_id": "isu-men",
+      "source_locator": "Men Single Skating, Result table; SP and FS columns are segment ranks",
+      "source_entry_count": 29,
+      "sample_entry_count": 5,
+      "coverage": "partial",
+      "live_verified": false
+    },
+    {
+      "id": "milano-fsk-men-short",
+      "event_id": "milano-fsk-men",
+      "label_pt": "Programa curto",
+      "kind": "segment",
+      "state": "published_result_snapshot",
+      "local_date": "2026-02-10",
+      "scheduled_start": null,
+      "actual_start": null,
+      "source_id": "isu-men-short",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "source_entry_count": 29,
+      "sample_entry_count": 5,
+      "coverage": "partial",
+      "live_verified": false
+    },
+    {
+      "id": "milano-fsk-men-free",
+      "event_id": "milano-fsk-men",
+      "label_pt": "Programa livre",
+      "kind": "segment",
+      "state": "published_result_snapshot",
+      "local_date": "2026-02-13",
+      "scheduled_start": null,
+      "actual_start": null,
+      "source_id": "isu-men-free",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "source_entry_count": 24,
+      "sample_entry_count": 4,
+      "coverage": "partial",
+      "live_verified": false
+    },
+    {
+      "id": "milano-fsk-team-classification",
+      "event_id": "milano-fsk-team",
+      "label_pt": "Classificação por equipes",
+      "kind": "aggregate",
+      "state": "published_result_snapshot",
+      "local_date": "2026-02-08",
+      "scheduled_start": null,
+      "actual_start": null,
+      "source_id": "isu-team",
+      "source_locator": "Team Result table; eight segment placement points in published order",
+      "source_entry_count": 10,
+      "sample_entry_count": 4,
+      "coverage": "partial",
+      "live_verified": false
+    },
+    {
+      "id": "beijing-fsk-men-classification",
+      "event_id": "beijing-fsk-men",
+      "label_pt": "Classificação geral masculina",
+      "kind": "aggregate",
+      "state": "published_result_snapshot",
+      "local_date": null,
+      "scheduled_start": null,
+      "actual_start": null,
+      "source_id": "isu-beijing",
+      "source_locator": "Final Results table, top 3 only",
+      "source_entry_count": 30,
+      "sample_entry_count": 3,
+      "coverage": "partial",
+      "live_verified": false,
+      "source_count_note": "29 classified entries plus one unranked withdrawn entry (Vincent ZHOU), present in the source."
+    }
+  ],
+  "entries": [
+    {
+      "id": "paris-ath-100m-men-entry-1",
+      "event_id": "paris-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Noah LYLES",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "1328",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:USA"
+    },
+    {
+      "id": "paris-ath-100m-men-entry-2",
+      "event_id": "paris-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Kishane THOMPSON",
+      "person_id": null,
+      "delegation_code_raw": "JAM",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "915",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:JAM"
+    },
+    {
+      "id": "paris-ath-100m-men-entry-3",
+      "event_id": "paris-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Fred KERLEY",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "1319",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:USA"
+    },
+    {
+      "id": "paris-ath-100m-men-entry-4",
+      "event_id": "paris-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Akani SIMBINE",
+      "person_id": null,
+      "delegation_code_raw": "RSA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "1191",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:RSA"
+    },
+    {
+      "id": "paris-ath-100m-men-entry-5",
+      "event_id": "paris-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Lamont Marcell JACOBS",
+      "person_id": null,
+      "delegation_code_raw": "ITA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "856",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:ITA"
+    },
+    {
+      "id": "paris-ath-100m-men-entry-6",
+      "event_id": "paris-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Letsile TEBOGO",
+      "person_id": null,
+      "delegation_code_raw": "BOT",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "415",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:BOT"
+    },
+    {
+      "id": "paris-ath-100m-men-entry-7",
+      "event_id": "paris-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Kenneth BEDNAREK",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "1292",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:USA"
+    },
+    {
+      "id": "paris-ath-100m-men-entry-8",
+      "event_id": "paris-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Oblique SEVILLE",
+      "person_id": null,
+      "delegation_code_raw": "JAM",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "912",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:JAM"
+    },
+    {
+      "id": "tokyo-ath-100m-men-entry-1",
+      "event_id": "tokyo-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Lamont Marcell JACOBS",
+      "person_id": null,
+      "delegation_code_raw": "ITA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "2428",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "tokyo-2020:ITA"
+    },
+    {
+      "id": "tokyo-ath-100m-men-entry-2",
+      "event_id": "tokyo-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Fred KERLEY",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "3940",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "tokyo-2020:USA"
+    },
+    {
+      "id": "tokyo-ath-100m-men-entry-3",
+      "event_id": "tokyo-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Andre DE GRASSE",
+      "person_id": null,
+      "delegation_code_raw": "CAN",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "1425",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "tokyo-2020:CAN"
+    },
+    {
+      "id": "tokyo-ath-100m-men-entry-4",
+      "event_id": "tokyo-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Akani SIMBINE",
+      "person_id": null,
+      "delegation_code_raw": "RSA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "3435",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "tokyo-2020:RSA"
+    },
+    {
+      "id": "tokyo-ath-100m-men-entry-5",
+      "event_id": "tokyo-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Ronnie BAKER",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "3903",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "tokyo-2020:USA"
+    },
+    {
+      "id": "tokyo-ath-100m-men-entry-6",
+      "event_id": "tokyo-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Bingtian SU",
+      "person_id": null,
+      "delegation_code_raw": "CHN",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "1499",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "tokyo-2020:CHN"
+    },
+    {
+      "id": "tokyo-ath-100m-men-entry-7",
+      "event_id": "tokyo-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Enoch ADEGOKE",
+      "person_id": null,
+      "delegation_code_raw": "NGR",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "3056",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "tokyo-2020:NGR"
+    },
+    {
+      "id": "tokyo-ath-100m-men-entry-8",
+      "event_id": "tokyo-ath-100m-men",
+      "participant_kind": "individual",
+      "source_name": "Zharnel HUGHES",
+      "person_id": null,
+      "delegation_code_raw": "GBR",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "2051",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "tokyo-2020:GBR"
+    },
+    {
+      "id": "paris-swm-100br-men-entry-1",
+      "event_id": "paris-swm-100br-men",
+      "participant_kind": "individual",
+      "source_name": "Nicolò Martinenghi",
+      "person_id": null,
+      "delegation_code_raw": "ITA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:ITA"
+    },
+    {
+      "id": "paris-swm-100br-men-entry-2",
+      "event_id": "paris-swm-100br-men",
+      "participant_kind": "individual",
+      "source_name": "Adam Peaty",
+      "person_id": null,
+      "delegation_code_raw": "GBR",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:GBR"
+    },
+    {
+      "id": "paris-swm-100br-men-entry-3",
+      "event_id": "paris-swm-100br-men",
+      "participant_kind": "individual",
+      "source_name": "Nic Fink",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:USA"
+    },
+    {
+      "id": "paris-swm-100br-men-entry-4",
+      "event_id": "paris-swm-100br-men",
+      "participant_kind": "individual",
+      "source_name": "Melvin Imoudu",
+      "person_id": null,
+      "delegation_code_raw": "GER",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:GER"
+    },
+    {
+      "id": "paris-swm-100br-men-entry-5",
+      "event_id": "paris-swm-100br-men",
+      "participant_kind": "individual",
+      "source_name": "Lucas Matzerath",
+      "person_id": null,
+      "delegation_code_raw": "GER",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:GER"
+    },
+    {
+      "id": "paris-swm-100br-men-entry-6",
+      "event_id": "paris-swm-100br-men",
+      "participant_kind": "individual",
+      "source_name": "Arno Kamminga",
+      "person_id": null,
+      "delegation_code_raw": "NED",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:NED"
+    },
+    {
+      "id": "paris-swm-100br-men-entry-7",
+      "event_id": "paris-swm-100br-men",
+      "participant_kind": "individual",
+      "source_name": "Qin Haiyang",
+      "person_id": null,
+      "delegation_code_raw": "CHN",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:CHN"
+    },
+    {
+      "id": "paris-swm-100br-men-entry-8",
+      "event_id": "paris-swm-100br-men",
+      "participant_kind": "individual",
+      "source_name": "Caspar Corbeau",
+      "person_id": null,
+      "delegation_code_raw": "NED",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:NED"
+    },
+    {
+      "id": "paris-gar-aa-women-entry-1",
+      "event_id": "paris-gar-aa-women",
+      "participant_kind": "individual",
+      "source_name": "BILES Simone",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "391",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:USA"
+    },
+    {
+      "id": "paris-gar-aa-women-entry-2",
+      "event_id": "paris-gar-aa-women",
+      "participant_kind": "individual",
+      "source_name": "ANDRADE Rebeca",
+      "person_id": null,
+      "delegation_code_raw": "BRA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "310",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:BRA"
+    },
+    {
+      "id": "paris-gar-aa-women-entry-3",
+      "event_id": "paris-gar-aa-women",
+      "participant_kind": "individual",
+      "source_name": "LEE Sunisa",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "394",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:USA"
+    },
+    {
+      "id": "paris-gar-aa-women-entry-4",
+      "event_id": "paris-gar-aa-women",
+      "participant_kind": "individual",
+      "source_name": "SARAIVA Flavia",
+      "person_id": null,
+      "delegation_code_raw": "BRA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": "313",
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "paris-2024:BRA"
+    },
+    {
+      "id": "milano-fsk-men-entry-1",
+      "event_id": "milano-fsk-men",
+      "participant_kind": "individual",
+      "source_name": "SHAIDOROV Mikhail",
+      "person_id": null,
+      "delegation_code_raw": "KAZ",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "milano-cortina-2026:KAZ"
+    },
+    {
+      "id": "milano-fsk-men-entry-2",
+      "event_id": "milano-fsk-men",
+      "participant_kind": "individual",
+      "source_name": "KAGIYAMA Yuma",
+      "person_id": null,
+      "delegation_code_raw": "JPN",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "milano-cortina-2026:JPN"
+    },
+    {
+      "id": "milano-fsk-men-entry-3",
+      "event_id": "milano-fsk-men",
+      "participant_kind": "individual",
+      "source_name": "SATO Shun",
+      "person_id": null,
+      "delegation_code_raw": "JPN",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "milano-cortina-2026:JPN"
+    },
+    {
+      "id": "milano-fsk-men-entry-4",
+      "event_id": "milano-fsk-men",
+      "participant_kind": "individual",
+      "source_name": "GUMENNIK Petr",
+      "person_id": null,
+      "delegation_code_raw": "AIN",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "milano-cortina-2026:AIN"
+    },
+    {
+      "id": "milano-fsk-men-entry-5",
+      "event_id": "milano-fsk-men",
+      "participant_kind": "individual",
+      "source_name": "GUARINO SABATE Tomas",
+      "person_id": null,
+      "delegation_code_raw": "ESP",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "milano-cortina-2026:ESP"
+    },
+    {
+      "id": "milano-fsk-team-entry-1",
+      "event_id": "milano-fsk-team",
+      "participant_kind": "team",
+      "source_name": "United States of America",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "milano-cortina-2026:USA"
+    },
+    {
+      "id": "milano-fsk-team-entry-2",
+      "event_id": "milano-fsk-team",
+      "participant_kind": "team",
+      "source_name": "Japan",
+      "person_id": null,
+      "delegation_code_raw": "JPN",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "milano-cortina-2026:JPN"
+    },
+    {
+      "id": "milano-fsk-team-entry-3",
+      "event_id": "milano-fsk-team",
+      "participant_kind": "team",
+      "source_name": "Italy",
+      "person_id": null,
+      "delegation_code_raw": "ITA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "milano-cortina-2026:ITA"
+    },
+    {
+      "id": "milano-fsk-team-entry-4",
+      "event_id": "milano-fsk-team",
+      "participant_kind": "team",
+      "source_name": "France",
+      "person_id": null,
+      "delegation_code_raw": "FRA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "milano-cortina-2026:FRA"
+    },
+    {
+      "id": "beijing-fsk-men-entry-1",
+      "event_id": "beijing-fsk-men",
+      "participant_kind": "individual",
+      "source_name": "Nathan CHEN",
+      "person_id": null,
+      "delegation_code_raw": "USA",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "beijing-2022:USA"
+    },
+    {
+      "id": "beijing-fsk-men-entry-2",
+      "event_id": "beijing-fsk-men",
+      "participant_kind": "individual",
+      "source_name": "Yuma KAGIYAMA",
+      "person_id": null,
+      "delegation_code_raw": "JPN",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "beijing-2022:JPN"
+    },
+    {
+      "id": "beijing-fsk-men-entry-3",
+      "event_id": "beijing-fsk-men",
+      "participant_kind": "individual",
+      "source_name": "Shoma UNO",
+      "person_id": null,
+      "delegation_code_raw": "JPN",
+      "delegation_code_system": "published source NOC/representation code",
+      "bib": null,
+      "roster": null,
+      "identity_resolution": "not performed across editions",
+      "delegation_id": "beijing-2022:JPN"
+    }
+  ],
+  "results": [
+    {
+      "id": "paris-ath-100m-men-final-result-paris-ath-100m-men-entry-1",
+      "event_id": "paris-ath-100m-men",
+      "unit_id": "paris-ath-100m-men-final",
+      "entry_id": "paris-ath-100m-men-entry-1",
+      "official_rank": 1,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.79",
+        "unit": "s",
+        "raw_display": "9.79 PB",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-100m",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [
+        "PB"
+      ],
+      "reaction_time_seconds": "0.178",
+      "published_tiebreak": {
+        "fractional_seconds": ".784",
+        "resolved_seconds": "9.784",
+        "precision_seconds": "0.001"
+      }
+    },
+    {
+      "id": "paris-ath-100m-men-final-result-paris-ath-100m-men-entry-2",
+      "event_id": "paris-ath-100m-men",
+      "unit_id": "paris-ath-100m-men-final",
+      "entry_id": "paris-ath-100m-men-entry-2",
+      "official_rank": 2,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.79",
+        "unit": "s",
+        "raw_display": "9.79",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-100m",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [],
+      "reaction_time_seconds": "0.176",
+      "published_tiebreak": {
+        "fractional_seconds": ".789",
+        "resolved_seconds": "9.789",
+        "precision_seconds": "0.001"
+      }
+    },
+    {
+      "id": "paris-ath-100m-men-final-result-paris-ath-100m-men-entry-3",
+      "event_id": "paris-ath-100m-men",
+      "unit_id": "paris-ath-100m-men-final",
+      "entry_id": "paris-ath-100m-men-entry-3",
+      "official_rank": 3,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.81",
+        "unit": "s",
+        "raw_display": "9.81 SB",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-100m",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [
+        "SB"
+      ],
+      "reaction_time_seconds": "0.108"
+    },
+    {
+      "id": "paris-ath-100m-men-final-result-paris-ath-100m-men-entry-4",
+      "event_id": "paris-ath-100m-men",
+      "unit_id": "paris-ath-100m-men-final",
+      "entry_id": "paris-ath-100m-men-entry-4",
+      "official_rank": 4,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.82",
+        "unit": "s",
+        "raw_display": "9.82 NR",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-100m",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [
+        "NR"
+      ],
+      "reaction_time_seconds": "0.149"
+    },
+    {
+      "id": "paris-ath-100m-men-final-result-paris-ath-100m-men-entry-5",
+      "event_id": "paris-ath-100m-men",
+      "unit_id": "paris-ath-100m-men-final",
+      "entry_id": "paris-ath-100m-men-entry-5",
+      "official_rank": 5,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.85",
+        "unit": "s",
+        "raw_display": "9.85 SB",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-100m",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [
+        "SB"
+      ],
+      "reaction_time_seconds": "0.114"
+    },
+    {
+      "id": "paris-ath-100m-men-final-result-paris-ath-100m-men-entry-6",
+      "event_id": "paris-ath-100m-men",
+      "unit_id": "paris-ath-100m-men-final",
+      "entry_id": "paris-ath-100m-men-entry-6",
+      "official_rank": 6,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.86",
+        "unit": "s",
+        "raw_display": "9.86 NR",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-100m",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [
+        "NR"
+      ],
+      "reaction_time_seconds": "0.178"
+    },
+    {
+      "id": "paris-ath-100m-men-final-result-paris-ath-100m-men-entry-7",
+      "event_id": "paris-ath-100m-men",
+      "unit_id": "paris-ath-100m-men-final",
+      "entry_id": "paris-ath-100m-men-entry-7",
+      "official_rank": 7,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.88",
+        "unit": "s",
+        "raw_display": "9.88",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-100m",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [],
+      "reaction_time_seconds": "0.163"
+    },
+    {
+      "id": "paris-ath-100m-men-final-result-paris-ath-100m-men-entry-8",
+      "event_id": "paris-ath-100m-men",
+      "unit_id": "paris-ath-100m-men-final",
+      "entry_id": "paris-ath-100m-men-entry-8",
+      "official_rank": 8,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.91",
+        "unit": "s",
+        "raw_display": "9.91",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-100m",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [],
+      "reaction_time_seconds": "0.171"
+    },
+    {
+      "id": "tokyo-ath-100m-men-final-result-tokyo-ath-100m-men-entry-1",
+      "event_id": "tokyo-ath-100m-men",
+      "unit_id": "tokyo-ath-100m-men-final",
+      "entry_id": "tokyo-ath-100m-men-entry-1",
+      "official_rank": 1,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.80",
+        "unit": "s",
+        "raw_display": "9.80 AR",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-tokyo",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [
+        "AR"
+      ],
+      "reaction_time_seconds": "0.161"
+    },
+    {
+      "id": "tokyo-ath-100m-men-final-result-tokyo-ath-100m-men-entry-2",
+      "event_id": "tokyo-ath-100m-men",
+      "unit_id": "tokyo-ath-100m-men-final",
+      "entry_id": "tokyo-ath-100m-men-entry-2",
+      "official_rank": 2,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.84",
+        "unit": "s",
+        "raw_display": "9.84 PB",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-tokyo",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [
+        "PB"
+      ],
+      "reaction_time_seconds": "0.128"
+    },
+    {
+      "id": "tokyo-ath-100m-men-final-result-tokyo-ath-100m-men-entry-3",
+      "event_id": "tokyo-ath-100m-men",
+      "unit_id": "tokyo-ath-100m-men-final",
+      "entry_id": "tokyo-ath-100m-men-entry-3",
+      "official_rank": 3,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.89",
+        "unit": "s",
+        "raw_display": "9.89 PB",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-tokyo",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [
+        "PB"
+      ],
+      "reaction_time_seconds": "0.155"
+    },
+    {
+      "id": "tokyo-ath-100m-men-final-result-tokyo-ath-100m-men-entry-4",
+      "event_id": "tokyo-ath-100m-men",
+      "unit_id": "tokyo-ath-100m-men-final",
+      "entry_id": "tokyo-ath-100m-men-entry-4",
+      "official_rank": 4,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.93",
+        "unit": "s",
+        "raw_display": "9.93",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-tokyo",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [],
+      "reaction_time_seconds": "0.141"
+    },
+    {
+      "id": "tokyo-ath-100m-men-final-result-tokyo-ath-100m-men-entry-5",
+      "event_id": "tokyo-ath-100m-men",
+      "unit_id": "tokyo-ath-100m-men-final",
+      "entry_id": "tokyo-ath-100m-men-entry-5",
+      "official_rank": 5,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.95",
+        "unit": "s",
+        "raw_display": "9.95",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-tokyo",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [],
+      "reaction_time_seconds": "0.148"
+    },
+    {
+      "id": "tokyo-ath-100m-men-final-result-tokyo-ath-100m-men-entry-6",
+      "event_id": "tokyo-ath-100m-men",
+      "unit_id": "tokyo-ath-100m-men-final",
+      "entry_id": "tokyo-ath-100m-men-entry-6",
+      "official_rank": 6,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": "9.98",
+        "unit": "s",
+        "raw_display": "9.98",
+        "published_resolution": "0.01"
+      },
+      "source_id": "athletics-tokyo",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [],
+      "reaction_time_seconds": "0.167"
+    },
+    {
+      "id": "tokyo-ath-100m-men-final-result-tokyo-ath-100m-men-entry-7",
+      "event_id": "tokyo-ath-100m-men",
+      "unit_id": "tokyo-ath-100m-men-final",
+      "entry_id": "tokyo-ath-100m-men-entry-7",
+      "official_rank": null,
+      "classification_status": "did_not_finish",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": null,
+        "unit": "s",
+        "raw_display": "DNF",
+        "published_resolution": null
+      },
+      "source_id": "athletics-tokyo",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [],
+      "reaction_time_seconds": "0.157"
+    },
+    {
+      "id": "tokyo-ath-100m-men-final-result-tokyo-ath-100m-men-entry-8",
+      "event_id": "tokyo-ath-100m-men",
+      "unit_id": "tokyo-ath-100m-men-final",
+      "entry_id": "tokyo-ath-100m-men-entry-8",
+      "official_rank": null,
+      "classification_status": "disqualified",
+      "measurement": {
+        "metric_id": "running_100m_elapsed_time",
+        "value": null,
+        "unit": "s",
+        "raw_display": "DQ",
+        "published_resolution": null
+      },
+      "source_id": "athletics-tokyo",
+      "source_locator": "Final result table, all 8 starters",
+      "qualifiers": [],
+      "reaction_time_seconds": null
+    },
+    {
+      "id": "paris-swm-100br-men-final-result-paris-swm-100br-men-entry-1",
+      "event_id": "paris-swm-100br-men",
+      "unit_id": "paris-swm-100br-men-final",
+      "entry_id": "paris-swm-100br-men-entry-1",
+      "official_rank": 1,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "swimming_100m_breaststroke_elapsed_time",
+        "value": "59.03",
+        "unit": "s",
+        "raw_display": "59.03 (1)",
+        "published_resolution": "0.01"
+      },
+      "source_id": "swimming-final-olympedia",
+      "source_locator": "Event results summary: Final column, first 8 entries",
+      "tie_group_id": null,
+      "precision_seconds": "0.01"
+    },
+    {
+      "id": "paris-swm-100br-men-final-result-paris-swm-100br-men-entry-2",
+      "event_id": "paris-swm-100br-men",
+      "unit_id": "paris-swm-100br-men-final",
+      "entry_id": "paris-swm-100br-men-entry-2",
+      "official_rank": 2,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "swimming_100m_breaststroke_elapsed_time",
+        "value": "59.05",
+        "unit": "s",
+        "raw_display": "59.05 (=2)",
+        "published_resolution": "0.01"
+      },
+      "source_id": "swimming-final-olympedia",
+      "source_locator": "Event results summary: Final column, first 8 entries",
+      "tie_group_id": "paris-swm-100br-men-silver-tie",
+      "precision_seconds": "0.01"
+    },
+    {
+      "id": "paris-swm-100br-men-final-result-paris-swm-100br-men-entry-3",
+      "event_id": "paris-swm-100br-men",
+      "unit_id": "paris-swm-100br-men-final",
+      "entry_id": "paris-swm-100br-men-entry-3",
+      "official_rank": 2,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "swimming_100m_breaststroke_elapsed_time",
+        "value": "59.05",
+        "unit": "s",
+        "raw_display": "59.05 (=2)",
+        "published_resolution": "0.01"
+      },
+      "source_id": "swimming-final-olympedia",
+      "source_locator": "Event results summary: Final column, first 8 entries",
+      "tie_group_id": "paris-swm-100br-men-silver-tie",
+      "precision_seconds": "0.01"
+    },
+    {
+      "id": "paris-swm-100br-men-final-result-paris-swm-100br-men-entry-4",
+      "event_id": "paris-swm-100br-men",
+      "unit_id": "paris-swm-100br-men-final",
+      "entry_id": "paris-swm-100br-men-entry-4",
+      "official_rank": 4,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "swimming_100m_breaststroke_elapsed_time",
+        "value": "59.11",
+        "unit": "s",
+        "raw_display": "59.11 (4)",
+        "published_resolution": "0.01"
+      },
+      "source_id": "swimming-final-olympedia",
+      "source_locator": "Event results summary: Final column, first 8 entries",
+      "tie_group_id": null,
+      "precision_seconds": "0.01"
+    },
+    {
+      "id": "paris-swm-100br-men-final-result-paris-swm-100br-men-entry-5",
+      "event_id": "paris-swm-100br-men",
+      "unit_id": "paris-swm-100br-men-final",
+      "entry_id": "paris-swm-100br-men-entry-5",
+      "official_rank": 5,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "swimming_100m_breaststroke_elapsed_time",
+        "value": "59.30",
+        "unit": "s",
+        "raw_display": "59.30 (5)",
+        "published_resolution": "0.01"
+      },
+      "source_id": "swimming-final-olympedia",
+      "source_locator": "Event results summary: Final column, first 8 entries",
+      "tie_group_id": null,
+      "precision_seconds": "0.01"
+    },
+    {
+      "id": "paris-swm-100br-men-final-result-paris-swm-100br-men-entry-6",
+      "event_id": "paris-swm-100br-men",
+      "unit_id": "paris-swm-100br-men-final",
+      "entry_id": "paris-swm-100br-men-entry-6",
+      "official_rank": 6,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "swimming_100m_breaststroke_elapsed_time",
+        "value": "59.32",
+        "unit": "s",
+        "raw_display": "59.32 (6)",
+        "published_resolution": "0.01"
+      },
+      "source_id": "swimming-final-olympedia",
+      "source_locator": "Event results summary: Final column, first 8 entries",
+      "tie_group_id": null,
+      "precision_seconds": "0.01"
+    },
+    {
+      "id": "paris-swm-100br-men-final-result-paris-swm-100br-men-entry-7",
+      "event_id": "paris-swm-100br-men",
+      "unit_id": "paris-swm-100br-men-final",
+      "entry_id": "paris-swm-100br-men-entry-7",
+      "official_rank": 7,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "swimming_100m_breaststroke_elapsed_time",
+        "value": "59.50",
+        "unit": "s",
+        "raw_display": "59.50 (7)",
+        "published_resolution": "0.01"
+      },
+      "source_id": "swimming-final-olympedia",
+      "source_locator": "Event results summary: Final column, first 8 entries",
+      "tie_group_id": null,
+      "precision_seconds": "0.01"
+    },
+    {
+      "id": "paris-swm-100br-men-final-result-paris-swm-100br-men-entry-8",
+      "event_id": "paris-swm-100br-men",
+      "unit_id": "paris-swm-100br-men-final",
+      "entry_id": "paris-swm-100br-men-entry-8",
+      "official_rank": 8,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "swimming_100m_breaststroke_elapsed_time",
+        "value": "59.98",
+        "unit": "s",
+        "raw_display": "59.98 (8)",
+        "published_resolution": "0.01"
+      },
+      "source_id": "swimming-final-olympedia",
+      "source_locator": "Event results summary: Final column, first 8 entries",
+      "tie_group_id": null,
+      "precision_seconds": "0.01"
+    },
+    {
+      "id": "paris-gar-aa-women-final-result-paris-gar-aa-women-entry-1",
+      "event_id": "paris-gar-aa-women",
+      "unit_id": "paris-gar-aa-women-final",
+      "entry_id": "paris-gar-aa-women-entry-1",
+      "official_rank": 1,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "gymnastics_womens_all_around_points",
+        "value": "59.131",
+        "unit": "points",
+        "raw_display": "59.131",
+        "published_resolution": "0.001"
+      },
+      "source_id": "gymnastics-artistic-results",
+      "source_locator": "PDF physical page 179 (zero-based 178), report GARW1AA---------------FNL---------_73H v1.0, page 1/2, 1 Aug 2024 20:29",
+      "apparatus_results": [
+        {
+          "apparatus": "vault",
+          "difficulty": "6.400",
+          "execution": "9.366",
+          "final_score": "15.766",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 1
+        },
+        {
+          "apparatus": "uneven_bars",
+          "difficulty": "6.200",
+          "execution": "7.533",
+          "final_score": "13.733",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 17
+        },
+        {
+          "apparatus": "balance_beam",
+          "difficulty": "6.400",
+          "execution": "8.166",
+          "final_score": "14.566",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 1
+        },
+        {
+          "apparatus": "floor",
+          "difficulty": "6.900",
+          "execution": "8.166",
+          "final_score": "15.066",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 1
+        }
+      ],
+      "aggregation": "sum of final apparatus scores; penalties already included"
+    },
+    {
+      "id": "paris-gar-aa-women-final-result-paris-gar-aa-women-entry-2",
+      "event_id": "paris-gar-aa-women",
+      "unit_id": "paris-gar-aa-women-final",
+      "entry_id": "paris-gar-aa-women-entry-2",
+      "official_rank": 2,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "gymnastics_womens_all_around_points",
+        "value": "57.932",
+        "unit": "points",
+        "raw_display": "57.932",
+        "published_resolution": "0.001"
+      },
+      "source_id": "gymnastics-artistic-results",
+      "source_locator": "PDF physical page 179 (zero-based 178), report GARW1AA---------------FNL---------_73H v1.0, page 1/2, 1 Aug 2024 20:29",
+      "apparatus_results": [
+        {
+          "apparatus": "vault",
+          "difficulty": "5.600",
+          "execution": "9.500",
+          "final_score": "15.100",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 2
+        },
+        {
+          "apparatus": "uneven_bars",
+          "difficulty": "6.200",
+          "execution": "8.466",
+          "final_score": "14.666",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 4
+        },
+        {
+          "apparatus": "balance_beam",
+          "difficulty": "6.100",
+          "execution": "8.033",
+          "final_score": "14.133",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 5
+        },
+        {
+          "apparatus": "floor",
+          "difficulty": "5.900",
+          "execution": "8.233",
+          "final_score": "14.033",
+          "penalty_adjustment": "-0.100",
+          "penalty_cell": "explicit",
+          "apparatus_rank": 2
+        }
+      ],
+      "aggregation": "sum of final apparatus scores; penalties already included"
+    },
+    {
+      "id": "paris-gar-aa-women-final-result-paris-gar-aa-women-entry-3",
+      "event_id": "paris-gar-aa-women",
+      "unit_id": "paris-gar-aa-women-final",
+      "entry_id": "paris-gar-aa-women-entry-3",
+      "official_rank": 3,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "gymnastics_womens_all_around_points",
+        "value": "56.465",
+        "unit": "points",
+        "raw_display": "56.465",
+        "published_resolution": "0.001"
+      },
+      "source_id": "gymnastics-artistic-results",
+      "source_locator": "PDF physical page 179 (zero-based 178), report GARW1AA---------------FNL---------_73H v1.0, page 1/2, 1 Aug 2024 20:29",
+      "apparatus_results": [
+        {
+          "apparatus": "vault",
+          "difficulty": "5.000",
+          "execution": "8.933",
+          "final_score": "13.933",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 7
+        },
+        {
+          "apparatus": "uneven_bars",
+          "difficulty": "6.400",
+          "execution": "8.466",
+          "final_score": "14.866",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 2
+        },
+        {
+          "apparatus": "balance_beam",
+          "difficulty": "6.200",
+          "execution": "7.800",
+          "final_score": "14.000",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 8
+        },
+        {
+          "apparatus": "floor",
+          "difficulty": "5.400",
+          "execution": "8.266",
+          "final_score": "13.666",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 4
+        }
+      ],
+      "aggregation": "sum of final apparatus scores; penalties already included"
+    },
+    {
+      "id": "paris-gar-aa-women-final-result-paris-gar-aa-women-entry-4",
+      "event_id": "paris-gar-aa-women",
+      "unit_id": "paris-gar-aa-women-final",
+      "entry_id": "paris-gar-aa-women-entry-4",
+      "official_rank": 9,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "gymnastics_womens_all_around_points",
+        "value": "54.032",
+        "unit": "points",
+        "raw_display": "54.032",
+        "published_resolution": "0.001"
+      },
+      "source_id": "gymnastics-artistic-results",
+      "source_locator": "PDF physical page 179 (zero-based 178), report GARW1AA---------------FNL---------_73H v1.0, page 1/2, 1 Aug 2024 20:29",
+      "apparatus_results": [
+        {
+          "apparatus": "vault",
+          "difficulty": "5.000",
+          "execution": "8.633",
+          "final_score": "13.633",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 14
+        },
+        {
+          "apparatus": "uneven_bars",
+          "difficulty": "5.600",
+          "execution": "8.300",
+          "final_score": "13.900",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 11
+        },
+        {
+          "apparatus": "balance_beam",
+          "difficulty": "5.900",
+          "execution": "8.366",
+          "final_score": "14.266",
+          "penalty_adjustment": null,
+          "penalty_cell": "blank_in_source",
+          "apparatus_rank": 3
+        },
+        {
+          "apparatus": "floor",
+          "difficulty": "5.400",
+          "execution": "7.133",
+          "final_score": "12.233",
+          "penalty_adjustment": "-0.300",
+          "penalty_cell": "explicit",
+          "apparatus_rank": 23
+        }
+      ],
+      "aggregation": "sum of final apparatus scores; penalties already included"
+    },
+    {
+      "id": "milano-fsk-men-classification-result-milano-fsk-men-entry-1",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-classification",
+      "entry_id": "milano-fsk-men-entry-1",
+      "official_rank": 1,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "291.58",
+        "unit": "points",
+        "raw_display": "291.58",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men",
+      "source_locator": "Men Single Skating, Result table; SP and FS columns are segment ranks",
+      "segment_placements": {
+        "short": 5,
+        "free": 1
+      },
+      "component_result_ids": [
+        "milano-fsk-men-short-result-milano-fsk-men-entry-1",
+        "milano-fsk-men-free-result-milano-fsk-men-entry-1"
+      ],
+      "score_coverage": "short_and_free"
+    },
+    {
+      "id": "milano-fsk-men-classification-result-milano-fsk-men-entry-2",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-classification",
+      "entry_id": "milano-fsk-men-entry-2",
+      "official_rank": 2,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "280.06",
+        "unit": "points",
+        "raw_display": "280.06",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men",
+      "source_locator": "Men Single Skating, Result table; SP and FS columns are segment ranks",
+      "segment_placements": {
+        "short": 2,
+        "free": 6
+      },
+      "component_result_ids": [
+        "milano-fsk-men-short-result-milano-fsk-men-entry-2",
+        "milano-fsk-men-free-result-milano-fsk-men-entry-2"
+      ],
+      "score_coverage": "short_and_free"
+    },
+    {
+      "id": "milano-fsk-men-classification-result-milano-fsk-men-entry-3",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-classification",
+      "entry_id": "milano-fsk-men-entry-3",
+      "official_rank": 3,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "274.90",
+        "unit": "points",
+        "raw_display": "274.90",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men",
+      "source_locator": "Men Single Skating, Result table; SP and FS columns are segment ranks",
+      "segment_placements": {
+        "short": 9,
+        "free": 3
+      },
+      "component_result_ids": [
+        "milano-fsk-men-short-result-milano-fsk-men-entry-3",
+        "milano-fsk-men-free-result-milano-fsk-men-entry-3"
+      ],
+      "score_coverage": "short_and_free"
+    },
+    {
+      "id": "milano-fsk-men-classification-result-milano-fsk-men-entry-4",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-classification",
+      "entry_id": "milano-fsk-men-entry-4",
+      "official_rank": 6,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "271.21",
+        "unit": "points",
+        "raw_display": "271.21",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men",
+      "source_locator": "Men Single Skating, Result table; SP and FS columns are segment ranks",
+      "segment_placements": {
+        "short": 12,
+        "free": 4
+      },
+      "component_result_ids": [
+        "milano-fsk-men-short-result-milano-fsk-men-entry-4",
+        "milano-fsk-men-free-result-milano-fsk-men-entry-4"
+      ],
+      "score_coverage": "short_and_free"
+    },
+    {
+      "id": "milano-fsk-men-classification-result-milano-fsk-men-entry-5",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-classification",
+      "entry_id": "milano-fsk-men-entry-5",
+      "official_rank": 25,
+      "classification_status": "did_not_advance",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "69.80",
+        "unit": "points",
+        "raw_display": "69.80",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men",
+      "source_locator": "Men Single Skating, Result table; SP and FS columns are segment ranks",
+      "segment_placements": {
+        "short": 25,
+        "free": null
+      },
+      "component_result_ids": [
+        "milano-fsk-men-short-result-milano-fsk-men-entry-5"
+      ],
+      "score_coverage": "short_only_no_free_start"
+    },
+    {
+      "id": "milano-fsk-men-short-result-milano-fsk-men-entry-2",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-short",
+      "entry_id": "milano-fsk-men-entry-2",
+      "official_rank": 2,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "103.07",
+        "unit": "points",
+        "raw_display": "103.07",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men-short",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "technical_elements": "56.50",
+      "program_components": "46.57",
+      "deductions": "0.00",
+      "qualified_for_free": true
+    },
+    {
+      "id": "milano-fsk-men-short-result-milano-fsk-men-entry-1",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-short",
+      "entry_id": "milano-fsk-men-entry-1",
+      "official_rank": 5,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "92.94",
+        "unit": "points",
+        "raw_display": "92.94",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men-short",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "technical_elements": "52.45",
+      "program_components": "40.49",
+      "deductions": "0.00",
+      "qualified_for_free": true
+    },
+    {
+      "id": "milano-fsk-men-short-result-milano-fsk-men-entry-3",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-short",
+      "entry_id": "milano-fsk-men-entry-3",
+      "official_rank": 9,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "88.70",
+        "unit": "points",
+        "raw_display": "88.70",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men-short",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "technical_elements": "46.77",
+      "program_components": "41.93",
+      "deductions": "0.00",
+      "qualified_for_free": true
+    },
+    {
+      "id": "milano-fsk-men-short-result-milano-fsk-men-entry-4",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-short",
+      "entry_id": "milano-fsk-men-entry-4",
+      "official_rank": 12,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "86.72",
+        "unit": "points",
+        "raw_display": "86.72",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men-short",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "technical_elements": "48.43",
+      "program_components": "38.29",
+      "deductions": "0.00",
+      "qualified_for_free": true
+    },
+    {
+      "id": "milano-fsk-men-short-result-milano-fsk-men-entry-5",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-short",
+      "entry_id": "milano-fsk-men-entry-5",
+      "official_rank": 25,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "69.80",
+        "unit": "points",
+        "raw_display": "69.80",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men-short",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "technical_elements": "34.25",
+      "program_components": "35.55",
+      "deductions": "0.00",
+      "qualified_for_free": false
+    },
+    {
+      "id": "milano-fsk-men-free-result-milano-fsk-men-entry-1",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-free",
+      "entry_id": "milano-fsk-men-entry-1",
+      "official_rank": 1,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "198.64",
+        "unit": "points",
+        "raw_display": "198.64",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men-free",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "technical_elements": "114.68",
+      "program_components": "83.96",
+      "deductions": "0.00",
+      "qualified_for_free": null
+    },
+    {
+      "id": "milano-fsk-men-free-result-milano-fsk-men-entry-3",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-free",
+      "entry_id": "milano-fsk-men-entry-3",
+      "official_rank": 3,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "186.20",
+        "unit": "points",
+        "raw_display": "186.20",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men-free",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "technical_elements": "101.85",
+      "program_components": "84.35",
+      "deductions": "0.00",
+      "qualified_for_free": null
+    },
+    {
+      "id": "milano-fsk-men-free-result-milano-fsk-men-entry-4",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-free",
+      "entry_id": "milano-fsk-men-entry-4",
+      "official_rank": 4,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "184.49",
+        "unit": "points",
+        "raw_display": "184.49",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men-free",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "technical_elements": "103.84",
+      "program_components": "80.65",
+      "deductions": "0.00",
+      "qualified_for_free": null
+    },
+    {
+      "id": "milano-fsk-men-free-result-milano-fsk-men-entry-2",
+      "event_id": "milano-fsk-men",
+      "unit_id": "milano-fsk-men-free",
+      "entry_id": "milano-fsk-men-entry-2",
+      "official_rank": 6,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "176.99",
+        "unit": "points",
+        "raw_display": "176.99",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-men-free",
+      "source_locator": "Result Details table; TSS, TES, PCS, Ded.",
+      "technical_elements": "92.15",
+      "program_components": "85.84",
+      "deductions": "1.00",
+      "qualified_for_free": null
+    },
+    {
+      "id": "milano-fsk-team-classification-result-milano-fsk-team-entry-1",
+      "event_id": "milano-fsk-team",
+      "unit_id": "milano-fsk-team-classification",
+      "entry_id": "milano-fsk-team-entry-1",
+      "official_rank": 1,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_team_placement_points",
+        "value": "69",
+        "unit": "placement_points",
+        "raw_display": "69",
+        "published_resolution": "1"
+      },
+      "source_id": "isu-team",
+      "source_locator": "Team Result table; eight segment placement points in published order",
+      "segment_points": [
+        {
+          "segment": "men_short",
+          "value": "9",
+          "source_raw": "9"
+        },
+        {
+          "segment": "men_free",
+          "value": "10",
+          "source_raw": "10"
+        },
+        {
+          "segment": "women_short",
+          "value": "9",
+          "source_raw": "9"
+        },
+        {
+          "segment": "women_free",
+          "value": "8",
+          "source_raw": "8"
+        },
+        {
+          "segment": "pairs_short",
+          "value": "6",
+          "source_raw": "6"
+        },
+        {
+          "segment": "pairs_free",
+          "value": "7",
+          "source_raw": "7"
+        },
+        {
+          "segment": "dance_rhythm",
+          "value": "10",
+          "source_raw": "10"
+        },
+        {
+          "segment": "dance_free",
+          "value": "10",
+          "source_raw": "10"
+        }
+      ],
+      "roster_coverage": "not collected; no per-athlete medal attribution"
+    },
+    {
+      "id": "milano-fsk-team-classification-result-milano-fsk-team-entry-2",
+      "event_id": "milano-fsk-team",
+      "unit_id": "milano-fsk-team-classification",
+      "entry_id": "milano-fsk-team-entry-2",
+      "official_rank": 2,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_team_placement_points",
+        "value": "68",
+        "unit": "placement_points",
+        "raw_display": "68",
+        "published_resolution": "1"
+      },
+      "source_id": "isu-team",
+      "source_locator": "Team Result table; eight segment placement points in published order",
+      "segment_points": [
+        {
+          "segment": "men_short",
+          "value": "10",
+          "source_raw": "10"
+        },
+        {
+          "segment": "men_free",
+          "value": "9",
+          "source_raw": "9"
+        },
+        {
+          "segment": "women_short",
+          "value": "10",
+          "source_raw": "10"
+        },
+        {
+          "segment": "women_free",
+          "value": "10",
+          "source_raw": "10"
+        },
+        {
+          "segment": "pairs_short",
+          "value": "10",
+          "source_raw": "10"
+        },
+        {
+          "segment": "pairs_free",
+          "value": "10",
+          "source_raw": "10"
+        },
+        {
+          "segment": "dance_rhythm",
+          "value": "3",
+          "source_raw": "3"
+        },
+        {
+          "segment": "dance_free",
+          "value": "6",
+          "source_raw": "6"
+        }
+      ],
+      "roster_coverage": "not collected; no per-athlete medal attribution"
+    },
+    {
+      "id": "milano-fsk-team-classification-result-milano-fsk-team-entry-3",
+      "event_id": "milano-fsk-team",
+      "unit_id": "milano-fsk-team-classification",
+      "entry_id": "milano-fsk-team-entry-3",
+      "official_rank": 3,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_team_placement_points",
+        "value": "60",
+        "unit": "placement_points",
+        "raw_display": "60",
+        "published_resolution": "1"
+      },
+      "source_id": "isu-team",
+      "source_locator": "Team Result table; eight segment placement points in published order",
+      "segment_points": [
+        {
+          "segment": "men_short",
+          "value": "6",
+          "source_raw": "6"
+        },
+        {
+          "segment": "men_free",
+          "value": "8",
+          "source_raw": "8"
+        },
+        {
+          "segment": "women_short",
+          "value": "8",
+          "source_raw": "8"
+        },
+        {
+          "segment": "women_free",
+          "value": "7",
+          "source_raw": "7"
+        },
+        {
+          "segment": "pairs_short",
+          "value": "8",
+          "source_raw": "8"
+        },
+        {
+          "segment": "pairs_free",
+          "value": "8",
+          "source_raw": "8"
+        },
+        {
+          "segment": "dance_rhythm",
+          "value": "6",
+          "source_raw": "6"
+        },
+        {
+          "segment": "dance_free",
+          "value": "9",
+          "source_raw": "9"
+        }
+      ],
+      "roster_coverage": "not collected; no per-athlete medal attribution"
+    },
+    {
+      "id": "milano-fsk-team-classification-result-milano-fsk-team-entry-4",
+      "event_id": "milano-fsk-team",
+      "unit_id": "milano-fsk-team-classification",
+      "entry_id": "milano-fsk-team-entry-4",
+      "official_rank": 6,
+      "classification_status": "did_not_advance",
+      "measurement": {
+        "metric_id": "figure_skating_team_placement_points",
+        "value": null,
+        "unit": "placement_points",
+        "raw_display": "FNR",
+        "published_resolution": null
+      },
+      "source_id": "isu-team",
+      "source_locator": "Team Result table; eight segment placement points in published order",
+      "segment_points": [
+        {
+          "segment": "men_short",
+          "value": "7",
+          "source_raw": "7"
+        },
+        {
+          "segment": "men_free",
+          "value": null,
+          "source_raw": "-"
+        },
+        {
+          "segment": "women_short",
+          "value": "4",
+          "source_raw": "4"
+        },
+        {
+          "segment": "women_free",
+          "value": null,
+          "source_raw": "-"
+        },
+        {
+          "segment": "pairs_short",
+          "value": "4",
+          "source_raw": "4"
+        },
+        {
+          "segment": "pairs_free",
+          "value": null,
+          "source_raw": "-"
+        },
+        {
+          "segment": "dance_rhythm",
+          "value": "9",
+          "source_raw": "9"
+        },
+        {
+          "segment": "dance_free",
+          "value": null,
+          "source_raw": "-"
+        }
+      ],
+      "roster_coverage": "not collected; no per-athlete medal attribution"
+    },
+    {
+      "id": "beijing-fsk-men-classification-result-beijing-fsk-men-entry-1",
+      "event_id": "beijing-fsk-men",
+      "unit_id": "beijing-fsk-men-classification",
+      "entry_id": "beijing-fsk-men-entry-1",
+      "official_rank": 1,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "332.60",
+        "unit": "points",
+        "raw_display": "332.60",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-beijing",
+      "source_locator": "Final Results table, top 3 only",
+      "segment_placements": {
+        "short": 1,
+        "free": 1
+      },
+      "component_result_ids": [],
+      "component_coverage": "segment scores not collected"
+    },
+    {
+      "id": "beijing-fsk-men-classification-result-beijing-fsk-men-entry-2",
+      "event_id": "beijing-fsk-men",
+      "unit_id": "beijing-fsk-men-classification",
+      "entry_id": "beijing-fsk-men-entry-2",
+      "official_rank": 2,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "310.05",
+        "unit": "points",
+        "raw_display": "310.05",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-beijing",
+      "source_locator": "Final Results table, top 3 only",
+      "segment_placements": {
+        "short": 2,
+        "free": 2
+      },
+      "component_result_ids": [],
+      "component_coverage": "segment scores not collected"
+    },
+    {
+      "id": "beijing-fsk-men-classification-result-beijing-fsk-men-entry-3",
+      "event_id": "beijing-fsk-men",
+      "unit_id": "beijing-fsk-men-classification",
+      "entry_id": "beijing-fsk-men-entry-3",
+      "official_rank": 3,
+      "classification_status": "classified",
+      "measurement": {
+        "metric_id": "figure_skating_individual_points",
+        "value": "293.00",
+        "unit": "points",
+        "raw_display": "293.00",
+        "published_resolution": "0.01"
+      },
+      "source_id": "isu-beijing",
+      "source_locator": "Final Results table, top 3 only",
+      "segment_placements": {
+        "short": 3,
+        "free": 5
+      },
+      "component_result_ids": [],
+      "component_coverage": "segment scores not collected"
+    }
+  ],
+  "observations": [
+    {
+      "id": "paris-swm-100br-men-best-heats",
+      "event_id": "paris-swm-100br-men",
+      "phase": "heats",
+      "observation_kind": "best_time_across_phase",
+      "athlete_name_raw": "CORBEAU Caspar",
+      "value_seconds": "59.04",
+      "official_rank": null,
+      "race_unit_id": null,
+      "medal": null,
+      "source_id": "swimming-report",
+      "source_locator": "PDF page 13, Men 100m Breaststroke, Best time column",
+      "warning": "Other fastest reaction/split columns in this summary may belong to different swimmers; they are not attached to this athlete."
+    },
+    {
+      "id": "paris-swm-100br-men-best-semifinal",
+      "event_id": "paris-swm-100br-men",
+      "phase": "semifinal",
+      "observation_kind": "best_time_across_phase",
+      "athlete_name_raw": "PEATY Adam",
+      "value_seconds": "58.86",
+      "official_rank": null,
+      "race_unit_id": null,
+      "medal": null,
+      "source_id": "swimming-report",
+      "source_locator": "PDF page 13, Men 100m Breaststroke, Best time column",
+      "warning": "Other fastest reaction/split columns in this summary may belong to different swimmers; they are not attached to this athlete."
+    },
+    {
+      "id": "paris-swm-100br-men-best-final",
+      "event_id": "paris-swm-100br-men",
+      "phase": "final",
+      "observation_kind": "best_time_across_phase",
+      "athlete_name_raw": "MARTINENGHI Nicolo",
+      "value_seconds": "59.03",
+      "official_rank": null,
+      "race_unit_id": null,
+      "medal": null,
+      "source_id": "swimming-report",
+      "source_locator": "PDF page 13, Men 100m Breaststroke, Best time column",
+      "warning": "Other fastest reaction/split columns in this summary may belong to different swimmers; they are not attached to this athlete."
+    }
+  ],
+  "medal_assertions": [
+    {
+      "id": "paris-swm-100br-men-award-paris-swm-100br-men-entry-1",
+      "event_id": "paris-swm-100br-men",
+      "entry_id": "paris-swm-100br-men-entry-1",
+      "delegation_code_raw": "ITA",
+      "medal": "gold",
+      "attribution_level": "entry",
+      "count_in_delegation_table": 1,
+      "source_id": "swimming-final-olympedia",
+      "corroborating_sources": [
+        "swimming-silver-teamgb",
+        "swimming-report"
+      ],
+      "coverage": "this final only; not the edition medal table",
+      "delegation_id": "paris-2024:ITA"
+    },
+    {
+      "id": "paris-swm-100br-men-award-paris-swm-100br-men-entry-2",
+      "event_id": "paris-swm-100br-men",
+      "entry_id": "paris-swm-100br-men-entry-2",
+      "delegation_code_raw": "GBR",
+      "medal": "silver",
+      "attribution_level": "entry",
+      "count_in_delegation_table": 1,
+      "source_id": "swimming-final-olympedia",
+      "corroborating_sources": [
+        "swimming-silver-teamgb",
+        "swimming-report"
+      ],
+      "coverage": "this final only; not the edition medal table",
+      "delegation_id": "paris-2024:GBR"
+    },
+    {
+      "id": "paris-swm-100br-men-award-paris-swm-100br-men-entry-3",
+      "event_id": "paris-swm-100br-men",
+      "entry_id": "paris-swm-100br-men-entry-3",
+      "delegation_code_raw": "USA",
+      "medal": "silver",
+      "attribution_level": "entry",
+      "count_in_delegation_table": 1,
+      "source_id": "swimming-final-olympedia",
+      "corroborating_sources": [
+        "swimming-silver-teamgb",
+        "swimming-report"
+      ],
+      "coverage": "this final only; not the edition medal table",
+      "delegation_id": "paris-2024:USA"
+    }
+  ],
+  "revision_cases": [
+    {
+      "id": "beijing-team-2024-confirmation",
+      "event_id": "beijing-fsk-team",
+      "source_id": "isu-beijing-team-revision",
+      "decision_date": "2024-08-02",
+      "previous_order": null,
+      "confirmed_order": [
+        {
+          "official_rank": 1,
+          "delegation_code_raw": "USA",
+          "delegation_id": "beijing-2022:USA"
+        },
+        {
+          "official_rank": 2,
+          "delegation_code_raw": "JPN",
+          "delegation_id": "beijing-2022:JPN"
+        },
+        {
+          "official_rank": 3,
+          "delegation_code_raw": "ROC",
+          "delegation_id": "beijing-2022:ROC"
+        }
+      ],
+      "points": null,
+      "award_delivery_status": "not inferred from ranking confirmation",
+      "source_locator": "PDF physical page 1, ISU statement 2 Aug 2024",
+      "scope": "historical decision reference; not a global check of every later decision",
+      "model_requirement": "Version and supersede classification/medal projections; keep observation time separate from decision date."
+    }
+  ],
+  "comparison_cases": [
+    {
+      "id": "athletics-final-winner-times",
+      "unit_ids": [
+        "tokyo-ath-100m-men-final",
+        "paris-ath-100m-men-final"
+      ],
+      "allowed": "Display officially published winner times for the same event definition with edition/date context.",
+      "derived_delta_seconds": "-0.01",
+      "derivation": "9.79 minus 9.80, using published hundredths, not unpublished precision",
+      "not_allowed": "Treat this as the personal improvement of one athlete or compare all athletics/swimming times because their unit is seconds."
+    },
+    {
+      "id": "skating-edition-score-context",
+      "unit_ids": [
+        "beijing-fsk-men-classification",
+        "milano-fsk-men-classification"
+      ],
+      "allowed": "Show each official rank/score alongside its edition.",
+      "cross_edition_score_ranking": "blocked_pending_rules_version_validation",
+      "reason": "Both scales are points but rules/scoring equivalence has not been established."
+    }
+  ],
+  "delegations": [
+    {
+      "id": "paris-2024:USA",
+      "edition_id": "paris-2024",
+      "published_code": "USA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "paris-2024:JAM",
+      "edition_id": "paris-2024",
+      "published_code": "JAM",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "paris-2024:RSA",
+      "edition_id": "paris-2024",
+      "published_code": "RSA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "paris-2024:ITA",
+      "edition_id": "paris-2024",
+      "published_code": "ITA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "paris-2024:BOT",
+      "edition_id": "paris-2024",
+      "published_code": "BOT",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "tokyo-2020:ITA",
+      "edition_id": "tokyo-2020",
+      "published_code": "ITA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "tokyo-2020:USA",
+      "edition_id": "tokyo-2020",
+      "published_code": "USA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "tokyo-2020:CAN",
+      "edition_id": "tokyo-2020",
+      "published_code": "CAN",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "tokyo-2020:RSA",
+      "edition_id": "tokyo-2020",
+      "published_code": "RSA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "tokyo-2020:CHN",
+      "edition_id": "tokyo-2020",
+      "published_code": "CHN",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "tokyo-2020:NGR",
+      "edition_id": "tokyo-2020",
+      "published_code": "NGR",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "tokyo-2020:GBR",
+      "edition_id": "tokyo-2020",
+      "published_code": "GBR",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "paris-2024:GBR",
+      "edition_id": "paris-2024",
+      "published_code": "GBR",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "paris-2024:GER",
+      "edition_id": "paris-2024",
+      "published_code": "GER",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "paris-2024:NED",
+      "edition_id": "paris-2024",
+      "published_code": "NED",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "paris-2024:CHN",
+      "edition_id": "paris-2024",
+      "published_code": "CHN",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "paris-2024:BRA",
+      "edition_id": "paris-2024",
+      "published_code": "BRA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "milano-cortina-2026:KAZ",
+      "edition_id": "milano-cortina-2026",
+      "published_code": "KAZ",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "milano-cortina-2026:JPN",
+      "edition_id": "milano-cortina-2026",
+      "published_code": "JPN",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "milano-cortina-2026:AIN",
+      "edition_id": "milano-cortina-2026",
+      "published_code": "AIN",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "special_representation_code"
+    },
+    {
+      "id": "milano-cortina-2026:ESP",
+      "edition_id": "milano-cortina-2026",
+      "published_code": "ESP",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "milano-cortina-2026:USA",
+      "edition_id": "milano-cortina-2026",
+      "published_code": "USA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "milano-cortina-2026:ITA",
+      "edition_id": "milano-cortina-2026",
+      "published_code": "ITA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "milano-cortina-2026:FRA",
+      "edition_id": "milano-cortina-2026",
+      "published_code": "FRA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "beijing-2022:USA",
+      "edition_id": "beijing-2022",
+      "published_code": "USA",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "beijing-2022:JPN",
+      "edition_id": "beijing-2022",
+      "published_code": "JPN",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "published_noc_code"
+    },
+    {
+      "id": "beijing-2022:ROC",
+      "edition_id": "beijing-2022",
+      "published_code": "ROC",
+      "code_system": "source NOC/representation code, not ISO country code",
+      "country_id": null,
+      "representation_kind": "special_representation_code"
+    }
+  ]
+}

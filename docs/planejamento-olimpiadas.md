@@ -95,7 +95,7 @@ Para validar a estrutura, selecionar uma edição de Verão e uma de Inverno e e
 ## Sequência sugerida
 
 1. Prioridades consolidadas e levantamento inicial de fontes concluído; proposta de edições/modalidades registrada no relatório.
-2. Validar o modelo com amostras reais dos diferentes formatos.
+2. Recorte documental validado com 49 resultados de quatro modalidades e quatro edi??es: [evid?ncias e limites](olimpiadas/validacao-modelo.md), [contrato l?gico](olimpiadas/contrato-dados.md). Expandir para formatos ainda n?o exercitados. Implementa??o permanece pendente por orienta??o do usu?rio.
 3. Construir edição, modalidades, calendário, resultados e medalhas.
 4. Acrescentar perfis, recorte Brasil e detalhes das provas já cobertas.
 5. Habilitar atualização ao vivo por modalidade após testar a fonte e a recuperação de falhas.

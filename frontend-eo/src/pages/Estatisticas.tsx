@@ -122,6 +122,7 @@ export default function Estatisticas() {
 
   // Chaveamento: jogos por id (placar de cada partida de ida e volta).
   const jogos = useMemo(() => new Map((fixtures?.data ?? []).map((m) => [m.id, m])), [fixtures]);
+  const playoffsDeOutraDivisao = arvoresPlayoffs.filter((t) => !t.rounds.some((r) => r.blocks.some((b) => b.events.some((e) => jogos.has(e)))));
 
   return (
     <div className="flex flex-col gap-8 sm:flex-row">
@@ -245,7 +246,15 @@ export default function Estatisticas() {
               <>
                 {chave && <Atualizacao fetchedAt={chave.fetched_at} stale={chave.stale} />}
                 {partidasPlayoffs.length > 0 ? (
-                  <Playoffs partidas={partidasPlayoffs} />
+                  <>
+                    <Playoffs partidas={partidasPlayoffs} />
+                    {playoffsDeOutraDivisao.length > 0 && chave?.data && (
+                      // Ex.: o playoff de acesso à divisão acima, cujos jogos pertencem ao torneio de cima (não estão nas partidas desta liga).
+                      <div className="mt-8">
+                        <KnockoutBracket bracket={{ ...chave.data, trees: playoffsDeOutraDivisao }} jogos={jogos} />
+                      </div>
+                    )}
+                  </>
                 ) : (
                   chave?.data && (
                     <>

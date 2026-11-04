@@ -1,0 +1,50 @@
+﻿prova_id;unidade_id;participante;delegacao_publicada;posicao_oficial;estado_resultado;valor_decimal;unidade_medida;valor_original;fonte_id;localizador
+paris-ath-100m-men;paris-ath-100m-men-final;Noah LYLES;USA;1;classified;9.79;s;9.79 PB;athletics-100m;Final result table, all 8 starters
+paris-ath-100m-men;paris-ath-100m-men-final;Kishane THOMPSON;JAM;2;classified;9.79;s;9.79;athletics-100m;Final result table, all 8 starters
+paris-ath-100m-men;paris-ath-100m-men-final;Fred KERLEY;USA;3;classified;9.81;s;9.81 SB;athletics-100m;Final result table, all 8 starters
+paris-ath-100m-men;paris-ath-100m-men-final;Akani SIMBINE;RSA;4;classified;9.82;s;9.82 NR;athletics-100m;Final result table, all 8 starters
+paris-ath-100m-men;paris-ath-100m-men-final;Lamont Marcell JACOBS;ITA;5;classified;9.85;s;9.85 SB;athletics-100m;Final result table, all 8 starters
+paris-ath-100m-men;paris-ath-100m-men-final;Letsile TEBOGO;BOT;6;classified;9.86;s;9.86 NR;athletics-100m;Final result table, all 8 starters
+paris-ath-100m-men;paris-ath-100m-men-final;Kenneth BEDNAREK;USA;7;classified;9.88;s;9.88;athletics-100m;Final result table, all 8 starters
+paris-ath-100m-men;paris-ath-100m-men-final;Oblique SEVILLE;JAM;8;classified;9.91;s;9.91;athletics-100m;Final result table, all 8 starters
+tokyo-ath-100m-men;tokyo-ath-100m-men-final;Lamont Marcell JACOBS;ITA;1;classified;9.80;s;9.80 AR;athletics-tokyo;Final result table, all 8 starters
+tokyo-ath-100m-men;tokyo-ath-100m-men-final;Fred KERLEY;USA;2;classified;9.84;s;9.84 PB;athletics-tokyo;Final result table, all 8 starters
+tokyo-ath-100m-men;tokyo-ath-100m-men-final;Andre DE GRASSE;CAN;3;classified;9.89;s;9.89 PB;athletics-tokyo;Final result table, all 8 starters
+tokyo-ath-100m-men;tokyo-ath-100m-men-final;Akani SIMBINE;RSA;4;classified;9.93;s;9.93;athletics-tokyo;Final result table, all 8 starters
+tokyo-ath-100m-men;tokyo-ath-100m-men-final;Ronnie BAKER;USA;5;classified;9.95;s;9.95;athletics-tokyo;Final result table, all 8 starters
+tokyo-ath-100m-men;tokyo-ath-100m-men-final;Bingtian SU;CHN;6;classified;9.98;s;9.98;athletics-tokyo;Final result table, all 8 starters
+tokyo-ath-100m-men;tokyo-ath-100m-men-final;Enoch ADEGOKE;NGR;;did_not_finish;;s;DNF;athletics-tokyo;Final result table, all 8 starters
+tokyo-ath-100m-men;tokyo-ath-100m-men-final;Zharnel HUGHES;GBR;;disqualified;;s;DQ;athletics-tokyo;Final result table, all 8 starters
+paris-swm-100br-men;paris-swm-100br-men-final;Nicolò Martinenghi;ITA;1;classified;59.03;s;59.03 (1);swimming-final-olympedia;Event results summary: Final column, first 8 entries
+paris-swm-100br-men;paris-swm-100br-men-final;Adam Peaty;GBR;2;classified;59.05;s;59.05 (=2);swimming-final-olympedia;Event results summary: Final column, first 8 entries
+paris-swm-100br-men;paris-swm-100br-men-final;Nic Fink;USA;2;classified;59.05;s;59.05 (=2);swimming-final-olympedia;Event results summary: Final column, first 8 entries
+paris-swm-100br-men;paris-swm-100br-men-final;Melvin Imoudu;GER;4;classified;59.11;s;59.11 (4);swimming-final-olympedia;Event results summary: Final column, first 8 entries
+paris-swm-100br-men;paris-swm-100br-men-final;Lucas Matzerath;GER;5;classified;59.30;s;59.30 (5);swimming-final-olympedia;Event results summary: Final column, first 8 entries
+paris-swm-100br-men;paris-swm-100br-men-final;Arno Kamminga;NED;6;classified;59.32;s;59.32 (6);swimming-final-olympedia;Event results summary: Final column, first 8 entries
+paris-swm-100br-men;paris-swm-100br-men-final;Qin Haiyang;CHN;7;classified;59.50;s;59.50 (7);swimming-final-olympedia;Event results summary: Final column, first 8 entries
+paris-swm-100br-men;paris-swm-100br-men-final;Caspar Corbeau;NED;8;classified;59.98;s;59.98 (8);swimming-final-olympedia;Event results summary: Final column, first 8 entries
+paris-gar-aa-women;paris-gar-aa-women-final;BILES Simone;USA;1;classified;59.131;points;59.131;gymnastics-artistic-results;PDF physical page 179 (zero-based 178), report GARW1AA---------------FNL---------_73H v1.0, page 1/2, 1 Aug 2024 20:29
+paris-gar-aa-women;paris-gar-aa-women-final;ANDRADE Rebeca;BRA;2;classified;57.932;points;57.932;gymnastics-artistic-results;PDF physical page 179 (zero-based 178), report GARW1AA---------------FNL---------_73H v1.0, page 1/2, 1 Aug 2024 20:29
+paris-gar-aa-women;paris-gar-aa-women-final;LEE Sunisa;USA;3;classified;56.465;points;56.465;gymnastics-artistic-results;PDF physical page 179 (zero-based 178), report GARW1AA---------------FNL---------_73H v1.0, page 1/2, 1 Aug 2024 20:29
+paris-gar-aa-women;paris-gar-aa-women-final;SARAIVA Flavia;BRA;9;classified;54.032;points;54.032;gymnastics-artistic-results;PDF physical page 179 (zero-based 178), report GARW1AA---------------FNL---------_73H v1.0, page 1/2, 1 Aug 2024 20:29
+milano-fsk-men;milano-fsk-men-classification;SHAIDOROV Mikhail;KAZ;1;classified;291.58;points;291.58;isu-men;"Men Single Skating, Result table; SP and FS columns are segment ranks"
+milano-fsk-men;milano-fsk-men-classification;KAGIYAMA Yuma;JPN;2;classified;280.06;points;280.06;isu-men;"Men Single Skating, Result table; SP and FS columns are segment ranks"
+milano-fsk-men;milano-fsk-men-classification;SATO Shun;JPN;3;classified;274.90;points;274.90;isu-men;"Men Single Skating, Result table; SP and FS columns are segment ranks"
+milano-fsk-men;milano-fsk-men-classification;GUMENNIK Petr;AIN;6;classified;271.21;points;271.21;isu-men;"Men Single Skating, Result table; SP and FS columns are segment ranks"
+milano-fsk-men;milano-fsk-men-classification;GUARINO SABATE Tomas;ESP;25;did_not_advance;69.80;points;69.80;isu-men;"Men Single Skating, Result table; SP and FS columns are segment ranks"
+milano-fsk-men;milano-fsk-men-short;KAGIYAMA Yuma;JPN;2;classified;103.07;points;103.07;isu-men-short;"Result Details table; TSS, TES, PCS, Ded."
+milano-fsk-men;milano-fsk-men-short;SHAIDOROV Mikhail;KAZ;5;classified;92.94;points;92.94;isu-men-short;"Result Details table; TSS, TES, PCS, Ded."
+milano-fsk-men;milano-fsk-men-short;SATO Shun;JPN;9;classified;88.70;points;88.70;isu-men-short;"Result Details table; TSS, TES, PCS, Ded."
+milano-fsk-men;milano-fsk-men-short;GUMENNIK Petr;AIN;12;classified;86.72;points;86.72;isu-men-short;"Result Details table; TSS, TES, PCS, Ded."
+milano-fsk-men;milano-fsk-men-short;GUARINO SABATE Tomas;ESP;25;classified;69.80;points;69.80;isu-men-short;"Result Details table; TSS, TES, PCS, Ded."
+milano-fsk-men;milano-fsk-men-free;SHAIDOROV Mikhail;KAZ;1;classified;198.64;points;198.64;isu-men-free;"Result Details table; TSS, TES, PCS, Ded."
+milano-fsk-men;milano-fsk-men-free;SATO Shun;JPN;3;classified;186.20;points;186.20;isu-men-free;"Result Details table; TSS, TES, PCS, Ded."
+milano-fsk-men;milano-fsk-men-free;GUMENNIK Petr;AIN;4;classified;184.49;points;184.49;isu-men-free;"Result Details table; TSS, TES, PCS, Ded."
+milano-fsk-men;milano-fsk-men-free;KAGIYAMA Yuma;JPN;6;classified;176.99;points;176.99;isu-men-free;"Result Details table; TSS, TES, PCS, Ded."
+milano-fsk-team;milano-fsk-team-classification;United States of America;USA;1;classified;69;placement_points;69;isu-team;"Team Result table; eight segment placement points in published order"
+milano-fsk-team;milano-fsk-team-classification;Japan;JPN;2;classified;68;placement_points;68;isu-team;"Team Result table; eight segment placement points in published order"
+milano-fsk-team;milano-fsk-team-classification;Italy;ITA;3;classified;60;placement_points;60;isu-team;"Team Result table; eight segment placement points in published order"
+milano-fsk-team;milano-fsk-team-classification;France;FRA;6;did_not_advance;;placement_points;FNR;isu-team;"Team Result table; eight segment placement points in published order"
+beijing-fsk-men;beijing-fsk-men-classification;Nathan CHEN;USA;1;classified;332.60;points;332.60;isu-beijing;Final Results table, top 3 only
+beijing-fsk-men;beijing-fsk-men-classification;Yuma KAGIYAMA;JPN;2;classified;310.05;points;310.05;isu-beijing;Final Results table, top 3 only
+beijing-fsk-men;beijing-fsk-men-classification;Shoma UNO;JPN;3;classified;293.00;points;293.00;isu-beijing;Final Results table, top 3 only

@@ -86,7 +86,11 @@ LA28 pode entrar depois como edição futura e programa confirmado, com atualiza
 4. **Estado de uma página não é estado de cada competição.** A programação da IIHF pode expor rótulos de templates como “live” junto de resultados arquivados. O parser precisa de dados de estado próprios e confirmados, não da ocorrência de uma palavra no HTML.
 5. **Mudanças de regras.** Comparar pontos de patinação/gimnástica entre edições exige identificar o regulamento. A primeira comparação deve mostrar resultados oficiais, edição e contexto, sem apresentar escalas diferentes como diretamente equivalentes.
 
-## Próximo trabalho concreto
+## Normalização documental concluída
+
+As amostras e os contratos dos itens 1 e 2 abaixo foram produzidos em 04/11/2026: [validação do recorte](validacao-modelo.md), [contrato lógico](contrato-dados.md) e [dados normalizados](amostras-normalizadas.json). A validação cobre os exemplos escolhidos. Por orientação do usuário, a implementação dos itens seguintes não foi iniciada nesta etapa.
+
+## Sequência de trabalho
 
 1. Criar um conjunto pequeno de amostras normalizadas das quatro modalidades do lote 1, com proveniência e conferência manual. Converter apenas os relatórios e trechos necessários, preservando o original e sua versão.
 2. Definir os contratos de edição, prova, inscrição, unidade competitiva, resultado e atribuição de medalha. Os exemplos de fases e acumulado precisam caber no contrato antes de criar telas.

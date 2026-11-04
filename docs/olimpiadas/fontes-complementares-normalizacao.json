@@ -1,0 +1,50 @@
+[
+  {
+    "id": "isu-men-short",
+    "url": "https://www.isuresults.com/results/season2526/owg2026/SEG001.htm",
+    "retrieved_at": "2026-11-04T18:35:47.711722+00:00",
+    "sha256": "f1364fea6d7e47184bd741a15d4f26fb41a4f4097ac46f7c9fc5518ac6159102",
+    "local_cache": ".collector/olympics-source-audit/isu-men-short.html",
+    "status": 200
+  },
+  {
+    "id": "isu-men-free",
+    "url": "https://www.isuresults.com/results/season2526/owg2026/SEG002.htm",
+    "retrieved_at": "2026-11-04T18:35:50.061497+00:00",
+    "sha256": "e1bc710f24e33d1f1fb6d1ab1537d2173a7cabf1edd56b9ae9c04c36a7cbdc8a",
+    "local_cache": ".collector/olympics-source-audit/isu-men-free.html",
+    "status": 200
+  },
+  {
+    "id": "gymnastics-artistic-results",
+    "url": "https://static.usagym.org/PDFs/Results/2024/mw_24olympics.pdf",
+    "retrieved_at": "2026-11-04T18:35:52.999016+00:00",
+    "sha256": "51b234f5414e92bd4f9c28959114a129f9a484450a4b9c91517e5c43b7848e64",
+    "local_cache": ".collector/olympics-source-audit/gymnastics-artistic-results.pdf",
+    "status": 200
+  },
+  {
+    "id": "swimming-final-olympedia",
+    "url": "https://www.olympedia.org/results/2001598",
+    "retrieved_at": "2026-11-04T18:37:21.544324+00:00",
+    "sha256": "4ff99624d83ff848680d02812264754fa9cb148ce1ba7bd0d00893d6b814f676",
+    "local_cache": ".collector/olympics-source-audit/swimming-final-olympedia.html",
+    "status": 200
+  },
+  {
+    "id": "swimming-silver-teamgb",
+    "url": "https://www.teamgb.com/article/peaty-at-peace-with-near-miss-silver/2Hku4IPOUt8GQbeyAezwKF",
+    "retrieved_at": "2026-11-04T18:37:30.827513+00:00",
+    "sha256": "b8035b44665445a0edd0ddc0e4f43951517756241811758b3c636d7d90046a31",
+    "local_cache": ".collector/olympics-source-audit/swimming-silver-teamgb.html",
+    "status": 200
+  },
+  {
+    "id": "isu-beijing-team-revision",
+    "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/images/press/pressreleases/ISU_Statement_-_OWG_Beijing_2022_%E2%80%93_Final_ranking_confirmed.pdf",
+    "retrieved_at": "2026-11-04T18:40:32.884560+00:00",
+    "sha256": "b1a87c8f23f084c699b0e8af79f092e6209c93d8a0ea688dd8bec206638cf41e",
+    "local_cache": ".collector/olympics-source-audit/isu-beijing-team-revision.pdf",
+    "status": 200
+  }
+]

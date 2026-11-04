@@ -1,0 +1,135 @@
+{
+  "artifact_kind": "documentation_validation_only",
+  "checked_on": "2026-11-04",
+  "counts": {
+    "sources": 12,
+    "editions": 4,
+    "events": 8,
+    "units": 9,
+    "entries": 40,
+    "results": 49,
+    "observations": 3,
+    "medal_assertions": 3,
+    "revision_cases": 1,
+    "comparison_cases": 2,
+    "delegations": 27
+  },
+  "checks": [
+    {
+      "check": "unique_ids",
+      "passed": true,
+      "detail": "Identificadores únicos em cada coleção principal."
+    },
+    {
+      "check": "source_integrity",
+      "passed": true,
+      "detail": "12 arquivos de origem conferidos pelo SHA-256 registrado."
+    },
+    {
+      "check": "references",
+      "passed": true,
+      "detail": "Edição, prova, unidade, inscrição e fonte consistentes."
+    },
+    {
+      "check": "auxiliary_references",
+      "passed": true,
+      "detail": "Observações, medalhas, revisão e comparações têm referências válidas."
+    },
+    {
+      "check": "decimal_values",
+      "passed": true,
+      "detail": "Resultados numéricos preservados como strings decimais."
+    },
+    {
+      "check": "metric_identity",
+      "passed": true,
+      "detail": "Identidade da métrica e unidade coerentes com a prova."
+    },
+    {
+      "check": "coverage",
+      "passed": true,
+      "detail": "3 finais completas no recorte; 6 unidades parciais. Não implica edição completa."
+    },
+    {
+      "check": "gymnastics_totals",
+      "passed": true,
+      "detail": "4 totais iguais à soma dos aparelhos já penalizados."
+    },
+    {
+      "check": "gymnastics_components",
+      "passed": true,
+      "detail": "16 aparelhos; células em branco continuam nulas no arquivo, contribuição zero apenas na conferência da soma publicada."
+    },
+    {
+      "check": "skating_segment_arithmetic",
+      "passed": true,
+      "detail": "9 segmentos: elementos + componentes - deduções = total."
+    },
+    {
+      "check": "skating_aggregation",
+      "passed": true,
+      "detail": "4 totais com curto e livre; 1 classificação com apenas curto e ausência de livre explícita."
+    },
+    {
+      "check": "team_points",
+      "passed": true,
+      "detail": "3 totais coletivos; FNR preservado sem total ou segmentos ausentes convertidos em zero."
+    },
+    {
+      "check": "null_status",
+      "passed": true,
+      "detail": "DNF, DQ e FNR são estados, não resultados zero."
+    },
+    {
+      "check": "athletics_tiebreak",
+      "passed": true,
+      "detail": "9.79 para ambos; desempate publicado 9.784 contra 9.789."
+    },
+    {
+      "check": "shared_silver",
+      "passed": true,
+      "detail": "Duas pratas; nenhum bronze inventado; atribuições únicas por inscrição."
+    },
+    {
+      "check": "observations_not_classification",
+      "passed": true,
+      "detail": "Melhores tempos por fase não viram classificação de bateria ou medalha."
+    },
+    {
+      "check": "edition_identity",
+      "passed": true,
+      "detail": "Tóquio 2020 com prova em 2021; identidades entre edições não unificadas por nome."
+    },
+    {
+      "check": "comparison_guard",
+      "passed": true,
+      "detail": "Sem ranking de notas entre regulamentos ainda não validados."
+    },
+    {
+      "check": "revision_scope",
+      "passed": true,
+      "detail": "Decisão histórica preservada; estado anterior e pontos não inventados."
+    },
+    {
+      "check": "not_live",
+      "passed": true,
+      "detail": "Amostras históricas; protocolo e latência ao vivo não testados."
+    },
+    {
+      "check": "csv_export",
+      "passed": true,
+      "detail": "49 linhas no CSV consistentes com prova/unidade/fonte/valor do JSON; detalhes aninhados permanecem no JSON."
+    }
+  ],
+  "passed": 21,
+  "failed": 0,
+  "verdict": "Amostra coerente para revisão do modelo; não certifica produção, cobertura completa, direitos de redistribuição ou atualização ao vivo.",
+  "code_preservation_observation": {
+    "baseline_files": 494,
+    "current_files": 494,
+    "changed_paths": [
+      "backend-eo/apps/sofascore/transform.py",
+      "backend-eo/apps/sofascore/views.py"
+    ]
+  }
+}
