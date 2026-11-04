@@ -52,6 +52,16 @@ def match_header(match):
     return overlay.event(event)
 
 
+def knockout_event_ids(league):
+    """Ids dos jogos de rodadas NOMEADAS (quartas, semifinal, final, playoff…): mata-mata nunca entra na tabela de pontos."""
+    prefix = f'json-round:{league.tournament_id}:{league.season_id}:'
+    ids = set()
+    for row in ApiCache.objects.filter(cache_key__startswith=prefix):
+        if ':' in row.cache_key[len(prefix):] and isinstance(row.payload, list):  # "N:slug" = rodada nomeada
+            ids.update(int(e['id']) for e in row.payload if isinstance(e, dict) and str(e.get('id', '')).isdigit())
+    return ids
+
+
 def provisional_standings(rows, league):
     from apps.catalog import models as c
     from apps.catalog.standings import TeamStanding, sort_standings
@@ -63,11 +73,13 @@ def provisional_standings(rows, league):
         match = re.search(r'(?:Group|Grupo)\s+([A-Za-z0-9]+)', name or '', re.I)
         return match[1].upper() if has_groups and match else None
     overlay = LiveOverlay(tournament=league.tournament_id, season=league.season_id)
-    events = [event for event, _ in overlay.updates.values() if event.get('status', {}).get('type') == 'inprogress']
+    knockout = knockout_event_ids(league)
+    events = [event for event, _ in overlay.updates.values() if event.get('status', {}).get('type') == 'inprogress'
+              and event.get('id') not in knockout and not (event.get('roundInfo') or {}).get('slug')]
     if not rows:
         return rows
     from django.db.models import Q
-    games = list(c.Match.objects.filter(competition__sofascore_id=league.tournament_id, season__sofascore_id=league.season_id).filter(Q(status='finished') | Q(sofascore_id__in=[event['id'] for event in events])).select_related('home_team', 'away_team').only('id', 'sofascore_id', 'status', 'group_name', 'home_team_id', 'away_team_id', 'home_team_name', 'away_team_name', 'home_score', 'away_score', 'home_team__sofascore_id', 'away_team__sofascore_id'))
+    games = list(c.Match.objects.filter(competition__sofascore_id=league.tournament_id, season__sofascore_id=league.season_id).filter(Q(status='finished') | Q(sofascore_id__in=[event['id'] for event in events])).exclude(sofascore_id__in=knockout).select_related('home_team', 'away_team').only('id', 'sofascore_id', 'status', 'group_name', 'home_team_id', 'away_team_id', 'home_team_name', 'away_team_name', 'home_score', 'away_score', 'home_team__sofascore_id', 'away_team__sofascore_id'))
     finals = {str(game.sofascore_id) for game in games if game.status == 'finished'}
     events = [event for event in events if str(event['id']) not in finals]
     completed = defaultdict(lambda: dict(played=0, wins=0, draws=0, losses=0, goals_for=0, goals_against=0, points=0))

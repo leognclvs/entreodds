@@ -107,6 +107,8 @@ def fetch_public_html(url):
             location = headers.get("location") or headers.get("Location")
             if not location:
                 raise Unavailable(f"A página respondeu HTTP {response.status_code} sem informar o destino do redirecionamento.")
+            if "captcha" in location.lower():  # o desafio anti-robô é um bloqueio, não um redirecionamento comum
+                raise PageBlocked("Página pública redirecionou para o CAPTCHA; a fonte bloqueou a consulta. Os dados anteriores foram preservados.")
             try:
                 destination = validate_url(urljoin(current, location), canonical_host=False)
             except (Unavailable, ValueError) as exc:

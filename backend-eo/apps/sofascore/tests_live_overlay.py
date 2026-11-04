@@ -49,6 +49,14 @@ class LiveOverlayTests(TestCase):
         self.assertEqual(self.table.payload[0]['rows'][0]['points'], 3)
         self.assertEqual(self.current.status, 'scheduled')
 
+    def test_knockout_matches_never_count_in_the_points_table(self):
+        # Quartas de final (rodada nomeada) entre os mesmos times não podem somar na tabela da primeira fase.
+        self.game(self.home, self.away, 3, 0, 50)
+        ApiCache.objects.create(cache_key='json-round:325:87678:27:quarterfinals', kind='json-round', fetched_at=timezone.now(), payload=[{'id': 50}])
+        rows = provisional_standings(standings(self.table.payload), self.league)
+        home = next(r for r in rows if r['team_id'] == str(self.home.sofascore_id))
+        self.assertEqual((home['played'], home['wins'], home['goals_for']), (2, 2, 3))  # 1 do provedor + o jogo ao vivo; sem as quartas
+
     def test_provider_live_values_are_replaced_instead_of_counted_twice(self):
         data = standings(self.table.payload)
         data[0].update(played=2, wins=2, goals_for=3, points=6)
