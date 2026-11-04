@@ -71,6 +71,81 @@ for _slug, _tid, _path, _country in (
     for _year in (2025, 2024, 2023):
         QUEUE.append({"key": f"{_slug}-{str(_year)[2:]}{str(_year + 1)[2:]}", "slug": _slug, "tid": _tid, "year": _year,
                       "url": f"{BASE}/{_path}", "country": _country})
+# Campeonatos pedidos em 04/11/2026, AINDA NÃO coletados: ficam fora da fila padrão porque cada um precisa ter as regras conferidas
+# antes (docs/) e só rodam com `--only <chave>`. IDs achados por busca; "verificar" = há mais de um ID no Sofascore ou o ID foi inferido
+# (o cadastro falha se o ID não bater com a página, então não grava dado errado).
+CANDIDATES = []
+for _key, _tid, _path, _country in (
+    # Alemanha
+    ("dfl-supercup", 799, "germany/super-cup/799", "Germany"),
+    ("regionalliga-nord", 42, "germany-amateur/regionalliga-nord/42", "Germany"),
+    ("regionalliga-nordost", 1083, "germany/regionalliga-nordost/1083", "Germany"),
+    ("regionalliga-west", 493, "germany-amateur/regionalliga-west/493", "Germany"),
+    ("regionalliga-sudwest", 1079, "germany-amateur/regionalliga-sudwest/1079", "Germany"),
+    ("regionalliga-bayern", 1085, "germany-amateur/regionalliga-bayern/1085", "Germany"),
+    # América do Sul
+    ("recopa-sul-americana", 490, "south-america/conmebol-recopa/490", "South America"),
+    # Brasil
+    ("supercopa-do-brasil", 14602, "brazil/supercopa-do-brasil/14602", "Brazil"),
+    ("copa-sul-sudeste", 33495, "brazil/copa-sul-sudeste/33495", "Brazil"),
+    ("paulista-a3", 1614, "brazil/paulista-serie-a3/1614", "Brazil"),
+    ("paranaense-3", 28750, "brazil/paranaense-3-divisao/28750", "Brazil"),  # verificar: existe também 21143
+    ("carioca", 92, "brazil/carioca/92", "Brazil"),
+    ("carioca-a2", 18644, "brazil/carioca-serie-a2/18644", "Brazil"),
+    ("carioca-b1", 20902, "brazil/carioca-serie-b1/20902", "Brazil"),  # verificar: existe também 20915
+    ("mineiro-modulo-1", 379, "brazil/mineiro-modulo-i/379", "Brazil"),
+    ("mineiro-modulo-2", 20069, "brazil/mineiro-modulo-ii/20069", "Brazil"),
+    ("mineiro-segunda-divisao", 20750, "brazil/mineiro-segunda-divisao/20750", "Brazil"),  # "Terceirinha"; verificar: existe também 28732
+    ("gaucho-a1", 377, "brazil/gaucho/377", "Brazil"),
+    ("gaucho-a2", 18643, "brazil/gaucho-serie-a2/18643", "Brazil"),
+    ("gaucho-b", 21133, "brazil/gaucho-serie-b/21133", "Brazil"),
+    ("catarinense", 376, "brazil/catarinense/376", "Brazil"),
+    ("catarinense-b", 20070, "brazil/catarinense-serie-b/20070", "Brazil"),
+    ("catarinense-c", 21065, "brazil/catarinense-serie-c/21065", "Brazil"),
+    # Espanha
+    ("supercopa-de-espana", 213, "spain/supercopa-de-espana/213", "Spain"),
+    ("primera-federacion", 17073, "spain/primera-federacion/17073", "Spain"),
+    ("segunda-federacion", 544, "spain/segunda-federacion/544", "Spain"),
+    # Europa
+    ("supercopa-uefa", 465, "europe/uefa-super-cup/465", "Europe"),
+    # França
+    ("trophee-des-champions", 339, "france/trophee-des-champions/339", "France"),
+    ("national", 183, "france/national-1/183", "France"),  # verificar: hoje "Ligue 3" (3ª divisão)
+    ("national-2", 28153, "france/national-2/28153", "France"),
+    # Inglaterra
+    ("community-shield", 346, "england/community-shield/346", "England"),
+    ("efl-trophy", 334, "england/football-league-trophy/334", "England"),
+    ("national-league", 173, "england/national-league/173", "England"),
+    ("national-league-north", 176, "england-amateur/national-league-north/176", "England"),
+    ("national-league-south", 174, "england-amateur/national-league-south/174", "England"),
+    ("fa-trophy", 628, "england-amateur/fa-trophy/628", "England"),
+    # Itália (Serie C e D são um torneio por girone no Sofascore)
+    ("supercoppa-italiana", 341, "italy/supercoppa-italiana/341", "Italy"),
+    ("serie-c-girone-a", 11445, "italy/serie-c-girone-a/11445", "Italy"),
+    ("serie-c-girone-b", 11447, "italy/serie-c-girone-b/11447", "Italy"),
+    ("serie-c-girone-c", 11446, "italy/serie-c-girone-c/11446", "Italy"),
+    ("serie-c-playoffs", 11452, "italy/serie-c-playoffs/11452", "Italy"),
+    ("coppa-italia-serie-c", 824, "italy/coppa-italia-serie-c/824", "Italy"),
+    ("serie-d-girone-a", 1374, "italy/serie-d-girone-a/1374", "Italy"),
+    ("serie-d-girone-b", 1376, "italy/serie-d-girone-b/1376", "Italy"),
+    ("serie-d-girone-c", 1378, "italy/serie-d-girone-c/1378", "Italy"),  # ID inferido
+    ("serie-d-girone-d", 1380, "italy/serie-d-girone-d/1380", "Italy"),
+    ("serie-d-girone-e", 1382, "italy/serie-d-girone-e/1382", "Italy"),
+    ("serie-d-girone-f", 1384, "italy/serie-d-girone-f/1384", "Italy"),
+    ("serie-d-girone-g", 1386, "italy/serie-d-girone-g/1386", "Italy"),  # ID inferido
+    ("serie-d-girone-h", 1388, "italy/serie-d-girone-h/1388", "Italy"),
+    ("serie-d-girone-i", 1390, "italy/serie-d-girone-i/1390", "Italy"),
+    ("serie-d-poule-scudetto", 1710, "italy/serie-d-poule-scudetto/1710", "Italy"),
+    # Mundial (seção nova)
+    ("mundial-de-clubes", 357, "world/club-world-championship/357", "World"),
+    ("copa-intercontinental", 23674, "world/fifa-intercontinental-cup/23674", "World"),
+    ("copa-do-mundo", 16, "world/world-championship/16", "World"),
+    # Portugal (Supertaça Cândido de Oliveira: ID do Sofascore ainda não encontrado)
+    ("taca-da-liga", 327, "portugal/taca-da-liga/327", "Portugal"),
+    ("liga-3", 17101, "portugal/liga-3/17101", "Portugal"),
+    ("campeonato-de-portugal", 10093, "portugal/campeonato-de-portugal/10093", "Portugal"),
+):
+    CANDIDATES.append({"key": _key, "tid": _tid, "url": f"{BASE}/{_path}", "country": _country})
 BLOCK = re.compile(r"HTTP (403|429)|bloque", re.I)
 
 
@@ -235,7 +310,7 @@ class Command(BaseCommand):
         self.cooldown, self.max_blocks = options["cooldown"], options["max_blocks"]
         self.state_path = options["state"]
         self.state = {"queue": [i["key"] for i in QUEUE], "done": [], "status": "iniciando"}
-        todo = [i for i in QUEUE if not options["only"] or i["key"] in options["only"]]
+        todo = [i for i in QUEUE + CANDIDATES if (i["key"] in options["only"] if options["only"] else i in QUEUE)]
         for index, item in enumerate(todo):
             self.save_state(status="coletando", current=item["key"])
             self.log(f"=== {item['key']} ({index + 1}/{len(todo)}) ===")
