@@ -1,5 +1,6 @@
 from django.contrib import admin
 from unfold.admin import ModelAdmin, StackedInline
+from apps.core.product_features import DormantGamesAdminMixin
 
 from .models import (
     LigaConfigGlobal,
@@ -75,6 +76,6 @@ class LigaRecordAdmin(ModelAdmin):
 
 
 @admin.register(LigaRecompensa)
-class LigaRecompensaAdmin(ModelAdmin):
+class LigaRecompensaAdmin(DormantGamesAdminMixin, ModelAdmin):
     list_display = ["divisao", "posicao_min", "posicao_max", "tackle_amount", "ativo"]
     list_filter = ["divisao", "ativo"]

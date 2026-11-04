@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 import { api } from "@/lib/api";
 import type { Plan, StoreOrder, StoreProduct, StoreProductFormInput, Subscription, TackleTransaction, UserTackle } from "@/types/billing";
@@ -56,7 +57,7 @@ export function useStoreProducts() {
 }
 
 export function useMyWallet() {
-  return useQuery({ queryKey: ["my-wallet"], queryFn: async () => (await api.get<UserTackle>("/billing/my-wallet/")).data });
+  return useQuery({ queryKey: ["my-wallet"], enabled: legacyGamesEnabled, queryFn: async () => (await api.get<UserTackle>("/billing/my-wallet/")).data });
 }
 
 export function useMyOrders() {

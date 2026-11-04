@@ -1,9 +1,21 @@
 import { ArrowRight, Coins, MapPin, Shield, ShieldCheck, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export default function Regulamento() {
+  if (!legacyGamesEnabled) return <div className="mx-auto max-w-3xl space-y-5">
+    <SectionTitle title="Sobre a comunidade" subtitle="Futebol, estatísticas e participação" />
+    <p className="text-sm leading-relaxed text-stone-600">O EntreOdds reúne conteúdo editorial, dados de futebol e análises estatísticas. As probabilidades são estimativas e não garantem resultados.</p>
+    <p className="text-sm leading-relaxed text-stone-600">Perfis, comentários, seguidores e reconhecimento na comunidade são recursos de participação. Não oferecem resgate financeiro nem prêmios por resultados de jogos.</p>
+    <h2 className="font-serif text-xl">Liga gratuita</h2>
+    <p className="text-sm leading-relaxed text-stone-600">Quando disponível, a Liga usa rodadas com os mesmos jogos para todos. Um acerto de resultado vale 3 pontos; o placar exato vale 5 no total. Os palpites ficam ocultos até o início de cada partida e fecham no prazo original, mesmo em caso de adiamento. Só resultados finais confirmados pontuam. Cancelamentos não pontuam, e correções de resultado podem alterar a classificação.</p>
+    <p className="text-sm leading-relaxed text-stone-600">Os ciclos são mensais, com títulos honoríficos e divisões. Os desempates usam pontos, placares exatos e acertos de resultado. Empates compartilham a posição e o título correspondente; se a faixa empatada atravessar um limite de acesso ou rebaixamento, os participantes empatados mantêm a divisão. Não há sorteio, fichas, resgate ou prêmio econômico.</p>
+    <h2 className="font-serif text-xl">Premium</h2>
+    <p className="text-sm leading-relaxed text-stone-600">A assinatura libera ferramentas de análise esportiva, relatórios e conteúdo editorial. Não concede pontos, acesso exclusivo a rodadas ou vantagens nas regras da Liga. As condições de cobrança e cancelamento são apresentadas na assinatura.</p>
+    <Link to="/estatisticas" className="text-sm font-semibold underline">Explorar campeonatos</Link>
+  </div>;
   return (
     <div className="mx-auto max-w-3xl">
       <SectionTitle title="Regulamento" subtitle="Como funcionam os bolões e a Liga EntreOdds" />

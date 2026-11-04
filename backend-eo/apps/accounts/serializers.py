@@ -102,6 +102,20 @@ class ChangePasswordSerializer(serializers.Serializer):
 class ProfileSerializer(serializers.ModelSerializer):
     email = serializers.EmailField(source="user.email", read_only=True)
 
+    def validate(self, attrs):
+        from apps.core.promotion_policy import validate_no_betting_promotion
+        for field in ('name', 'bio', 'social_links'):
+            validate_no_betting_promotion(attrs.get(field))
+        return attrs
+
+    def to_representation(self, instance):
+        from apps.core.promotion_policy import contains_betting_promotion
+        data = super().to_representation(instance)
+        if contains_betting_promotion(data.get('bio')):
+            data['bio'] = ''
+        data['social_links'] = {key: value for key, value in (data.get('social_links') or {}).items() if not contains_betting_promotion(value)}
+        return data
+
     class Meta:
         model = Profile
         fields = [

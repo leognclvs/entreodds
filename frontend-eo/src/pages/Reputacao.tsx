@@ -1,9 +1,15 @@
 import { Award, ShieldCheck, TrendingUp, Users, Zap } from "lucide-react";
 
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 import { REPUTATION_TIERS } from "@/config/reputationConfig";
 
 export default function Reputacao() {
+  if (!legacyGamesEnabled) return <div className="mx-auto max-w-3xl space-y-5">
+    <SectionTitle title="Reputação e XP" subtitle="Reconhecimento na comunidade" />
+    <p className="text-sm leading-relaxed text-stone-600">Perfis podem exibir reputação, níveis e conquistas registrados na comunidade. Esses indicadores são honoríficos e não representam saldo, rendimento ou prêmio resgatável.</p>
+    <p className="text-sm leading-relaxed text-stone-600">As estatísticas de futebol e as probabilidades das partidas ficam disponíveis nas respectivas páginas esportivas.</p>
+  </div>;
   return (
     <div className="mx-auto max-w-3xl">
       <SectionTitle title="Reputação e XP" subtitle="Como funciona o sistema de reputação, níveis e categorias do EntreOdds" />

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 import { api } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
@@ -27,6 +28,7 @@ async function listarTudo<T>(url: string, params?: Record<string, unknown>): Pro
 export function useBoloes(status?: string) {
   return useQuery({
     queryKey: ["boloes", status],
+    enabled: legacyGamesEnabled,
     queryFn: () => listarTudo<Bolao>("/boloes/boloes/", status ? { status } : undefined),
   });
 }

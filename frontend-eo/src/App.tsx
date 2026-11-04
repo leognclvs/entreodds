@@ -1,4 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import type { ReactNode } from "react";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 import { AdminLayout } from "@/layouts/AdminLayout";
 import { MainLayout } from "@/layouts/MainLayout";
@@ -22,6 +24,7 @@ import PlayerPage from "@/pages/PlayerPage";
 import RefereePage from "@/pages/RefereePage";
 import Probabilidades from "@/pages/Probabilidades";
 import Premium from "@/pages/Premium";
+import Studio from "@/pages/Studio";
 import Profile from "@/pages/Profile";
 import Register from "@/pages/Register";
 import Regulamento from "@/pages/Regulamento";
@@ -40,6 +43,10 @@ import AdminSofascore from "@/pages/admin/AdminSofascore";
 import AdminCatalog from "@/pages/admin/AdminCatalog";
 import AdminColeta from "@/pages/admin/AdminColeta";
 import AdminMatchForm from "@/pages/admin/AdminMatchForm";
+
+function DormantFeature({ children }: { children: ReactNode }) {
+  return legacyGamesEnabled ? children : <NotFound />;
+}
 
 export default function App() {
   return (
@@ -66,9 +73,10 @@ export default function App() {
         <Route path="feed" element={<Feed />} />
         <Route path="ferramentas" element={<Ferramentas />} />
         <Route path="comunidade" element={<Comunidade />} />
-        <Route path="boloes/criar" element={<CreateBolao />} />
-        <Route path="bolao/:id" element={<BolaoPage />} />
+        <Route path="boloes/criar" element={<DormantFeature><CreateBolao /></DormantFeature>} />
+        <Route path="bolao/:id" element={<DormantFeature><BolaoPage /></DormantFeature>} />
         <Route path="premium" element={<Premium />} />
+        <Route path="estudio" element={<Studio />} />
         <Route path="loja" element={<Loja />} />
         <Route path="regulamento" element={<Regulamento />} />
         <Route path="reputacao" element={<Reputacao />} />
@@ -87,7 +95,7 @@ export default function App() {
           <Route path="coleta/:id" element={<AdminMatchForm />} />
           <Route path="analises" element={<AdminAnalytics />} />
           <Route path="loja" element={<AdminLoja />} />
-          <Route path="boloes" element={<AdminBoloes />} />
+          <Route path="boloes" element={<DormantFeature><AdminBoloes /></DormantFeature>} />
           <Route path="ranking" element={<AdminRanking />} />
           <Route path="liga" element={<AdminLiga />} />
         </Route>

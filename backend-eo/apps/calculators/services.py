@@ -13,6 +13,7 @@ from datetime import datetime
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from apps.core.product_features import legacy_games_only
 
 from .formulas import calcular_fracao_kelly
 from .models import PublicPrediction, ResultadoAposta, SimulatedBet
@@ -20,6 +21,7 @@ from .signals import public_prediction_placed, public_prediction_resolved
 
 
 @transaction.atomic
+@legacy_games_only
 def place_public_prediction(
     *, user, sm_fixture_id: str, home_team_name: str, away_team_name: str, match_date: datetime,
     competition: str, market_id_legado: str, outcome_label: str,
@@ -68,6 +70,7 @@ def place_public_prediction(
 
 
 @transaction.atomic
+@legacy_games_only
 def resolve_public_prediction(*, prediction: PublicPrediction, status: str) -> PublicPrediction:
     """
     Resolve um palpite público (marca como ganho/perdido/anulado) e calcula
@@ -140,6 +143,7 @@ class BacktestResult:
     bets_excluded: int
 
 
+@legacy_games_only
 def run_backtest(
     bets: Iterable[SimulatedBet], *, initial_bankroll: Decimal, stake_mode: str, fixed_stake_units: Decimal,
 ) -> BacktestResult:

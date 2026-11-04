@@ -9,6 +9,7 @@ from decimal import Decimal
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from apps.core.product_features import legacy_games_only
 
 from apps.catalog.models import Match
 from apps.predictions.services import gerar_previsao_partida
@@ -37,6 +38,7 @@ _ODDS_MINIMA = Decimal("1.01")
 
 
 @transaction.atomic
+@legacy_games_only
 def join_bolao(*, user, bolao: Bolao) -> BolaoParticipant:
     """Inscreve o usuário no bolão com o saldo inicial de fichas configurado — idempotente (entrar de novo não reseta o saldo)."""
     if bolao.status not in (BolaoStatus.AGUARDANDO, BolaoStatus.ATIVO):
@@ -49,6 +51,7 @@ def join_bolao(*, user, bolao: Bolao) -> BolaoParticipant:
 
 
 @transaction.atomic
+@legacy_games_only
 def place_bolao_prediction(*, user, match: BolaoMatch, market_id_legado: str, outcome_label: str, fichas_wager: int) -> BolaoPrediction:
     """
     Registra (ou substitui) o palpite do usuário num mercado de uma partida
@@ -104,6 +107,7 @@ def place_bolao_prediction(*, user, match: BolaoMatch, market_id_legado: str, ou
 
 
 @transaction.atomic
+@legacy_games_only
 def resolve_bolao_prediction(*, prediction: BolaoPrediction, status: str, points_earned: int) -> BolaoPrediction:
     """
     Marca um palpite como resolvido e credita fichas/pontos ao participante.
@@ -144,6 +148,7 @@ def resolve_bolao_prediction(*, prediction: BolaoPrediction, status: str, points
 
 
 @transaction.atomic
+@legacy_games_only
 def resolve_bolao_market(*, match: BolaoMatch, market_id_legado: str, winning_outcome_label: str | None) -> list[BolaoPrediction]:
     """
     Resolve TODOS os palpites PENDENTES de UM mercado de uma partida do
@@ -177,6 +182,7 @@ def resolve_bolao_market(*, match: BolaoMatch, market_id_legado: str, winning_ou
 
 
 @transaction.atomic
+@legacy_games_only
 def finalize_bolao(bolao: Bolao) -> list[BolaoParticipant]:
     """
     Encerra o bolão e devolve o ranking final (participantes ordenados por
@@ -208,6 +214,7 @@ def _outcomes_do_mercado(markets, market_id: str, linha: str | None):
 
 
 @transaction.atomic
+@legacy_games_only
 def pull_matches_into_bolao(bolao: Bolao, match_ids: list[str]) -> dict:
     """
     Puxa partidas REAIS do catálogo (`apps.catalog.Match`) para dentro de um

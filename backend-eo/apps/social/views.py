@@ -264,6 +264,10 @@ class CommentViewSet(ModelViewSet):
     permission_classes = [IsOwnerOrStaff]
     filterset_fields = ["article", "parent"]
 
+    def get_queryset(self):
+        from apps.core.promotion_policy import promotion_db_pattern
+        return super().get_queryset().exclude(body__iregex=promotion_db_pattern())
+
     def get_permissions(self):
         if self.request.method == "POST":
             return [IsAuthenticated()]

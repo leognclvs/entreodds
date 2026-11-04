@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from apps.core.product_features import legacy_games_enabled, restricted_feature
 
 from .models import Plan, PlanFeature, StoreOrder, StoreProduct, Subscription, TackleTransaction, UserTackle
 
@@ -12,6 +13,12 @@ class PlanFeatureSerializer(serializers.ModelSerializer):
 
 class PlanSerializer(serializers.ModelSerializer):
     features = PlanFeatureSerializer(many=True, read_only=True)
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if not legacy_games_enabled():
+            data['features'] = [feature for feature in data['features'] if not restricted_feature(feature['feature_key'])]
+        return data
 
     class Meta:
         model = Plan
@@ -32,6 +39,20 @@ class SubscriptionSerializer(serializers.ModelSerializer):
 
 
 class StoreProductSerializer(serializers.ModelSerializer):
+    def validate(self, attrs):
+        if not legacy_games_enabled() and (attrs.get('access_grant_type') == 'bolao' or attrs.get('access_grant_bolao') or attrs.get('tackle_price') is not None):
+            raise serializers.ValidationError('Este benefício está desativado.')
+        if not legacy_games_enabled():
+            attrs.pop('tackle_price', None)
+            attrs.pop('access_grant_bolao', None)
+        return attrs
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if not legacy_games_enabled():
+            data['tackle_price'] = None
+        return data
+
     class Meta:
         model = StoreProduct
         fields = "__all__"

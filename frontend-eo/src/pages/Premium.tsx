@@ -1,5 +1,6 @@
 import { Check, Crown } from "lucide-react";
 import { useState } from "react";
+import { legacyGamesEnabled, restrictedPlanFeature } from "@/config/productFeatures";
 
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
@@ -12,7 +13,8 @@ function formatarPreco(centavos: number): string {
 
 /** Deixa o `feature_key` (texto livre no banco, ex.: "diario_apostas_ilimitado") legível sem precisar de um dicionário de tradução mantido à parte. */
 function formatarFeature(chave: string, limite: number | null): string {
-  const legivel = chave.replace(/_/g, " ");
+  const labels: Record<string, string> = {studio_compare: 'Comparação de times e jogadores', studio_filters: 'Filtros por campeonato, temporada, mando e período', studio_scenarios: 'Cenários de classificação e probabilidades', studio_saved: 'Painéis salvos e perfis favoritos', studio_reports: 'Relatórios próprios em CSV e para PDF', studio_charts: 'Séries históricas e médias móveis', studio_alerts: 'Alertas esportivos no site', premium_editorial: 'Análises editoriais exclusivas'};
+  const legivel = labels[chave] ?? chave.replace(/_/g, " ");
   return limite != null ? `${legivel} (até ${limite})` : legivel;
 }
 
@@ -36,7 +38,7 @@ export default function Premium() {
 
   if (carregandoPlanos) return <LoadingState />;
 
-  const ehPremium = assinatura && assinatura.status !== "canceled" && assinatura.status !== "expired";
+  const ehPremium = assinatura && assinatura.status !== "canceled" && assinatura.status !== "expired" && (!assinatura.expires_at || new Date(assinatura.expires_at).getTime() > Date.now());
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -87,7 +89,7 @@ export default function Premium() {
                 {p.price_cents > 0 && <span className="text-sm font-normal text-stone-400">/mês</span>}
               </p>
               <ul className="mt-4 space-y-1.5">
-                {p.features.filter((f) => f.enabled).map((f) => (
+                {p.features.filter((f) => f.enabled && (legacyGamesEnabled || !restrictedPlanFeature(f.feature_key))).map((f) => (
                   <li key={f.id} className="flex items-center gap-2 text-sm text-stone-600 capitalize">
                     <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
                     {formatarFeature(f.feature_key, f.limit_value)}

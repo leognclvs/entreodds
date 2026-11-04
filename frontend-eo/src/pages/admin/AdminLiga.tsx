@@ -6,10 +6,12 @@ import { DivisoesTab } from "@/pages/admin/liga/DivisoesTab";
 import { GeografiaTab } from "@/pages/admin/liga/GeografiaTab";
 import { LigasTab } from "@/pages/admin/liga/LigasTab";
 import { TemporadasTab } from "@/pages/admin/liga/TemporadasTab";
+import { HonorLeague } from '@/pages/comunidade/HonorLeague';
 
-type Aba = "temporadas" | "divisoes" | "ligas" | "bots" | "geografia";
+type Aba = "rodadas" | "temporadas" | "divisoes" | "ligas" | "bots" | "geografia";
 
 const ABAS: { id: Aba; label: string }[] = [
+  {id: 'rodadas', label: 'Rodadas gratuitas'},
   { id: "temporadas", label: "Temporadas" },
   { id: "divisoes", label: "Divisões" },
   { id: "ligas", label: "Ligas" },
@@ -24,7 +26,7 @@ const ABAS: { id: Aba; label: string }[] = [
  * controlada da hierarquia geográfica.
  */
 export default function AdminLiga() {
-  const [aba, setAba] = useState<Aba>("temporadas");
+  const [aba, setAba] = useState<Aba>("rodadas");
 
   return (
     <div>
@@ -49,6 +51,7 @@ export default function AdminLiga() {
       </div>
 
       {aba === "temporadas" && <TemporadasTab />}
+      {aba === 'rodadas' && <HonorLeague admin />}
       {aba === "divisoes" && <DivisoesTab />}
       {aba === "ligas" && <LigasTab />}
       {aba === "bots" && <BotsTab />}

@@ -131,6 +131,10 @@ class GrantRankingRewardsSerializer(serializers.Serializer):
 class CommentSerializer(serializers.ModelSerializer):
     username = serializers.CharField(source="user.profile.username", read_only=True)
 
+    def validate_body(self, value):
+        from apps.core.promotion_policy import validate_no_betting_promotion
+        return validate_no_betting_promotion(value)
+
     class Meta:
         model = Comment
         fields = "__all__"

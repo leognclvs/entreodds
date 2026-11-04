@@ -47,6 +47,7 @@ function valorInicial(): ArticleFormInput {
     published_at: paraDatetimeLocal(new Date().toISOString()),
     read_time: 5,
     featured: false,
+    is_premium: false,
     status: "rascunho",
     confidence_level: null,
     tactical_notes: [],
@@ -101,6 +102,7 @@ export default function AdminArticleForm() {
       published_at: paraDatetimeLocal(existente.published_at),
       read_time: existente.read_time,
       featured: existente.featured,
+      is_premium: existente.is_premium ?? false,
       status: existente.status,
       confidence_level: existente.confidence_level,
       tactical_notes: existente.tactical_notes ?? [],
@@ -371,6 +373,7 @@ export default function AdminArticleForm() {
           />
           Destacar na Home
         </label>
+        <label className="flex items-center gap-2 text-sm font-semibold text-stone-700"><input type="checkbox" checked={form.is_premium ?? false} onChange={e => atualizarCampo('is_premium', e.target.checked)} />Análise exclusiva Premium (resumo público)</label>
 
         <div className="border border-stone-200">
           <button

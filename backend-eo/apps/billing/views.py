@@ -40,9 +40,8 @@ class MySubscriptionView(APIView):
     serializer_class = SubscriptionSerializer
 
     def get(self, request):
-        sub = Subscription.objects.filter(
-            user=request.user, status__in=["active", "trial"],
-        ).select_related("plan").first()
+        from .services import valid_subscriptions
+        sub = valid_subscriptions(request.user).select_related("plan").first()
         return Response(SubscriptionSerializer(sub).data if sub else None)
 
 
@@ -117,6 +116,15 @@ class StoreProductViewSet(ModelViewSet):
     permission_classes = [IsStaffOrReadOnly]
     search_fields = ["name"]
     filterset_fields = ["category", "status"]
+
+    def get_queryset(self):
+        from apps.core.product_features import legacy_games_enabled
+        from django.db.models import Q
+        rows = super().get_queryset()
+        if not legacy_games_enabled():
+            rows = rows.exclude(Q(access_grant_type='bolao') | Q(access_grant_bolao__isnull=False))
+            rows = rows.filter(Q(real_price__gt=0) | (Q(stripe_price_id__isnull=False) & ~Q(stripe_price_id='')))
+        return rows
 
 
 class MyOrdersViewSet(ReadOnlyModelViewSet):

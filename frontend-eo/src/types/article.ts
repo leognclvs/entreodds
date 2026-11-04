@@ -29,6 +29,8 @@ export interface ArticleListItem {
   published_at: string;
   read_time: number;
   featured: boolean;
+  is_premium?: boolean;
+  has_access?: boolean;
   status: ArticleStatus;
   image: string | null;
 }
@@ -94,6 +96,7 @@ export interface AuthorFormInput {
  * a "forma" esperada de cada bloco).
  */
 export interface ArticleFormInput {
+  is_premium?: boolean;
   slug: string;
   title: string;
   subtitle: string;

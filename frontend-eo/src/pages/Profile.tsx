@@ -1,5 +1,6 @@
 import { Award, Calendar, Globe, Link2, Lock, MapPin, Shield, Target, Trophy, TrendingDown, TrendingUp, Zap } from "lucide-react";
 import { useMemo } from "react";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 import { Link, useParams } from "react-router-dom";
 
 import { BarChart } from "@/components/charts/BarChart";
@@ -239,7 +240,7 @@ export default function Profile() {
       )}
 
       {/* ── Estatísticas de palpites ── */}
-      {!stats.data || stats.data.total_predictions === 0 ? (
+      {legacyGamesEnabled && (!stats.data || stats.data.total_predictions === 0 ? (
         <div className="border border-dashed border-stone-200 py-16 text-center text-sm text-stone-400">
           {p.name || p.username} ainda não fez nenhum palpite público.
         </div>
@@ -277,7 +278,7 @@ export default function Profile() {
             )}
           </div>
         </>
-      )}
+      ))}
 
       {/* ── Conquistas ── */}
       {(achievements.data?.length ?? 0) > 0 && (

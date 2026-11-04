@@ -21,6 +21,7 @@ segredo de um webhook sem invalidar o outro.
 import stripe
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from apps.core.product_features import legacy_games_enabled
 
 from .models import Plan, StoreOrder, StoreProduct, Subscription, SubscriptionStatus
 from .services import grant_store_product_access
@@ -38,6 +39,8 @@ def _stripe_configurado() -> None:
 
 def criar_checkout_loja(*, user, product: StoreProduct, success_url: str, cancel_url: str) -> str:
     """Cria uma Checkout Session de pagamento único para um produto e devolve a URL para redirecionar o usuário."""
+    if not legacy_games_enabled() and (product.access_grant_type == 'bolao' or product.access_grant_bolao_id):
+        raise ValidationError('Este produto está indisponível.')
     _stripe_configurado()
 
     if not product.stripe_price_id and not product.real_price:

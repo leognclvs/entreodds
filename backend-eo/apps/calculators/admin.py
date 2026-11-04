@@ -1,5 +1,10 @@
 from django.contrib import admin
-from unfold.admin import ModelAdmin, TabularInline
+from unfold.admin import ModelAdmin as UnfoldModelAdmin, TabularInline
+from apps.core.product_features import DormantGamesAdminMixin
+
+
+class ModelAdmin(DormantGamesAdminMixin, UnfoldModelAdmin):
+    pass
 
 from .models import BetJournalEntry, PublicPrediction, SimulatedBet, SimulatedBetLeg, StrategySimulation
 

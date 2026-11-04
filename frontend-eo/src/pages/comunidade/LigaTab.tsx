@@ -1,4 +1,5 @@
 import { Shield, Trophy } from "lucide-react";
+import { HonorLeague } from './HonorLeague';
 
 import { GeoOriginPicker } from "@/components/liga/GeoOriginPicker";
 import { LigaClassificacao } from "@/components/liga/LigaClassificacao";
@@ -19,7 +20,9 @@ import { useMyFullProfile } from "@/hooks/useProfile";
  *    staff-only — não há UI pública pra "entrar" além de definir a origem).
  * 3. Já está num grupo → mostra divisão atual + classificação.
  */
-export function LigaTab() {
+export function LigaTab() { return <HonorLeague />; }
+
+export function LegacyLigaTab() {
   const { isAuthenticated } = useAuth();
   const perfil = useMyFullProfile();
   const posicao = useLigaPosicaoAtual(perfil.data?.user);

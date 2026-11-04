@@ -86,7 +86,7 @@ def registrar_pontos(*, user, prediction) -> None:
     pontos vale acertar — o padrão é `multiplicador_odd = 10` (ex.: acertar
     um palpite de odd 2.50 vale 25 pontos).
     """
-    temporada = LigaTemporada.objects.filter(status=LigaTemporadaStatus.ATIVA).order_by("-numero").first()
+    temporada = LigaTemporada.objects.filter(status=LigaTemporadaStatus.ATIVA, is_honorific=False).order_by("-numero").first()
     if temporada is None:
         return
 
@@ -135,6 +135,14 @@ def formar_grupos(temporada: LigaTemporada) -> int:
     for profile in Profile.objects.filter(geo_bairro__isnull=False).select_related(
         "geo_bairro", "geo_cidade", "geo_regional", "geo_estado", "geo_pais",
     ):
+        if temporada.is_honorific:
+            if not profile.is_bot:
+                from apps.studio.community import membership
+                with transaction.atomic():
+                    LigaTemporada.objects.select_for_update().get(pk=temporada.pk)
+                    membership(profile.user, temporada)
+                    alocados += 1
+            continue
         posicao_atual = LigaMembroAtual.objects.filter(user=profile.user).select_related("divisao").first()
         divisao = posicao_atual.divisao if posicao_atual else divisao_bairro
 
@@ -202,6 +210,9 @@ def processar_fim_temporada(temporada: LigaTemporada) -> dict:
     `liga_temporada_finalizada` para `apps.billing` distribuir o Tackle das
     recompensas.
     """
+    if temporada.is_honorific:
+        from apps.studio.community import close_season
+        return close_season(temporada)
     if temporada.status != LigaTemporadaStatus.ATIVA:
         raise ValueError("Só é possível processar o fim de uma temporada ativa.")
 
@@ -210,6 +221,10 @@ def processar_fim_temporada(temporada: LigaTemporada) -> dict:
     for grupo in temporada.grupos.select_related("divisao").all():
         config = grupo.divisao.config
         membros = list(grupo.membros.select_related("user").order_by("-pontos", "-vitorias", "-total_previsoes"))
+        if temporada.is_honorific:
+            from apps.studio.community import leaderboard
+            order = {row['user_id']: index for index, row in enumerate(leaderboard(temporada, group=grupo.pk))}
+            membros.sort(key=lambda member: order.get(str(member.user_id), len(order)))
 
         divisao_acima = _divisao_acima(grupo.divisao)
         divisao_abaixo = _divisao_abaixo(grupo.divisao)
@@ -247,7 +262,8 @@ def processar_fim_temporada(temporada: LigaTemporada) -> dict:
                 )
                 LigaMembroAtual.objects.filter(user=membro.user).update(divisao=destino, grupo=None, updated_at=timezone.now())
 
-            for recompensa in LigaRecompensa.objects.filter(divisao=grupo.divisao, ativo=True, posicao_min__lte=posicao, posicao_max__gte=posicao):
+            from apps.core.product_features import legacy_games_enabled
+            for recompensa in (LigaRecompensa.objects.filter(divisao=grupo.divisao, ativo=True, posicao_min__lte=posicao, posicao_max__gte=posicao) if legacy_games_enabled() and not temporada.is_honorific else []):
                 recompensas_concedidas.append({"user": membro.user, "divisao": grupo.divisao, "tackle_amount": recompensa.tackle_amount})
 
         _conceder_titulos(temporada=temporada, grupo=grupo, membros_ordenados=membros)
@@ -319,7 +335,7 @@ def criar_bots(*, bairro, quantidade: int, pontos_min: int = 0, pontos_max: int 
         profile = Profile.objects.create(user=user, name=nome, username=gerar_username_unico(nome), is_bot=True)
         definir_origem_geografica(profile, bairro)
 
-        if temporada_ativa is not None and divisao_bairro is not None:
+        if temporada_ativa is not None and not temporada_ativa.is_honorific and divisao_bairro is not None:
             grupo = obter_ou_criar_grupo(
                 temporada=temporada_ativa, divisao=divisao_bairro,
                 geo_bairro=profile.geo_bairro, geo_cidade=profile.geo_cidade,

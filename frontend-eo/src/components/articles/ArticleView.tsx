@@ -1,4 +1,5 @@
 import { Bookmark, BookmarkCheck, Clock } from "lucide-react";
+import { Link } from 'react-router-dom';
 
 import { CommentsSection } from "@/components/comments/CommentsSection";
 import { Tag } from "@/components/ui/Tag";
@@ -106,7 +107,7 @@ export function ArticleView({ article }: { article: Article }) {
       )}
 
       <div className="prose prose-stone max-w-none prose-headings:font-serif whitespace-pre-line">
-        {article.content}
+        {article.has_access === false ? <div className="my-6 rounded border border-stone-200 p-6"><p className="text-xs uppercase tracking-widest">Análise Premium</p><p className="my-4">{article.summary}</p><Link to="/premium" className="underline">Assine para ler a análise completa</Link></div> : article.content}
       </div>
 
       {article.confidence_level !== null && (

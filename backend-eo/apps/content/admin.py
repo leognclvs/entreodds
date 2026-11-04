@@ -14,7 +14,7 @@ class AuthorAdmin(ModelAdmin):
 @admin.register(Article)
 class ArticleAdmin(ModelAdmin):
     list_display = ["title", "category", "status", "featured", "published_at"]
-    list_filter = ["category", "status", "featured"]
+    list_filter = ["category", "status", "featured", "is_premium"]
     search_fields = ["title", "slug", "summary"]
     prepopulated_fields = {"slug": ("title",)}
 

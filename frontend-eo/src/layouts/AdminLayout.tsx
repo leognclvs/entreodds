@@ -19,6 +19,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { useAuth } from "@/hooks/useAuth";
 import { isAdminEmail } from "@/lib/adminAccess";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 interface NavItem {
   to: string;
@@ -93,12 +94,12 @@ export function AdminLayout() {
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-stone-400 uppercase">Painel Administrativo</p>
         <nav className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter(item => legacyGamesEnabled || item.to !== "/admin/boloes").map((item) => {
             const Icon = item.icon;
             return (
               <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClasses}>
                 <Icon className="h-3.5 w-3.5 shrink-0" />
-                <span className="whitespace-nowrap">{item.label}</span>
+                <span className="whitespace-nowrap">{!legacyGamesEnabled && item.to === "/admin/loja" ? "Loja & Assinaturas" : item.label}</span>
               </NavLink>
             );
           })}

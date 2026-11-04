@@ -12,6 +12,28 @@ PUBLIC_PREFIXES = ("/api/catalog/", "/api/sofascore/", "/api/content/articles", 
 NEVER = ("/leagues/status", "/probe", "/image/")
 
 
+class ProductFeaturesMiddleware:
+    """Block dormant APIs for everyone, including staff and previously issued tokens."""
+    PREFIXES = ('/api/odds/', '/api/calculators/', '/api/boloes/',
+                '/api/billing/my-wallet/', '/api/billing/my-tackle-transactions/',
+                '/api/billing/store/purchase/', '/api/billing/admin/adjust-tackle/',
+                '/api/social/ranking/reward/', '/api/liga/recompensas/',
+                '/admin/odds/', '/admin/calculators/', '/admin/boloes/',
+                '/admin/billing/usertackle/', '/admin/billing/tackletransaction/', '/admin/liga/ligarecompensa/')
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        from .product_features import legacy_games_enabled
+        if not legacy_games_enabled() and any(request.path == prefix.rstrip('/') or request.path.startswith((prefix, prefix.rstrip('/') + '.')) for prefix in self.PREFIXES):
+            from django.http import JsonResponse
+            response = JsonResponse({'detail': 'Recurso indisponível.'}, status=404)
+            response['Cache-Control'] = 'no-store'
+            return response
+        return self.get_response(request)
+
+
 class PublicReadCacheMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response

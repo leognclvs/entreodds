@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { API_BASE_URL } from "@/lib/api";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 const SECOES = [
   { to: "/noticias", label: "Notícias" },
@@ -10,7 +11,7 @@ const SECOES = [
 ];
 
 const COMUNIDADE = [
-  { to: "/comunidade", label: "Ranking & Bolões" },
+  { to: "/comunidade", label: legacyGamesEnabled ? "Ranking & Bolões" : "Comunidade" },
   { to: "/reputacao", label: "Como funciona a reputação" },
   { to: "/regulamento", label: "Regulamento" },
 ];
@@ -24,7 +25,7 @@ export function Footer() {
             <p className="font-serif text-xl font-bold text-stone-900">Entre Odds</p>
             <p className="mt-2 text-sm text-stone-500">
               Editorial independente dedicado a análises profundas de futebol, estatísticas avançadas,
-              probabilidades e mercados de aposta.
+              probabilidades esportivas.
             </p>
           </div>
 
@@ -57,8 +58,8 @@ export function Footer() {
           <div>
             <p className="text-xs tracking-widest text-stone-400 uppercase">Sobre</p>
             <p className="mt-3 text-sm text-stone-500">
-              O conteúdo deste site é informativo e não constitui recomendação de aposta. Aposte com
-              responsabilidade — apostas envolvem risco de perda financeira.
+              Conteúdo informativo sobre futebol. As probabilidades são estimativas estatísticas e
+              não garantem resultados.
             </p>
             <a href={`${API_BASE_URL}/admin/`} className="mt-3 inline-block text-xs text-stone-400 hover:text-stone-600">
               Área Administrativa

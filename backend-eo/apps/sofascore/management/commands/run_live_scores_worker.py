@@ -16,6 +16,15 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         stop = Event()
+        def sports_loop():
+            from apps.studio.worker import process_sports_features
+            while not stop.is_set():
+                close_old_connections()
+                try:
+                    process_sports_features()
+                except Exception:
+                    logging.getLogger(__name__).exception('Conferência esportiva pendente.')
+                stop.wait(30)
         def details_loop():
             while not stop.is_set():
                 close_old_connections()
@@ -34,6 +43,7 @@ class Command(BaseCommand):
                     logging.getLogger(__name__).exception('Confirmação de partidas pendente; placares preservados.')
                 stop.wait(REFRESH_SECONDS)
         if not options['once']:
+            Thread(target=sports_loop, name='sports-features', daemon=True).start()
             Thread(target=details_loop, name='live-details', daemon=True).start()
             Thread(target=status_loop, name='live-status', daemon=True).start()
         try:
@@ -43,6 +53,8 @@ class Command(BaseCommand):
                 refresh_live_if_due(include_details=options['once'])
                 if options['once']:
                     process_season_forecasts()
+                    from apps.studio.worker import process_sports_features
+                    process_sports_features()
                 if options["once"]:
                     attempt = ApiCache.objects.filter(cache_key="live:attempt").first()
                     self.stdout.write(str(attempt.payload if attempt else {"ok": False, "detail": "Nenhuma consulta registrada."}))

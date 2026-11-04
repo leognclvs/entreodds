@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronRight, Sparkles, Target } from "lucide-react";
 import { useState } from "react";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 import { Link } from "react-router-dom";
 
 import { useAuth } from "@/hooks/useAuth";
@@ -210,7 +211,7 @@ export function MatchPredictionsPanel({
     homeTeamName: prediction.home_team,
     awayTeamName: prediction.away_team,
   };
-  const habilitarPalpite = podePalpitar && isAuthenticated;
+  const habilitarPalpite = legacyGamesEnabled && podePalpitar && isAuthenticated;
 
   return (
     <div>
@@ -238,7 +239,7 @@ export function MatchPredictionsPanel({
         {prediction.away_team}. Leitura estatística (modelo de Poisson), não é garantia de resultado.
       </p>
 
-      {podePalpitar && !isAuthenticated && (
+      {legacyGamesEnabled && podePalpitar && !isAuthenticated && (
         <p className="mb-4 text-center text-xs text-stone-500">
           <Link to="/entrar" className="underline underline-offset-2">Entre</Link> pra transformar uma seleção em palpite público.
         </p>
@@ -255,7 +256,7 @@ export function MatchPredictionsPanel({
         />
       ))}
 
-      {selecao && <BarraDePalpite selecao={selecao} contexto={contexto} onFechar={() => setSelecao(null)} />}
+      {legacyGamesEnabled && selecao && <BarraDePalpite selecao={selecao} contexto={contexto} onFechar={() => setSelecao(null)} />}
     </div>
   );
 }

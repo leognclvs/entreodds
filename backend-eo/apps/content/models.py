@@ -95,6 +95,8 @@ class Article(models.Model):
     opcionais: um artigo de notícia comum simplesmente não os preenche.
     """
 
+    is_premium = models.BooleanField(default=False, help_text='Análise exclusiva para assinantes; resumo permanece público.')
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     slug = models.SlugField(max_length=220, unique=True, help_text="Identificador amigável usado na URL do artigo.")

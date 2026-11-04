@@ -9,6 +9,7 @@ import { useCancelSubscription, useMySubscription, useMyWallet } from "@/hooks/u
 import { useChangePassword, useMyFullProfile, useUpdateMyAvatar, useUpdateMyBanner, useUpdateMyProfile } from "@/hooks/useProfile";
 import { useSavedPosts, useUnsaveArticle } from "@/hooks/useTools";
 import { articleUrl } from "@/lib/format";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 import type { ProfileVisibility } from "@/types/profile";
 
 type Secao = "perfil" | "publico" | "senha" | "salvos" | "carteira" | "assinatura";
@@ -30,7 +31,7 @@ const ABAS: { id: Secao; label: string; icon: typeof User }[] = [
 export default function Settings() {
   const { isAuthenticated, isLoading } = useAuth();
   const [searchParams] = useSearchParams();
-  const [secao, setSecao] = useState<Secao>(() => ABA_POR_QUERY[searchParams.get("tab") ?? ""] ?? "perfil");
+  const [secao, setSecao] = useState<Secao>(() => !legacyGamesEnabled && searchParams.get("tab") === "carteira" ? "perfil" : ABA_POR_QUERY[searchParams.get("tab") ?? ""] ?? "perfil");
   const perfil = useMyFullProfile();
 
   if (isLoading || perfil.isLoading) return <LoadingState />;
@@ -53,7 +54,7 @@ export default function Settings() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[240px_1fr]">
         <aside>
           <nav className="overflow-hidden border border-stone-200 bg-paper">
-            {ABAS.map(({ id, label, icon: Icon }) => (
+            {ABAS.filter(item => legacyGamesEnabled || item.id !== "carteira").map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 onClick={() => setSecao(id)}
@@ -79,7 +80,7 @@ export default function Settings() {
           {secao === "publico" && <SecaoPerfilPublico profile={perfil.data} />}
           {secao === "senha" && <SecaoSenha />}
           {secao === "salvos" && <SecaoSalvos />}
-          {secao === "carteira" && <SecaoCarteira />}
+          {legacyGamesEnabled && secao === "carteira" && <SecaoCarteira />}
           {secao === "assinatura" && <SecaoAssinatura />}
         </main>
       </div>

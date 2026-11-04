@@ -1,5 +1,6 @@
 import { clsx } from "clsx";
 import { useState } from "react";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 import { useAuth } from "@/hooks/useAuth";
 import { MyOrdersTab } from "@/pages/loja/MyOrdersTab";
@@ -16,7 +17,7 @@ export default function Loja() {
     <div>
       <div className="mb-6">
         <h2 className="font-serif text-2xl font-bold text-stone-900">Loja</h2>
-        <p className="text-sm text-stone-500">Produtos comprados com Tackle (moeda virtual) ou cartão.</p>
+        <p className="text-sm text-stone-500">{legacyGamesEnabled ? "Produtos comprados com Tackle (moeda virtual) ou cartão." : "Conteúdo e produtos digitais sobre futebol."}</p>
       </div>
 
       {isAuthenticated && (

@@ -1,5 +1,6 @@
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 import { AdminModal } from "@/components/admin/AdminModal";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -122,7 +123,7 @@ export function ProdutosTab() {
               <tr className="border-b-2 border-stone-900 text-xs font-bold text-stone-900">
                 <th className="py-2 text-left">Nome</th>
                 <th className="py-2 text-left">Categoria</th>
-                <th className="py-2 text-right">Tackle</th>
+                {legacyGamesEnabled && <th className="py-2 text-right">Tackle</th>}
                 <th className="py-2 text-right">R$</th>
                 <th className="py-2 text-center">Estoque</th>
                 <th className="py-2 text-center">Status</th>
@@ -138,7 +139,7 @@ export function ProdutosTab() {
                     </button>
                   </td>
                   <td className="py-2.5 text-stone-500 capitalize">{p.category}</td>
-                  <td className="py-2.5 text-right font-mono text-stone-600">{p.tackle_price ?? "—"}</td>
+                  {legacyGamesEnabled && <td className="py-2.5 text-right font-mono text-stone-600">{p.tackle_price ?? "—"}</td>}
                   <td className="py-2.5 text-right font-mono text-stone-600">{p.real_price ?? "—"}</td>
                   <td className="py-2.5 text-center text-stone-500">{p.stock === -1 ? "∞" : p.stock}</td>
                   <td className="py-2.5 text-center">
@@ -187,7 +188,7 @@ export function ProdutosTab() {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div>
+              {legacyGamesEnabled && <div>
                 <label className={classeLabel}>Preço em Tackle (vazio = não vende em Tackle)</label>
                 <input
                   type="number"
@@ -196,7 +197,7 @@ export function ProdutosTab() {
                   value={form.tackle_price ?? ""}
                   onChange={(e) => atualizarCampo("tackle_price", e.target.value === "" ? null : Number(e.target.value))}
                 />
-              </div>
+              </div>}
               <div>
                 <label className={classeLabel}>Preço em R$ (vazio = não vende com cartão)</label>
                 <input
@@ -233,11 +234,11 @@ export function ProdutosTab() {
                 onChange={(e) => atualizarCampo("access_grant_type", e.target.value as StoreProductFormInput["access_grant_type"])}
               >
                 <option value="">Nenhum (só produto de exibição)</option>
-                <option value="bolao">Inscrição num bolão</option>
+                {legacyGamesEnabled && <option value="bolao">Inscrição num bolão</option>}
                 <option value="premium">Dias de Premium</option>
               </select>
 
-              {form.access_grant_type === "bolao" && (
+              {legacyGamesEnabled && form.access_grant_type === "bolao" && (
                 <div className="mt-3">
                   <label className={classeLabel}>Bolão</label>
                   <select

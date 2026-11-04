@@ -1,4 +1,5 @@
 import { clsx } from "clsx";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 import { ChevronDown, ChevronRight, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
@@ -301,7 +302,7 @@ function DivisaoRow({ divisao }: { divisao: LigaDivisaoComConfig }) {
             </button>
             <MensagemErro erro={erroConfig} />
           </div>
-          <RecompensasDaDivisao divisaoId={divisao.id} />
+          {legacyGamesEnabled && <RecompensasDaDivisao divisaoId={divisao.id} />}
         </div>
       )}
     </div>
@@ -514,7 +515,7 @@ export function DivisoesTab() {
         todas usam a config de "Bairro IV", mas têm participantes e classificação próprios). Você não cria essas
         ligas aqui — elas nascem sozinhas quando jogadores daquela região entram na plataforma.
       </div>
-      <ConfigGlobalPanel />
+      {legacyGamesEnabled && <ConfigGlobalPanel />}
       <NovaDivisaoForm />
 
       {isLoading ? (

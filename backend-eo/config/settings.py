@@ -128,6 +128,7 @@ INSTALLED_APPS = [
     "apps.liga",
     "apps.analytics",
     "apps.sofascore",
+    "apps.studio",
 ]
 
 # Diz ao Django "não use o model de usuário padrão (django.contrib.auth.User),
@@ -141,6 +142,7 @@ MIDDLEWARE = [
     # qualquer middleware que possa gerar uma resposta (para garantir que os
     # cabeçalhos CORS sejam adicionados mesmo em respostas de erro/redirect).
     "corsheaders.middleware.CorsMiddleware",
+    "apps.core.middleware.ProductFeaturesMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.gzip.GZipMiddleware",
     # Serve os arquivos de STATIC_ROOT diretamente do processo Django, com
@@ -388,6 +390,8 @@ PUBLIC_BASE_URL = env("PUBLIC_BASE_URL", default=f"https://{_railway_public_doma
 SOFASCORE_OFFLINE = env.bool("SOFASCORE_OFFLINE", default=True)
 CATALOG_ALLOWED_SEASONS = ((17, 96668),)  # Seed; staff selections in TrackedLeague extend the scope.
 SOFASCORE_JSON_ENABLED = env.bool("SOFASCORE_JSON_ENABLED", default=True)
+LEGACY_GAME_FEATURES_ENABLED = env.bool("LEGACY_GAME_FEATURES_ENABLED", default=False)
+HONOR_LEAGUE_ENABLED = env.bool("HONOR_LEAGUE_ENABLED", default=True)
 
 
 # ─── Unfold (tema visual do Django Admin) ───────────────────────────────────

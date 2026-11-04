@@ -179,6 +179,7 @@ class LigaTemporada(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     numero = models.PositiveIntegerField(unique=True)
+    is_honorific = models.BooleanField(default=False, help_text='Pontuação recreativa 3/5, sem fichas ou prêmios econômicos.')
     data_inicio = models.DateTimeField()
     data_fim = models.DateTimeField()
     duracao_dias = models.PositiveSmallIntegerField()

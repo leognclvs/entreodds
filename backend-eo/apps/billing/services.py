@@ -8,6 +8,7 @@ projeto original.
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from apps.core.product_features import legacy_games_enabled, legacy_games_only, restricted_feature
 
 from .models import (
     AccessGrantType,
@@ -29,6 +30,7 @@ def ensure_tackle_row(user) -> UserTackle:
 
 
 @transaction.atomic
+@legacy_games_only
 def admin_adjust_tackle(*, user, amount: int, type: str, description: str | None = None, reference_id=None) -> UserTackle:
     """
     Ajusta o saldo de Tackle de um usuário (positivo credita, negativo
@@ -55,9 +57,18 @@ def admin_adjust_tackle(*, user, amount: int, type: str, description: str | None
 
 def is_user_premium(user) -> bool:
     """Réplica de `is_user_premium()`: existe assinatura ativa/trial para o plano `slug='premium'`?"""
-    return Subscription.objects.filter(
-        user=user, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL], plan__slug="premium",
-    ).exists()
+    return valid_subscriptions(user).filter(plan__slug='premium').exists()
+
+
+def valid_subscriptions(user):
+    from django.db.models import Q
+    return Subscription.objects.filter(user=user, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL]).filter(Q(expires_at__isnull=True) | Q(expires_at__gt=timezone.now()))
+
+
+def premium_feature(user, key):
+    if not user or not user.is_authenticated:
+        return False
+    return user.is_staff or valid_subscriptions(user).filter(plan__features__feature_key=key, plan__features__enabled=True).exists()
 
 
 def can_create_bolao(user) -> bool:
@@ -67,6 +78,8 @@ def can_create_bolao(user) -> bool:
     permissão sem mexer no resto do Premium, é uma linha de dado, não uma
     mudança de código (ver docstring de `models.PlanFeature`).
     """
+    if not legacy_games_enabled():
+        return False
     return Subscription.objects.filter(
         user=user, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL],
         plan__features__feature_key="create_bolao", plan__features__enabled=True,
@@ -79,9 +92,9 @@ def has_feature(user, feature_key: str) -> tuple[bool, int | None]:
     Usuário sem assinatura ativa cai automaticamente no plano `free`
     (mesma convenção de "ausência de assinatura = Gratuito implícito").
     """
-    sub = Subscription.objects.filter(
-        user=user, status__in=[SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL],
-    ).select_related("plan").first()
+    if not legacy_games_enabled() and restricted_feature(feature_key):
+        return False, None
+    sub = valid_subscriptions(user).select_related("plan").first()
     plan = sub.plan if sub else Plan.objects.filter(slug="free").first()
     if plan is None:
         return False, None
@@ -138,6 +151,8 @@ def grant_store_product_access(*, user, product: StoreProduct) -> None:
     Tackle, síncrona) quanto pelo webhook de pagamento com cartão (compra
     em dinheiro real, assíncrona), nunca exposta direto ao cliente.
     """
+    if not legacy_games_enabled() and (product.access_grant_type == AccessGrantType.BOLAO or product.access_grant_bolao_id):
+        raise ValidationError('Este produto está indisponível.')
     if product.access_grant_type == AccessGrantType.BOLAO and product.access_grant_bolao_id:
         from apps.boloes.services import join_bolao
 
@@ -151,6 +166,7 @@ def grant_store_product_access(*, user, product: StoreProduct) -> None:
 
 
 @transaction.atomic
+@legacy_games_only
 def purchase_product(*, user, product: StoreProduct) -> StoreOrder:
     """
     Compra um produto pagando em Tackle (síncrona — nunca envolve o Stripe).

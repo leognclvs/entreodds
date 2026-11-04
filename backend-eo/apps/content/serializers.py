@@ -30,7 +30,7 @@ class ArticleListSerializer(serializers.ModelSerializer):
         fields = [
             "id", "slug", "title", "subtitle", "summary", "author", "author_username",
             "category", "competition", "competition_slug", "sequence_number", "tags", "published_at", "read_time",
-            "featured", "status", "image",
+            "featured", "status", "image", "is_premium",
         ]
 
     def get_competition_slug(self, obj) -> str:
@@ -41,6 +41,23 @@ class ArticleDetailSerializer(serializers.ModelSerializer):
     # `fields = "__all__"` inclui automaticamente campos declarados na classe
     # (não só os do model) — ver `ModelSerializer.get_default_field_names`.
     competition_slug = serializers.SerializerMethodField()
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        from apps.billing.services import premium_feature
+        request = self.context.get('request')
+        allowed = not instance.is_premium or bool(request and premium_feature(request.user, 'premium_editorial'))
+        data['has_access'] = allowed
+        if not allowed:
+            for field in ('content', 'metrics', 'game_projection', 'tactical_notes', 'recent_form', 'market_analysis', 'confidence_level'):
+                data[field] = '' if field == 'content' else None
+        return data
+
+    def validate(self, attrs):
+        from apps.core.promotion_policy import validate_no_betting_promotion
+        for field in ('title', 'subtitle', 'summary', 'content', 'market_analysis'):
+            validate_no_betting_promotion(attrs.get(field))
+        return attrs
 
     class Meta:
         model = Article

@@ -1,5 +1,6 @@
 import { Coins } from "lucide-react";
 import { useState } from "react";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
@@ -46,7 +47,7 @@ function ProductCard({ product }: { product: StoreProduct }) {
         {product.description && <p className="mt-1 line-clamp-2 text-sm text-stone-500">{product.description}</p>}
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {product.tackle_price != null && (
+          {legacyGamesEnabled && product.tackle_price != null && (
             <button
               onClick={comprarTackle}
               disabled={!isAuthenticated || semEstoque || saldoInsuficiente || comprarComTackle.isPending}
@@ -68,7 +69,7 @@ function ProductCard({ product }: { product: StoreProduct }) {
         </div>
 
         {semEstoque && <p className="mt-2 text-xs text-red-600">Sem estoque</p>}
-        {!semEstoque && saldoInsuficiente && <p className="mt-2 text-xs text-amber-700">Saldo de Tackle insuficiente</p>}
+        {legacyGamesEnabled && !semEstoque && saldoInsuficiente && <p className="mt-2 text-xs text-amber-700">Saldo de Tackle insuficiente</p>}
         {mensagem && <p className="mt-2 text-xs text-stone-500">{mensagem}</p>}
       </div>
     </div>
@@ -82,7 +83,7 @@ export function StoreTab() {
 
   return (
     <div>
-      {isAuthenticated && carteira && (
+      {legacyGamesEnabled && isAuthenticated && carteira && (
         <div className="mb-6 flex items-center gap-2 border border-stone-200 bg-stone-50 px-4 py-2.5 text-sm">
           <Coins className="h-4 w-4 text-stone-500" />
           Seu saldo: <strong className="font-mono text-stone-900">{carteira.balance} Tackle</strong>
@@ -95,7 +96,7 @@ export function StoreTab() {
         <EmptyState title="Nenhum produto disponível no momento" />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {produtos.map((p) => (
+          {produtos.filter(p => legacyGamesEnabled || (p.access_grant_type !== "bolao" && !p.access_grant_bolao && (p.real_price || p.stripe_price_id))).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>

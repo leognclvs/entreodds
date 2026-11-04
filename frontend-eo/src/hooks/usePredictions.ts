@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 import { api } from "@/lib/api";
 import type { CreatePublicPredictionInput, MatchPrediction, PublicPrediction } from "@/types/predictions";
@@ -26,7 +27,7 @@ export function usePublicPredictionsByUser(userId: string | undefined) {
     queryKey: ["public-predictions", userId],
     queryFn: async () =>
       (await api.get<Pagina<PublicPrediction>>("/calculators/public-predictions/", { params: { user: userId } })).data.results,
-    enabled: Boolean(userId),
+    enabled: legacyGamesEnabled && Boolean(userId),
   });
 }
 
@@ -40,7 +41,7 @@ export function useMinhasPredictionsDaPartida(sm_fixture_id: string | undefined,
           params: { sm_fixture_id, user: meuUserId },
         })
       ).data.results,
-    enabled: Boolean(sm_fixture_id && meuUserId),
+    enabled: legacyGamesEnabled && Boolean(sm_fixture_id && meuUserId),
   });
 }
 

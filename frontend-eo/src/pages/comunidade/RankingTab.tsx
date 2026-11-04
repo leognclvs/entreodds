@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 import { Link } from "react-router-dom";
 
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -39,7 +40,7 @@ export function RankingTab() {
           value={escopo}
           onChange={(e) => setEscopo(e.target.value as RankingScope)}
         >
-          {ESCOPOS.map((s) => (
+          {ESCOPOS.filter(s => legacyGamesEnabled || s === "geral").map((s) => (
             <option key={s} value={s}>{RANKING_SCOPE_LABEL[s]}</option>
           ))}
         </select>
@@ -90,7 +91,7 @@ export function RankingTab() {
                 <th className="w-20 py-2 text-center">Reputação</th>
                 <th className="w-16 py-2 text-center">Palpites</th>
                 <th className="w-16 py-2 text-center">V/D</th>
-                <th className="w-16 py-2 text-center">ROI</th>
+                {legacyGamesEnabled && <th className="w-16 py-2 text-center">ROI</th>}
                 <th className="w-16 py-2 text-center">Sequência</th>
               </tr>
             </thead>
@@ -110,10 +111,10 @@ export function RankingTab() {
                   <td className="py-2 text-center text-stone-600">
                     {r.wins}/{r.losses}
                   </td>
-                  <td className={`py-2 text-center font-mono ${Number(r.roi) >= 0 ? "text-emerald-700" : "text-red-700"}`}>
+                  {legacyGamesEnabled && <td className={`py-2 text-center font-mono ${Number(r.roi) >= 0 ? "text-emerald-700" : "text-red-700"}`}>
                     {Number(r.roi) >= 0 ? "+" : ""}
                     {(Number(r.roi) * 100).toFixed(1)}%
-                  </td>
+                  </td>}
                   <td className="py-2 text-center text-stone-600">{r.current_streak}</td>
                 </tr>
               ))}

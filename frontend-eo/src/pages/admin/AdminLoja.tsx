@@ -5,6 +5,7 @@ import { AssinaturasTab } from "@/pages/admin/loja/AssinaturasTab";
 import { EconomiaTab } from "@/pages/admin/loja/EconomiaTab";
 import { PedidosTab } from "@/pages/admin/loja/PedidosTab";
 import { ProdutosTab } from "@/pages/admin/loja/ProdutosTab";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 type Aba = "produtos" | "pedidos" | "economia" | "assinaturas";
 
@@ -28,12 +29,12 @@ export default function AdminLoja() {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="font-serif text-2xl font-bold text-stone-900">Loja & Economia</h2>
-        <p className="text-sm text-stone-500">Produtos, pedidos, saldo de Tackle e assinatura Premium dos usuários.</p>
+        <h2 className="font-serif text-2xl font-bold text-stone-900">Loja & Assinaturas</h2>
+        <p className="text-sm text-stone-500">Produtos, pedidos e assinatura Premium dos usuários.</p>
       </div>
 
       <div className="mb-6 flex gap-1 border-b border-stone-200">
-        {ABAS.map((item) => (
+        {ABAS.filter(item => legacyGamesEnabled || item.id !== "economia").map((item) => (
           <button
             key={item.id}
             onClick={() => setAba(item.id)}
@@ -49,7 +50,7 @@ export default function AdminLoja() {
 
       {aba === "produtos" && <ProdutosTab />}
       {aba === "pedidos" && <PedidosTab />}
-      {aba === "economia" && <EconomiaTab />}
+      {legacyGamesEnabled && aba === "economia" && <EconomiaTab />}
       {aba === "assinaturas" && <AssinaturasTab />}
     </div>
   );

@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { ConfiguracaoTab } from "@/pages/admin/ranking/ConfiguracaoTab";
 import { PremiarTab } from "@/pages/admin/ranking/PremiarTab";
+import { legacyGamesEnabled } from "@/config/productFeatures";
 
 type Aba = "premiar" | "configuracao";
 
@@ -20,17 +21,17 @@ const ABAS: { id: Aba; label: string }[] = [
  * premiado (aba "Premiar").
  */
 export default function AdminRanking() {
-  const [aba, setAba] = useState<Aba>("premiar");
+  const [aba, setAba] = useState<Aba>(legacyGamesEnabled ? "premiar" : "configuracao");
 
   return (
     <div>
       <div className="mb-6">
         <h2 className="font-serif text-2xl font-bold text-stone-900">Ranking</h2>
-        <p className="text-sm text-stone-500">Prêmios em Tackle e configuração da fórmula de reputação.</p>
+        <p className="text-sm text-stone-500">Configuração da reputação e das categorias da comunidade.</p>
       </div>
 
       <div className="mb-6 flex gap-1 border-b border-stone-200">
-        {ABAS.map((item) => (
+        {ABAS.filter(item => legacyGamesEnabled || item.id !== "premiar").map((item) => (
           <button
             key={item.id}
             onClick={() => setAba(item.id)}
@@ -44,7 +45,7 @@ export default function AdminRanking() {
         ))}
       </div>
 
-      {aba === "premiar" && <PremiarTab />}
+      {legacyGamesEnabled && aba === "premiar" && <PremiarTab />}
       {aba === "configuracao" && <ConfiguracaoTab />}
     </div>
   );

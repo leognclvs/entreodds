@@ -63,6 +63,7 @@ urlpatterns = [
     path("api/liga/", include("apps.liga.urls")),
     path("api/analytics/", include("apps.analytics.urls")),
     path("api/sofascore/", include("apps.sofascore.urls")),
+    path("api/studio/", include("apps.studio.urls")),
 ]
 
 # Serve os arquivos de MEDIA_ROOT (logos de time/competição, fotos de jogador...) em

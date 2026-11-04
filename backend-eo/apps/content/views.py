@@ -42,7 +42,10 @@ class ArticleViewSet(ModelViewSet):
         user = self.request.user
         if user.is_authenticated and user.is_staff:
             return qs
-        return qs.filter(status=ArticleStatus.PUBLICADO)
+        from apps.core.promotion_policy import promotion_db_pattern
+        from django.db.models import Q
+        pattern = promotion_db_pattern()
+        return qs.filter(status=ArticleStatus.PUBLICADO).exclude(Q(title__iregex=pattern) | Q(summary__iregex=pattern) | Q(content__iregex=pattern))
 
     def get_serializer_class(self):
         if self.action == "list":

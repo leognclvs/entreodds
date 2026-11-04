@@ -78,7 +78,7 @@ def zone_columns(competition, season, payload, n):
     return columns
 
 
-def forecast(league):
+def forecast(league, *, scenario_scores=None, persist=True):
     competition = c.Competition.objects.filter(sofascore_id=league.tournament_id).first()
     season = c.Season.objects.filter(sofascore_id=league.season_id).first()
     if not competition or not season:
@@ -195,7 +195,40 @@ def forecast(league):
         if pair in remaining:
             live_games[pair] = game
     live_snapshot = list(live_games.values())
-    baseline_fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, rows, results, remaining, config, columns], sort_keys=True, default=str).encode()).hexdigest()
+    scenario_table = None
+    if scenario_scores is not None:
+        from rest_framework.exceptions import ValidationError
+        candidates = c.Match.objects.filter(competition=competition, season=season).select_related('home_team', 'away_team')
+        lookup = {str(game.pk): game for game in candidates}
+        lookup.update({str(game.sofascore_id): game for game in candidates if game.sofascore_id})
+        used = set()
+        for identifier, (hg, ag) in sorted(scenario_scores.items()):
+            game = lookup.get(identifier)
+            pair = ((index.get(str(game.home_team.sofascore_id)), index.get(str(game.away_team.sofascore_id)))
+                    if game and game.home_team and game.away_team else None)
+            if not game or game.status == 'finished' or pair not in remaining or pair in used:
+                raise ValidationError('Escolha apenas jogos restantes deste campeonato, sem duplicatas.')
+            current = live_games.get(pair)
+            if current and (hg < current['home_score'] or ag < current['away_score']):
+                raise ValidationError('O placar final simulado não pode reduzir gols já confirmados.')
+            used.add(pair)
+            remaining.remove(pair)
+            live_games.pop(pair, None)
+            h, a = pair
+            results.append((h, a, hg, ag))
+            for i, gf, ga in ((h, hg, ag), (a, ag, hg)):
+                row = rows[i]
+                for field, delta in dict(played=1, wins=int(gf > ga), draws=int(gf == ga), losses=int(gf < ga), goals_for=gf,
+                                         goals_against=ga, goal_diff=gf-ga, points=3 if gf > ga else int(gf == ga)).items():
+                    row[field] += delta
+        live_snapshot = list(live_games.values())
+        from apps.predictions.season_forecast import rank_groups
+        ordered = rank_groups(rows, results, criteria, h2h_two_only=config.get('h2h_two_only', False))
+        scenario_table = []
+        for group in ordered:
+            position = len(scenario_table) + 1
+            scenario_table.extend(dict(rows[i], position=position) for i in group)
+    baseline_fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, rows, results, remaining, config, columns, scenario_scores is not None], sort_keys=True, default=str).encode()).hexdigest()
     fingerprint = hashlib.sha256(json.dumps([baseline_fingerprint, live_forecast_revision(live_snapshot)], sort_keys=True).encode()).hexdigest()
     key = f'season-forecast:{MODEL_VERSION}:{fingerprint}'
     live_stamp = max((game['confirmed_at'] for game in live_snapshot), default=None)
@@ -207,12 +240,13 @@ def forecast(league):
                     stale=not stamp or (timezone.now() - stamp).total_seconds() > 1800)
     limits = {str(row['team_id']): limit for row, limit in zip(rows, remaining_point_limits(rows, remaining))}
     def decorate(data):
-        return {**data, **metadata, 'teams': [{**team, **limits.get(str(team['team_id']), {})} for team in data['teams']]}
+        return {**data, **metadata, 'scenario': scenario_scores is not None, 'table': scenario_table,
+                'teams': [{**team, **limits.get(str(team['team_id']), {})} for team in data['teams']]}
     cached = cache.get(key)
     if cached:
         return decorate(cached)
     stored_key = f'season-forecast:v4:{league.tournament_id}:{league.season_id}'
-    stored = ApiCache.objects.filter(cache_key=stored_key).first()
+    stored = ApiCache.objects.filter(cache_key=stored_key).first() if persist else None
     if stored and stored.payload.get('fingerprint') == fingerprint:
         cache.set(key, stored.payload['data'], 300)
         return decorate(stored.payload['data'])
@@ -239,5 +273,6 @@ def forecast(league):
                   regulation_url=config.get('regulation_url'), unresolved_ties=unresolved)
     output = decorate(output)
     cache.set(key, output, 300)
-    ApiCache.objects.update_or_create(cache_key=stored_key, defaults={'kind': 'forecast', 'fetched_at': timezone.now(), 'payload': {'fingerprint': fingerprint, 'data': output}})
+    if persist:
+        ApiCache.objects.update_or_create(cache_key=stored_key, defaults={'kind': 'forecast', 'fetched_at': timezone.now(), 'payload': {'fingerprint': fingerprint, 'data': output}})
     return output
