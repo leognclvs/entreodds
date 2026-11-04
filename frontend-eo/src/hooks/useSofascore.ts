@@ -90,6 +90,8 @@ export interface MixedProjection extends SeasonProbabilities {
   team_names?: Record<string, string>;
   rounds?: { id: string; name: string; ties: string[] }[];
   ties?: Record<string, { first: string; second: string; probability: number; advance_first: number }[]>;
+  /** Confrontos já iniciados: probabilidade que o modelo daria antes do primeiro jogo, só com o que se sabia até então. */
+  tie_results?: Record<string, { first: string; second: string; winner: string | null; original_first: number; original_second: number; games_before: number }>;
 }
 
 export function useMixedProjection(slug: string | undefined, enabled: boolean) {

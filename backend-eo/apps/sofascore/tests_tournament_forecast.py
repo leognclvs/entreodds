@@ -109,3 +109,62 @@ class PaulistaoTests(TestCase):
         self.assertAlmostEqual(total('qualify'), 8, places=6)
         self.assertAlmostEqual(total('relegated'), 2, places=6)
         self.assertAlmostEqual(total('champion'), 1, places=6)
+
+
+class ProbabilidadeOriginalTests(TestCase):
+    """Confronto decidido: a probabilidade original usa só o que se sabia antes do primeiro jogo."""
+
+    def dados(self, depois=()):
+        from .tournament_forecast import PROFILES
+        spec = PROFILES[382]['spec']
+        teams = [dict(team_id=str(i), team_name=f'T{i}', group='A' if i < 6 else 'B', played=0, wins=0, draws=0, losses=0,
+                      goals_for=0, goals_against=0, goal_diff=0, points=0) for i in range(12)]
+        # time 0 goleia todo mundo antes do confronto; time 1 perde sempre
+        results = [(0, b, 4, 0) for b in range(6, 12)] + [(1, b, 0, 3) for b in range(6, 12)]
+        times = [100 + k for k in range(len(results))]
+        results += list(depois)
+        times += [900] * len(depois)
+        known = {'QF3': dict(pair=(0, 1), legs=[(1, 0, 0, 1), (0, 1, 2, 0)], leg_times=[500, 600], start=500, winner=0)}
+        return dict(spec=spec, teams=teams, results=results, result_times=times, known=known)
+
+    def test_favorito_claro_recebe_probabilidade_alta(self):
+        from .tournament_forecast import original_tie_probabilities
+        out = original_tie_probabilities(self.dados(), simulations=1500)
+        self.assertGreater(out['QF3']['first'], 0.7)
+        self.assertAlmostEqual(out['QF3']['first'] + out['QF3']['second'], 1.0, places=9)
+
+    def test_resultados_posteriores_ao_confronto_nao_mudam_a_probabilidade_original(self):
+        from .tournament_forecast import original_tie_probabilities
+        base = original_tie_probabilities(self.dados(), simulations=800)
+        # jogos "do futuro" (ts 900 > início 500) com o time 0 perdendo de todo mundo não podem entrar na previsão original
+        futuro = [(0, b, 0, 5) for b in range(6, 12)]
+        com_futuro = original_tie_probabilities(self.dados(depois=futuro), simulations=800)
+        self.assertEqual(base['QF3'], com_futuro['QF3'])
+
+    def test_confronto_sem_jogos_nao_tem_probabilidade_original(self):
+        from .tournament_forecast import original_tie_probabilities
+        data = self.dados()
+        data['known']['QF1'] = dict(pair=(2, 3), legs=[], leg_times=[], start=0, winner=None)
+        self.assertNotIn('QF1', original_tie_probabilities(data, simulations=50))
+
+
+class CalibracaoTests(TestCase):
+    def test_resumo_com_previsao_perfeita_e_com_chute(self):
+        from .tournament_forecast import summarize_calibration
+        perfeita = summarize_calibration([dict(p_first=0.99, first_won=True), dict(p_first=0.01, first_won=False)])
+        chute = summarize_calibration([dict(p_first=0.5, first_won=True), dict(p_first=0.5, first_won=False)])
+        self.assertLess(perfeita['brier'], 0.001)
+        self.assertAlmostEqual(chute['brier'], 0.25, places=9)
+        self.assertAlmostEqual(chute['log_loss'], 0.6931, places=3)
+        self.assertEqual(sum(b['n'] for b in chute['bins']), 4)  # cada confronto conta duas vezes
+
+    def test_perfil_por_temporada_sobrepoe_o_regulamento(self):
+        from .tournament_forecast import PROFILES, profile_for
+        liga = TrackedLeague(tournament_id=382, season_id=777)
+        self.assertIs(profile_for(liga), PROFILES[382])
+        PROFILES[382]['seasons'] = {777: {'rule_note': 'regra antiga'}}
+        try:
+            self.assertEqual(profile_for(liga)['rule_note'], 'regra antiga')
+            self.assertEqual(profile_for(liga)['spec'], PROFILES[382]['spec'])
+        finally:
+            del PROFILES[382]['seasons']

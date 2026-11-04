@@ -14,7 +14,10 @@ import re
 
 from django.core.cache import cache
 
-from apps.predictions.tournament_sim import MODEL_VERSION, leg_order, simulate_tournament
+import random
+
+from apps.predictions.season_forecast import draw_strengths, fit_strengths
+from apps.predictions.tournament_sim import MODEL_VERSION, leg_order, play_tie, simulate_tournament
 from .models import ApiCache
 from .transform import regular_goals
 
@@ -64,6 +67,13 @@ PROFILES = {
                    'Competição 2026 da FPF, arts. 9 a 13.'),
     ),
 }
+
+
+def profile_for(league):
+    """Perfil do campeonato; `seasons={id_da_temporada: {...}}` sobrepõe campos quando o regulamento mudou entre edições."""
+    base = PROFILES.get(league.tournament_id)
+    override = (base or {}).get('seasons', {}).get(league.season_id)
+    return {**base, **override} if base and override else base
 
 
 def _events_by_id(tournament_id, season_id):
@@ -131,12 +141,14 @@ def _known_tie(block, round_spec, index, events):
             hp, ap = _penalties(legs[-1][5])
             if hp is not None and ap is not None and hp != ap:
                 winner = legs[-1][1] if hp > ap else legs[-1][2]
-    return dict(pair=(a, b), legs=[(h, v, hg, ag) for _, h, v, hg, ag, _ in legs], winner=winner)
+    start = legs[0][0] if legs else (block.get('seriesStartDateTimestamp') or 0)
+    return dict(pair=(a, b), legs=[(h, v, hg, ag) for _, h, v, hg, ag, _ in legs], leg_times=[leg[0] for leg in legs],
+                start=start, winner=winner)
 
 
 def load_inputs(league):
     """Lê o cache e monta as entradas do simulador. Devolve (inputs, None) ou (None, motivo_da_indisponibilidade)."""
-    profile = PROFILES.get(league.tournament_id)
+    profile = profile_for(league)
     if not profile:
         return None, 'Este formato misto ainda não tem projeção.'
     spec = profile['spec']
@@ -159,7 +171,7 @@ def load_inputs(league):
     fixed_order = {g: [i for _, i in sorted(pairs)] for g, pairs in provider_order.items()}
 
     league_events, events = _events_by_id(league.tournament_id, league.season_id)
-    results, remaining = [], []
+    results, result_times, remaining = [], [], []
     # Jogo adiado e remarcado aparece duas vezes no Sofascore (o adiado e o disputado): vale o encerrado, senão o mais recente.
     chosen = {}
     for event in sorted(league_events, key=lambda e: e.get('startTimestamp') or 0):
@@ -173,6 +185,7 @@ def load_inputs(league):
         hg, ag = _score(event)
         if (event.get('status') or {}).get('type') == 'finished' and hg is not None:
             results.append((h, a, hg, ag))
+            result_times.append(event.get('startTimestamp') or 0)
             for side, gf, ga in ((h, hg, ag), (a, ag, hg)):
                 row = teams[side]
                 row['played'] += 1
@@ -200,7 +213,7 @@ def load_inputs(league):
                 if tie:
                     known[f'{round_id}{number}'] = tie
 
-    return dict(profile=profile, spec=spec, teams=teams, results=results, remaining=remaining, known=known,
+    return dict(profile=profile, spec=spec, teams=teams, results=results, result_times=result_times, remaining=remaining, known=known,
                 fixed_order=fixed_order, stamp=standings.fetched_at), None
 
 
@@ -219,6 +232,39 @@ def rows_from_results(teams, results):
             row['goal_diff'] += gf - ga
             row['points'] += 3 if gf > ga else 1 if gf == ga else 0
     return rows
+
+
+def original_tie_probabilities(data, simulations=2000, seed=21):
+    """Probabilidade que o modelo daria ANTES de cada confronto, só com o que se sabia até o primeiro jogo dele: jogos da fase
+    de pontos e dos confrontos anteriores com data anterior. Vale para confrontos já iniciados; devolve
+    {id: {'first': p do 1º do par avançar, 'second': 1 - p, 'games_before': n}}."""
+    spec, teams, known = data['spec'], data['teams'], data['known']
+    round_of = {f"{r['id']}{n}": r for r in spec['rounds'] for n in range(1, len(r['pairs']) + 1)}
+    knockout = [(ts, h, v, hg, ag, tid) for tid, t in known.items() for (h, v, hg, ag), ts in zip(t['legs'], t.get('leg_times', []))]
+    out = {}
+    for tid, tie in known.items():
+        if not tie['legs'] or tid not in round_of:
+            continue
+        start = tie.get('start') or 0
+        before = [r for r, ts in zip(data['results'], data.get('result_times', [])) if ts < start]
+        before += [(h, v, hg, ag) for ts, h, v, hg, ag, other in knockout if ts < start and other != tid]
+        rows = rows_from_results(teams, before)
+        model = fit_strengths(rows, before)
+        round_spec = round_of[tid]
+        first_home = tie['legs'][0][0]
+        pair = tie['pair']
+        other = pair[1] if first_home == pair[0] else pair[0]
+        # mando real: em ida e volta quem recebeu a volta é o 1º citado; em jogo único, o mandante do jogo
+        a, b = (other, first_home) if round_spec.get('legs', 1) == 2 else (first_home, other)
+        spec_real = dict(round_spec, second_leg_home='first')
+        rng = random.Random(seed)
+        wins = 0
+        for _ in range(simulations):
+            attack, defense = draw_strengths(model, rng)
+            wins += play_tie(rng, model, attack, defense, spec_real, a, b) == pair[0]
+        p = wins / simulations
+        out[tid] = dict(first=p, second=1 - p, games_before=len(before))
+    return out
 
 
 def forecast_mixed(league):
@@ -244,17 +290,35 @@ def forecast_mixed(league):
     ties = {tid: [dict(first=names[o['pair'][0]], second=names[o['pair'][1]], probability=o['probability'], advance_first=o['advance_first']) for o in options]
             for tid, options in out['ties'].items()}
     stamp = data['stamp']
+    original = cache.get(f'tournament-original:{fingerprint}')
+    if original is None:
+        original = original_tie_probabilities(data)
+        cache.set(f'tournament-original:{fingerprint}', original, 3600)
+    tie_results = {tid: dict(original[tid], first=names[data['known'][tid]['pair'][0]], second=names[data['known'][tid]['pair'][1]],
+                             winner=names.get(data['known'][tid]['winner']), original_first=original[tid]['first'], original_second=original[tid]['second'])
+                   for tid in original}
     return dict(
-        available=True, supported=True, mixed=True, columns=columns, teams=team_rows, ties=ties, model_version=MODEL_VERSION,
+        available=True, supported=True, mixed=True, columns=columns, teams=team_rows, ties=ties, tie_results=tie_results, model_version=MODEL_VERSION,
         rounds=[dict(id=r['id'], name=r['name'], ties=[f"{r['id']}{n}" for n in range(1, len(r['pairs']) + 1)]) for r in spec['rounds']],
         groups={t['team_id']: t['group'] for t in teams}, team_names={t['team_id']: t['team_name'] for t in teams},
         simulations=out['simulations'], remaining_matches=len(remaining), experimental=True,
         sample_games_min=min(t['played'] for t in teams), sample_games_max=max(t['played'] for t in teams),
         fetched_at=stamp.isoformat() if stamp else None,
         notes=['Estimativas por simulação da fase de grupos e do mata-mata. ' + data['profile']['rule_note'],
+               'Nos confrontos já decididos, a probabilidade original é a que o modelo daria antes do primeiro jogo, usando só os resultados anteriores.',
                data['profile'].get('tiebreak_note', 'Os critérios de desempate da tabela dos grupos remetem ao Regulamento Geral (RGCP) e ainda não foram confirmados: usamos pontos, vitórias, saldo e gols pró.'),
                'Modelo experimental, sem validação histórica de calibração. As porcentagens não são garantias.',
                '0% e 100% só aparecem quando o resultado já está definido; caso contrário os extremos aparecem como <0,1% ou >99,9%.'])
+
+
+def calibration_rows(league, simulations=1500):
+    """Pares (probabilidade original do 1º do par avançar, se ele avançou) de cada confronto decidido da temporada."""
+    data, _ = load_inputs(league)
+    if data is None:
+        return []
+    original = original_tie_probabilities(data, simulations)
+    return [dict(tie=tid, p_first=o['first'], first_won=data['known'][tid]['winner'] == data['known'][tid]['pair'][0])
+            for tid, o in original.items() if data['known'][tid]['winner'] is not None]
 
 
 def backtest(league, *, simulations=1500, checkpoints=(0, 12, 24, 36, 'QF', 'SF')):
@@ -289,3 +353,23 @@ def backtest(league, *, simulations=1500, checkpoints=(0, 12, 24, 36, 'QF', 'SF'
         report.append(dict(point=point, champion=teams[champion]['team_name'], champion_probability=out['teams'][champion].get('champion', 0.0),
                            brier=brier, brier_mean=sum(brier.values()) / len(brier)))
     return dict(report=report, rounds=rounds)
+
+
+def summarize_calibration(rows, bins=5):
+    """Brier, log-loss e frequência real por faixa de probabilidade. `rows`: [{'p_first', 'first_won'}]. Cada confronto entra
+    duas vezes (o 1º e o 2º do par), para as faixas não dependerem de qual time foi citado primeiro."""
+    import math
+    samples = [(r['p_first'], 1.0 if r['first_won'] else 0.0) for r in rows] + [(1 - r['p_first'], 0.0 if r['first_won'] else 1.0) for r in rows]
+    n = len(rows)
+    if not n:
+        return dict(n=0, brier=0.0, log_loss=0.0, bins=[])
+    clip = lambda p: min(max(p, 1e-4), 1 - 1e-4)
+    brier = sum((p - y) ** 2 for p, y in samples) / len(samples)
+    log_loss = -sum(y * math.log(clip(p)) + (1 - y) * math.log(1 - clip(p)) for p, y in samples) / len(samples)
+    buckets = []
+    for i in range(bins):
+        low, high = i / bins, (i + 1) / bins
+        inside = [(p, y) for p, y in samples if low <= p < high or (i == bins - 1 and p == 1.0)]
+        buckets.append(dict(low=low, high=high, n=len(inside), mean_p=sum(p for p, _ in inside) / len(inside) if inside else 0.0,
+                            rate=sum(y for _, y in inside) / len(inside) if inside else 0.0))
+    return dict(n=n, brier=brier, log_loss=log_loss, bins=buckets)

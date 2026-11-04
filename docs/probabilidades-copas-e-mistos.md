@@ -25,6 +25,18 @@ primeira partida fora e a segunda em casa. Validação: a partir só da tabela, 
 de 2026; o resultado final (campeão Palmeiras, rebaixados Velo Clube e Ponte Preta) sai do mesmo motor. Obs.: o Sofascore lista
 o jogo adiado e o remarcado; o código usa o disputado.
 
+### Probabilidade original e temporadas anteriores
+- **Probabilidade original**: para cada confronto já iniciado, o modelo é refeito com **só o que se sabia antes do primeiro jogo
+  dele** (jogos da fase de pontos e de confrontos anteriores com data anterior) e a chance de avançar é simulada com o mando real.
+  A tela mostra "Probabilidade original de avançar" e "Avançou: X" em vez de 100%/0%. Função: `original_tie_probabilities`.
+- **Calibração**: `python manage.py backtest_forecast` calcula, por temporada e no total, Brier, log-loss e a frequência real por
+  faixa de probabilidade (confronto a confronto) e o erro por ponto da temporada (antes dos jogos, após N jogos, após as quartas...).
+- **Receber temporadas anteriores**: nada está preso a uma temporada. Cadastre a temporada (TrackedLeague) e colete; o perfil vale
+  para qualquer `season_id` do campeonato. Se o regulamento mudou entre edições, use `PROFILES[id]['seasons'] = {season_id: {campos}}`
+  (ex.: outra `rule_note`, outro `spec`). Depois rode `backtest_forecast` de novo: as novas temporadas entram no resumo.
+- **Leitura honesta (2026, 16 confrontos)**: Brier 0,252 contra 0,250 de quem chuta 50% — sem sinal estatístico de ganho ainda;
+  amostra pequena demais para concluir. Só retirar o rótulo "experimental" com várias temporadas (centenas de confrontos).
+
 ## 1. O que existe hoje
 `apps/predictions/season_forecast.py` + `apps/sofascore/season_forecast.py` projetam **apenas ligas de pontos corridos**:
 forças ofensiva e defensiva por time (Gamma-Poisson, ajustada pelos adversários, `PRIOR_GAMES = 6`), 3000 simulações dos jogos

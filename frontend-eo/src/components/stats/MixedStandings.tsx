@@ -59,6 +59,16 @@ function Confrontos({ data }: { data: MixedProjection }) {
             <ul className="space-y-2">
               {r.ties.map((id) => {
                 const opcoes = data.ties?.[id] ?? [];
+                const original = data.tie_results?.[id];
+                if (original) return (
+                  <li key={id} className="border border-stone-200 p-3 text-sm">
+                    <p><strong>{original.first}</strong> <span className="text-stone-400">x</span> <strong>{original.second}</strong></p>
+                    <p className="mt-1 text-xs text-stone-500" title="Calculada com os resultados anteriores ao primeiro jogo do confronto">
+                      Probabilidade original de avançar: <strong className="text-stone-700">{original.first.split(" ")[0]} {percentual(original.original_first, false)}</strong> · <strong className="text-stone-700">{original.second.split(" ")[0]} {percentual(original.original_second, false)}</strong>
+                    </p>
+                    {original.winner && <p className="mt-1 text-xs text-stone-500">Avançou: <strong className="text-stone-800">{original.winner}</strong></p>}
+                  </li>
+                );
                 return (
                   <li key={id} className="border border-stone-200 p-3 text-sm">
                     {opcoes.slice(0, 3).map((o) => (
