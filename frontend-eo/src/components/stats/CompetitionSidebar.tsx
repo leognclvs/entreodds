@@ -16,6 +16,7 @@ const ORDEM_IMPORTANCIA = [
   8, 54, 329, // Espanha: LaLiga, LaLiga 2, Copa del Rey
   34, 182, 335, // França: Ligue 1, Ligue 2, Coupe de France
   23, 53, 328, // Itália: Serie A, Serie B, Coppa Italia
+  372, 1234, 382, 20096, // Estaduais: Paulistão A1/A2, Paranaense e 2ª divisão
 ];
 
 function importancia(tournamentId: number) {

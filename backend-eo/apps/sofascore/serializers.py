@@ -24,7 +24,7 @@ class TrackedLeagueSerializer(serializers.ModelSerializer):
         fields = [
             "id", "tournament_id", "season_id", "season_label",
             "name", "country", "logo", "slug", "is_active", "sort_order", "created_at",
-            "source_url", "sync_enabled", "sync_interval_minutes", "next_sync_at", "competition_format",
+            "source_url", "sync_enabled", "sync_interval_minutes", "sync_daily_time", "next_sync_at", "competition_format",
         ]
         # name/country/season_label vêm do Sofascore na criação (ver views.py); só são
         # aceitos do cliente no cadastro MANUAL (quando o Sofascore está bloqueando a busca).

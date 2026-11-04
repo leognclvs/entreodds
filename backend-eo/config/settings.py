@@ -172,6 +172,7 @@ COMPETITION_NAME_OVERRIDES = {
     7: "Champions League", 679: "Europa League", 17015: "Conference League", 384: "Libertadores", 480: "Sudamericana",
     238: "Primeira Liga", 239: "Segunda Liga",
     18: "EFL Championship", 24: "EFL League One", 25: "EFL League Two",
+    372: "Paulistão Série A1", 1234: "Paulistão Série A2", 382: "Campeonato Paranaense", 20096: "Paranaense 2ª Divisão",
     23: "Serie A", 53: "Serie B", 328: "Coppa Italia", 34: "Ligue 1", 182: "Ligue 2", 335: "Coupe de France",
     8: "LaLiga", 54: "LaLiga 2", 329: "Copa del Rey",
 }

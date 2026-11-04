@@ -52,6 +52,10 @@ QUEUE = [
     {"key": "laliga", "tid": 8, "url": f"{BASE}/spain/laliga/8", "country": "Spain"},
     {"key": "laliga-2", "tid": 54, "url": f"{BASE}/spain/laliga-2/54", "country": "Spain"},
     {"key": "copa-del-rey", "tid": 329, "url": f"{BASE}/spain/copa-del-rey/329", "country": "Spain"},
+    {"key": "paulista-a1", "tid": 372, "url": f"{BASE}/brazil/paulista-serie-a1/372", "country": "Brazil"},
+    {"key": "paulista-a2", "tid": 1234, "url": f"{BASE}/brazil/paulista-serie-a2/1234", "country": "Brazil"},
+    {"key": "paranaense", "tid": 382, "url": f"{BASE}/brazil/paranaense/382", "country": "Brazil"},
+    {"key": "paranaense-2", "tid": 20096, "url": f"{BASE}/brazil/paranaense-2a-divisao/20096", "country": "Brazil"},
 ]
 BLOCK = re.compile(r"HTTP (403|429)|bloque", re.I)
 
@@ -198,6 +202,7 @@ class Command(BaseCommand):
                 time.sleep(60)
         for attempt in range(1, self.max_blocks + 1):
             try:
+                self.retry_db(call_command, "download_sofascore_logos")  # o que o football-logos.cc não tem
                 self.retry_db(call_command, "download_player_photos")
                 return
             except CommandError as exc:

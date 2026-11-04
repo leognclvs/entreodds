@@ -92,7 +92,7 @@ class TrackedLeagueViewSet(ModelViewSet):
 
     def perform_update(self, serializer):
         league = serializer.save()
-        if any(k in serializer.validated_data for k in ("source_url", "sync_enabled", "sync_interval_minutes", "is_active")):
+        if any(k in serializer.validated_data for k in ("source_url", "sync_enabled", "sync_interval_minutes", "sync_daily_time", "is_active")):
             league.next_sync_at = None
             league.save(update_fields=["next_sync_at"])
 

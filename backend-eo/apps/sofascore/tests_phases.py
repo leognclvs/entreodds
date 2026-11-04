@@ -122,3 +122,52 @@ class CompeticoesContinentaisTests(TestCase):
         from .sync import round_specs
         specs = round_specs([{"name": "Playoff round", "slug": "playoff-round", "round": 636, "prefix": "Qualification"}, {"round": 5}])
         self.assertIn((636, "playoff-round", "Qualification"), specs)
+
+
+class AtualizacaoDiariaTests(TestCase):
+    def test_proximo_horario_fixo_no_fuso_do_site(self):
+        from datetime import datetime, time
+        from django.utils import timezone
+        from .sync import next_daily_run
+        antes = timezone.make_aware(datetime(2026, 11, 4, 2, 0))
+        depois = timezone.make_aware(datetime(2026, 11, 4, 9, 0))
+        self.assertEqual(timezone.localtime(next_daily_run(time(3, 30), antes)).strftime("%d/%m %H:%M"), "04/11 03:30")
+        self.assertEqual(timezone.localtime(next_daily_run(time(3, 30), depois)).strftime("%d/%m %H:%M"), "05/11 03:30")
+
+    def test_liga_com_horario_fixo_so_e_coletada_na_hora(self):
+        from datetime import time, timedelta
+        from django.utils import timezone
+        from .models import SyncRun, TrackedLeague
+        from .sync import schedule_due
+        liga = TrackedLeague.objects.create(tournament_id=999, season_id=1, slug="teste-diario", is_active=True, sync_enabled=True, sync_daily_time=time(4, 0))
+        schedule_due()
+        liga.refresh_from_db()
+        self.assertIsNotNone(liga.next_sync_at)
+        self.assertFalse(SyncRun.objects.filter(league=liga).exists())
+        liga.next_sync_at = timezone.now() - timedelta(minutes=1)
+        liga.save()
+        schedule_due()
+        self.assertTrue(SyncRun.objects.filter(league=liga).exists())
+
+
+class ConfigurarAtualizacaoDiariaTests(TestCase):
+    def liga(self, tid, season, slug):
+        from .models import TrackedLeague
+        return TrackedLeague.objects.create(tournament_id=tid, season_id=season, slug=slug, sync_enabled=True)
+
+    def test_liga_a_temporada_recente_ganha_horario_e_antiga_desliga(self):
+        from django.core.management import call_command
+        from .models import TrackedLeague
+        nova = self.liga(1, 20, "a-2026")
+        antiga = self.liga(1, 10, "a-2025")
+        outra = self.liga(2, 5, "b-2026")
+        call_command("configure_daily_sync", stdout=__import__("io").StringIO())
+        for item in (nova, antiga, outra):
+            item.refresh_from_db()
+        self.assertTrue(nova.sync_enabled and nova.sync_daily_time)
+        self.assertFalse(antiga.sync_enabled)
+        self.assertNotEqual(nova.sync_daily_time, outra.sync_daily_time)
+        horario = nova.sync_daily_time
+        call_command("configure_daily_sync", stdout=__import__("io").StringIO())
+        nova.refresh_from_db()
+        self.assertEqual(nova.sync_daily_time, horario)

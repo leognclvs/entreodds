@@ -35,6 +35,10 @@ class TrackedLeague(models.Model):
     sync_enabled = models.BooleanField(default=True)
     sync_interval_minutes = models.PositiveIntegerField(default=15)
     next_sync_at = models.DateTimeField(null=True, blank=True)
+    sync_daily_time = models.TimeField(
+        null=True, blank=True,
+        help_text="Horário fixo (fuso do site) da atualização diária. Se preenchido, vale no lugar do intervalo em minutos.",
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
 

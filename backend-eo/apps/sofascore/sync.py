@@ -1,7 +1,7 @@
 """Durable sync queue and HTML-only collection, shared by CLI and admin."""
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from django.db import IntegrityError, OperationalError, transaction
 from django.conf import settings
@@ -22,6 +22,15 @@ def enqueue(league):
         return SyncRun.objects.get(league=league, status__in=["pending", "running"])
 
 
+def next_daily_run(daily_time, now):
+    """Próxima ocorrência (estritamente depois de `now`) do horário `daily_time` no fuso do site."""
+    local_now = timezone.localtime(now)
+    candidate = local_now.replace(hour=daily_time.hour, minute=daily_time.minute, second=0, microsecond=0)
+    if candidate <= local_now:
+        candidate = timezone.make_aware(datetime.combine(local_now.date() + timedelta(days=1), daily_time.replace(tzinfo=None)))
+    return candidate
+
+
 def schedule_due():
     now = timezone.now()
     # A crashed worker must not leave the queue permanently stuck.
@@ -31,7 +40,11 @@ def schedule_due():
     for league in TrackedLeague.objects.filter(is_active=True, sync_enabled=True):
         if not allows(league.tournament_id, league.season_id):
             continue
-        if league.next_sync_at is None or league.next_sync_at <= now:
+        if league.next_sync_at is None and league.sync_daily_time:
+            # Horário fixo: sem agenda ainda (ex.: ajuste no admin) -> marca o próximo horário, sem coletar fora dele.
+            league.next_sync_at = next_daily_run(league.sync_daily_time, now)
+            league.save(update_fields=["next_sync_at"])
+        elif league.next_sync_at is None or league.next_sync_at <= now:
             enqueue(league)
 
 
@@ -435,6 +448,6 @@ def process_next():
         run.current = ""
         run.save()
         lg = run.league
-        lg.next_sync_at = timezone.now() + timedelta(minutes=max(5, lg.sync_interval_minutes))
+        lg.next_sync_at = next_daily_run(lg.sync_daily_time, timezone.now()) if lg.sync_daily_time else timezone.now() + timedelta(minutes=max(5, lg.sync_interval_minutes))
         lg.save(update_fields=["next_sync_at"])
     return True
