@@ -260,6 +260,12 @@ def _competition_name(tournament: dict) -> str:
     return getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(tid) or tournament.get("name") or ""
 
 
+def is_cross_division(name) -> bool:
+    """'Relegation/Promotion Playoffs': confronto entre o 16º de uma divisão e o 3º da de baixo.
+    O site o mostra só na divisão de BAIXO (é o playoff de acesso dela), nunca na de cima."""
+    return bool(re.search(r"relegation\s*/\s*promotion|promotion\s*/\s*relegation", str(name or ""), re.I))
+
+
 def playoff_kind(tournament_name) -> str | None:
     """'Promotion playoffs' -> 'Playoffs de acesso'; 'Relegation play-offs' -> 'Playoffs de rebaixamento'."""
     low = str(tournament_name or "").lower()
@@ -400,7 +406,8 @@ def _tree(tree: dict, events: dict | None = None) -> dict:
             })
         rounds.append({"id": rnd.get("id"), "order": rnd.get("order") or 0, "type": rnd.get("type"),
                        "name": stage_label(rnd.get("description")) or rnd.get("description") or "", "blocks": blocks})
-    return {"name": tree.get("name") or "", "title": _tree_title(tree.get("name") or ""), "rounds": rounds}
+    return {"name": tree.get("name") or "", "title": _tree_title(tree.get("name") or ""), "rounds": rounds,
+            "cross_division": is_cross_division(tree.get("name"))}
 
 
 def bracket(payload: list, events: dict | None = None) -> dict | None:

@@ -45,25 +45,37 @@ def _with_rule_note(bracket, league):
 UPPER_DIVISION = {44: 35, 491: 44, 239: 238, 17101: 239}
 
 
+def _is_cross_event(event) -> bool:
+    return transform.is_cross_division((event.get("tournament") or {}).get("name"))
+
+
+def _upper_league(league):
+    return TrackedLeague.objects.filter(tournament_id=UPPER_DIVISION.get(league.tournament_id), season_label=league.season_label).first()
+
+
+def _own_team_ids(league) -> set:
+    row = ApiCache.objects.filter(cache_key=f"standings:{league.tournament_id}:{league.season_id}").first()
+    return {r["team_id"] for r in transform.standings(row.payload)} if row else set()
+
+
 def _with_division_playoffs(bracket, league):
-    """Separa os dois playoffs de acesso: o da própria divisão (3ª -> 2ª) e o de cima (2ª -> 1ª), buscado no torneio de cima da mesma temporada."""
+    """O playoff entre duas divisões (16º de cima x 3º de baixo) aparece SÓ na divisão de baixo, como o playoff de acesso dela:
+    sai da chave de quem o traz e entra na da divisão abaixo, buscado no torneio de cima da mesma temporada."""
     if not bracket:
         return bracket
-    trees = [dict(t) for t in bracket.get("trees") or []]
-    for tree in trees:
-        if tree.get("title") == "Playoffs de acesso":
-            tree["title"] = f"Playoffs de acesso à {league.name}"
+    trees = [dict(t) for t in bracket.get("trees") or [] if not t.get("cross_division")]
     upper = TrackedLeague.objects.filter(tournament_id=UPPER_DIVISION.get(league.tournament_id), season_label=league.season_label).first()
     if upper:
-        own = ApiCache.objects.filter(cache_key=f"standings:{league.tournament_id}:{league.season_id}").first()
         raw = ApiCache.objects.filter(cache_key=f"cuptrees:{upper.tournament_id}:{upper.season_id}").first()
-        if own and raw:
-            own_ids = {r["team_id"] for r in transform.standings(own.payload)}
+        own_ids = _own_team_ids(league)
+        if raw and own_ids:
             for tree in (transform.bracket(raw.payload, {}) or {}).get("trees", []):
                 teams = {p["team_id"] for rnd in tree["rounds"] for blk in rnd["blocks"] for p in blk["participants"]}
-                if tree["kind"] == "playoffs" and teams & own_ids:
+                if tree["kind"] == "playoffs" and tree.get("cross_division") and teams & own_ids:
                     trees.append({**tree, "title": f"Playoffs de acesso à {upper.name}"})
-    return {**bracket, "trees": trees}
+    if not trees:
+        return None
+    return {**bracket, "name": trees[0]["name"], "rounds": trees[0]["rounds"], "trees": trees}
 
 
 class TrackedLeagueViewSet(ModelViewSet):
@@ -191,9 +203,25 @@ class TrackedLeagueViewSet(ModelViewSet):
             return Response({"detail": str(exc)}, status=502)
         from apps.catalog.visibility import hide_superseded_events
         from .live_overlay import LiveOverlay
-        events = hide_superseded_events(payload)
+        events = [e for e in hide_superseded_events(payload) if not _is_cross_event(e)]  # o playoff entre divisões só vai à de baixo
         overlay = LiveOverlay([event['id'] for event in events], baseline_at=fetched_at, tournament=lg.tournament_id, season=lg.season_id)
-        return Response(_wrap(transform.fixtures(overlay.fixtures(events)), fetched_at, stale))
+        items = transform.fixtures(overlay.fixtures(events))
+        items += self._division_playoff_fixtures(lg, len(items))
+        return Response(_wrap(items, fetched_at, stale))
+
+    @staticmethod
+    def _division_playoff_fixtures(lg, offset):
+        """Partidas do playoff de acesso à divisão de cima, que pertencem ao torneio de cima (mesma temporada)."""
+        upper = _upper_league(lg)
+        own_ids = _own_team_ids(lg)
+        row = upper and ApiCache.objects.filter(cache_key=f"fixtures:{upper.tournament_id}:{upper.season_id}").first()
+        if not row or not own_ids:
+            return []
+        cross = [e for e in row.payload if _is_cross_event(e)]
+        items = [m for m in transform.fixtures(cross) if m["home_team"] in own_ids or m["away_team"] in own_ids]
+        for m in items:
+            m["matchday"] = (m.get("matchday") or 0) + offset
+        return items
 
     @action(detail=True, methods=["get"], url_path="top-scorers", permission_classes=[AllowAny])
     def top_scorers(self, request, slug=None):
