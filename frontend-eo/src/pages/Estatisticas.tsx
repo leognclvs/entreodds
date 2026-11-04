@@ -187,7 +187,12 @@ export default function Estatisticas() {
               ) : (
                 <>
                   <Atualizacao fetchedAt={standings.fetched_at} stale={standings.stale} />
-                  {faseAtual ? (
+                  {faseAtual && league.mixed_projection && faseAtual === fases[0] ? (
+                    // Campeonato misto: a primeira fase ganha o botão de probabilidades (projeção do torneio inteiro).
+                    <MixedStandings key={`${slug}:${faseAtual}`} slug={slug}>
+                      <StandingsPorGrupo standings={standings.data.filter((s) => s.phase === faseAtual)} />
+                    </MixedStandings>
+                  ) : faseAtual ? (
                     <StandingsPorGrupo key={faseAtual} standings={standings.data.filter((s) => s.phase === faseAtual)} />
                   ) : league.mixed_projection ? (
                     <MixedStandings key={slug} slug={slug}>
