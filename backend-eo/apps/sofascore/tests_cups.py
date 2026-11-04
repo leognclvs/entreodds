@@ -55,6 +55,19 @@ class StandingsGroupTests(TestCase):
 
 
 class BracketTests(TestCase):
+    def test_empty_spacer_is_removed_but_future_ties_and_byes_are_preserved(self):
+        blocks = [
+            {"blockId": 1, "order": 1, "finished": True, "participants": [{"team": {"id": 1, "name": "A"}}]},
+            {"blockId": 2, "order": 2, "participants": []},
+            {"blockId": 3, "order": 3, "participants": [{"team": {"id": 2, "name": "B"}}]},
+            {"blockId": 4, "order": 4, "participants": [{"sourceBlockId": 1}, {"sourceBlockId": 3}]},
+            {"blockId": 5, "order": 5, "events": [123]},
+            {"blockId": 6, "order": 6},
+            {"blockId": 7, "order": 7, "participants": [{"sourceBlockId": 6}]},
+        ]
+        result = transform.bracket([{"rounds": [{"description": "Final", "blocks": blocks}]}])
+        self.assertEqual([b["id"] for b in result["rounds"][0]["blocks"]], [1, 3, 4, 5, 6, 7])
+
     def test_bracket_exposes_rounds_in_order_with_aggregate_winner_and_events(self):
         team = lambda i, n: {"id": i, "name": n}
         block = {"blockId": 10, "order": 1, "finished": True, "matchesInRound": 2, "homeTeamScore": "3", "awayTeamScore": "0",
@@ -98,3 +111,19 @@ class FinalDecididaNosPenaltisTests(TestCase):
         self.assertEqual((block['aggregate']['home_penalties'], block['aggregate']['away_penalties']), (4, 3))
         sem_jogos = transform.bracket(tree)['rounds'][0]['blocks'][0]
         self.assertEqual([p['winner'] for p in sem_jogos['participants']], [False, False])
+
+
+class ChavePrincipalComRebaixamentoTests(TestCase):
+    def test_playoffs_ao_lado_de_rebaixamento_e_o_mata_mata_do_titulo(self):
+        def arvore(nome, rodadas):
+            return {'name': nome, 'rounds': [{'order': i + 1, 'description': 'Final', 'blocks': [
+                {'order': 1, 'participants': [{'order': 1, 'team': {'id': 1, 'name': 'A'}}, {'order': 2, 'team': {'id': 2, 'name': 'B'}}]}]} for i in range(rodadas)]}
+        out = transform.bracket([arvore('Paranaense, 1. Divisao 2026, Playoffs', 3), arvore('Paranaense, 1. Divisao 2026, Relegation Playoffs', 1)])
+        titulos = [(t['title'], t['kind']) for t in out['trees']]
+        self.assertEqual(titulos, [('Mata-mata', 'chave'), ('Playoffs de rebaixamento', 'playoffs')])
+
+    def test_playoffs_ao_lado_de_mata_mata_continua_sendo_repescagem_de_acesso(self):
+        def arvore(nome):
+            return {'name': nome, 'rounds': [{'order': 1, 'description': 'Final', 'blocks': [{'order': 1, 'participants': []}]}]}
+        out = transform.bracket([arvore('Serie C, Knockout'), arvore('Serie C, Playoffs')])
+        self.assertEqual([t['title'] for t in out['trees']], ['Mata-mata', 'Playoffs de acesso'])

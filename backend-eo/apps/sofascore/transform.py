@@ -358,9 +358,19 @@ def _tree_title(name: str) -> str:
 
 def _tree(tree: dict, events: dict | None = None) -> dict:
     rounds = []
+    source_blocks = {part.get("sourceBlockId") for rnd in tree["rounds"] for block in rnd.get("blocks") or []
+                     for part in block.get("participants") or [] if part.get("sourceBlockId") is not None}
     for rnd in sorted(tree["rounds"], key=lambda r: r.get("order") or 0):
         blocks = []
         for block in sorted(rnd.get("blocks") or [], key=lambda b: b.get("order") or 0):
+            # A fonte inclui blocos de espaçamento; vagas futuras com origem ou jogos continuam na chave.
+            has_participant = any((p.get("team") or {}).get("id") is not None or (p.get("team") or {}).get("name")
+                                  or p.get("sourceBlockId") is not None for p in block.get("participants") or [])
+            if (not has_participant and not block.get("events") and not block.get("seriesStartDateTimestamp")
+                    and block.get("homeTeamScore") is None and block.get("awayTeamScore") is None
+                    and not block.get("finished") and not block.get("eventInProgress")
+                    and (block.get("blockId") or block.get("id")) not in source_blocks):
+                continue
             participants = []
             for part in sorted(block.get("participants") or [], key=lambda p: p.get("order") or 0):
                 team = part.get("team") or {}
@@ -395,8 +405,13 @@ def bracket(payload: list, events: dict | None = None) -> dict | None:
         return None
     # Uma única chave chamada "Playoffs" é a decisão do título (ex.: a final da Série C); ao lado de um mata-mata,
     # "Playoffs" é uma repescagem. Playoffs de acesso/rebaixamento ganham menu próprio no site (`kind`).
+    raw = [t["title"] for t in trees]
     for tree in trees:
-        if tree["title"] == "Playoffs" and len(trees) > 1:
+        others = [t for t in raw if t != "Playoffs"]
+        if tree["title"] == "Playoffs" and others and all(t in ("Playoffs de rebaixamento", "Playoffs de acesso") for t in others) and "Playoffs de acesso" not in others:
+            # Ao lado só de um playoff de rebaixamento, "Playoffs" é o mata-mata do título (ex.: Paranaense), não uma repescagem de acesso.
+            tree["title"] = "Final" if len(tree["rounds"]) == 1 else "Mata-mata"
+        elif tree["title"] == "Playoffs" and len(trees) > 1:
             tree["title"] = "Playoffs de acesso"
         elif tree["title"] == "Playoffs":
             tree["title"] = "Final" if len(tree["rounds"]) == 1 else "Mata-mata"
