@@ -61,8 +61,7 @@ def _own_team_ids(league) -> set:
 def _with_division_playoffs(bracket, league):
     """O playoff entre duas divisões (16º de cima x 3º de baixo) aparece SÓ na divisão de baixo, como o playoff de acesso dela:
     sai da chave de quem o traz e entra na da divisão abaixo, buscado no torneio de cima da mesma temporada."""
-    if not bracket:
-        return bracket
+    bracket = bracket or {"name": "", "rounds": [], "trees": []}  # a divisão pode não ter chave própria e só receber a de cima
     trees = [dict(t) for t in bracket.get("trees") or [] if not t.get("cross_division")]
     upper = TrackedLeague.objects.filter(tournament_id=UPPER_DIVISION.get(league.tournament_id), season_label=league.season_label).first()
     if upper:
@@ -152,7 +151,8 @@ class TrackedLeagueViewSet(ModelViewSet):
             return Response(_cached_read(f"cuptrees:{lg.tournament_id}:{lg.season_id}", lambda: client.load_cuptrees(lg.tournament_id, lg.season_id),
                                          "cuptrees", lambda payload: _with_rule_note(_with_division_playoffs(transform.bracket(payload, events), lg), lg)))
         except SofascoreError:
-            return Response(_wrap(None, None, False))
+            # Sem chave própria (ex.: 3. Liga): ainda pode receber o playoff de acesso vindo do torneio de cima.
+            return Response(_wrap(_with_division_playoffs(None, lg), None, False))
 
     @action(detail=True, methods=["get"], permission_classes=[AllowAny], url_path="season-probabilities")
     def season_probabilities(self, request, slug=None):
