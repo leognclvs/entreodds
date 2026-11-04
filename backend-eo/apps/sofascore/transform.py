@@ -80,6 +80,8 @@ def _zone(text: str | None):
     if not text:
         return None, None
     low = "".join(char for char in unicodedata.normalize("NFKD", text.lower()) if not unicodedata.combining(char))
+    if low.strip() in {"playoffs", "play-offs", "classificado ao mata-mata"}:
+        return "#10b981", text
     indirect = bool(re.search(r"play[\s-]*offs?|qualif|preliminar|repescagem|\bpre[\s-]", low))
     for palavra, cor in _ZONE_COLORS:
         if palavra in low:
@@ -92,11 +94,24 @@ _ZONE_TEXT = {"main round": "Classificado à 2ª fase", "relegation": "Rebaixame
               "playoffs": "Classificado ao mata-mata", "play-offs": "Classificado ao mata-mata"}
 #: Regra específica por competição e fase (conferida no regulamento): (torneio, fase) -> texto da zona.
 _ZONE_OVERRIDES = {(1281, "Segunda fase"): "Acesso à Série B (os líderes dos grupos disputam o título)"}
+#: A fonte usa os mesmos rótulos ("Playoffs", "Qualification Playoffs") com sentidos diferentes em cada torneio:
+#: (torneio, rótulo da fonte em minúsculas) -> texto da zona.
+_UEFA_LEAGUE_PHASE = {"playoffs": "Oitavas de final (classificação direta)",
+                      "qualification playoffs": "Playoff do mata-mata (disputa vaga nas oitavas)"}
+_ZONE_BY_SOURCE = {
+    **{(tid, label): text for tid in (7, 679, 17015) for label, text in _UEFA_LEAGUE_PHASE.items()},
+    (384, "playoffs"): "Oitavas de final", (384, "copa sudamericana"): "Vai aos playoffs da Sudamericana",
+    (480, "playoffs"): "Oitavas de final", (480, "qualification playoffs"): "Playoff das oitavas (contra um 3º da Libertadores)",
+}
 
 
 def _natural(value: str):
     """'Grupo A2' antes de 'Grupo A10': ordena as partes numéricas como número."""
     return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", value or "")]
+
+
+#: Torneios cuja 1ª fase com grupos tem nome oficial próprio (Libertadores e Sudamericana: "Fase de grupos").
+_GROUP_STAGE_NAME = {384: "Fase de grupos", 480: "Fase de grupos"}
 
 
 def _phase_of(name, has_ungrouped: bool) -> str:
@@ -114,12 +129,15 @@ def standings(payload: list) -> list[dict]:
         group = _group_label(tabela.get("name")) if grouped else None
         phase = _phase_of(tabela.get("name"), has_ungrouped) if grouped else None
         tid_comp = ((tabela.get("tournament") or {}).get("uniqueTournament") or {}).get("id")
+        if phase == "Primeira fase" and tid_comp in _GROUP_STAGE_NAME:
+            phase = _GROUP_STAGE_NAME[tid_comp]
         for row in tabela.get("rows", []) or []:
             team = row.get("team") or {}
             raw_zone = (row.get("promotion") or {}).get("text")
             cor, desc = _zone(raw_zone)
             if desc:
-                desc = _ZONE_OVERRIDES.get((tid_comp, phase)) or _ZONE_TEXT.get(desc.strip().lower(), desc)
+                source = str(raw_zone or "").strip().lower()
+                desc = _ZONE_OVERRIDES.get((tid_comp, phase)) or _ZONE_BY_SOURCE.get((tid_comp, source)) or _ZONE_TEXT.get(desc.strip().lower(), desc)
             gf = row.get("scoresFor") or 0
             ga = row.get("scoresAgainst") or 0
             tid = team.get("id")
@@ -188,6 +206,7 @@ def _event_to_match_item(item: dict) -> dict:
         "date": _iso(item.get("startTimestamp")),
         "matchday": (item.get("roundInfo") or {}).get("round") or 0,
         "status": _match_status(item.get("status")),
+        "live_time": live_clock(item),
         "group_name": (item.get("roundInfo") or {}).get("name") or None,
         "round_label": f"Rodada {(item.get('roundInfo') or {}).get('round')}" if (item.get("roundInfo") or {}).get("round") else None,
         "oddspedia_url": None,
@@ -215,9 +234,12 @@ def stage_label(info: dict | str | None) -> str | None:
              "round of 64": "32-avos de final", "round of 128": "64-avos de final", "3rd place": "Disputa do 3º lugar",
              "match for 3rd place": "Disputa do 3º lugar", "play-offs": "Playoffs", "playoffs": "Playoffs",
              "knockout round play-offs": "Playoffs", "knockout phase play-offs": "Playoffs", "league phase": "Fase de liga",
-             "preliminary round": "Fase preliminar"}
+             "preliminary round": "Fase preliminar", "preliminary": "Fase preliminar",
+             "playoff round": "Playoff de qualificação", "play-off round": "Playoff de qualificação"}
     if low in fixed:
         return fixed[low]
+    if m := re.fullmatch(r"1/(\d+)", low):  # "1/8" = oitavas; "1/4" = quartas; "1/2" = semifinais
+        return {"2": "Semifinais", "4": "Quartas de final", "8": "Oitavas de final", "16": "16-avos de final", "32": "32-avos de final"}.get(m.group(1), name)
     if m := re.fullmatch(r"round (\d+)", low):
         return f"{m.group(1)}ª fase"
     if m := re.fullmatch(r"(?:qualification|qualifying) round (\d+)", low):
@@ -308,6 +330,10 @@ def fixtures(payload: list) -> list[dict]:
             item["round_label"] = stage_label(info) or item["round_label"]
             item["stage"] = stage_label(info)
         item["group"] = group
+        unique_id = ((raw.get("tournament") or {}).get("uniqueTournament") or {}).get("id")
+        if unique_id in _GROUP_STAGE_NAME and item.get("stage") == "Primeira fase":
+            item["round_label"] = (item["round_label"] or "").replace("Primeira fase", _GROUP_STAGE_NAME[unique_id], 1)
+            item["stage"] = _GROUP_STAGE_NAME[unique_id]
         # Playoffs de acesso da Série D (REC 2026, art. 21): decididos por pontos nos dois jogos; empate em pontos ->
         # saldo de gols -> melhor posição na classificação final ("vantagem do empate"), que também decide em casa.
         if ph == "Playoffs de acesso" and re.search(r"Serie D", (raw.get("tournament") or {}).get("name") or "", re.I):
@@ -317,6 +343,7 @@ def fixtures(payload: list) -> list[dict]:
 
 
 _TREE_TITLES = [(r"Promotion\s+play-?offs?", "Playoffs de acesso"), (r"Relegation\s+play-?offs?", "Playoffs de rebaixamento"),
+                (r"Qualification", "Qualificação"), (r"Play-?offs?\s+Round", "Playoff de qualificação"),
                 (r"Knockout", "Mata-mata"), (r"Play-?offs?", "Playoffs")]
 
 
@@ -384,6 +411,11 @@ def live_clock(item, now=None):
     status = item.get("status") or {}
     if status.get("type") != "inprogress":
         return None
+    if now is None and item.get('_live_confirmed_at'):
+        from django.utils.dateparse import parse_datetime
+        stamp = parse_datetime(item['_live_confirmed_at'])
+        if stamp:
+            now = stamp.timestamp()
     code = status.get("code")
     description = str(status.get("description") or "").lower()
     if code == 31 or description in {"halftime", "half time", "interval", "intervalo"}:

@@ -112,9 +112,11 @@ def round_specs(rounds):
     seen, specs = set(), []
     for entry in rounds or []:
         number = entry.get("round")
-        if not isinstance(number, int) or not 0 < number <= 200:
+        slug = entry.get("slug") or ""
+        # Rodadas numeradas de liga vão até ~60; fases com nome (copas) podem ter códigos altos (ex.: "Playoff round" = 636).
+        if not isinstance(number, int) or not 0 < number <= (100000 if slug else 200):
             continue
-        spec = (number, entry.get("slug") or "", entry.get("prefix") or "")
+        spec = (number, slug, entry.get("prefix") or "")
         if spec not in seen:
             seen.add(spec)
             specs.append(spec)

@@ -119,14 +119,18 @@ class TrackedLeagueViewSet(ModelViewSet):
             season = catalog.Season.objects.filter(sofascore_id=96668).first()
             if season:
                 from apps.catalog.premier_league import standings_data
+                from .live_overlay import provisional_standings
                 ledger = ApiCache.objects.filter(cache_key="premier-official:96668").first()
-                return Response(_wrap(standings_data(season, provider_ids=True), ledger.fetched_at if ledger else None, not ledger or ledger.fetched_at < timezone.now() - timedelta(minutes=30)))
+                return Response(_wrap(provisional_standings(standings_data(season, provider_ids=True), lg), ledger.fetched_at if ledger else None, not ledger or ledger.fetched_at < timezone.now() - timedelta(minutes=30)))
         try:
-            return Response(_cached_read(
+            result = _cached_read(
                 f"standings:{lg.tournament_id}:{lg.season_id}",
                 lambda: client.load_standings(lg.tournament_id, lg.season_id),
                 "standings", transform.standings,
-            ))
+            )
+            from .live_overlay import provisional_standings
+            result['data'] = provisional_standings(result['data'], lg)
+            return Response(result)
         except SofascoreError as exc:
             return Response({"detail": str(exc)}, status=502)
 
@@ -138,7 +142,10 @@ class TrackedLeagueViewSet(ModelViewSet):
             matches = catalog.Match.objects.filter(season__sofascore_id=96668).select_related("home_team", "away_team", "competition", "season").order_by("date")
             if matches.exists():
                 ledger = ApiCache.objects.filter(cache_key="premier-official:96668").first()
-                return Response(_wrap(transform.fixtures([match_event(m) for m in matches]), ledger.fetched_at if ledger else None, not ledger or ledger.fetched_at < timezone.now() - timedelta(minutes=30)))
+                from .live_overlay import LiveOverlay
+                events = [match_event(m) for m in matches]
+                overlay = LiveOverlay([event['id'] for event in events], tournament=lg.tournament_id, season=lg.season_id)
+                return Response(_wrap(transform.fixtures(overlay.fixtures(events)), ledger.fetched_at if ledger else None, not ledger or ledger.fetched_at < timezone.now() - timedelta(minutes=30)))
         try:
             payload, fetched_at, stale = client.get_cached(
                 f"fixtures:{lg.tournament_id}:{lg.season_id}",
@@ -148,7 +155,10 @@ class TrackedLeagueViewSet(ModelViewSet):
         except SofascoreError as exc:
             return Response({"detail": str(exc)}, status=502)
         from apps.catalog.visibility import hide_superseded_events
-        return Response(_wrap(transform.fixtures(hide_superseded_events(payload)), fetched_at, stale))
+        from .live_overlay import LiveOverlay
+        events = hide_superseded_events(payload)
+        overlay = LiveOverlay([event['id'] for event in events], baseline_at=fetched_at, tournament=lg.tournament_id, season=lg.season_id)
+        return Response(_wrap(transform.fixtures(overlay.fixtures(events)), fetched_at, stale))
 
     @action(detail=True, methods=["get"], url_path="top-scorers", permission_classes=[AllowAny])
     def top_scorers(self, request, slug=None):
@@ -329,10 +339,17 @@ class FixtureDetailView(APIView):
             result = _wrap(fixture_bundle(local), stamp, stale)
             result["resources"] = resources
             return Response(result)
+        from .live_overlay import LiveOverlay
+        live = LiveOverlay().updates.get(str(rid))
         try:
-            event, fetched_at, stale = client.get_cached(f"event:{rid}", lambda: client.load_event(rid), "event")
+            if live:
+                event, fetched_at = live
+                stale = fetched_at < timezone.now() - timedelta(seconds=30)
+            else:
+                event, fetched_at, stale = client.get_cached(f"event:{rid}", lambda: client.load_event(rid), "event")
         except SofascoreError as exc:
             return Response({"detail": str(exc)}, status=502)
+        event = LiveOverlay([rid]).event(event)
         resources, coverage = {}, {}
         for name, key, loader, empty in (
             ("stats", "event-stats", client.load_event_statistics, []),

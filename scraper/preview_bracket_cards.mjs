@@ -96,6 +96,23 @@ try {
   await page.getByTitle('Mostrar as primeiras fases').click();
   await page.waitForTimeout(800);
   assert.equal(await phase.getAttribute('aria-hidden'), 'false');
+  const bye = rounds[0].blocks[0];
+  bye.events = [];
+  bye.aggregate = null;
+  bye.finished = false;
+  bye.participants = [{ ...bye.participants[0], name: 'São Paulo', winner: false }];
+  rounds[1].blocks[0].participants[0] = { ...bye.participants[0], source_block_id: bye.id };
+  const pending = rounds[0].blocks[1];
+  pending.events = [];
+  pending.participants = [{ ...pending.participants[0], winner: false }];
+  await page.reload();
+  await phase.getByText('Classificação direta', { exact: true }).waitFor();
+  const directCard = phase.locator('div.rounded-xl.border').filter({ hasText: 'Classificação direta' });
+  assert.equal(await directCard.getByText('Garantido na próxima fase', { exact: true }).count(), 1);
+  assert.equal(await directCard.getByText('A definir', { exact: true }).count(), 0);
+  assert.equal(await directCard.getByText('Ida', { exact: true }).count(), 0);
+  assert.equal(await phase.getByText('A definir', { exact: true }).count(), 1);
+  await directCard.screenshot({ path: 'cache/bracket-cards/direct-qualification.png' });
   assert.deepEqual(errors, []);
   console.log('OK: equal-size cards, penalties, Oitavas collapse on desktop/mobile, final in tree with centered connectors, phase navigation and restoration.');
 } finally { await browser.close(); }

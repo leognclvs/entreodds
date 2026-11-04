@@ -51,7 +51,10 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
             </tr>
           </thead>
           <tbody>
-            {standings.map((s, i) => (
+            {standings.map((s, i) => {
+              const liveColor = s.live?.result === "win" ? "text-emerald-700" : s.live?.result === "loss" ? "text-red-600" : "text-blue-700";
+              const liveTitle = s.live ? `Ao vivo: ${s.live.home_team_name} ${s.live.home_score}–${s.live.away_score} ${s.live.away_team_name} · ${s.live.clock ?? "Em andamento"}. Números provisórios.` : undefined;
+              return (
               <tr
                 key={s.team_id ?? s.team_name}
                 className="border-b border-stone-100 hover:bg-stone-50"
@@ -65,7 +68,7 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
               >
                 <td className="py-2 pl-2 text-stone-500" title={s.tied ? "Posição compartilhada conforme o regulamento" : undefined}>{s.position ?? i + 1}{s.playoff_required ? "*" : ""}</td>
                 <td className="py-2">
-                  {s.team_id ? (
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">{s.team_id ? (
                     <Link to={`/times/${s.team_id}`} className="flex items-center gap-2 hover:underline">
                       <TeamLogo name={s.team_name} logoUrl={s.team_logo ?? logos.get(s.team_name)} size={20} />
                       <span className="font-semibold text-stone-900">{s.team_name}</span>
@@ -76,6 +79,8 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
                       <span className="font-semibold text-stone-900">{s.team_name}</span>
                     </span>
                   )}
+                  {s.live && <Link to={`/partidas/${s.live.match_id}`} title={liveTitle} aria-label={liveTitle} className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-red-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-red-600"><span aria-hidden="true" className="live-clock-pulse h-1.5 w-1.5 rounded-full bg-red-500" />{s.live.home_score}–{s.live.away_score}<span className="ml-0.5">{s.live.clock ?? "Ao vivo"}</span></Link>}
+                  </div>
                 </td>
                 {probabilities && (() => {
                   const team = probabilities.teams?.find(item => item.team_id === String(s.team_id));
@@ -89,23 +94,24 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
                   return <td key={column.id} className="px-3 py-3 text-center font-mono font-semibold text-stone-900" title={proof ? `Matematicamente comprovado para a faixa atual. ${proof.reason}` : p == null ? "Sem dados" : `${(p * 100).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}% nas simulações`}>{label}</td>;
                 }) : <>
                 <td className="text-center text-stone-600">{s.played}</td>
-                <td className="text-center text-stone-600">{s.wins}</td>
-                <td className="text-center text-stone-600">{s.draws}</td>
-                <td className="text-center text-stone-600">{s.losses}</td>
-                <td className="text-center text-stone-600">{s.goals_for}</td>
-                <td className="text-center text-stone-600">{s.goals_against}</td>
+                <td title={liveTitle} className={`text-center ${s.live?.result === "win" ? `${liveColor} font-semibold live-clock-pulse` : "text-stone-600"}`}>{s.wins}</td>
+                <td title={liveTitle} className={`text-center ${s.live?.result === "draw" ? `${liveColor} font-semibold live-clock-pulse` : "text-stone-600"}`}>{s.draws}</td>
+                <td title={liveTitle} className={`text-center ${s.live?.result === "loss" ? `${liveColor} font-semibold live-clock-pulse` : "text-stone-600"}`}>{s.losses}</td>
+                <td title={liveTitle} className="text-center text-stone-600">{s.goals_for}</td>
+                <td title={liveTitle} className="text-center text-stone-600">{s.goals_against}</td>
                 <td
                   className={
                     "text-center " +
                     (s.goal_diff > 0 ? "text-emerald-700" : s.goal_diff < 0 ? "text-red-600" : "text-stone-500")
                   }
+                  title={liveTitle}
                 >
                   {s.goal_diff > 0 ? `+${s.goal_diff}` : s.goal_diff}
                 </td>
-                <td className="text-center font-mono font-bold text-stone-900">{s.points}</td>
+                <td title={liveTitle} className={`text-center font-mono font-bold ${s.live ? `${liveColor} live-clock-pulse` : "text-stone-900"}`}>{s.points}</td>
                 </>}
               </tr>
-            ))}
+            );})}
           </tbody>
         </table>
       </div>

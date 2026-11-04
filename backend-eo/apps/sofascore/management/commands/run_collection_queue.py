@@ -43,6 +43,15 @@ QUEUE = [
     {"key": "conference-league", "tid": 17015, "url": f"{BASE}/europe/uefa-conference-league/17015", "country": "Europe"},
     {"key": "libertadores", "tid": 384, "url": f"{BASE}/south-america/copa-libertadores/384", "country": "South America"},
     {"key": "sudamericana", "tid": 480, "url": f"{BASE}/south-america/copa-sudamericana/480", "country": "South America"},
+    {"key": "serie-a-italia", "tid": 23, "url": f"{BASE}/italy/serie-a/23", "country": "Italy"},
+    {"key": "serie-b-italia", "tid": 53, "url": f"{BASE}/italy/serie-b/53", "country": "Italy"},
+    {"key": "coppa-italia", "tid": 328, "url": f"{BASE}/italy/coppa-italia/328", "country": "Italy"},
+    {"key": "ligue-1", "tid": 34, "url": f"{BASE}/france/ligue-1/34", "country": "France"},
+    {"key": "ligue-2", "tid": 182, "url": f"{BASE}/france/ligue-2/182", "country": "France"},
+    {"key": "coupe-de-france", "tid": 335, "url": f"{BASE}/france/coupe-de-france/335", "country": "France"},
+    {"key": "laliga", "tid": 8, "url": f"{BASE}/spain/laliga/8", "country": "Spain"},
+    {"key": "laliga-2", "tid": 54, "url": f"{BASE}/spain/laliga-2/54", "country": "Spain"},
+    {"key": "copa-del-rey", "tid": 329, "url": f"{BASE}/spain/copa-del-rey/329", "country": "Spain"},
 ]
 BLOCK = re.compile(r"HTTP (403|429)|bloque", re.I)
 

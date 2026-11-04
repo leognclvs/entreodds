@@ -10,12 +10,11 @@ def prediction_for_match(match):
     base = gerar_previsao_partida(match)
     if base is None:
         return None
-    if match.status == "scheduled":
+    from .live_overlay import match_header
+    event = match_header(match)
+    if event.get('status', {}).get('type') == 'notstarted':
         return {**serialize_prediction(base), "mode": "prematch"}
     row = ApiCache.objects.filter(cache_key=f"event:{match.sofascore_id}").first() if match.sofascore_id else None
-    from apps.catalog.premier_league import match_event
-    event = {**(row.payload if row else {}), **match_event(match)}
-    event["status"] = {**((row.payload.get("status") or {}) if row else {}), **event["status"]}
     _, stale, _ = fixture_freshness(match)
     xg = None
     statistics = ApiCache.objects.filter(cache_key=f"event-stats:{match.sofascore_id}").first() if match.sofascore_id else None
@@ -27,5 +26,7 @@ def prediction_for_match(match):
                         if metric.get("key") == "expectedGoals":
                             from apps.catalog.metrics import number
                             xg = (number(metric.get("homeValue", metric.get("home"))), number(metric.get("awayValue", metric.get("away"))))
-    snapshot_now = row.fetched_at.timestamp() if stale and row else timezone.now().timestamp()
+    from django.utils.dateparse import parse_datetime
+    snapshot = parse_datetime(event['_live_confirmed_at']) if event.get('_live_confirmed_at') else None
+    snapshot_now = snapshot.timestamp() if snapshot else row.fetched_at.timestamp() if stale and row else timezone.now().timestamp()
     return condition_prediction(base, event, live_xg=xg, now=snapshot_now, stale=stale)

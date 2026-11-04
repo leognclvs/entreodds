@@ -13,6 +13,9 @@ const ORDEM_IMPORTANCIA = [
   238, 239, 336, // Portugal: Primeira Liga, Segunda Liga, Taça de Portugal
   7, 679, 17015, // Europa: Champions League, Europa League, Conference League
   384, 480, // América do Sul: Libertadores, Sudamericana
+  8, 54, 329, // Espanha: LaLiga, LaLiga 2, Copa del Rey
+  34, 182, 335, // França: Ligue 1, Ligue 2, Coupe de France
+  23, 53, 328, // Itália: Serie A, Serie B, Coppa Italia
 ];
 
 function importancia(tournamentId: number) {

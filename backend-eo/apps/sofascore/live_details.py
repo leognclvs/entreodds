@@ -44,7 +44,12 @@ def refresh_fixture_resources(eid, *, force=False):
 def fixture_freshness(match):
     header = ApiCache.objects.filter(cache_key=f"event:{match.sofascore_id}").first() if match.sofascore_id else None
     fetched_at = header.fetched_at if header else None
-    stale = bool(match.status == "live" and (not fetched_at or fetched_at < timezone.now() - timedelta(seconds=90)))
+    from .live_overlay import LiveOverlay
+    update = LiveOverlay([match.sofascore_id] if match.sofascore_id else []).updates.get(str(match.sofascore_id))
+    event = update[0] if update else {'status': {'type': 'inprogress' if match.status == 'live' else match.status}}
+    if update:
+        fetched_at = update[1]
+    stale = bool(event.get('status', {}).get('type') == 'inprogress' and (not fetched_at or fetched_at < timezone.now() - timedelta(seconds=90)))
     details = ApiCache.objects.filter(cache_key=f"live-detail:{match.sofascore_id}").first() if match.sofascore_id else None
     resources = details.payload if details else {}
     return fetched_at, stale, resources

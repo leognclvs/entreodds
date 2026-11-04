@@ -74,9 +74,28 @@ function Linha({ bloco, participante, placar, jogos }: { bloco: BracketBlock; pa
   );
 }
 
+/** Uma vaga sem jogos só é avanço direto quando a chave confirma que o time avançou. */
+function temAvancoDireto(bloco: BracketBlock, fase: BracketRound, fases: BracketRound[]) {
+  const times = bloco.participants.filter(p => p.team_id);
+  if (bloco.events.length || times.length !== 1) return false;
+  const time = times[0];
+  return time.winner || fases.slice(fases.indexOf(fase) + 1).some(proxima =>
+    proxima.blocks.some(destino => destino.participants.some(p => p.team_id === time.team_id)),
+  );
+}
+
 /** Confronto compacto: dois times, o placar de cada jogo (ida e volta) em cinza, o agregado em destaque e os pênaltis, se houve. */
-function Confronto({ bloco, jogos, compacto }: { bloco: BracketBlock; jogos: Jogos; compacto: boolean }) {
+function Confronto({ bloco, jogos, compacto, avancoDireto }: { bloco: BracketBlock; jogos: Jogos; compacto: boolean; avancoDireto: boolean }) {
   const [casa, fora] = bloco.participants;
+  const classificado = bloco.participants.find(p => p.team_id);
+  if (avancoDireto && classificado) return (
+    <div className="overflow-hidden rounded-xl border border-emerald-200 bg-paper shadow-[0_2px_6px_-3px_rgb(0_0_0/0.18)]" style={{ width: compacto ? LARGURA_COMPACTA : LARGURA }}>
+      <div className="flex h-7 items-center border-b border-emerald-100 px-3 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">Classificação direta</div>
+      <div className="flex h-[38px] items-center gap-2 px-3 text-sm font-semibold text-stone-900"><TeamLogo name={classificado.name} logoUrl={classificado.logo ?? undefined} size={22} /><span className="truncate">{classificado.name}</span></div>
+      <div className="mx-3 border-t border-stone-100" />
+      <div className="flex h-[38px] items-center gap-2 px-3 text-xs font-medium text-emerald-700"><span aria-hidden="true">✓</span><span>Garantido na próxima fase</span></div>
+    </div>
+  );
   const unico = bloco.legs === 1 && bloco.events.length === 1 ? bloco.events[0] : null;
   const temPenaltis = penaltisDoTime(bloco, casa, jogos) !== null;
   const pernas = bloco.legs > 1 ? Math.max(bloco.legs, bloco.events.length) : 0;
@@ -287,7 +306,7 @@ function Arvore({ arvore, jogos }: { arvore: BracketTree; jogos: Jogos }) {
                       <div className="flex flex-col" style={{ height: altura, transition: `height ${TRANSICAO}` }}>
                         {fase.blocks.map((bloco, i) => (
                           <div key={bloco.id ?? bloco.order} className="relative flex items-center" style={{ height: slot, transition: `height ${TRANSICAO}` }}>
-                            <Confronto bloco={bloco} jogos={jogos} compacto={compacto} />
+                            <Confronto bloco={bloco} jogos={jogos} compacto={compacto} avancoDireto={temAvancoDireto(bloco, fase, fases)} />
                             {ligada && coluna > 0 && <span aria-hidden className="absolute top-1/2 border-t border-stone-300" style={{ left: -GAP / 2, width: GAP / 2 }} />}
                             {ligada && !oculta && coluna < visiveis.length - 1 && (
                               <>

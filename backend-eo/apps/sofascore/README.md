@@ -113,9 +113,22 @@ novos jogos enquanto outro ciclo conclui os anteriores.
 
 ### Página da partida ao vivo
 
+Lista de partidas, detalhe e classificação consultam o mesmo snapshot do
+placar ao vivo no Neon. Cabeçalhos mais recentes substituem status e placar
+de registros antigos, mesmo antes da projeção completa no catálogo. As telas
+consultam a cada 5 segundos durante os jogos, preservando abas e filtros.
+
+A classificação exibe um sinal ao vivo e o placar junto dos dois times.
+Vitórias provisórias ficam verdes, derrotas vermelhas e empates âmbar; pontos,
+GP, GC e SG usam a mesma cor do resultado. Os totais são uma projeção de leitura
+sobre os jogos encerrados, sem gravar resultados parciais como definitivos.
+Se a tabela da fonte já inclui o jogo em andamento, o baseline é recomposto
+para não somar novamente. Grupos/fases são calculados separadamente. O fim
+confirmado remove o sinal e mantém os totais finais recebidos no catálogo.
+
 O mesmo worker renova estatísticas e eventos a cada ciclo de 30 segundos e
 escalações/estatísticas individuais a cada 60 segundos. A página consulta o
-Neon a cada 15 segundos, preservando a aba selecionada e os cards abertos.
+Neon a cada 5 segundos, preservando a aba selecionada e os cards abertos.
 Depois do apito final, o worker tenta novamente os detalhes que falharam;
 a página continua consultando a cada 60 segundos para receber correções.
 Os intervalos são alvos: latência e bloqueios da fonte podem atrasá-los.

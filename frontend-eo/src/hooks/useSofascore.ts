@@ -171,8 +171,8 @@ export function useSofaStandings(slug: string | undefined) {
     queryKey: ["sofascore", "standings", slug],
     queryFn: async () => (await api.get<Cacheado<TeamStanding[]>>(`/sofascore/leagues/${slug}/standings/`)).data,
     enabled: Boolean(slug),
-    staleTime: 60_000,
-    refetchInterval: 60_000,
+    staleTime: 2_000,
+    refetchInterval: 5_000,
     refetchIntervalInBackground: false,
   });
 }
@@ -191,7 +191,9 @@ export function useSofaFixtures(slug: string | undefined) {
     queryKey: ["sofascore", "fixtures", slug],
     queryFn: async () => (await api.get<Cacheado<MatchListItem[]>>(`/sofascore/leagues/${slug}/fixtures/`)).data,
     enabled: Boolean(slug),
-    staleTime: 60_000,
+    staleTime: 2_000,
+    refetchInterval: 5_000,
+    refetchIntervalInBackground: false,
   });
 }
 
@@ -220,7 +222,7 @@ export function useSofaFixtureDetail(fixtureId: number | string | undefined) {
     queryKey: ["sofascore", "fixture", fixtureId],
     queryFn: async () => (await api.get<Cacheado<SofaMatchBundle>>(`/sofascore/fixtures/${fixtureId}/`)).data,
     enabled: Boolean(fixtureId),
-    refetchInterval: query => query.state.data?.data.match?.status === "finished" ? 60_000 : 15_000,
+    refetchInterval: query => query.state.data?.data.match?.status === "finished" ? 60_000 : 5_000,
     refetchIntervalInBackground: false,
     refetchOnWindowFocus: true,
     staleTime: 5_000,
@@ -234,7 +236,7 @@ export function useSofaFixturePrediction(fixtureId: number | string | undefined,
     queryFn: async () => (await api.get<MatchPrediction>(`/sofascore/fixtures/${fixtureId}/predict/`)).data,
     enabled: Boolean(fixtureId && status),
     placeholderData: (previous, previousQuery) => previousQuery?.queryKey[2] === fixtureId ? previous : undefined,
-    refetchInterval: status === "live" ? 15_000 : status === "scheduled" ? 60_000 : false,
+    refetchInterval: status === "live" ? 5_000 : status === "scheduled" ? 60_000 : false,
     refetchIntervalInBackground: false,
     retry: false,
   });

@@ -134,6 +134,7 @@ export interface MatchListItem {
 
 /** Uma linha da tabela de classificação — ver `apps.catalog.standings.TeamStanding`. Campos como `xg`/`possession`/`shots` são MÉDIA por jogo; `points`/`goals_for`/`played` são SOMA da temporada (ver docstring do backend). Os campos abaixo de `pass_accuracy` são derivados de `PlayerMatchStat` (ver `standings.CAMPOS_JOGADOR_SOMA`) — também média por jogo. */
 export interface TeamStanding {
+  live?: { match_id: string; result: "win" | "draw" | "loss"; home_team_name: string; away_team_name: string; home_score: number; away_score: number; clock: string | null };
   /** Nome do grupo (fase de grupos); ausente em pontos corridos. */
   group?: string | null;
   /** Fase da competição ("Primeira fase", "Segunda fase"); ausente em pontos corridos. */
