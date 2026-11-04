@@ -94,7 +94,8 @@ def _zone(text: str | None):
 _ZONE_TEXT = {"main round": "Classificado à 2ª fase", "relegation": "Rebaixamento", "promotion": "Acesso",
               "championship round": "Classificado à fase seguinte",
               "playoffs": "Classificado ao mata-mata", "play-offs": "Classificado ao mata-mata",
-              "promotion playoffs": "Playoff de acesso", "relegation playoffs": "Playoff de rebaixamento"}
+              "promotion playoffs": "Playoff de acesso (disputa a vaga na divisão acima)",
+              "relegation playoffs": "Playoff de permanência (disputa contra o 3º da divisão abaixo)"}
 #: Regra específica por competição e fase (conferida no regulamento): (torneio, fase) -> texto da zona.
 _ZONE_OVERRIDES = {(1281, "Segunda fase"): "Acesso à Série B (os líderes dos grupos disputam o título)"}
 #: A fonte usa os mesmos rótulos ("Playoffs", "Qualification Playoffs") com sentidos diferentes em cada torneio:
@@ -262,9 +263,9 @@ def _competition_name(tournament: dict) -> str:
 def playoff_kind(tournament_name) -> str | None:
     """'Promotion playoffs' -> 'Playoffs de acesso'; 'Relegation play-offs' -> 'Playoffs de rebaixamento'."""
     low = str(tournament_name or "").lower()
-    # "Relegation/Promotion Playoffs" (2. Bundesliga): o mesmo confronto é rebaixamento para um clube e acesso para o outro.
+    # "Relegation/Promotion Playoffs": confronto entre o 16º desta divisão e o 3º da de baixo; o site o trata como o acesso à esta divisão.
     if re.search(r"relegation\s*/\s*promotion|promotion\s*/\s*relegation", low):
-        return "Playoffs de acesso e rebaixamento"
+        return "Playoffs de acesso"
     if re.search(r"promotion\s+play-?offs?", low):
         return "Playoffs de acesso"
     if re.search(r"relegation\s+play-?offs?", low):
@@ -348,7 +349,7 @@ def fixtures(payload: list) -> list[dict]:
     return items
 
 
-_TREE_TITLES = [(r"Relegation\s*/\s*Promotion|Promotion\s*/\s*Relegation", "Playoffs de acesso e rebaixamento"),
+_TREE_TITLES = [(r"Relegation\s*/\s*Promotion|Promotion\s*/\s*Relegation", "Playoffs de acesso"),
                 (r"Promotion\s+play-?offs?", "Playoffs de acesso"), (r"Relegation\s+play-?offs?", "Playoffs de rebaixamento"),
                 (r"Qualification", "Qualificação"), (r"Play-?offs?\s+Round", "Playoff de qualificação"),
                 (r"Knockout", "Mata-mata"), (r"Play-?offs?", "Playoffs")]

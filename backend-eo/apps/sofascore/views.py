@@ -40,6 +40,32 @@ def _with_rule_note(bracket, league):
     return {**bracket, 'rule_note': note} if bracket and note else bracket
 
 
+#: Divisão imediatamente acima de cada campeonato com playoff de acesso: o 3º da divisão disputa a vaga contra o 16º da de cima,
+#: e esse confronto está no torneio de cima (2. Bundesliga: o 3º enfrenta o 16º da Bundesliga, que a chave da própria 2. Bundesliga não traz).
+UPPER_DIVISION = {44: 35, 491: 44, 239: 238, 17101: 239}
+
+
+def _with_division_playoffs(bracket, league):
+    """Separa os dois playoffs de acesso: o da própria divisão (3ª -> 2ª) e o de cima (2ª -> 1ª), buscado no torneio de cima da mesma temporada."""
+    if not bracket:
+        return bracket
+    trees = [dict(t) for t in bracket.get("trees") or []]
+    for tree in trees:
+        if tree.get("title") == "Playoffs de acesso":
+            tree["title"] = f"Playoffs de acesso à {league.name}"
+    upper = TrackedLeague.objects.filter(tournament_id=UPPER_DIVISION.get(league.tournament_id), season_label=league.season_label).first()
+    if upper:
+        own = ApiCache.objects.filter(cache_key=f"standings:{league.tournament_id}:{league.season_id}").first()
+        raw = ApiCache.objects.filter(cache_key=f"cuptrees:{upper.tournament_id}:{upper.season_id}").first()
+        if own and raw:
+            own_ids = {r["team_id"] for r in transform.standings(own.payload)}
+            for tree in (transform.bracket(raw.payload, {}) or {}).get("trees", []):
+                teams = {p["team_id"] for rnd in tree["rounds"] for blk in rnd["blocks"] for p in blk["participants"]}
+                if tree["kind"] == "playoffs" and teams & own_ids:
+                    trees.append({**tree, "title": f"Playoffs de acesso à {upper.name}"})
+    return {**bracket, "trees": trees}
+
+
 class TrackedLeagueViewSet(ModelViewSet):
     """
     CRUD das ligas rastreadas (Sofascore) + os endpoints de leitura da tela
@@ -112,7 +138,7 @@ class TrackedLeagueViewSet(ModelViewSet):
             from .tournament_forecast import _events_by_id
             events = _events_by_id(lg.tournament_id, lg.season_id)[1]  # jogos já coletados: completam vencedor e pênaltis da chave
             return Response(_cached_read(f"cuptrees:{lg.tournament_id}:{lg.season_id}", lambda: client.load_cuptrees(lg.tournament_id, lg.season_id),
-                                         "cuptrees", lambda payload: _with_rule_note(transform.bracket(payload, events), lg)))
+                                         "cuptrees", lambda payload: _with_rule_note(_with_division_playoffs(transform.bracket(payload, events), lg), lg)))
         except SofascoreError:
             return Response(_wrap(None, None, False))
 
