@@ -60,15 +60,14 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
               <tr
                 key={s.team_id ?? s.team_name}
                 className="border-b border-stone-100 hover:bg-stone-50"
-                style={
+              >
+                <td className="py-2 pl-2 text-stone-500" style={
                   s.zone_color
                     ? { borderLeft: `3px solid ${s.zone_color}` }
                     : qualifyingCount && i < qualifyingCount
                       ? { borderLeft: "3px solid #10b981" }
                       : undefined
-                }
-              >
-                <td className="py-2 pl-2 text-stone-500" title={s.tied ? "Posição compartilhada conforme o regulamento" : undefined}>{s.position ?? i + 1}{s.playoff_required ? "*" : ""}</td>
+                } title={s.tied ? "Posição compartilhada conforme o regulamento" : s.zone_description ?? undefined}>{s.position ?? i + 1}{s.playoff_required ? "*" : ""}</td>
                 <td className="py-2">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">{s.team_id ? (
                     <Link to={`/times/${s.team_id}`} className="flex items-center gap-2 hover:underline">

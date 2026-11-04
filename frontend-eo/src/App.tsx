@@ -76,7 +76,8 @@ export default function App() {
         <Route path="boloes/criar" element={<DormantFeature><CreateBolao /></DormantFeature>} />
         <Route path="bolao/:id" element={<DormantFeature><BolaoPage /></DormantFeature>} />
         <Route path="premium" element={<Premium />} />
-        <Route path="estudio" element={<Studio />} />
+        <Route path="studio" element={<Studio />} />
+        <Route path="estudio" element={<Navigate to="/studio" replace />} />
         <Route path="loja" element={<Loja />} />
         <Route path="regulamento" element={<Regulamento />} />
         <Route path="reputacao" element={<Reputacao />} />

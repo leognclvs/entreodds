@@ -12,6 +12,7 @@ from apps.sofascore.models import ApiCache
 from apps.sofascore.live_overlay import match_header
 from .models import SportsWatch, SportsNotice
 from .analysis import AnalysisInput, analyze
+from .seasons import filter_season
 from .community import reconcile, close_season
 
 logger = logging.getLogger(__name__)
@@ -45,9 +46,9 @@ def process_watch(identifier):
         watch.seen = {'reached': reached}
     else:
         matches = selected_matches().filter(Q(home_team=watch.team) | Q(away_team=watch.team), date__gte=timezone.now()-timedelta(days=7))
-        for field in ('competition', 'season'):
-            if getattr(watch, field + '_id'):
-                matches = matches.filter(**{field + '_id': getattr(watch, field + '_id')})
+        matches = filter_season(matches, watch.season)
+        if watch.competition_id:
+            matches = matches.filter(competition_id=watch.competition_id)
         seen = dict(watch.seen)
         for game in matches.order_by('-date')[:100]:
             key = str(game.pk)

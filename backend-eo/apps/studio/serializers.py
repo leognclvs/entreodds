@@ -4,6 +4,7 @@ from apps.catalog import models as c
 from apps.catalog.profiles import selected_matches
 from .analysis import AnalysisInput
 from .models import SavedStudy, SportsWatch, SportsNotice
+from .seasons import SeasonPeriodField, filter_season
 
 
 class StudySerializer(serializers.ModelSerializer):
@@ -22,6 +23,8 @@ class StudySerializer(serializers.ModelSerializer):
 
 
 class WatchSerializer(serializers.ModelSerializer):
+    season = SeasonPeriodField(required=False, allow_null=True)
+
     class Meta:
         model = SportsWatch
         fields = ['id', 'kind', 'team', 'player', 'competition', 'season', 'metric_key',
@@ -43,7 +46,7 @@ class WatchSerializer(serializers.ModelSerializer):
         if values.get('competition'):
             matches = matches.filter(competition=values['competition'])
         if values.get('season'):
-            matches = matches.filter(season=values['season'])
+            matches = filter_season(matches, values['season'])
         from django.db.models import Q
         if values.get('team'):
             matches = matches.filter(Q(home_team=values['team']) | Q(away_team=values['team']))
@@ -51,6 +54,9 @@ class WatchSerializer(serializers.ModelSerializer):
             matches = matches.filter(pk__in=c.PlayerMatchStat.objects.filter(player=values['player']).values('match_id'))
         if not matches.exists():
             raise serializers.ValidationError('Não há jogos selecionados para esse acompanhamento.')
+        if attrs.get('season'):
+            # Keep the FK as a representative edition; alert queries use its year interval.
+            attrs['season'] = c.Season.objects.get(pk=matches.order_by('season_id').values_list('season_id', flat=True).first())
         return attrs
 
     def update(self, instance, validated_data):

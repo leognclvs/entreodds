@@ -24,16 +24,18 @@ export function Seletor({
   onChange,
   choices,
   vazio = "Todos",
+  disabled = false,
 }: {
   rotulo: string;
   value: string;
   onChange: (v: string) => void;
   choices: Choice[];
   vazio?: string;
+  disabled?: boolean;
 }) {
   return (
     <Campo rotulo={rotulo}>
-      <select className={controle} value={value} onChange={(e) => onChange(e.target.value)}>
+      <select aria-label={rotulo} className={controle} disabled={disabled} value={value} onChange={(e) => onChange(e.target.value)}>
         <option value="">{vazio}</option>
         {choices.map((c) => (
           <option key={c.id} value={c.id}>

@@ -21,14 +21,14 @@ const RECURSOS: { icone: ReactNode; titulo: string; texto: string }[] = [
   { icone: <Bell size={20} />, titulo: "Alertas e relatórios", texto: "Avisos de escalação, resultado e métricas; exporte em CSV ou PDF." },
 ];
 
-/** Tela de apresentação para quem ainda não tem o Estúdio no plano. */
+/** Tela de apresentação para quem ainda não tem o Studio no plano. */
 function Apresentacao() {
   return (
     <section className="mx-auto max-w-3xl py-12">
       <p className="flex items-center gap-2 text-xs font-semibold tracking-widest text-stone-500 uppercase">
         <Sparkles size={14} /> EntreOdds Premium
       </p>
-      <h1 className="my-4 font-serif text-4xl leading-tight font-bold">Seu estúdio de futebol</h1>
+      <h1 className="my-4 font-serif text-4xl leading-tight font-bold">Seu Studio de futebol</h1>
       <p className="max-w-xl text-stone-600">
         Compare times e jogadores, acompanhe tendências, salve seus estudos e simule resultados. Tudo com os mesmos dados das estatísticas do site.
       </p>
@@ -72,10 +72,10 @@ export default function Studio() {
     <section className="mx-auto max-w-6xl">
       <header className="mb-6">
         <p className="text-xs font-semibold tracking-widest text-stone-500 uppercase">Premium · análise esportiva</p>
-        <h1 className="mt-1 font-serif text-3xl font-bold">Estúdio de futebol</h1>
+        <h1 className="mt-1 font-serif text-3xl font-bold">Studio de futebol</h1>
       </header>
 
-      <nav className="mb-6 flex gap-1 overflow-x-auto border-b border-stone-300" role="tablist" aria-label="Seções do Estúdio">
+      <nav className="mb-6 flex gap-1 overflow-x-auto border-b border-stone-300" role="tablist" aria-label="Seções do Studio">
         {abas.map((a) => (
           <button
             key={a.id}

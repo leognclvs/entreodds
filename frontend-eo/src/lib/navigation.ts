@@ -16,7 +16,7 @@ export const NAV_LINKS = [
   { to: "/analises", label: "Análises" },
   { to: "/estatisticas", label: "Estatísticas" },
   { to: "/probabilidades", label: "Probabilidades" },
-  { to: "/estudio", label: "Estúdio" },
+  { to: "/studio", label: "Studio" },
 ];
 
 /** Encontra o link de navegação correspondente ao caminho atual, se houver (undefined na Home ou em qualquer rota fora das 4 seções principais). */

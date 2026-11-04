@@ -23,7 +23,7 @@ export function Paineis({ owner, permitido, abrir }: { owner: unknown; permitido
               <div>
                 <h2 className="font-serif text-lg font-semibold">{s.title}</h2>
                 <p className="mt-1 text-xs text-stone-500">
-                  {s.config.kind === "teams" ? "Times" : "Jogadores"} · {s.config.entities.length} perfis · últimos {s.config.last_matches} jogos · {nomeMetrica(s.config.kind, s.config.metric)}
+                  {s.config.kind === "competitions" ? "Campeonatos" : s.config.kind === "teams" ? "Times" : "Jogadores"} · {s.config.entities.length} perfis · {s.config.last_matches === null ? "todos os jogos do recorte" : `últimos ${s.config.last_matches} jogos`} · {nomeMetrica(s.config.kind, s.config.metric)}
                 </p>
               </div>
               <div className="flex items-center justify-between">

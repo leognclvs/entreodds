@@ -21,12 +21,8 @@ const ROTULO = ["Ida", "Volta"];
 const DestaqueContext = createContext<{ id: string | null; definir: (id: string | null) => void }>({ id: null, definir: () => {} });
 
 /** Placar de um time em cada jogo do confronto (na ordem ida, volta). */
-function numeroDePernas(bloco: BracketBlock) {
-  return bloco.legs > 1 && (!bloco.finished || bloco.events.length > 0) ? Math.max(bloco.legs, bloco.events.length) : 0;
-}
-
 function placaresPorJogo(bloco: BracketBlock, participante: BracketParticipant | undefined, jogos: Jogos) {
-  return Array.from({ length: numeroDePernas(bloco) }, (_, i) => {
+  return Array.from({ length: bloco.legs > 1 ? Math.max(bloco.legs, bloco.events.length) : 0 }, (_, i) => {
     const id = bloco.events[i];
     const partida = id ? jogos?.get(id) : undefined;
     return { id, gols: !participante || !partida || partida.status === "scheduled" ? null : partida.home_team === participante.team_id ? partida.home_score : partida.away_score };
@@ -107,7 +103,7 @@ function Confronto({ bloco, jogos, compacto, avancoDireto }: { bloco: BracketBlo
   );
   const unico = bloco.legs === 1 && bloco.events.length === 1 ? bloco.events[0] : null;
   const temPenaltis = penaltisDoTime(bloco, casa, jogos) !== null;
-  const pernas = numeroDePernas(bloco);
+  const pernas = bloco.legs > 1 ? Math.max(bloco.legs, bloco.events.length) : 0;
   const caixa = (
     <div className={clsx("overflow-hidden rounded-xl border bg-paper shadow-[0_2px_6px_-3px_rgb(0_0_0/0.18)] transition-colors", bloco.in_progress ? "border-red-400" : "border-stone-200", unico && "hover:border-stone-400 hover:shadow-sm")} style={{ width: compacto ? LARGURA_COMPACTA : LARGURA, transition: `width ${TRANSICAO}` }}>
       <div className="flex h-7 items-center gap-3 border-b border-stone-100 px-3 text-[10px] font-medium uppercase tracking-wide text-stone-500">
@@ -117,7 +113,7 @@ function Confronto({ bloco, jogos, compacto, avancoDireto }: { bloco: BracketBlo
         </span>
         <span className="flex shrink-0 items-center gap-2 text-[11px] tracking-normal">
           {Array.from({ length: pernas }, (_, i) => <span key={i} className="w-8 shrink-0 text-center">{ROTULO[i] ?? i + 1}</span>)}
-          <span className="w-12 shrink-0 border-l border-stone-200 pl-2 text-center font-semibold text-stone-600">{bloco.legs > 1 ? "Total" : "Placar"}</span>
+          <span className="w-12 shrink-0 border-l border-stone-200 pl-2 text-center font-semibold text-stone-600">{pernas ? "Total" : "Placar"}</span>
           <span aria-hidden={!temPenaltis} className="w-10 shrink-0 text-center text-[10px]">{temPenaltis ? "Pên." : ""}</span>
         </span>
       </div>

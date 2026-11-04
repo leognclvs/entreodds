@@ -29,7 +29,8 @@ export function Alertas({ config, names, owner, permitido, irParaComparador }: P
   const [tipo, setTipo] = useState<"finished" | "lineup" | "metric">("finished");
   const [limite, setLimite] = useState("1");
   const [direcao, setDirecao] = useState<"above" | "below">("above");
-  const perfil = config.entities[0];
+  const perfil = config.kind === "competitions" ? undefined : config.entities[0];
+  const scope = perfil ? config.entity_scopes?.[perfil] : undefined;
   const refresh = () => client.invalidateQueries({ queryKey: ["studio-owned", owner] });
 
   return (
@@ -64,8 +65,8 @@ export function Alertas({ config, names, owner, permitido, irParaComparador }: P
                 await api.post("/studio/watches/", {
                   kind: tipo,
                   [config.kind === "teams" ? "team" : "player"]: perfil,
-                  competition: config.competition ?? null,
-                  season: config.season ?? null,
+                  competition: scope ? scope.competition : config.competition ?? null,
+                  season: scope ? scope.season : config.season ?? null,
                   metric_key: config.metric,
                   threshold: tipo === "metric" ? +limite : null,
                   direction: direcao,

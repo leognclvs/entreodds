@@ -41,7 +41,7 @@ await page.route('**/*', async route => {
   return json({results: [], count: 0, data: [], next: null, config: {}});
 });
 try {
-  await page.goto('http://127.0.0.1:5175/estudio');
+  await page.goto('http://127.0.0.1:5175/studio');
   await page.getByRole('button', {name: 'Mandante', exact: true}).click();
   await page.getByRole('button', {name: 'Comparar desempenho'}).click();
   await page.getByText('Gols marcados', {exact: true}).waitFor();
@@ -77,12 +77,12 @@ try {
   await page.getByRole('button', {name: 'Salvar', exact: true}).click();
   await page.getByText('Aguardando resultado final').waitFor();
   premium = false; staff = false;
-  await page.goto('http://127.0.0.1:5175/estudio');
-  await page.getByRole('heading', {name: 'Seu estúdio de futebol'}).waitFor();
+  await page.goto('http://127.0.0.1:5175/studio');
+  await page.getByRole('heading', {name: 'Seu Studio de futebol'}).waitFor();
   await page.goto('http://127.0.0.1:5175/comunidade');
   await page.getByRole('button', {name: 'Liga', exact: true}).click();
   await page.getByText(/A nova Liga está em preparação/).waitFor();
   assert.equal(requests.filter(p => /\/calculators\/|\/boloes\/|\/my-wallet\//.test(p)).length, 0);
   assert.deepEqual(errors, []);
-  console.log('Estúdio e Liga: comparação, séries, painéis, relatório, cenários, alertas, admin, prazo e acesso verificados.');
+  console.log('Studio e Liga: comparação, séries, painéis, relatório, cenários, alertas, admin, prazo e acesso verificados.');
 } finally {await browser.close();}

@@ -1,5 +1,6 @@
 import { Check, Crown } from "lucide-react";
 import { useState } from "react";
+import { Link } from 'react-router-dom';
 import { legacyGamesEnabled, restrictedPlanFeature } from "@/config/productFeatures";
 
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -45,7 +46,8 @@ export default function Premium() {
       <div className="mb-8 text-center">
         <Crown className="mx-auto mb-3 h-8 w-8 text-amber-600" />
         <h2 className="font-serif text-3xl font-bold text-stone-900">Assinatura Premium</h2>
-        <p className="mt-2 text-sm text-stone-500">Desbloqueie recursos avançados de análise.</p>
+        <p className="mt-2 text-sm text-stone-500">Ferramentas do Studio, relatórios, alertas esportivos e análises editoriais exclusivas.</p>
+        <Link to="/studio" className="mt-3 inline-block text-sm font-semibold underline underline-offset-4">Explorar o Studio</Link>
       </div>
 
       {isAuthenticated && !carregandoAssinatura && (

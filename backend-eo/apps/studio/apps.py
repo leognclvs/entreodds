@@ -4,4 +4,4 @@ from django.apps import AppConfig
 class StudioConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'apps.studio'
-    verbose_name = 'Estúdio de Futebol'
+    verbose_name = 'Studio de Futebol'

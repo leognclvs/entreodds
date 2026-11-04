@@ -13,9 +13,10 @@ from apps.catalog import models as c
 from apps.catalog.profiles import selected_matches
 from apps.sofascore.models import TrackedLeague
 from .access import FEATURES, league_enabled, require_feature
-from .analysis import AnalysisInput, ScenarioInput, analyze, scenario
+from .analysis import AnalysisInput, ScenarioInput, analyze, scenario, filter_competition_type
 from .models import SavedStudy, SportsWatch, SportsNotice
 from .serializers import StudySerializer, WatchSerializer, NoticeSerializer
+from .seasons import filter_season, season_choices
 
 
 @api_view(['GET'])
@@ -29,13 +30,29 @@ def capabilities(request):
 @permission_classes([permissions.AllowAny])
 def options(request):
     matches = selected_matches()
+    # Valida também os parâmetros de busca, sem exigir perfis selecionados.
+    fields = AnalysisInput(data={key: value for key, value in request.query_params.items()
+                                if key in ('kind', 'competition', 'season', 'competition_type')}, partial=True, context={'options': True})
+    fields.is_valid(raise_exception=True)
+    filters = fields.validated_data
+    matches = filter_competition_type(matches, filters.get('competition_type'))
+    seasons = season_choices(matches)
+    matches = filter_season(matches, filters.get('season'))
+    competitions = c.Competition.objects.filter(pk__in=matches.values('competition_id')).order_by('name')
+    selected_competition = filters.get('competition')
+    if selected_competition and not competitions.filter(pk=selected_competition).exists():
+        selected_competition = None
+    if selected_competition:
+        matches = matches.filter(competition_id=selected_competition)
     kind = request.query_params.get('kind', 'teams')
     query = request.query_params.get('q', '')[:100]
-    if kind == 'players':
+    if kind == 'competitions':
+        entities = c.Competition.objects.filter(pk__in=matches.values('competition_id'))
+    elif kind == 'players':
         entities = c.Player.objects.filter(pk__in=c.PlayerMatchStat.objects.filter(match__in=matches).values('player_id'))
     else:
         entities = c.Team.objects.filter(Q(pk__in=matches.values('home_team_id')) | Q(pk__in=matches.values('away_team_id')))
-    entities = list(entities.filter(name__icontains=query).order_by('name').values('id', 'name')[:60])
+    entities = list(entities.filter(name__icontains=query).order_by('name').values('id', 'name'))
     fixtures = matches.exclude(status='finished').order_by('date')
     if request.query_params.get('month'):
         from datetime import datetime
@@ -53,8 +70,8 @@ def options(request):
     else:
         fixtures = fixtures.none()
     return Response(dict(entities=entities,
-                         competitions=list(c.Competition.objects.filter(pk__in=matches.values('competition_id')).values('id', 'name')),
-                         seasons=list(c.Season.objects.filter(pk__in=matches.values('season_id')).values('id', 'name')),
+                         competitions=list(competitions.values('id', 'name')),
+                         seasons=seasons, selected_season=filters.get('season'), selected_competition=selected_competition,
                          leagues=list(TrackedLeague.objects.filter(is_active=True).values('slug', 'name')),
                          fixtures=list(fixtures.values('id', 'home_team_name', 'away_team_name', 'date')[:1600])))
 

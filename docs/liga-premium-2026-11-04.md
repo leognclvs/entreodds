@@ -1,8 +1,8 @@
-# Liga gratuita e Estúdio Premium — 04/11/2026
+# Liga gratuita e Studio Premium — 04/11/2026
 
 ## Funcionalidades
 
-- `/estudio`: comparação de até quatro times ou jogadores, métricas publicadas, médias, totais e tamanho de amostra. Filtros de campeonato, temporada, datas, mando, adversário, últimos jogos, posição/minutos para jogadores e tempo de jogo para times.
+- `/studio`: comparação de até quatro times ou jogadores, métricas publicadas, médias, totais e tamanho de amostra. Filtros de campeonato, temporada, datas, mando, adversário, últimos jogos, posição/minutos para jogadores e tempo de jogo para times.
 - Série por partida e média móvel com janela configurável. Ausência de estatística não vira zero.
 - Painéis pessoais com perfis favoritos e filtros; até 50 por conta.
 - Cenários de placar final dos jogos restantes: tabela hipotética e probabilidades pelo motor do campeonato, com suas regras e ajustes. Os jogos e o cache oficial não são alterados. Gols confirmados ao vivo não podem ser reduzidos num cenário final.
@@ -33,4 +33,4 @@ Não foram aplicadas migrações no Neon nem alteradas variáveis de produção 
 
 Testes isolados usam SQLite em memória (`config.test_settings`), sem modificar Neon. Incluem acesso/expiração, privacidade, relatórios, pontuação idempotente/correções, encerramento sem moedas, rascunhos, prazos e cenários isolados. `scraper/preview_studio_features.mjs` verifica os fluxos no navegador com API simulada, sem chamadas de produção.
 
-Resultado: 231 testes do backend aprovados; build TypeScript/Vite aprovado; verificações de navegador do Estúdio/Liga e dos módulos arquivados aprovadas. As migrações estão sincronizadas com os models (`makemigrations --check --dry-run`).
+Resultado: 231 testes do backend aprovados; build TypeScript/Vite aprovado; verificações de navegador do Studio/Liga e dos módulos arquivados aprovadas. As migrações estão sincronizadas com os models (`makemigrations --check --dry-run`).

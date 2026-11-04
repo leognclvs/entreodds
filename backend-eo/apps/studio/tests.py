@@ -45,6 +45,125 @@ class StudioTests(TestCase):
     def premium(self, user=None):
         return Subscription.objects.create(user=user or self.user, plan=self.plan, status='active', expires_at=timezone.now()+timedelta(days=3))
 
+    def test_options_scope_seasons_and_entities_to_competition_and_type(self):
+        cup = c.Competition.objects.create(name='Copa teste', format='copa')
+        edition = c.Season.objects.create(competition=cup, name='26/27', year_start=2026, year_end=2027)
+        old = c.Season.objects.create(competition=cup, name='25/26', year_start=2025, year_end=2026)
+        team = c.Team.objects.create(name='Time da copa')
+        for season in (edition, old):
+            c.Match.objects.create(competition=cup, season=season, home_team=team, away_team=self.away,
+                                   date=timezone.now(), status='finished')
+        self.assertEqual([s['id'] for s in self.client.get('/api/studio/options/').data['seasons']],
+                         ['2026/2027', '2026', '2025/2026'])
+        data = self.client.get('/api/studio/options/', {'competition_type': 'copa', 'competition': str(cup.pk)}).data
+        self.assertEqual([str(row['id']) for row in data['competitions']], [str(cup.pk)])
+        self.assertEqual([row['name'] for row in data['seasons']], ['2026/2027', '2025/2026'])
+        self.assertEqual({str(row['id']) for row in data['entities']}, {str(team.pk), str(self.away.pk)})
+        # Season format overrides the competition default in both options and actual analysis.
+        edition.format = 'misto'
+        edition.save()
+        data = self.client.get('/api/studio/options/', {'competition_type': 'misto', 'competition': str(cup.pk)}).data
+        self.assertEqual([row['id'] for row in data['seasons']], ['2026/2027'])
+        from .analysis import query_matches
+        self.assertEqual(query_matches({'competition_type': 'misto'}).count(), 1)
+        self.assertEqual(query_matches({'competition_type': 'copa'}).count(), 1)
+        bad = self.client.get('/api/studio/options/', {'competition': str(self.competition.pk), 'season': str(edition.pk)})
+        self.assertEqual(bad.status_code, 200)
+        self.assertIsNone(bad.data['selected_competition'])
+        self.assertEqual({str(e['id']) for e in bad.data['entities']}, {str(team.pk), str(self.away.pk)})
+        self.assertEqual(self.client.get('/api/studio/options/', {'competition': 'invalid'}).status_code, 400)
+
+    def test_shared_season_periods_filter_all_competitions_and_persist_in_studies_and_watches(self):
+        self.premium()
+        self.finish()
+        from .analysis import AnalysisInput, query_matches
+        from .seasons import season_key
+        competitions = [self.competition, c.Competition.objects.create(name='Outro campeonato')]
+        for start, end in ((2026, 2026), (2026, 2027), (2020, 2020), (2032, 2033)):
+            for competition in competitions:
+                if competition == self.competition and start == end == 2026:
+                    continue
+                season = c.Season.objects.create(competition=competition, name=f'{start % 100}/{end % 100}', year_start=start, year_end=end)
+                c.Match.objects.create(competition=competition, season=season, home_team=self.home, away_team=self.away,
+                                       date=timezone.now(), status='finished', home_score=3, away_score=0)
+        data = self.client.get('/api/studio/options/').data
+        self.assertEqual([s['id'] for s in data['seasons']], ['2032/2033', '2026/2027', '2026', '2020'])
+        for period in ('2026', '2026/2027', '2020', '2032/2033'):
+            self.assertEqual(query_matches({'season': period}).count(), 2)
+            options = self.client.get('/api/studio/options/', {'season': period}).data
+            self.assertEqual(len(options['competitions']), 2)
+            result = self.client.post('/api/studio/analysis/', {**self.params, 'season': period}, format='json')
+            self.assertEqual(result.status_code, 200)
+            self.assertEqual(result.data['profiles'][0]['matches'], 2)
+        legacy = AnalysisInput(data={**self.params, 'season': str(self.season.pk)})
+        self.assertTrue(legacy.is_valid(), legacy.errors)
+        self.assertEqual(legacy.validated_data['season'], '2026')
+        self.assertEqual(query_matches(legacy.validated_data).count(), 2)
+        saved = self.client.post('/api/studio/studies/', {'title': 'Ano compartilhado', 'config': {**self.params, 'season': '2026'}}, format='json')
+        self.assertEqual(saved.status_code, 201)
+        self.assertEqual(saved.data['config']['season'], '2026')
+        watch = self.client.post('/api/studio/watches/', {'kind': 'finished', 'team': str(self.home.pk), 'season': '2026'}, format='json')
+        self.assertEqual(watch.status_code, 201, watch.data)
+        self.assertEqual(watch.data['season'], '2026')
+        stored = SportsWatch.objects.get(pk=watch.data['id'])
+        self.assertEqual(season_key(stored.season), '2026')
+        process_watch(stored.pk)
+        stored.refresh_from_db()
+        self.assertEqual(len([k for k in stored.seen if k != '_initialized']), 2)
+        for invalid in ('2026/2025', '2026/2026', '2026/27', '0000', 'oops'):
+            self.assertEqual(self.client.get('/api/studio/options/', {'season': invalid}).status_code, 400)
+
+    def test_unlimited_profiles_complete_season_and_cross_competition_scopes(self):
+        self.premium()
+        self.finish()
+        teams = [c.Team(name=f'Time adicional {i:02d}') for i in range(65)]
+        c.Team.objects.bulk_create(teams)
+        c.Match.objects.bulk_create([
+            c.Match(competition=self.competition, season=self.season, home_team=team, away_team=self.away,
+                    status='finished', home_score=1, away_score=0, date=timezone.now()-timedelta(days=i+1))
+            for i, team in enumerate(teams)
+        ])
+        data = self.client.get('/api/studio/options/', {'season': '2026', 'competition': str(self.competition.pk)}).data
+        self.assertEqual(len(data['entities']), 67)
+        result = self.client.post('/api/studio/analysis/', {**self.params, 'entities': [str(t.pk) for t in teams], 'last_matches': None}, format='json')
+        self.assertEqual(result.status_code, 200, result.data)
+        self.assertEqual(len(result.data['profiles']), 65)
+        self.assertTrue(all(p['matches'] == 1 for p in result.data['profiles']))
+        # Whole-season mode includes more than the former 100-game sample ceiling.
+        c.Match.objects.bulk_create([
+            c.Match(competition=self.competition, season=self.season, home_team=self.home, away_team=self.away,
+                    status='finished', home_score=2, away_score=1, date=timezone.now()-timedelta(days=i+100))
+            for i in range(105)
+        ])
+        foreign = c.Competition.objects.create(name='Liga de outro país')
+        edition = c.Season.objects.create(competition=foreign, name='2026', year_start=2026, year_end=2026)
+        outsider = c.Team.objects.create(name='Time de outro país')
+        c.Match.objects.create(competition=foreign, season=edition, home_team=outsider, away_team=self.away,
+                               status='finished', home_score=4, away_score=3, date=timezone.now())
+        data = self.client.get('/api/studio/options/', {'season': '2026', 'competition': str(self.competition.pk)}).data
+        self.assertNotIn(str(outsider.pk), {str(e['id']) for e in data['entities']})
+        result = self.client.post('/api/studio/analysis/', {
+            **self.params, 'competition': str(foreign.pk), 'season': '2026', 'last_matches': None,
+            'entities': [str(self.home.pk), str(outsider.pk)],
+            'entity_scopes': {
+                str(self.home.pk): {'competition': str(self.competition.pk), 'season': '2026'},
+                str(outsider.pk): {'competition': str(foreign.pk), 'season': '2026'},
+            },
+        }, format='json')
+        self.assertEqual(result.status_code, 200, result.data)
+        self.assertEqual([p['matches'] for p in result.data['profiles']], [106, 1])
+        result = self.client.post('/api/studio/analysis/', {
+            'kind': 'competitions', 'entities': [str(self.competition.pk), str(foreign.pk)],
+            'season': '2026', 'metric': 'goals_total', 'last_matches': None,
+        }, format='json')
+        self.assertEqual(result.status_code, 200, result.data)
+        self.assertEqual([p['matches'] for p in result.data['profiles']], [171, 1])
+        totals = [{m['key']: m for m in p['metrics']} for p in result.data['profiles']]
+        self.assertEqual(totals[0]['goals_total']['total'], 383)
+        self.assertEqual(totals[1]['goals_total']['average'], 7)
+        data = self.client.get('/api/studio/options/', {'kind': 'competitions', 'season': '2026'}).data
+        self.assertEqual({str(e['id']) for e in data['entities']}, {str(self.competition.pk), str(foreign.pk)})
+
     def round(self):
         return publish_round(title='Rodada', month=timezone.localtime(self.game.date).strftime('%Y-%m'), match_ids=[self.game.pk], published=True)
 
