@@ -1,0 +1,252 @@
+"""Projeção de campeonatos mistos (fase de grupos/pontos + mata-mata) a partir do cache do Sofascore.
+
+Primeiro formato suportado: Campeonato Paranaense 2026+ (confirmado nos dados do Sofascore e em reportagens):
+12 clubes em 2 grupos de 6; cada time enfrenta os 6 do outro grupo (turno único); os 4 primeiros de cada grupo vão às
+quartas, que são DENTRO do grupo (1º x 4º e 2º x 3º), assim como a semifinal; a final é entre os campeões dos grupos;
+5º e 6º de cada grupo disputam o playoff de rebaixamento cruzado (5º de um grupo x 6º do outro). Todos os confrontos
+são de ida e volta. NÃO verificado em fonte oficial: critérios de desempate (usamos os mesmos do site: pontos, vitórias,
+saldo, gols pró), regra de gols fora no agregado (assumido sem gol fora) e quem decide em casa a volta.
+"""
+import hashlib
+import json
+import re
+
+from django.core.cache import cache
+
+from apps.predictions.tournament_sim import MODEL_VERSION, leg_order, simulate_tournament
+from .models import ApiCache
+from .transform import regular_goals
+
+PROFILES = {
+    382: dict(
+        name='Campeonato Paranaense',
+        spec=dict(
+            table=dict(criteria=['points', 'wins', 'goal_diff', 'goals_for'], advance={'A': 4, 'B': 4}, label='Classificado às quartas'),
+            rounds=[
+                dict(id='RP', name='Playoff de rebaixamento', legs=2, rule='aggregate_pens', second_leg_home='first',
+                     pairs=[('B6', 'A5'), ('B5', 'A6')], loser_column='relegated', loser_label='Rebaixado'),
+                dict(id='QF', name='Quartas de final', legs=2, rule='aggregate_pens', second_leg_home='first',
+                     pairs=[('B1', 'B4'), ('B2', 'B3'), ('A1', 'A4'), ('A2', 'A3')]),
+                dict(id='SF', name='Semifinal', legs=2, rule='aggregate_pens', second_leg_home='first',
+                     pairs=[('W:QF1', 'W:QF2'), ('W:QF3', 'W:QF4')]),
+                dict(id='F', name='Final', legs=2, rule='aggregate_pens', second_leg_home='first', pairs=[('W:SF1', 'W:SF2')]),
+            ],
+            champion_round='F',
+        ),
+        trees={'relegation': ['RP'], 'main': ['QF', 'SF', 'F']},
+    ),
+}
+
+
+def _events_by_id(tournament_id, season_id):
+    """Todos os jogos já guardados do campeonato, indexados por id e separados em fase de pontos x mata-mata."""
+    prefix = f'json-round:{tournament_id}:{season_id}:'
+    league_phase, by_id = [], {}
+    for row in ApiCache.objects.filter(cache_key__startswith=prefix):
+        named = ':' in row.cache_key[len(prefix):]
+        for event in row.payload if isinstance(row.payload, list) else []:
+            if isinstance(event, dict) and 'id' in event:
+                by_id[event['id']] = event
+                if not named:
+                    league_phase.append(event)
+    return league_phase, by_id
+
+
+def _score(event):
+    home, away = regular_goals(event.get('homeScore')), regular_goals(event.get('awayScore'))
+    return (home, away) if home is not None and away is not None else (None, None)
+
+
+def _penalties(event):
+    return (event.get('homeScore') or {}).get('penalties'), (event.get('awayScore') or {}).get('penalties')
+
+
+def _group_of(name):
+    match = re.search(r'(?:Group|Grupo)\s+([A-Za-z0-9]+)', name or '', re.I)
+    return match[1].upper() if match else None
+
+
+def _known_tie(block, round_spec, index, events):
+    """Confronto já formado no chaveamento do Sofascore: par, jogos realizados e vencedor (quando houver)."""
+    players = block.get('participants') or []
+    if len(players) != 2:
+        return None
+    ids = [str(p['team']['id']) for p in players]
+    if any(i not in index for i in ids):
+        return None
+    a, b = index[ids[0]], index[ids[1]]
+    legs = []
+    for event_id in block.get('events') or []:
+        event = events.get(event_id)
+        if not event or (event.get('status') or {}).get('type') != 'finished':
+            continue
+        hg, ag = _score(event)
+        home, away = (event.get('homeTeam') or {}).get('id'), (event.get('awayTeam') or {}).get('id')
+        if hg is None or str(home) not in index or str(away) not in index:
+            continue
+        legs.append((event.get('startTimestamp') or 0, index[str(home)], index[str(away)], hg, ag, event))
+    legs.sort(key=lambda leg: leg[0])
+    winner = next((index[str(p['team']['id'])] for p in players if p.get('winner')), None)
+    if winner is None and len(legs) == round_spec.get('legs', 1):
+        total = {a: 0, b: 0}
+        for _, h, v, hg, ag, _ in legs:
+            total[h] += hg
+            total[v] += ag
+        if total[a] != total[b]:
+            winner = a if total[a] > total[b] else b
+        else:  # empate no agregado: pênaltis do último jogo
+            hp, ap = _penalties(legs[-1][5])
+            if hp is not None and ap is not None and hp != ap:
+                winner = legs[-1][1] if hp > ap else legs[-1][2]
+    return dict(pair=(a, b), legs=[(h, v, hg, ag) for _, h, v, hg, ag, _ in legs], winner=winner)
+
+
+def load_inputs(league):
+    """Lê o cache e monta as entradas do simulador. Devolve (inputs, None) ou (None, motivo_da_indisponibilidade)."""
+    profile = PROFILES.get(league.tournament_id)
+    if not profile:
+        return None, 'Este formato misto ainda não tem projeção.'
+    spec = profile['spec']
+    standings = ApiCache.objects.filter(cache_key=f'standings:{league.tournament_id}:{league.season_id}').first()
+    if not standings or not isinstance(standings.payload, list):
+        return None, 'A classificação ainda não foi coletada.'
+    teams, index, provider_order = [], {}, {}
+    for table in standings.payload:
+        group = _group_of(table.get('name'))
+        for row in table.get('rows') or []:
+            team = row.get('team') or {}
+            if team.get('id') is None or group is None:
+                continue
+            index[str(team['id'])] = len(teams)
+            provider_order.setdefault(group, []).append((row.get('position') or 99, len(teams)))
+            teams.append(dict(team_id=str(team['id']), team_name=team.get('name') or '', group=group, played=0, wins=0, draws=0,
+                              losses=0, goals_for=0, goals_against=0, goal_diff=0, points=0))
+    if len(teams) < 4:
+        return None, 'A classificação ainda não tem os grupos do campeonato.'
+    fixed_order = {g: [i for _, i in sorted(pairs)] for g, pairs in provider_order.items()}
+
+    league_events, events = _events_by_id(league.tournament_id, league.season_id)
+    results, remaining, seen = [], [], set()
+    for event in sorted(league_events, key=lambda e: e.get('startTimestamp') or 0):
+        h, a = index.get(str((event.get('homeTeam') or {}).get('id'))), index.get(str((event.get('awayTeam') or {}).get('id')))
+        if h is None or a is None or (h, a) in seen:
+            continue
+        seen.add((h, a))
+        hg, ag = _score(event)
+        if (event.get('status') or {}).get('type') == 'finished' and hg is not None:
+            results.append((h, a, hg, ag))
+            for side, gf, ga in ((h, hg, ag), (a, ag, hg)):
+                row = teams[side]
+                row['played'] += 1
+                row['wins'] += gf > ga
+                row['draws'] += gf == ga
+                row['losses'] += gf < ga
+                row['goals_for'] += gf
+                row['goals_against'] += ga
+                row['goal_diff'] += gf - ga
+                row['points'] += 3 if gf > ga else 1 if gf == ga else 0
+        else:
+            remaining.append((h, a))
+    if not results and not remaining:
+        return None, 'O calendário da fase de grupos ainda não foi coletado.'
+
+    known = {}
+    trees = ApiCache.objects.filter(cache_key=f'cuptrees:{league.tournament_id}:{league.season_id}').first()
+    for tree in (trees.payload if trees and isinstance(trees.payload, list) else []):
+        kind = 'relegation' if 'relegation' in str(tree.get('name', '')).lower() else 'main'
+        for round_info, round_id in zip(sorted(tree.get('rounds') or [], key=lambda r: r.get('order', 0)), profile['trees'][kind]):
+            round_spec = next(r for r in spec['rounds'] if r['id'] == round_id)
+            blocks = sorted([b for b in round_info.get('blocks') or [] if b.get('participants')], key=lambda b: b.get('order', 0))
+            for number, block in enumerate(blocks, 1):
+                tie = _known_tie(block, round_spec, index, events)
+                if tie:
+                    known[f'{round_id}{number}'] = tie
+
+    return dict(profile=profile, spec=spec, teams=teams, results=results, remaining=remaining, known=known,
+                fixed_order=fixed_order, stamp=standings.fetched_at), None
+
+
+def rows_from_results(teams, results):
+    """Cópia das linhas dos times recalculadas só com `results` (para voltar no tempo no backtest)."""
+    rows = [dict(t, played=0, wins=0, draws=0, losses=0, goals_for=0, goals_against=0, goal_diff=0, points=0) for t in teams]
+    for h, a, hg, ag in results:
+        for side, gf, ga in ((h, hg, ag), (a, ag, hg)):
+            row = rows[side]
+            row['played'] += 1
+            row['wins'] += gf > ga
+            row['draws'] += gf == ga
+            row['losses'] += gf < ga
+            row['goals_for'] += gf
+            row['goals_against'] += ga
+            row['goal_diff'] += gf - ga
+            row['points'] += 3 if gf > ga else 1 if gf == ga else 0
+    return rows
+
+
+def forecast_mixed(league):
+    data, reason = load_inputs(league)
+    if data is None:
+        return dict(available=False, reason=reason)
+    spec, teams, results, remaining, known = data['spec'], data['teams'], data['results'], data['remaining'], data['known']
+    fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, teams, results, remaining, known, spec], sort_keys=True, default=str).encode()).hexdigest()
+    key = f'tournament-forecast:{fingerprint}'
+    out = cache.get(key)
+    if out is None:
+        out = simulate_tournament(teams, results, remaining, spec, known_ties=known, seed=int(fingerprint[:12], 16),
+                                  fixed_table=data['fixed_order'] if not remaining else None)
+        cache.set(key, out, 300)
+    columns = out['columns']
+    exact = out['deterministic']
+    team_rows = []
+    for team, probabilities in zip(teams, out['teams']):
+        full = {c['id']: probabilities.get(c['id'], 0.0) for c in columns}
+        team_rows.append(dict(team_id=team['team_id'], probabilities=full,
+                              certainties={cid: dict(value=value) for cid, value in full.items()} if exact else {}))
+    names = {i: t['team_name'] for i, t in enumerate(teams)}
+    ties = {tid: [dict(first=names[o['pair'][0]], second=names[o['pair'][1]], probability=o['probability'], advance_first=o['advance_first']) for o in options]
+            for tid, options in out['ties'].items()}
+    stamp = data['stamp']
+    return dict(
+        available=True, supported=True, mixed=True, columns=columns, teams=team_rows, ties=ties, model_version=MODEL_VERSION,
+        rounds=[dict(id=r['id'], name=r['name'], ties=[f"{r['id']}{n}" for n in range(1, len(r['pairs']) + 1)]) for r in spec['rounds']],
+        groups={t['team_id']: t['group'] for t in teams}, team_names={t['team_id']: t['team_name'] for t in teams},
+        simulations=out['simulations'], remaining_matches=len(remaining), experimental=True,
+        sample_games_min=min(t['played'] for t in teams), sample_games_max=max(t['played'] for t in teams),
+        fetched_at=stamp.isoformat() if stamp else None,
+        notes=['Estimativas por simulação da fase de grupos e do mata-mata (ida e volta; prorrogação não existe; empate no agregado vai aos pênaltis).',
+               'Critérios de desempate, gol fora e mando da volta seguem premissas do site, ainda não confirmadas no regulamento oficial.',
+               'Modelo experimental, sem validação histórica de calibração. As porcentagens não são garantias.',
+               '0% e 100% só aparecem quando o resultado já está definido; caso contrário os extremos aparecem como <0,1% ou >99,9%.'])
+
+
+def backtest(league, *, simulations=1500, checkpoints=(0, 12, 24, 36, 'QF', 'SF')):
+    """Volta no tempo numa temporada JÁ ENCERRADA: refaz a projeção com o que se sabia em cada ponto e compara com o que
+    aconteceu. `checkpoints`: número de jogos da fase de grupos já disputados, e 'QF'/'SF' = grupos completos e confrontos
+    dessas rodadas já decididos. Devolve, por ponto, a probabilidade dada ao desfecho real e o erro de Brier por coluna."""
+    data, reason = load_inputs(league)
+    if data is None:
+        return dict(error=reason)
+    spec, teams, results, known = data['spec'], data['teams'], data['results'], data['known']
+    full = simulate_tournament(teams, results, [], spec, known_ties=known, fixed_table=data['fixed_order'], simulations=1)
+    if not full['deterministic']:
+        return dict(error='A temporada ainda não terminou: não há desfecho real para comparar.')
+    actual = full['teams']
+    all_games = [(g[0], g[1]) for g in results] + list(data['remaining'])
+    rounds = [r['id'] for r in spec['rounds']]
+    report = []
+    for point in checkpoints:
+        if isinstance(point, int):
+            seen, pending, usable = results[:point], all_games[point:], {}
+        else:
+            keep = {'QF': {'RP', 'QF'}, 'SF': {'RP', 'QF', 'SF'}}[point]
+            seen, pending = results, [], 
+            usable = {tid: v for tid, v in known.items() if tid.rstrip('0123456789') in keep}
+        rows = rows_from_results(teams, seen)
+        order = data['fixed_order'] if not pending else None
+        out = simulate_tournament(rows, seen, pending, spec, known_ties=usable, fixed_table=order, simulations=simulations, seed=11)
+        columns = [c['id'] for c in out['columns']]
+        brier = {c: sum((out['teams'][i].get(c, 0.0) - actual[i].get(c, 0.0)) ** 2 for i in range(len(teams))) / len(teams) for c in columns}
+        champion = next(i for i in range(len(teams)) if actual[i].get('champion') == 1.0)
+        report.append(dict(point=point, champion=teams[champion]['team_name'], champion_probability=out['teams'][champion].get('champion', 0.0),
+                           brier=brier, brier_mean=sum(brier.values()) / len(brier)))
+    return dict(report=report, rounds=rounds)

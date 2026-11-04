@@ -1,0 +1,93 @@
+import random
+from django.test import SimpleTestCase
+
+from .season_forecast import draw_strengths, fit_strengths
+from .tournament_sim import leg_order, play_tie, simulate_tournament
+
+
+def equipe(group=None, **extra):
+    return dict(played=0, wins=0, draws=0, losses=0, goals_for=0, goals_against=0, goal_diff=0, points=0, group=group, **extra)
+
+
+class ConfrontoTests(SimpleTestCase):
+    def setUp(self):
+        self.rng = random.Random(7)
+        self.model = fit_strengths([equipe(), equipe()], [])
+        self.flat = ([1.0, 1.0], [1.0, 1.0])
+
+    def taxa(self, tie, n=4000, known=(), strengths=None):
+        attack, defense = strengths or self.flat
+        return sum(play_tie(self.rng, self.model, attack, defense, tie, 0, 1, known) == 0 for _ in range(n)) / n
+
+    def test_times_iguais_em_campo_neutro_ficam_perto_de_50(self):
+        self.assertAlmostEqual(self.taxa(dict(legs=1, neutral=True, extra_time=True)), .5, delta=.04)
+
+    def test_time_muito_mais_forte_quase_sempre_avanca(self):
+        forte = ([2.5, .4], [.4, 2.5])
+        self.assertGreater(self.taxa(dict(legs=2), strengths=forte), .9)
+
+    def test_ida_decisiva_condiciona_a_volta(self):
+        # a (0) perdeu a ida em casa do adversário por 0 x 5; a volta é em casa de a
+        known = [(1, 0, 5, 0)]
+        self.assertLess(self.taxa(dict(legs=2, second_leg_home='first'), known=known), .03)
+
+    def test_ordem_dos_jogos(self):
+        self.assertEqual(leg_order(dict(legs=2, second_leg_home='first'), 0, 1), [(1, 0), (0, 1)])
+        self.assertEqual(leg_order(dict(legs=2, second_leg_home='second'), 0, 1), [(0, 1), (1, 0)])
+        self.assertEqual(leg_order(dict(legs=1), 0, 1), [(0, 1)])
+
+    def test_pontos_saldo_decide_antes_dos_penaltis_e_sem_prorrogacao(self):
+        # b vence a ida por 3 x 0, a vence a volta por 1 x 0: 3 pontos para cada; saldo 3 x 1 decide por b
+        known = [(1, 0, 3, 0), (0, 1, 1, 0)]
+        tie = dict(legs=2, rule='points_gd_pens', extra_time=True, second_leg_home='first')
+        self.assertEqual({play_tie(self.rng, self.model, *self.flat, tie, 0, 1, known) for _ in range(50)}, {1})
+
+
+class TorneioTests(SimpleTestCase):
+    def formato(self):
+        teams = [equipe('A') for _ in range(5)] + [equipe('B') for _ in range(5)]
+        remaining = [(a, b) for a in range(5) for b in range(5, 10)]
+        spec = dict(
+            table=dict(advance=dict(A=4, B=4), label='Classificado às quartas'),
+            rounds=[
+                dict(id='QF', name='Quartas de final', legs=2, rule='aggregate_pens', pairs=[('A1', 'B4'), ('B2', 'A3'), ('A2', 'B3'), ('B1', 'A4')]),
+                dict(id='SF', name='Semifinal', legs=2, pairs=[('W:QF1', 'W:QF2'), ('W:QF3', 'W:QF4')]),
+                dict(id='F', name='Final', legs=2, pairs=[('W:SF1', 'W:SF2')]),
+            ],
+        )
+        return teams, remaining, spec
+
+    def test_probabilidades_somam_o_numero_de_vagas(self):
+        teams, remaining, spec = self.formato()
+        out = simulate_tournament(teams, [], remaining, spec, simulations=600, seed=3)
+        soma = lambda chave: sum(t.get(chave, 0) for t in out['teams'])
+        self.assertAlmostEqual(soma('qualify'), 8, places=6)
+        self.assertAlmostEqual(soma('r:QF'), 8, places=6)
+        self.assertAlmostEqual(soma('r:SF'), 4, places=6)
+        self.assertAlmostEqual(soma('r:F'), 2, places=6)
+        self.assertAlmostEqual(soma('champion'), 1, places=6)
+        self.assertEqual([c['id'] for c in out['columns']], ['qualify', 'r:QF', 'r:SF', 'r:F', 'champion'])
+
+    def test_time_dominante_tem_mais_chance_de_titulo(self):
+        teams, remaining, spec = self.formato()
+        teams[0].update(played=4, wins=4, points=12, goals_for=16, goals_against=0, goal_diff=16)
+        for i in range(1, 10):
+            teams[i].update(played=4, goals_for=4, goals_against=8, goal_diff=-4)
+        results = [(0, 5 + k, 4, 0) for k in range(4)]
+        remaining = [p for p in remaining if p[0] != 0 or p[1] >= 9]
+        out = simulate_tournament(teams, results, remaining, spec, simulations=800, seed=5)
+        self.assertGreater(out['teams'][0]['champion'], max(t.get('champion', 0) for t in out['teams'][1:]))
+
+    def test_torneio_encerrado_e_deterministico(self):
+        teams, _, spec = self.formato()
+        known = {}
+        for number, (a, b) in enumerate([(0, 8), (6, 2), (1, 7), (5, 3)], 1):
+            known[f'QF{number}'] = dict(pair=(a, b), winner=a)
+        known['SF1'] = dict(pair=(0, 6), winner=0)
+        known['SF2'] = dict(pair=(1, 5), winner=1)
+        known['F1'] = dict(pair=(0, 1), winner=0)
+        table_known = [equipe('A') for _ in range(5)] + [equipe('B') for _ in range(5)]
+        out = simulate_tournament(table_known, [], [], spec, known_ties=known, simulations=500, seed=1)
+        self.assertTrue(out['deterministic'])
+        self.assertEqual(out['simulations'], 1)
+        self.assertEqual(out['teams'][0]['champion'], 1.0)

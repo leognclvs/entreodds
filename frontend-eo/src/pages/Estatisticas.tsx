@@ -9,6 +9,7 @@ import { Playoffs } from "@/components/stats/Playoffs";
 import { ScorersTable } from "@/components/stats/ScorersTable";
 import { StandingsTable } from "@/components/stats/StandingsTable";
 import { LeagueStandings } from "@/components/stats/LeagueStandings";
+import { MixedStandings } from "@/components/stats/MixedStandings";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import type { TeamStanding } from "@/types/catalog";
@@ -190,6 +191,10 @@ export default function Estatisticas() {
                     <StandingsPorGrupo key={faseAtual} standings={standings.data.filter((s) => s.phase === faseAtual)} />
                   ) : league.competition_format === "liga" && !standings.data.some((s) => s.group) ? (
                     <LeagueStandings key={slug} slug={slug} standings={standings.data} />
+                  ) : league.mixed_projection ? (
+                    <MixedStandings key={slug} slug={slug}>
+                      <StandingsPorGrupo standings={standings.data} />
+                    </MixedStandings>
                   ) : (
                     <StandingsPorGrupo standings={standings.data} />
                   )}

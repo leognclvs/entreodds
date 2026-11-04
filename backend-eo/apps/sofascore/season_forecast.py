@@ -79,6 +79,9 @@ def zone_columns(competition, season, payload, n):
 
 
 def forecast(league, *, scenario_scores=None, persist=True):
+    from .tournament_forecast import PROFILES as MIXED_PROFILES, forecast_mixed
+    if league.tournament_id in MIXED_PROFILES:
+        return forecast_mixed(league)
     competition = c.Competition.objects.filter(sofascore_id=league.tournament_id).first()
     season = c.Season.objects.filter(sofascore_id=league.season_id).first()
     if not competition or not season:

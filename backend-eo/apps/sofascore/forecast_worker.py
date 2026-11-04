@@ -8,6 +8,7 @@ from apps.catalog import models as c
 from . import client
 from .models import ApiCache, TrackedLeague
 from .season_forecast import forecast, live_forecast_games, live_forecast_revision
+from .tournament_forecast import PROFILES as MIXED_PROFILES
 from apps.predictions.season_forecast import MODEL_VERSION
 
 logger = logging.getLogger(__name__)
@@ -17,7 +18,7 @@ def process_season_forecasts():
     for league in TrackedLeague.objects.filter(is_active=True):
         season = c.Season.objects.filter(sofascore_id=league.season_id).first()
         competition = c.Competition.objects.filter(sofascore_id=league.tournament_id).first()
-        if not season or not competition or (season.format or competition.format) != 'liga':
+        if not season or not competition or ((season.format or competition.format) != 'liga' and league.tournament_id not in MIXED_PROFILES):
             continue
         # Goals and elapsed live time invalidate the forecast before the final whistle.
         scores = list(c.Match.objects.filter(season=season, competition=competition, status='finished').order_by('pk').values_list('pk', 'home_team_id', 'away_team_id', 'home_score', 'away_score'))

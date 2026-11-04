@@ -37,6 +37,8 @@ interface Pagina<T> {
 /** Uma liga+temporada rastreada no Sofascore (espelha `TrackedLeagueSerializer`). */
 export interface SofaLeague {
   competition_format?: "liga" | "copa" | "misto" | null;
+  /** O backend tem projeção de formato misto (grupos + mata-mata) para este campeonato. */
+  mixed_projection?: boolean;
   id: string;
   tournament_id: number;
   season_id: number;
@@ -80,6 +82,24 @@ export interface SeasonProbabilities {
   stale?: boolean;
   notes?: string[];
   regulation_url?: string | null;
+}
+
+export interface MixedProjection extends SeasonProbabilities {
+  mixed?: boolean;
+  groups?: Record<string, string>;
+  team_names?: Record<string, string>;
+  rounds?: { id: string; name: string; ties: string[] }[];
+  ties?: Record<string, { first: string; second: string; probability: number; advance_first: number }[]>;
+}
+
+export function useMixedProjection(slug: string | undefined, enabled: boolean) {
+  return useQuery({
+    queryKey: ["sofascore", "mixed-projection", slug],
+    queryFn: async () => (await api.get<MixedProjection>(`/sofascore/leagues/${slug}/season-probabilities/`)).data,
+    enabled: Boolean(slug && enabled),
+    staleTime: 30_000,
+    retry: false,
+  });
 }
 
 export function useSeasonProbabilities(slug: string | undefined, enabled: boolean) {
