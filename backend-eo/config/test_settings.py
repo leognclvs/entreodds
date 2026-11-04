@@ -9,3 +9,4 @@ SECURE_SSL_REDIRECT = False
 PUBLIC_CACHE_SECONDS = 0
 SCOPE_CACHE_SECONDS = 0
 PREDICTION_CACHE_SECONDS = 0
+SOFASCORE_BLOCK_CHECK_SECONDS = 0  # sem memória entre testes (o banco é revertido a cada teste)

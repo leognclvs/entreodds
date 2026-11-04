@@ -55,6 +55,7 @@ class PublicPagesTests(TestCase):
 
     def test_http_challenge_or_redirect_is_not_followed(self):
         for code in (301, 403, 429):
+            ApiCache.objects.filter(kind="block").delete()  # cada volta simula um bloqueio novo
             with patch.object(pages.requests, "get", return_value=SimpleNamespace(status_code=code)) as get:
                 with self.assertRaises(pages.Unavailable):
                     pages.read_page(URL)

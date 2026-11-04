@@ -33,6 +33,8 @@ def read(path, params=None):
             permitted = permitted and scope.allows(int(match[2]), int(match[3]))
     if not permitted:
         raise Unavailable("Recurso JSON fora das ligas selecionadas no admin ou identificador ainda não verificado.")
+    if ratelimit.shared_block_until():
+        raise PageBlocked("Bloqueio recente do Sofascore neste computador: pedidos suspensos para não agravar o bloqueio.")
     # Reserve request starts across score/detail threads; never hold this lock
     # during network I/O, so a slow resource cannot block the live feed.
     with _request_slot:

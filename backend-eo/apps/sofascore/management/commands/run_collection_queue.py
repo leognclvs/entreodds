@@ -57,6 +57,16 @@ QUEUE = [
     {"key": "paranaense", "tid": 382, "url": f"{BASE}/brazil/paranaense/382", "country": "Brazil"},
     {"key": "paranaense-2", "tid": 20096, "url": f"{BASE}/brazil/paranaense-2a-divisao/20096", "country": "Brazil"},
 ]
+# Alemanha: as 3 temporadas anteriores à atual (25/26, 24/25, 23/24) dos 4 campeonatos. Regras conferidas em docs/regras-alemanha-2324-2526.md.
+for _slug, _tid, _path, _name in (
+    ("bundesliga", 35, "germany/bundesliga/35", "Bundesliga"),
+    ("bundesliga-2", 44, "germany/2-bundesliga/44", "2. Bundesliga"),
+    ("3-liga", 491, "germany/3-liga/491", "3. Liga"),
+    ("dfb-pokal", 217, "germany/dfb-pokal/217", "DFB Pokal"),
+):
+    for _year in (2025, 2024, 2023):
+        QUEUE.append({"key": f"{_slug}-{str(_year)[2:]}{str(_year + 1)[2:]}", "slug": _slug, "tid": _tid, "year": _year,
+                      "url": f"{BASE}/{_path}", "country": "Germany"})
 BLOCK = re.compile(r"HTTP (403|429)|bloque", re.I)
 
 
@@ -113,7 +123,8 @@ class Command(BaseCommand):
 
     # ── etapas ───────────────────────────────────────────────────────────
     def register(self, item):
-        existing = TrackedLeague.objects.filter(tournament_id=item["tid"]).order_by("-season_id").first()
+        year = item.get("year")  # temporada específica (início do ano); sem isso, a mais recente
+        existing = None if year else TrackedLeague.objects.filter(tournament_id=item["tid"]).order_by("-season_id").first()
         meta = None
         for attempt in range(1, self.max_blocks + 1):
             try:
@@ -129,12 +140,17 @@ class Command(BaseCommand):
                 raise
         if meta is None:
             raise CommandError("Bloqueios seguidos ao consultar a temporada.")
-        season = max(meta["seasons"], key=start_year)
+        if year:
+            season = next((s for s in meta["seasons"] if start_year(s) == year), None)
+            if season is None:
+                raise CommandError(f"A temporada {year} não existe para o torneio {item['tid']}.")
+        else:
+            season = max(meta["seasons"], key=start_year)
         league = TrackedLeague.objects.filter(tournament_id=item["tid"], season_id=season["id"]).first()
         if league:
             return league
         label = str(season.get("year") or season.get("name"))
-        slug = f"{item['key']}-{re.sub(r'[^0-9]', '', label)}"
+        slug = f"{item.get('slug', item['key'])}-{re.sub(r'[^0-9]', '', label)}"
         league = TrackedLeague.objects.create(
             tournament_id=item["tid"], season_id=season["id"], season_label=label, name=getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(item["tid"], meta["name"]), country=meta["country"] or item["country"],
             slug=slug, is_active=False, sort_order=50, source_url=item["url"], sync_enabled=False, sync_interval_minutes=1440)
@@ -147,7 +163,7 @@ class Command(BaseCommand):
             self.retry_db(self.close_interrupted, league)
             run = self.retry_db(enqueue, league)
             self.log(f"{league.name}: coleta #{run.pk} ({run.status})")
-            while self.retry_db(process_next):
+            while self.retry_db(process_next, league):
                 pass
             run = self.retry_db(lambda: SyncRun.objects.filter(league=league).order_by("-pk").first())
             self.save_state(current_run=run.pk, progress=f"{run.progress}/{run.total}")

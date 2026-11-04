@@ -15,6 +15,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from curl_cffi import requests
 from django.utils import timezone
 
+from . import ratelimit
 from .models import ApiCache, TrackedLeague
 
 
@@ -84,6 +85,8 @@ def fetch_public_html(url):
     """Follow canonical page redirects, validating each hop before requesting it."""
     global _last_request
     current = validate_url(url)
+    if ratelimit.shared_block_until():
+        raise PageBlocked("Bloqueio recente do Sofascore neste computador: pedidos suspensos para não agravar o bloqueio.")
     identity = _page_identity(current)
     visited = set()
     deadline = time.monotonic() + 25  # Leave room for the web server's request timeout.
@@ -108,6 +111,7 @@ def fetch_public_html(url):
             if not location:
                 raise Unavailable(f"A página respondeu HTTP {response.status_code} sem informar o destino do redirecionamento.")
             if "captcha" in location.lower():  # o desafio anti-robô é um bloqueio, não um redirecionamento comum
+                ratelimit.register_block()
                 raise PageBlocked("Página pública redirecionou para o CAPTCHA; a fonte bloqueou a consulta. Os dados anteriores foram preservados.")
             try:
                 destination = validate_url(urljoin(current, location), canonical_host=False)
@@ -120,6 +124,7 @@ def fetch_public_html(url):
             current = destination
             continue
         if response.status_code in (403, 429):
+            ratelimit.register_block()
             raise PageBlocked(f"Página pública respondeu HTTP {response.status_code}; a fonte bloqueou a consulta. Os dados anteriores foram preservados.")
         if response.status_code != 200:
             raise Unavailable(f"Página pública respondeu HTTP {response.status_code}.")

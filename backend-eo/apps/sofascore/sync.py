@@ -396,8 +396,12 @@ class Collector:
         return events
 
 
-def process_next():
-    run = SyncRun.objects.filter(status="pending").select_related("league").order_by("created_at").first()
+def process_next(league=None):
+    """Processa a execução pendente mais antiga. Com `league`, só a dessa liga (filas em paralelo não se atropelam)."""
+    pending = SyncRun.objects.filter(status="pending")
+    if league is not None:
+        pending = pending.filter(league=league)
+    run = pending.select_related("league").order_by("created_at").first()
     if run is None:
         return False
     if not allows(run.league.tournament_id, run.league.season_id):
