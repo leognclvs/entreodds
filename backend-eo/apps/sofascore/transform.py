@@ -93,7 +93,8 @@ def _zone(text: str | None):
 #: Termos de zona da fonte, em português.
 _ZONE_TEXT = {"main round": "Classificado à 2ª fase", "relegation": "Rebaixamento", "promotion": "Acesso",
               "championship round": "Classificado à fase seguinte",
-              "playoffs": "Classificado ao mata-mata", "play-offs": "Classificado ao mata-mata"}
+              "playoffs": "Classificado ao mata-mata", "play-offs": "Classificado ao mata-mata",
+              "promotion playoffs": "Playoff de acesso", "relegation playoffs": "Playoff de rebaixamento"}
 #: Regra específica por competição e fase (conferida no regulamento): (torneio, fase) -> texto da zona.
 _ZONE_OVERRIDES = {(1281, "Segunda fase"): "Acesso à Série B (os líderes dos grupos disputam o título)"}
 #: A fonte usa os mesmos rótulos ("Playoffs", "Qualification Playoffs") com sentidos diferentes em cada torneio:
@@ -344,7 +345,8 @@ def fixtures(payload: list) -> list[dict]:
     return items
 
 
-_TREE_TITLES = [(r"Promotion\s+play-?offs?", "Playoffs de acesso"), (r"Relegation\s+play-?offs?", "Playoffs de rebaixamento"),
+_TREE_TITLES = [(r"Relegation\s*/\s*Promotion|Promotion\s*/\s*Relegation", "Playoffs de acesso e rebaixamento"),
+                (r"Promotion\s+play-?offs?", "Playoffs de acesso"), (r"Relegation\s+play-?offs?", "Playoffs de rebaixamento"),
                 (r"Qualification", "Qualificação"), (r"Play-?offs?\s+Round", "Playoff de qualificação"),
                 (r"Knockout", "Mata-mata"), (r"Play-?offs?", "Playoffs")]
 
