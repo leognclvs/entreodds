@@ -31,7 +31,12 @@ function placaresPorJogo(bloco: BracketBlock, participante: BracketParticipant |
 
 /** Pênaltis de um time, se o confronto foi decidido nessa disputa. */
 function penaltisDoTime(bloco: BracketBlock, participante: BracketParticipant | undefined, jogos: Jogos): number | null {
-  if (!participante || !jogos) return null;
+  if (!participante) return null;
+  // O agregado da chave já traz os pênaltis ("2 (3)"); vale mesmo antes de a lista de jogos carregar.
+  const lado = bloco.participants[0] === participante ? "home_penalties" : "away_penalties";
+  const doAgregado = bloco.aggregate?.[lado];
+  if (doAgregado != null && bloco.aggregate?.home_penalties != null && bloco.aggregate?.away_penalties != null) return doAgregado;
+  if (!jogos) return null;
   for (const id of bloco.events) {
     const m = jogos.get(id);
     if (m && m.home_penalties != null && m.away_penalties != null) return m.home_team === participante.team_id ? m.home_penalties : m.away_penalties;
@@ -84,6 +89,10 @@ function temAvancoDireto(bloco: BracketBlock, fase: BracketRound, fases: Bracket
   );
 }
 
+function placarAgregado(bloco: BracketBlock) {
+  return bloco.aggregate && bloco.aggregate.home != null ? `${bloco.aggregate.home} x ${bloco.aggregate.away}` : "placar igual";
+}
+
 /** Confronto compacto: dois times, o placar de cada jogo (ida e volta) em cinza, o agregado em destaque e os pênaltis, se houve. */
 function Confronto({ bloco, jogos, compacto, avancoDireto }: { bloco: BracketBlock; jogos: Jogos; compacto: boolean; avancoDireto: boolean }) {
   const [casa, fora] = bloco.participants;
@@ -115,6 +124,11 @@ function Confronto({ bloco, jogos, compacto, avancoDireto }: { bloco: BracketBlo
       <Linha bloco={bloco} participante={casa} placar={bloco.aggregate?.home} jogos={jogos} />
       <div className="mx-3 border-t border-stone-100" />
       <Linha bloco={bloco} participante={fora} placar={bloco.aggregate?.away} jogos={jogos} />
+      {temPenaltis && casa && fora && (
+        <p className="border-t border-stone-100 px-3 py-1.5 text-[11px] text-stone-500">
+          Empate no agregado ({placarAgregado(bloco)}): decidido nos pênaltis, {casa.name} {penaltisDoTime(bloco, casa, jogos)} x {penaltisDoTime(bloco, fora, jogos)} {fora.name}.
+        </p>
+      )}
     </div>
   );
   return unico ? <Link to={`/partidas/${unico}`} className="rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500" aria-label={`${casa?.name ?? "A definir"} contra ${fora?.name ?? "A definir"}`}>{caixa}</Link> : caixa;

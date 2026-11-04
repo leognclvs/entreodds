@@ -65,7 +65,36 @@ class BracketTests(TestCase):
         result = transform.bracket(tree)
         self.assertEqual([r["name"] for r in result["rounds"]], ["Semifinal", "Final"])
         final = result["rounds"][1]["blocks"][0]
-        self.assertEqual(final["aggregate"], {"home": 3, "away": 0})
+        self.assertEqual(final["aggregate"], {"home": 3, "away": 0, "home_penalties": None, "away_penalties": None})
         self.assertEqual([(p["name"], p["winner"]) for p in final["participants"]], [("A", True), ("B", False)])
         self.assertEqual((final["legs"], final["events"]), (2, ["111", "112"]))
         self.assertIsNone(transform.bracket([]))
+
+
+class AgregadoComPenaltisTests(SimpleTestCase):
+    def test_agregado_em_texto_traz_gols_e_penaltis(self):
+        from .transform import _score_with_penalties
+        self.assertEqual(_score_with_penalties("2 (3)"), (2, 3))
+        self.assertEqual(_score_with_penalties("2 (0)"), (2, 0))
+        self.assertEqual(_score_with_penalties("4"), (4, None))
+        self.assertEqual(_score_with_penalties(1), (1, None))
+        self.assertEqual(_score_with_penalties(None), (None, None))
+        self.assertEqual(_score_with_penalties("x"), (None, None))
+
+
+class FinalDecididaNosPenaltisTests(SimpleTestCase):
+    def test_chave_sem_vencedor_ganha_vencedor_e_penaltis_dos_jogos(self):
+        def jogo(eid, home, away, hg, ag, pens=None, ts=0):
+            hs, as_ = {'current': hg, 'normaltime': hg}, {'current': ag, 'normaltime': ag}
+            if pens:
+                hs['penalties'], as_['penalties'] = pens
+            return {'id': eid, 'homeTeam': {'id': home}, 'awayTeam': {'id': away}, 'homeScore': hs, 'awayScore': as_, 'status': {'type': 'finished'}, 'startTimestamp': ts}
+        events = {1: jogo(1, 2, 1, 0, 0, ts=1), 2: jogo(2, 1, 2, 0, 0, pens=(4, 3), ts=2)}
+        tree = [{'name': 'Final', 'rounds': [{'order': 1, 'blocks': [{
+            'order': 1, 'finished': True, 'matchesInRound': 2, 'events': [1, 2], 'homeTeamScore': '0', 'awayTeamScore': '0',
+            'participants': [{'order': 1, 'team': {'id': 1, 'name': 'A'}}, {'order': 2, 'team': {'id': 2, 'name': 'B'}}]}]}]}]
+        block = transform.bracket(tree, events)['rounds'][0]['blocks'][0]
+        self.assertEqual([p['winner'] for p in block['participants']], [True, False])
+        self.assertEqual((block['aggregate']['home_penalties'], block['aggregate']['away_penalties']), (4, 3))
+        sem_jogos = transform.bracket(tree)['rounds'][0]['blocks'][0]
+        self.assertEqual([p['winner'] for p in sem_jogos['participants']], [False, False])

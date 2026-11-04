@@ -421,7 +421,7 @@ export interface BracketBlock {
   id: number | null; order: number; finished: boolean; in_progress: boolean;
   /** Número de jogos do confronto (1 = jogo único, 2 = ida e volta). */
   legs: number;
-  aggregate: { home: number | null; away: number | null } | null;
+  aggregate: { home: number | null; away: number | null; home_penalties?: number | null; away_penalties?: number | null } | null;
   participants: BracketParticipant[];
   /** IDs dos jogos (ida e volta, em ordem). */
   events: string[];

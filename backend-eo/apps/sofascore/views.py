@@ -102,8 +102,10 @@ class TrackedLeagueViewSet(ModelViewSet):
         """Chave de mata-mata da temporada (copas, fases eliminatórias). `data: null` quando o campeonato não tem chave."""
         lg = self.get_object()
         try:
+            from .tournament_forecast import _events_by_id
+            events = _events_by_id(lg.tournament_id, lg.season_id)[1]  # jogos já coletados: completam vencedor e pênaltis da chave
             return Response(_cached_read(f"cuptrees:{lg.tournament_id}:{lg.season_id}", lambda: client.load_cuptrees(lg.tournament_id, lg.season_id),
-                                         "cuptrees", transform.bracket))
+                                         "cuptrees", lambda payload: transform.bracket(payload, events)))
         except SofascoreError:
             return Response(_wrap(None, None, False))
 

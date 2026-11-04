@@ -60,6 +60,7 @@ _ZONE_COLORS = [
     ("relegation", "#ef4444"),
     ("rebaixamento", "#ef4444"),
     ("promotion", "#10b981"),
+    ("championship round", "#10b981"),
     ("main round", "#10b981"),
     ("next round", "#10b981"),
     ("segunda fase", "#10b981"),
@@ -91,6 +92,7 @@ def _zone(text: str | None):
 
 #: Termos de zona da fonte, em português.
 _ZONE_TEXT = {"main round": "Classificado à 2ª fase", "relegation": "Rebaixamento", "promotion": "Acesso",
+              "championship round": "Classificado à fase seguinte",
               "playoffs": "Classificado ao mata-mata", "play-offs": "Classificado ao mata-mata"}
 #: Regra específica por competição e fase (conferida no regulamento): (torneio, fase) -> texto da zona.
 _ZONE_OVERRIDES = {(1281, "Segunda fase"): "Acesso à Série B (os líderes dos grupos disputam o título)"}
@@ -354,7 +356,7 @@ def _tree_title(name: str) -> str:
     return name or "Chave"
 
 
-def _tree(tree: dict) -> dict:
+def _tree(tree: dict, events: dict | None = None) -> dict:
     rounds = []
     for rnd in sorted(tree["rounds"], key=lambda r: r.get("order") or 0):
         blocks = []
@@ -368,12 +370,15 @@ def _tree(tree: dict) -> dict:
                     "logo": team_logo_url(tid) if tid else None, "winner": bool(part.get("winner")),
                     "source_block_id": part.get("sourceBlockId"),
                 })
-            home, away = block.get("homeTeamScore"), block.get("awayTeamScore")
+            home, home_pens = _score_with_penalties(block.get("homeTeamScore"))
+            away, away_pens = _score_with_penalties(block.get("awayTeamScore"))
+            if events and block.get("finished") and not any(p["winner"] for p in participants) and len(participants) == 2:
+                home, away, home_pens, away_pens = _decide_by_penalties(block, participants, events, home, away, home_pens, away_pens)
             blocks.append({
                 "id": block.get("blockId") or block.get("id"), "order": block.get("order") or 0,
                 "finished": bool(block.get("finished")), "in_progress": bool(block.get("eventInProgress")),
                 "legs": block.get("matchesInRound") or 1,
-                "aggregate": {"home": _int_or_none(home), "away": _int_or_none(away)} if home is not None and away is not None else None,
+                "aggregate": {"home": home, "away": away, "home_penalties": home_pens, "away_penalties": away_pens} if home is not None and away is not None else None,
                 "participants": participants, "events": [str(e) for e in block.get("events") or []],
                 "starts_at": _iso(block.get("seriesStartDateTimestamp")),
             })
@@ -382,10 +387,10 @@ def _tree(tree: dict) -> dict:
     return {"name": tree.get("name") or "", "title": _tree_title(tree.get("name") or ""), "rounds": rounds}
 
 
-def bracket(payload: list) -> dict | None:
+def bracket(payload: list, events: dict | None = None) -> dict | None:
     """Chaves de mata-mata (`cupTrees` cru) no formato do site: fases com confrontos, agregado e quem avançou.
     `rounds` é a primeira chave (compatível com o que já existia); `trees` traz todas (ex.: mata-mata e playoffs de acesso)."""
-    trees = [_tree(t) for t in payload or [] if t.get("rounds")]
+    trees = [_tree(t, events) for t in payload or [] if t.get("rounds")]
     if not trees:
         return None
     # Uma única chave chamada "Playoffs" é a decisão do título (ex.: a final da Série C); ao lado de um mata-mata,
@@ -397,6 +402,36 @@ def bracket(payload: list) -> dict | None:
             tree["title"] = "Final" if len(tree["rounds"]) == 1 else "Mata-mata"
         tree["kind"] = "playoffs" if tree["title"].startswith("Playoffs") else "chave"
     return {"name": trees[0]["name"], "rounds": trees[0]["rounds"], "trees": trees}
+
+
+def _decide_by_penalties(block, participants, events, home, away, home_pens, away_pens):
+    """O chaveamento nem sempre marca o vencedor de um confronto empatado no agregado (ex.: final decidida nos pênaltis).
+    Quando os jogos mostram a disputa, marca quem venceu e completa os pênaltis do agregado. Muda `participants` no lugar."""
+    games = sorted((events[int(e)] for e in block.get("events") or [] if int(e) in events and (events[int(e)].get("status") or {}).get("type") == "finished"),
+                   key=lambda e: e.get("startTimestamp") or 0)
+    if not games:
+        return home, away, home_pens, away_pens
+    last = games[-1]
+    pens = {str((last.get(side + "Team") or {}).get("id")): (last.get(side + "Score") or {}).get("penalties") for side in ("home", "away")}
+    first, second = (pens.get(p["team_id"]) for p in participants)
+    if first is None or second is None or first == second:
+        return home, away, home_pens, away_pens
+    participants[0]["winner"], participants[1]["winner"] = first > second, second > first
+    if home is None and away is None:  # sem agregado vindo da chave: soma os jogos
+        totals = {p["team_id"]: 0 for p in participants}
+        for game in games:
+            for side in ("home", "away"):
+                team, goals = str((game.get(side + "Team") or {}).get("id")), regular_goals(game.get(side + "Score"))
+                if team in totals and goals is not None:
+                    totals[team] += goals
+        home, away = (totals[p["team_id"]] for p in participants)
+    return home, away, first, second
+
+
+def _score_with_penalties(value):
+    """O chaveamento manda o agregado como número ou como texto "2 (3)" = 2 gols e 3 nos pênaltis. Devolve (gols, pênaltis)."""
+    match = re.fullmatch(r"\s*(\d+)\s*(?:\((\d+)\))?\s*", str(value)) if value is not None else None
+    return (int(match[1]), int(match[2]) if match[2] is not None else None) if match else (None, None)
 
 
 def _int_or_none(value):
