@@ -262,6 +262,9 @@ def _competition_name(tournament: dict) -> str:
 def playoff_kind(tournament_name) -> str | None:
     """'Promotion playoffs' -> 'Playoffs de acesso'; 'Relegation play-offs' -> 'Playoffs de rebaixamento'."""
     low = str(tournament_name or "").lower()
+    # "Relegation/Promotion Playoffs" (2. Bundesliga): o mesmo confronto é rebaixamento para um clube e acesso para o outro.
+    if re.search(r"relegation\s*/\s*promotion|promotion\s*/\s*relegation", low):
+        return "Playoffs de acesso e rebaixamento"
     if re.search(r"promotion\s+play-?offs?", low):
         return "Playoffs de acesso"
     if re.search(r"relegation\s+play-?offs?", low):
@@ -312,7 +315,7 @@ def fixtures(payload: list) -> list[dict]:
         key = (phase(raw, sl), info.get("round"), info.get("slug") or "")
         first[key] = min(first.get(key, 10**12), raw.get("startTimestamp") or 10**12)
     # Fases de pontos corridos/grupos em ordem de rodada (um jogo adiado não troca a ordem); as eliminatórias, pela data.
-    rank = {None: 2, "Playoffs de acesso": 2, "Playoffs de rebaixamento": 2, "Primeira fase": 0, "Segunda fase": 1}
+    rank = {None: 2, "Playoffs de acesso": 2, "Playoffs de rebaixamento": 2, "Playoffs de acesso e rebaixamento": 2, "Primeira fase": 0, "Segunda fase": 1}
     order = {key: i + 1 for i, key in enumerate(sorted(first, key=lambda k: (rank[k[0]], (k[1] or 0) if rank[k[0]] < 2 else first[k])))}
     for raw, item, sl in zip(raws, items, slugged):
         info = raw.get("roundInfo") or {}

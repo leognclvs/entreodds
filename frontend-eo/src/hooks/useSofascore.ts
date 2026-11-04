@@ -10,6 +10,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 
+import { FAMILIAS, importancia } from "@/lib/competitionOrder";
 import { api } from "@/lib/api";
 import type { Bracket,
   HeadToHead,
@@ -159,6 +160,10 @@ export interface SofaCompetition {
   country: string;
   logo: string;
   seasons: SofaLeague[];
+  /** Todos os slugs do item (em uma família de gironi, os de todos os gironi). */
+  slugs: string[];
+  /** Só em famílias (Serie C/D): os torneios-membros com o rótulo de cada um. */
+  membros?: (SofaCompetition & { rotulo: string })[];
 }
 
 /**
@@ -175,7 +180,7 @@ export function useSofaCompetitions() {
       if (!porTorneio.has(lg.tournament_id)) porTorneio.set(lg.tournament_id, []);
       porTorneio.get(lg.tournament_id)!.push(lg);
     }
-    return Array.from(porTorneio.values()).map((temporadas) => {
+    const simples = Array.from(porTorneio.values()).map((temporadas): SofaCompetition => {
       const ordenadas = [...temporadas].sort((a, b) => b.season_id - a.season_id);
       const atual = ordenadas[0];
       return {
@@ -184,8 +189,31 @@ export function useSofaCompetitions() {
         country: atual.country,
         logo: atual.logo,
         seasons: ordenadas,
+        slugs: ordenadas.map((t) => t.slug),
       };
     });
+    // Torneios divididos por girone viram um item só, com os gironi como membros.
+    const resultado: SofaCompetition[] = [];
+    const familias = new Map<string, SofaCompetition>();
+    for (const c of simples) {
+      const familia = FAMILIAS[c.tournament_id];
+      if (!familia) {
+        resultado.push(c);
+        continue;
+      }
+      const membro = { ...c, rotulo: familia.rotulo };
+      const existente = familias.get(familia.nome);
+      if (!existente) {
+        const novo: SofaCompetition = { ...c, name: familia.nome, membros: [membro] };
+        familias.set(familia.nome, novo);
+        resultado.push(novo);
+      } else {
+        existente.membros!.push(membro);
+        existente.slugs = [...existente.slugs, ...c.slugs];
+      }
+    }
+    for (const f of familias.values()) f.membros!.sort((a, b) => importancia(a.tournament_id) - importancia(b.tournament_id));
+    return resultado;
   }, [query.data]);
   return { ...query, data: competicoes };
 }

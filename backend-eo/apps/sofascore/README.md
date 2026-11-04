@@ -93,6 +93,20 @@ com o mesmo código e NEON_DATABASE_URL do backend:
 
     python manage.py run_live_scores_worker
 
+No Windows, instale a inicialização automática para o usuário atual:
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/install_live_scores_autostart.ps1
+
+A tarefa `EntreOdds - Placares ao vivo` inicia no login, verifica o supervisor a cada
+minuto e não tem limite de execução. O supervisor evita instâncias duplicadas,
+reinicia o coletor em até 10 segundos após uma saída e recupera travamentos sem
+heartbeat por 3 minutos. Falhas temporárias no banco são registradas e repetidas
+sem encerrar o coletor. Se o Agendador não permitir a instalação, o instalador usa
+a inicialização do usuário no Windows. Logs e PIDs ficam em `.collector/live-supervisor.*`
+e `.collector/live-worker-AAAA-MM-DD.log`. O computador precisa estar ligado,
+conectado e com a sessão do usuário ativa; para operação independente dele, mantenha
+o serviço `live` em um servidor sempre ativo.
+
 A linha live do Procfile documenta esse processo; configure o serviço no Railway.
 No modo online, a leitura dos placares também agenda confirmações individuais
 em segundo plano, sem aguardar estatísticas ou a fila de coletas. A tentativa é

@@ -9,7 +9,7 @@ const NOMES_PT: Record<string, string> = {
   Netherlands: "Holanda",
   Europe: "Europa",
   "South America": "América do Sul",
-  World: "Internacional",
+  World: "Mundial",
 };
 
 export function nomePais(pais: string): string {

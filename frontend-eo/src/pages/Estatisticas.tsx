@@ -17,7 +17,7 @@ import {
   useSofaBracket,
   useSofaFixtures,
   useSofaLeague,
-  useSofaSeasonsDoCampeonato,
+  useSofaCompetitions, useSofaSeasonsDoCampeonato,
   useSofaStandings,
   useSofaTopScorers,
 } from "@/hooks/useSofascore";
@@ -85,6 +85,9 @@ export default function Estatisticas() {
   const [aba, setAba] = useState<Aba | null>(null);
 
   const league = useSofaLeague(slug);
+  const { data: competicoes } = useSofaCompetitions();
+  // Serie C/D: um item no menu, com um torneio por girone; esta é a família do campeonato aberto.
+  const familia = competicoes?.find((c) => c.membros && c.slugs.includes(slug ?? ""));
   const temporadas = useSofaSeasonsDoCampeonato(slug);
   const { data: standings, isLoading: carregandoStandings } = useSofaStandings(slug);
   const { data: fixtures, isLoading: carregandoFixtures } = useSofaFixtures(slug);
@@ -161,6 +164,30 @@ export default function Estatisticas() {
                 </span>
               )}
             </div>
+
+            {familia?.membros && (
+              <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Escolher girone">
+                {familia.membros.map((m) => {
+                  const ativo = m.slugs.includes(slug ?? "");
+                  // Mantém a temporada ao trocar de girone; se o girone não a tiver, abre a mais recente.
+                  const destino = m.seasons.find((t) => t.season_label === league.season_label) ?? m.seasons[0];
+                  return (
+                    <button
+                      key={m.tournament_id}
+                      type="button"
+                      aria-pressed={ativo}
+                      onClick={() => navigate(`/estatisticas/${destino.slug}`)}
+                      className={clsx(
+                        "rounded-full border px-3 py-1 text-xs font-semibold",
+                        ativo ? "border-stone-900 bg-stone-900 text-paper" : "border-stone-200 text-stone-600 hover:border-stone-400",
+                      )}
+                    >
+                      {m.rotulo}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="mb-6 flex gap-1 overflow-x-auto border-b border-stone-200">
               {abas.map((item) => (

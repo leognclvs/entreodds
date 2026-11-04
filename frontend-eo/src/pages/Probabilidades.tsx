@@ -94,7 +94,7 @@ export default function Probabilidades() {
   const [slug, setSlug] = useState<string>(lerLiga);
 
   // Garante um campeonato válido: o lembrado da última visita ou o primeiro da lista (por importância).
-  const slugs = useMemo(() => new Set((competicoes ?? []).flatMap((c) => c.seasons.map((t) => t.slug))), [competicoes]);
+  const slugs = useMemo(() => new Set((competicoes ?? []).flatMap((c) => c.slugs)), [competicoes]);
   const primeiro = useMemo(
     () => [...(competicoes ?? [])].sort((a, b) => importancia(a.tournament_id) - importancia(b.tournament_id))[0]?.seasons[0]?.slug ?? "",
     [competicoes],
@@ -134,17 +134,21 @@ export default function Probabilidades() {
 
   return (
     <div>
-      <div className="mb-6 flex items-start gap-3 border border-stone-300 bg-stone-50 p-4">
-        <Info size={18} className="mt-0.5 shrink-0 text-stone-500" />
-        <div className="space-y-1.5">
-          <p className="text-sm leading-relaxed font-semibold text-stone-700">Probabilidades estatísticas — conteúdo informativo</p>
-          <p className="text-xs leading-relaxed text-stone-500">
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-stone-200 pb-6">
+        <div className="max-w-xl">
+          <p className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-stone-500 uppercase">Análise pré-jogo</p>
+          <h1 className="font-serif text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Antes da bola rolar</h1>
+          <p className="mt-2 text-sm leading-relaxed text-stone-500">Explore as chances de vitória, empate e derrota nos próximos confrontos.</p>
+        </div>
+        <details className="group w-full rounded-lg bg-stone-50 px-4 py-3 text-xs text-stone-500 sm:w-80">
+          <summary className="flex cursor-pointer list-none items-center gap-2 font-medium text-stone-600"><Info size={15} aria-hidden="true" /> Sobre estas probabilidades<span aria-hidden="true" className="ml-auto text-base group-open:hidden">+</span><span aria-hidden="true" className="ml-auto hidden text-base group-open:inline">−</span></summary>
+          <p className="mt-3 leading-relaxed">
             As probabilidades são estimadas por um modelo estatístico (distribuição de Poisson) a partir do desempenho recente dos
             times. São uma leitura do jogo, não uma garantia de resultado. O EntreOdds não é uma casa de apostas e não incentiva
             apostas de qualquer tipo.
           </p>
-        </div>
-      </div>
+        </details>
+      </header>
 
       {competicoes && competicoes.length > 0 && <LeaguePicker competicoes={competicoes} selecionadoSlug={efetivo} onSelect={escolher} />}
 
@@ -160,7 +164,7 @@ export default function Probabilidades() {
         <div className="space-y-8">
           {porDia.map((jogos) => (
             <section key={jogos[0].id}>
-              <h2 className="mb-3 text-xs font-bold tracking-widest text-stone-400 uppercase">{formatarDia(jogos[0].date)}</h2>
+              <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-wider text-stone-500 uppercase"><CalendarDays size={15} aria-hidden="true" />{formatarDia(jogos[0].date)}<span className="ml-2 h-px flex-1 bg-stone-200" /></h2>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {jogos.map((p) => (
                   <PartidaCard key={p.id} partida={p} />
