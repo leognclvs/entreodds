@@ -46,11 +46,12 @@ def leg_order(tie, a, b):
     """[(mandante, visitante)] de cada jogo do confronto `a` x `b`."""
     if tie.get('legs', 1) == 1:
         return [(a, b)]
-    return [(b, a), (a, b)] if tie.get('second_leg_home', 'first') == 'first' else [(a, b), (b, a)]
+    return [(b, a), (a, b)] if tie.get('second_leg_home', 'first') in ('first', 'best_points') else [(a, b), (b, a)]
 
 
-def play_tie(rng, model, attack, defense, tie, a, b, known_legs=()):
-    """Vencedor (`a` ou `b`) de um confronto. `known_legs` = jogos já realizados [(h, a, hg, ag)], na ordem dos jogos."""
+def play_tie(rng, model, attack, defense, tie, a, b, known_legs=(), points_out=None):
+    """Vencedor (`a` ou `b`) de um confronto. `known_legs` = jogos já realizados [(h, a, hg, ag)], na ordem dos jogos.
+    `points_out` (dict opcional) recebe os pontos de cada time nos jogos do confronto (3/1/0), usados para o mando da volta."""
     order = leg_order(tie, a, b)
     neutral = bool(tie.get('neutral'))
     scores = {a: 0, b: 0}
@@ -67,6 +68,8 @@ def play_tie(rng, model, attack, defense, tie, a, b, known_legs=()):
         points[home] += 3 if hg > ag else 1 if hg == ag else 0
         points[away] += 3 if ag > hg else 1 if hg == ag else 0
         last_home, last_away = home, away
+    if points_out is not None:
+        points_out[a], points_out[b] = points[a], points[b]
     rule = tie.get('rule', 'aggregate_pens')
     if tie.get('legs', 1) == 2 and rule == 'points_gd_pens':
         if points[a] != points[b]:
@@ -95,9 +98,11 @@ def _rank_partition(rows, games, members, criteria, rng):
     return ordered
 
 
-def _resolve(token, table, seeds, winners):
+def _resolve(token, table, seeds, winners, bottom=()):
     if isinstance(token, int):
         return token
+    if token.startswith('R'):
+        return bottom[int(token[1:]) - 1]
     if token.startswith('W:'):
         return winners[token[2:]]
     if token.startswith('S'):
@@ -149,18 +154,29 @@ def simulate_tournament(teams, results, remaining, spec, *, known_ties=None, fix
         for i in qualified:
             reach[i]['qualify'] += 1
         seeds = sorted(qualified, key=lambda i: tuple(-rows[i][k] for k in seed_criteria) + (rng.random(),))
+        pool = [table[g][p - 1] for g, positions in (table_spec.get('bottom') or {}).items() for p in positions]
+        bottom = sorted(pool, key=lambda i: tuple(-rows[i][k] for k in seed_criteria) + (rng.random(),))
+        cumulative = {i: rows[i]['points'] for i in range(len(teams))}  # pontos acumulados: decidem o mando da volta
         winners = {}
         for round_spec in rounds:
             for number, (left, right) in enumerate(round_spec['pairs'], 1):
                 tie_id = f"{round_spec['id']}{number}"
                 known = known_ties.get(tie_id)
-                a, b = known['pair'] if known else (_resolve(left, table, seeds, winners), _resolve(right, table, seeds, winners))
+                a, b = known['pair'] if known else (_resolve(left, table, seeds, winners, bottom), _resolve(right, table, seeds, winners, bottom))
+                if not known and round_spec.get('second_leg_home') == 'best_points' and cumulative[b] > cumulative[a]:
+                    a, b = b, a  # o melhor ranqueado (quem somou mais pontos até aqui) é o 1º citado e joga a volta em casa
                 reach[a][f"r:{round_spec['id']}"] += 1
                 reach[b][f"r:{round_spec['id']}"] += 1
+                tie_points = {}
                 if known and known.get('winner') is not None:
                     winner = known['winner']
+                    for h, v, hg, ag in known.get('legs', ()):
+                        tie_points[h] = tie_points.get(h, 0) + (3 if hg > ag else 1 if hg == ag else 0)
+                        tie_points[v] = tie_points.get(v, 0) + (3 if ag > hg else 1 if hg == ag else 0)
                 else:
-                    winner = play_tie(rng, model, attack, defense, round_spec, a, b, (known or {}).get('legs', ()))
+                    winner = play_tie(rng, model, attack, defense, round_spec, a, b, (known or {}).get('legs', ()), tie_points)
+                for team, earned in tie_points.items():
+                    cumulative[team] += earned
                 winners[tie_id] = winner
                 if round_spec.get('loser_column'):
                     reach[b if winner == a else a][round_spec['loser_column']] += 1

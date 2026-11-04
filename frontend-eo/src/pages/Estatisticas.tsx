@@ -204,6 +204,7 @@ export default function Estatisticas() {
             {abaAtual === "chave" && chave?.data && (
               <>
                 <Atualizacao fetchedAt={chave.fetched_at} stale={chave.stale} />
+                {chave.data.rule_note && <p className="mb-4 border-l-2 border-stone-300 pl-3 text-xs leading-relaxed text-stone-500"><strong className="text-stone-700">Como os confrontos são decididos.</strong> {chave.data.rule_note}</p>}
                 <KnockoutBracket bracket={{ ...chave.data, trees: arvoresChave }} jogos={jogos} />
               </>
             )}
@@ -214,7 +215,12 @@ export default function Estatisticas() {
                 {partidasPlayoffs.length > 0 ? (
                   <Playoffs partidas={partidasPlayoffs} />
                 ) : (
-                  chave?.data && <KnockoutBracket bracket={{ ...chave.data, trees: arvoresPlayoffs }} jogos={jogos} />
+                  chave?.data && (
+                    <>
+                      {chave.data.rule_note && <p className="mb-4 border-l-2 border-stone-300 pl-3 text-xs leading-relaxed text-stone-500"><strong className="text-stone-700">Como os confrontos são decididos.</strong> {chave.data.rule_note}</p>}
+                      <KnockoutBracket bracket={{ ...chave.data, trees: arvoresPlayoffs }} jogos={jogos} />
+                    </>
+                  )
                 )}
               </>
             )}

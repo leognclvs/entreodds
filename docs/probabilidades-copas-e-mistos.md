@@ -4,12 +4,16 @@ Estado (04/11/2026): **decisões tomadas** — prior entre ligas por coeficiente
 o início; primeiro formato implementado: **Campeonato Paranaense** (`apps/predictions/tournament_sim.py`,
 `apps/sofascore/tournament_forecast.py`). Falta: copas puras, UEFA, CONMEBOL, Paulistão e Paranaense 2ª divisão, e o prior entre ligas.
 
-### Paranaense 2026 (confirmado nos dados do Sofascore e em reportagens)
+### Paranaense 2026 (REC oficial da FPF, arts. 8 a 13, conferido no PDF)
 12 clubes em 2 grupos de 6; cada time enfrenta os 6 do outro grupo (turno único); 4 primeiros de cada grupo vão às quartas
-(1º×4º e 2º×3º **dentro do grupo**), semifinal também dentro do grupo, final entre os campeões; 5º e 6º de cada grupo disputam
-playoff de rebaixamento cruzado (5º de um grupo × 6º do outro). Ida e volta em todos. Não confirmado em fonte oficial:
-critérios de desempate, gol fora e mando da volta. Backtest na temporada 2026 (`tournament_forecast.backtest`): erro de Brier médio
-cai de 0,17 (antes dos jogos) para 0,02 (antes da final).
+(1º×4º e 2º×3º **dentro do grupo**), semifinal também dentro do grupo, final entre os campeões. Os 4 eliminados (5º e 6º de
+cada grupo) são ranqueados pelos pontos da 1ª fase e disputam o **descenso** (1º×4º e 2º×3º do ranking); os 2 perdedores caem.
+Todos os confrontos são de ida e volta: vence quem somar **mais pontos nos dois jogos**; empate em pontos → **saldo de gols**
+nos dois jogos; persistindo → **pênaltis direto** (sem prorrogação, sem gol fora). A volta é do melhor ranqueado (pontos
+acumulados). Conferido contra os 9 confrontos reais de 2026: a regra acerta todos (3 decididos nos pênaltis). Em jogos de ida e
+volta sem gol fora, "pontos → saldo" e "agregado de gols" escolhem sempre o mesmo vencedor.
+Não confirmado: desempate da tabela dos grupos (remete ao RGCP; usamos pontos, vitórias, saldo, gols pró).
+Backtest (`tournament_forecast.backtest`): erro de Brier médio cai de 0,17 (antes dos jogos) para 0,02 (antes da final).
 
 ## 1. O que existe hoje
 `apps/predictions/season_forecast.py` + `apps/sofascore/season_forecast.py` projetam **apenas ligas de pontos corridos**:

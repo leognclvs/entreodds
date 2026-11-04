@@ -82,7 +82,7 @@ class AgregadoComPenaltisTests(SimpleTestCase):
         self.assertEqual(_score_with_penalties("x"), (None, None))
 
 
-class FinalDecididaNosPenaltisTests(SimpleTestCase):
+class FinalDecididaNosPenaltisTests(TestCase):
     def test_chave_sem_vencedor_ganha_vencedor_e_penaltis_dos_jogos(self):
         def jogo(eid, home, away, hg, ag, pens=None, ts=0):
             hs, as_ = {'current': hg, 'normaltime': hg}, {'current': ag, 'normaltime': ag}

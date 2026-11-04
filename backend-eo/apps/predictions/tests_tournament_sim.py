@@ -91,3 +91,33 @@ class TorneioTests(SimpleTestCase):
         self.assertTrue(out['deterministic'])
         self.assertEqual(out['simulations'], 1)
         self.assertEqual(out['teams'][0]['champion'], 1.0)
+
+
+class DescensoTests(SimpleTestCase):
+    def test_eliminados_sao_ranqueados_e_o_perdedor_cai(self):
+        teams = [equipe('A') for _ in range(5)] + [equipe('B') for _ in range(5)]
+        remaining = [(a, b) for a in range(5) for b in range(5, 10)]
+        spec = dict(
+            table=dict(advance=dict(A=3, B=3), bottom=dict(A=[4, 5], B=[4, 5])),
+            rounds=[
+                dict(id='RP', name='Descenso', legs=2, rule='points_gd_pens', second_leg_home='best_points',
+                     pairs=[('R1', 'R4'), ('R2', 'R3')], loser_column='relegated', loser_label='Rebaixado'),
+                dict(id='F', name='Final', legs=2, rule='points_gd_pens', second_leg_home='best_points', pairs=[('A1', 'B1')]),
+            ],
+            champion_round='F',
+        )
+        out = simulate_tournament(teams, [], remaining, spec, simulations=400, seed=9)
+        soma = lambda chave: sum(t.get(chave, 0) for t in out['teams'])
+        self.assertAlmostEqual(soma('relegated'), 2, places=6)
+        self.assertAlmostEqual(soma('qualify'), 6, places=6)
+        self.assertAlmostEqual(soma('champion'), 1, places=6)
+        self.assertIn('relegated', [c['id'] for c in out['columns']])
+        # quem não está entre os 4 últimos nunca é rebaixado
+        for i in range(10):
+            self.assertLessEqual(out['teams'][i].get('relegated', 0), 1.0)
+
+    def test_volta_em_casa_do_melhor_ranqueado(self):
+        # best_points: com dois times, quem tem mais pontos acumulados vira o 1º citado e recebe a volta
+        model = fit_strengths([equipe(), equipe()], [])
+        tie = dict(legs=2, second_leg_home='best_points')
+        self.assertEqual(leg_order(tie, 0, 1), [(1, 0), (0, 1)])

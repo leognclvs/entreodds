@@ -1,11 +1,12 @@
 """Projeção de campeonatos mistos (fase de grupos/pontos + mata-mata) a partir do cache do Sofascore.
 
-Primeiro formato suportado: Campeonato Paranaense 2026+ (confirmado nos dados do Sofascore e em reportagens):
+Primeiro formato suportado: Campeonato Paranaense 2026, conforme o REC oficial da FPF (arts. 8 a 13), conferido no PDF:
 12 clubes em 2 grupos de 6; cada time enfrenta os 6 do outro grupo (turno único); os 4 primeiros de cada grupo vão às
-quartas, que são DENTRO do grupo (1º x 4º e 2º x 3º), assim como a semifinal; a final é entre os campeões dos grupos;
-5º e 6º de cada grupo disputam o playoff de rebaixamento cruzado (5º de um grupo x 6º do outro). Todos os confrontos
-são de ida e volta. NÃO verificado em fonte oficial: critérios de desempate (usamos os mesmos do site: pontos, vitórias,
-saldo, gols pró), regra de gols fora no agregado (assumido sem gol fora) e quem decide em casa a volta.
+quartas, DENTRO do grupo (1º x 4º e 2º x 3º), assim como a semifinal; a final é entre os campeões dos grupos. Os 4
+eliminados (5º e 6º de cada grupo) são ranqueados pelos pontos da 1ª fase e disputam o DESCENSO (1º x 4º e 2º x 3º do
+ranking); os 2 perdedores caem. Todos os confrontos são de ida e volta e decididos por PONTOS nos dois jogos, depois SALDO
+de gols nos dois jogos, depois PÊNALTIS (sem prorrogação, sem gol fora). A volta é do melhor ranqueado (pontos acumulados).
+NÃO confirmado: critérios de desempate da tabela (remetem ao RGCP; usamos pontos, vitórias, saldo, gols pró).
 """
 import hashlib
 import json
@@ -21,19 +22,24 @@ PROFILES = {
     382: dict(
         name='Campeonato Paranaense',
         spec=dict(
-            table=dict(criteria=['points', 'wins', 'goal_diff', 'goals_for'], advance={'A': 4, 'B': 4}, label='Classificado às quartas'),
+            table=dict(criteria=['points', 'wins', 'goal_diff', 'goals_for'], advance={'A': 4, 'B': 4}, bottom={'A': [5, 6], 'B': [5, 6]},
+                       label='Classificado às quartas'),
             rounds=[
-                dict(id='RP', name='Playoff de rebaixamento', legs=2, rule='aggregate_pens', second_leg_home='first',
-                     pairs=[('B6', 'A5'), ('B5', 'A6')], loser_column='relegated', loser_label='Rebaixado'),
-                dict(id='QF', name='Quartas de final', legs=2, rule='aggregate_pens', second_leg_home='first',
+                dict(id='RP', name='Descenso (playoff de rebaixamento)', legs=2, rule='points_gd_pens', second_leg_home='best_points',
+                     pairs=[('R1', 'R4'), ('R2', 'R3')], loser_column='relegated', loser_label='Rebaixado'),
+                dict(id='QF', name='Quartas de final', legs=2, rule='points_gd_pens', second_leg_home='best_points',
                      pairs=[('B1', 'B4'), ('B2', 'B3'), ('A1', 'A4'), ('A2', 'A3')]),
-                dict(id='SF', name='Semifinal', legs=2, rule='aggregate_pens', second_leg_home='first',
+                dict(id='SF', name='Semifinal', legs=2, rule='points_gd_pens', second_leg_home='best_points',
                      pairs=[('W:QF1', 'W:QF2'), ('W:QF3', 'W:QF4')]),
-                dict(id='F', name='Final', legs=2, rule='aggregate_pens', second_leg_home='first', pairs=[('W:SF1', 'W:SF2')]),
+                dict(id='F', name='Final', legs=2, rule='points_gd_pens', second_leg_home='best_points', pairs=[('W:SF1', 'W:SF2')]),
             ],
             champion_round='F',
         ),
         trees={'relegation': ['RP'], 'main': ['QF', 'SF', 'F']},
+        rule_note=('Confrontos de ida e volta (quartas, semifinal, final e descenso): vence quem somar mais pontos nos dois jogos. '
+                   'Empatando em pontos, vale o saldo de gols nos dois jogos; persistindo o empate, vão direto aos pênaltis '
+                   '(não há prorrogação nem gol fora). A partida de volta é do melhor ranqueado. Fonte: Regulamento Específico da '
+                   'Competição 2026 da FPF, arts. 9 a 13.'),
     ),
 }
 
@@ -213,8 +219,8 @@ def forecast_mixed(league):
         simulations=out['simulations'], remaining_matches=len(remaining), experimental=True,
         sample_games_min=min(t['played'] for t in teams), sample_games_max=max(t['played'] for t in teams),
         fetched_at=stamp.isoformat() if stamp else None,
-        notes=['Estimativas por simulação da fase de grupos e do mata-mata (ida e volta; prorrogação não existe; empate no agregado vai aos pênaltis).',
-               'Critérios de desempate, gol fora e mando da volta seguem premissas do site, ainda não confirmadas no regulamento oficial.',
+        notes=['Estimativas por simulação da fase de grupos e do mata-mata. ' + data['profile']['rule_note'],
+               'Os critérios de desempate da tabela dos grupos remetem ao Regulamento Geral (RGCP) e ainda não foram confirmados: usamos pontos, vitórias, saldo e gols pró.',
                'Modelo experimental, sem validação histórica de calibração. As porcentagens não são garantias.',
                '0% e 100% só aparecem quando o resultado já está definido; caso contrário os extremos aparecem como <0,1% ou >99,9%.'])
 

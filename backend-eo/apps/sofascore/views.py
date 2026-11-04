@@ -33,6 +33,13 @@ def _cached_read(cache_key, loader, kind, transformar):
     return _wrap(transformar(payload), fetched_at, stale)
 
 
+def _with_rule_note(bracket, league):
+    """Anexa à chave a explicação oficial de como os confrontos são decididos, quando o campeonato a tem confirmada."""
+    from .tournament_forecast import PROFILES
+    note = (PROFILES.get(league.tournament_id) or {}).get('rule_note')
+    return {**bracket, 'rule_note': note} if bracket and note else bracket
+
+
 class TrackedLeagueViewSet(ModelViewSet):
     """
     CRUD das ligas rastreadas (Sofascore) + os endpoints de leitura da tela
@@ -105,7 +112,7 @@ class TrackedLeagueViewSet(ModelViewSet):
             from .tournament_forecast import _events_by_id
             events = _events_by_id(lg.tournament_id, lg.season_id)[1]  # jogos já coletados: completam vencedor e pênaltis da chave
             return Response(_cached_read(f"cuptrees:{lg.tournament_id}:{lg.season_id}", lambda: client.load_cuptrees(lg.tournament_id, lg.season_id),
-                                         "cuptrees", lambda payload: transform.bracket(payload, events)))
+                                         "cuptrees", lambda payload: _with_rule_note(transform.bracket(payload, events), lg)))
         except SofascoreError:
             return Response(_wrap(None, None, False))
 
