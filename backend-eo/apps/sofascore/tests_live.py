@@ -6,7 +6,7 @@ from django.utils import timezone
 from rest_framework.test import APIRequestFactory
 from . import transform
 from .models import ApiCache, TrackedLeague
-from .live import refresh_live_scores, refresh_live_if_due, refresh_live_details, refresh_live_statuses, _pending_update, _store_header
+from .live import refresh_live_scores, refresh_live_if_due, refresh_live_details, refresh_live_statuses, schedule_live_statuses, _pending_update, _store_header
 from .public_pages import PageBlocked
 from .views import LiveScoresView
 from .live_details import refresh_fixture_resources, fixture_freshness
@@ -178,6 +178,53 @@ class LiveScoresTests(TestCase):
         _pending_update(add={2})
         _pending_update(remove={1})
         self.assertEqual(ApiCache.objects.get(cache_key='live:pending-finish').payload['ids'], [2])
+
+    def test_cached_final_whistle_is_used_even_if_live_snapshot_was_not_cleaned(self):
+        ApiCache.objects.create(cache_key='live', kind='live', payload=[event()], fetched_at=timezone.now())
+        _store_header(event(state='finished'), timezone.now())
+        response = LiveScoresView.as_view()(APIRequestFactory().get('/'))
+        self.assertEqual(response.data['data'], [])
+        with patch('apps.sofascore.client.load_event') as load, patch('apps.sofascore.live.project_cache') as project:
+            refresh_live_statuses()
+        load.assert_not_called()
+        project.assert_called_once()
+        self.assertEqual(ApiCache.objects.get(cache_key='live').payload, [])
+
+    def test_failed_confirmation_does_not_starve_other_missing_matches(self):
+        games = [{**event(i), '_live_missing': True} for i in (1, 2, 3)]
+        ApiCache.objects.create(cache_key='live', kind='live', payload=games, fetched_at=timezone.now())
+        with patch('apps.sofascore.client.load_event', side_effect=[PageBlocked('HTTP 403'), event(2, state='finished')]), patch('apps.sofascore.live.project_cache'):
+            refresh_live_statuses(max_events=2)
+        self.assertEqual([e['id'] for e in ApiCache.objects.get(cache_key='live').payload], [1, 3])
+        with patch('apps.sofascore.client.load_event', return_value=event(3, state='finished')) as load, patch('apps.sofascore.live.project_cache'):
+            refresh_live_statuses(max_events=1)
+        load.assert_called_once_with(3)
+
+    def test_stale_live_feed_cannot_reopen_a_final_even_with_newer_timestamp(self):
+        _store_header(event(state='finished'), timezone.now())
+        row, changed = _store_header(event(), timezone.now() + timedelta(minutes=2))
+        self.assertFalse(changed)
+        self.assertEqual(row.payload['status']['type'], 'finished')
+        with patch('apps.sofascore.client.load_live_events', return_value=[event()]):
+            refresh_live_scores(include_details=False)
+        self.assertEqual(ApiCache.objects.get(cache_key='live').payload, [])
+
+    @override_settings(SOFASCORE_OFFLINE=False)
+    def test_online_web_also_schedules_confirmation_without_loading_heavy_details(self):
+        with patch('apps.sofascore.live.refresh_live_if_due') as feed, patch('apps.sofascore.live.schedule_live_statuses') as schedule:
+            LiveScoresView.as_view()(APIRequestFactory().get('/'))
+        feed.assert_called_once_with(include_details=False)
+        schedule.assert_called_once_with()
+
+    def test_background_confirmation_is_nonblocking_and_shared_throttled(self):
+        with patch('apps.sofascore.live.Thread') as thread, patch('apps.sofascore.live.refresh_live_statuses') as load:
+            schedule_live_statuses()
+            load.assert_not_called()
+            thread.return_value.start.assert_called_once()
+            thread.call_args.kwargs['target']()
+            schedule_live_statuses()
+            self.assertEqual(thread.call_count, 1)
+        load.assert_called_once_with()
 
 
 class LiveResourceTests(TestCase):

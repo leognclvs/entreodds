@@ -3,7 +3,7 @@ from collections import Counter
 import math
 import random
 
-MODEL_VERSION = '3-opponent-adjusted-gamma-poisson'
+MODEL_VERSION = '4-live-conditioned-gamma-poisson'
 PRIOR_GAMES = 6
 
 
@@ -60,7 +60,9 @@ def draw_strengths(model, rng):
 
 def sample_goals(rng, rate):
     # Direct Poisson sampling avoids rebuilding a CDF for every posterior draw.
-    limit, product, count = math.exp(min(5, max(.15, rate)) * -1), 1.0, 0
+    if rate <= 0:
+        return 0
+    limit, product, count = math.exp(min(5, rate) * -1), 1.0, 0
     while product > limit:
         product *= rng.random()
         count += 1
@@ -114,7 +116,7 @@ def rank_groups(rows, results, criteria, *, h2h_two_only=False):
     return groups
 
 
-def simulate(standings, results, remaining, columns, criteria, *, simulations=3000, seed=0, h2h_two_only=False):
+def simulate(standings, results, remaining, columns, criteria, *, simulations=3000, seed=0, h2h_two_only=False, live_games=None):
     rng = random.Random(seed)
     model = fit_strengths(standings, results)
     totals = [Counter() for _ in standings]
@@ -125,8 +127,12 @@ def simulate(standings, results, remaining, columns, criteria, *, simulations=30
         rows = [dict(s, away_goals=sum(ag for h, a, hg, ag in results if a == i)) for i, s in enumerate(standings)]
         games = list(results)
         for h, a in remaining:
-            hg = sample_goals(rng, model['average'] * model['home_factor'] * attack[h] * defense[a])
-            ag = sample_goals(rng, model['average'] / model['home_factor'] * attack[a] * defense[h])
+            live = (live_games or {}).get((h, a))
+            fraction = max(0, min(1.5, live['remaining_minutes'] / 90)) if live else 1
+            home_rate = min(5, max(.15, model['average'] * model['home_factor'] * attack[h] * defense[a]))
+            away_rate = min(5, max(.15, model['average'] / model['home_factor'] * attack[a] * defense[h]))
+            hg = (live['home_score'] if live else 0) + sample_goals(rng, home_rate * fraction)
+            ag = (live['away_score'] if live else 0) + sample_goals(rng, away_rate * fraction)
             games.append((h, a, hg, ag))
             for side, gf, ga in ((h, hg, ag), (a, ag, hg)):
                 row = rows[side]

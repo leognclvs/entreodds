@@ -73,6 +73,8 @@ export interface SeasonProbabilities {
   teams?: { team_id: string; games_remaining?: number; points_current?: number; points_remaining?: number; points_maximum?: number; probabilities: Record<string, number>; certainties?: Record<string, { value: 0 | 1; best_position: number; worst_position: number; reason: string }> }[];
   simulations?: number;
   remaining_matches?: number;
+  live_matches?: number;
+  live_updated_at?: string | null;
   fetched_at?: string | null;
   generated_at?: string;
   stale?: boolean;
@@ -85,8 +87,8 @@ export function useSeasonProbabilities(slug: string | undefined, enabled: boolea
     queryKey: ["sofascore", "season-probabilities", slug],
     queryFn: async () => (await api.get<SeasonProbabilities>(`/sofascore/leagues/${slug}/season-probabilities/`)).data,
     enabled: Boolean(slug && enabled),
-    staleTime: 60_000,
-    refetchInterval: enabled ? 60_000 : false,
+    staleTime: 2_000,
+    refetchInterval: enabled ? 5_000 : false,
     refetchIntervalInBackground: false,
     retry: false,
   });

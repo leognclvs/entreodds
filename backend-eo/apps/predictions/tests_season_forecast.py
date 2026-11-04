@@ -7,6 +7,24 @@ def row(points=0, wins=0, gf=0, ga=0, played=0):
 
 
 class SeasonSimulationTests(SimpleTestCase):
+    def test_live_score_is_preserved_and_only_remaining_goals_are_simulated(self):
+        from unittest.mock import patch
+        from . import season_forecast
+        live = {(0, 1): dict(home_score=2, away_score=1, remaining_minutes=0)}
+        with patch.object(season_forecast, 'rank_groups', wraps=rank_groups) as rank:
+            simulate([row(), row()], [], [(0, 1)], [{'id': 'title', 'positions': [1]}], ['points'], simulations=1, live_games=live)
+        final, results = rank.call_args.args[:2]
+        self.assertEqual(results, [(0, 1, 2, 1)])
+        self.assertEqual([(r['points'], r['goals_for'], r['goals_against']) for r in final], [(3, 2, 1), (0, 1, 2)])
+
+    def test_goal_and_less_remaining_time_increase_the_leaders_title_chance(self):
+        def chance(home, away, minutes):
+            values, _ = simulate([row(), row()], [], [(0, 1)], [{'id': 'title', 'positions': [1]}], ['points', 'goal_diff'], seed=20,
+                                 live_games={(0, 1): dict(home_score=home, away_score=away, remaining_minutes=minutes)})
+            return values[0]['title']
+        self.assertGreater(chance(1, 0, 5), chance(1, 0, 80) + .1)
+        self.assertGreater(chance(1, 0, 5), chance(0, 1, 5) + .8)
+
     def test_remaining_points_use_each_teams_actual_fixture_count(self):
         limits = remaining_point_limits([row(19), row(24), row(10)], [(0, 1), (0, 2), (1, 0)])
         self.assertEqual(limits[0], {'games_remaining': 3, 'points_current': 19, 'points_remaining': 9, 'points_maximum': 28})

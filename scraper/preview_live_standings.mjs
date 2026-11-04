@@ -48,6 +48,8 @@ try {
   assert((await away.locator('td').nth(9).getAttribute('class')).includes('text-red-600'));
   assert.equal(await home.locator('td').nth(9).textContent(), '24');
   assert.equal(await home.locator('a[href="/partidas/preview-live"]').count(), 1);
+  assert((await home.locator('a[href="/partidas/preview-live"]').textContent()).startsWith('1–0'));
+  assert((await away.locator('a[href="/partidas/preview-live"]').textContent()).startsWith('0–1'));
   mkdirSync('cache/live-standings', { recursive: true });
   await page.screenshot({ path: 'cache/live-standings/win.png' });
   state = 'draw';
@@ -61,6 +63,8 @@ try {
   assert.equal(await home.locator('td').nth(5).textContent(), '20');
   assert((await home.locator('td').nth(9).getAttribute('class')).includes('text-red-600'));
   assert.equal(await away.locator('td').nth(9).textContent(), '40');
+  assert((await home.locator('a[href="/partidas/preview-live"]').textContent()).startsWith('0–1'));
+  assert((await away.locator('a[href="/partidas/preview-live"]').textContent()).startsWith('1–0'));
   await page.evaluate(() => document.documentElement.classList.add('dark'));
   await page.waitForTimeout(350);
   await page.screenshot({ path: 'cache/live-standings/dark.png' });

@@ -98,3 +98,27 @@ class PenaltyScoreTests(TestCase):
         self.assertEqual(transform.regular_goals({"current": 3, "penalties": 4, "normaltime": 1, "extra1": 1, "extra2": 1}), 3)
         self.assertEqual(transform.regular_goals({"current": 2}), 2)
         self.assertIsNone(transform.regular_goals(None))
+
+
+class CompeticoesContinentaisTests(TestCase):
+    def test_zonas_da_fase_de_liga_da_uefa(self):
+        rows = transform.standings([table("UEFA Champions League 26/27", ["A", "B"], "Playoffs", tid=7)])
+        self.assertEqual(rows[0]["zone_description"], "Oitavas de final (classificação direta)")
+        rows = transform.standings([table("UEFA Champions League 26/27", ["A", "B"], "Qualification Playoffs", tid=7)])
+        self.assertEqual(rows[0]["zone_description"], "Playoff do mata-mata (disputa vaga nas oitavas)")
+
+    def test_libertadores_grupos_chamam_fase_de_grupos(self):
+        rows = transform.standings([table(f"CONMEBOL Libertadores 2026, Group {g}", ["A", "B"], "Playoffs", tid=384) for g in "AB"])
+        self.assertEqual({r["phase"] for r in rows}, {"Fase de grupos"})
+        self.assertEqual(rows[0]["zone_description"], "Oitavas de final")
+
+    def test_nomes_das_chaves_de_qualificacao(self):
+        self.assertEqual(transform._tree_title("UEFA Champions League 26/27, Qualification"), "Qualificação")
+        self.assertEqual(transform._tree_title("UEFA Champions League 26/27, Playoff Round"), "Playoff de qualificação")
+        self.assertEqual(transform.stage_label("1/8"), "Oitavas de final")
+        self.assertEqual(transform.stage_label("Playoff round"), "Playoff de qualificação")
+
+    def test_rodadas_nomeadas_com_codigo_alto_sao_coletadas(self):
+        from .sync import round_specs
+        specs = round_specs([{"name": "Playoff round", "slug": "playoff-round", "round": 636, "prefix": "Qualification"}, {"round": 5}])
+        self.assertIn((636, "playoff-round", "Qualification"), specs)

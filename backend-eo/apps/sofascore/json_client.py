@@ -48,6 +48,9 @@ def read(path, params=None):
         raise PageBlocked(f"JSON do Sofascore: HTTP {response.status_code}. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados.")
     if response.status_code == 404 and re.fullmatch(r"/event/\d+/[a-z-]+(?:/[a-z]+)?|/team/\d+/players", path):
         raise NotProvided("A fonte não tem este recurso para a partida (HTTP 404).")
+    # Copas de mata-mata puro não têm tabela nem artilharia: 404 aqui é "não existe", não falha.
+    if response.status_code == 404 and re.fullmatch(r"/unique-tournament/\d+/season/\d+/(?:standings/total|top-players/overall)", path):
+        raise NotProvided("A competição não tem este recurso (HTTP 404).")
     if response.status_code != 200:
         raise Unavailable(f"JSON do Sofascore: HTTP {response.status_code}.")
     try:

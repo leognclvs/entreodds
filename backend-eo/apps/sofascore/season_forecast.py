@@ -2,6 +2,7 @@
 from collections import Counter
 import hashlib
 import json
+import math
 from django.core.cache import cache
 from django.utils import timezone
 from apps.catalog import models as c
@@ -9,6 +10,32 @@ from apps.catalog.standings import resolve_season_rules
 from apps.predictions.season_forecast import simulate, mathematical_certainties, remaining_point_limits, MODEL_VERSION
 from .models import ApiCache
 from .transform import standings as present_standings, _zone
+
+
+def live_forecast_games(league):
+    from apps.predictions.inplay import remaining_time
+    from .live_overlay import LiveOverlay
+    from .transform import regular_goals, live_clock
+    overlay = LiveOverlay(tournament=league.tournament_id, season=league.season_id)
+    games = []
+    for event, stamp in overlay.updates.values():
+        if event.get('status', {}).get('type') != 'inprogress':
+            continue
+        context = remaining_time(event, now=stamp.timestamp())
+        home_score, away_score = regular_goals(event.get('homeScore')), regular_goals(event.get('awayScore'))
+        if any(not isinstance(score, int) or not 0 <= score <= 30 for score in (home_score, away_score)):
+            continue
+        games.append(dict(event_id=str(event['id']), home_id=str(event.get('homeTeam', {}).get('id')),
+                          away_id=str(event.get('awayTeam', {}).get('id')), home_score=home_score, away_score=away_score,
+                          remaining_minutes=math.ceil(context['remaining'] * 4) / 4 if context else 90,
+                          clock=live_clock(event, now=stamp.timestamp()), clock_known=context is not None,
+                          starts_at=event.get('startTimestamp'), confirmed_at=stamp.isoformat()))
+    return sorted(games, key=lambda game: game['event_id'])
+
+
+def live_forecast_revision(games):
+    # Refreshing the same source score must not trigger another 3,000 simulations.
+    return [{key: game[key] for key in ('event_id', 'home_id', 'away_id', 'home_score', 'away_score', 'remaining_minutes', 'clock_known')} for game in games]
 
 CBF_A = 'https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2026_c984f8cf05.pdf'
 CBF_B = 'https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf'
@@ -106,6 +133,7 @@ def forecast(league):
         if proof_complete:
             proof_criteria += ['h2h_points', 'h2h_away_goals']
     index = {str(row['team_id']): i for i, row in enumerate(rows)}
+    live_snapshot = live_forecast_games(league)
     games = list(c.Match.objects.filter(competition=competition, season=season, status='finished').select_related('home_team', 'away_team').order_by('date'))
     results, seen = [], set()
     for game in games:
@@ -120,7 +148,7 @@ def forecast(league):
         results.append((h, a, game.home_score, game.away_score))
     # Never simulate already played games again, or omit missing rounds silently.
     counts = Counter(side for h, a, _, _ in results for side in (h, a))
-    goals_for, goals_against, wins = Counter(), Counter(), Counter()
+    goals_for, goals_against, wins, draws = Counter(), Counter(), Counter(), Counter()
     for h, a, hg, ag in results:
         goals_for[h] += hg
         goals_for[a] += ag
@@ -128,8 +156,20 @@ def forecast(league):
         goals_against[a] += hg
         wins[h] += hg > ag
         wins[a] += ag > hg
-    if any(counts[i] != row['played'] or goals_for[i] != row['goals_for'] or goals_against[i] != row['goals_against'] or wins[i] != row['wins'] for i, row in enumerate(rows)):
-        return dict(available=False, reason='O histórico de jogos e a classificação ainda não estão sincronizados. Aguarde a coleta das partidas restantes.')
+        draws[h] += hg == ag
+        draws[a] += hg == ag
+    active_counts = Counter(side for game in live_snapshot
+                            if not game['starts_at'] or not source or source.fetched_at.timestamp() >= game['starts_at']
+                            for side in (index.get(game['home_id']), index.get(game['away_id'])))
+    for i, row in enumerate(rows):
+        if counts[i] < row['played'] and counts[i] + active_counts[i] != row['played']:
+            return dict(available=False, reason='O histórico de jogos e a classificação ainda não estão sincronizados. Aguarde a coleta das partidas restantes.')
+        # The official snapshot may lag a final whistle or already include live
+        # points. Train and simulate from completed games, adding each live game once.
+        adjustment = row['points'] - 3 * row['wins'] - row['draws']
+        row.update(played=counts[i], wins=wins[i], draws=draws[i], losses=counts[i]-wins[i]-draws[i],
+                   goals_for=goals_for[i], goals_against=goals_against[i], goal_diff=goals_for[i]-goals_against[i],
+                   points=3*wins[i]+draws[i]+adjustment)
     if legs == 2:
         remaining = [(h, a) for h in range(n) for a in range(n) if h != a and (h, a) not in seen]
     else:
@@ -149,9 +189,18 @@ def forecast(league):
     if config.get('points', {'win': 3, 'draw': 1, 'loss': 0}) != {'win': 3, 'draw': 1, 'loss': 0}:
         return dict(available=False, reason='Este sistema de pontuação ainda não é suportado pelo modelo.')
     columns = zone_columns(competition, season, source_payload, n)
-    fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, rows, results, remaining, config, columns], sort_keys=True, default=str).encode()).hexdigest()
+    live_games = {}
+    for game in live_snapshot:
+        pair = (index.get(game['home_id']), index.get(game['away_id']))
+        if pair in remaining:
+            live_games[pair] = game
+    live_snapshot = list(live_games.values())
+    baseline_fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, rows, results, remaining, config, columns], sort_keys=True, default=str).encode()).hexdigest()
+    fingerprint = hashlib.sha256(json.dumps([baseline_fingerprint, live_forecast_revision(live_snapshot)], sort_keys=True).encode()).hexdigest()
     key = f'season-forecast:{MODEL_VERSION}:{fingerprint}'
-    metadata = dict(model_version=MODEL_VERSION, experimental=True,
+    live_stamp = max((game['confirmed_at'] for game in live_snapshot), default=None)
+    metadata = dict(model_version=MODEL_VERSION, experimental=True, live_matches=len(live_snapshot),
+                    live_updated_at=live_stamp,
                     league_points_remaining_min=2 * len(remaining), league_points_remaining_max=3 * len(remaining),
                     sample_games_min=min(row['played'] for row in rows), sample_games_max=max(row['played'] for row in rows), season_games_per_team=legs * (n - 1),
                     fetched_at=stamp.isoformat() if stamp else None,
@@ -162,12 +211,12 @@ def forecast(league):
     cached = cache.get(key)
     if cached:
         return decorate(cached)
-    stored_key = f'season-forecast:v3:{league.tournament_id}:{league.season_id}'
+    stored_key = f'season-forecast:v4:{league.tournament_id}:{league.season_id}'
     stored = ApiCache.objects.filter(cache_key=stored_key).first()
     if stored and stored.payload.get('fingerprint') == fingerprint:
         cache.set(key, stored.payload['data'], 300)
         return decorate(stored.payload['data'])
-    values, unresolved = simulate(rows, results, remaining, columns, criteria, seed=int(fingerprint[:12], 16), h2h_two_only=config.get('h2h_two_only', False))
+    values, unresolved = simulate(rows, results, remaining, columns, criteria, seed=int(baseline_fingerprint[:12], 16), h2h_two_only=config.get('h2h_two_only', False), live_games=live_games)
     certainties = mathematical_certainties(rows, results, remaining, columns, proof_criteria, h2h_two_only=config.get('h2h_two_only', False))
     for probabilities, proofs in zip(values, certainties):
         probabilities.update({key: proof['value'] for key, proof in proofs.items()})
@@ -185,7 +234,8 @@ def forecast(league):
                          'Vagas em copas representam as faixas atuais da tabela e podem mudar por títulos em outras competições, elegibilidade e regulamento.',
                          'Playoffs indicam a chance de disputar a repescagem; não a chance de vencê-la.',
                          'Desempates por cartões, sorteio ou jogo extra não são previstos: empates remanescentes dividem a probabilidade entre os clubes.',
-                         'Jogos ao vivo são tratados como partidas ainda não encerradas.'],
+                         'Nos jogos ao vivo, o placar atual é preservado e só os gols do tempo restante são simulados. O cálculo acompanha gols, correções de placar e a passagem do tempo confirmado pela fonte. Sem relógio disponível, o tempo restante não é reduzido.',
+                         'Pontos provisórios não são somados duas vezes. As comprovações de 0% e 100% usam os jogos encerrados; um placar ao vivo não é considerado definitivo.'],
                   regulation_url=config.get('regulation_url'), unresolved_ties=unresolved)
     output = decorate(output)
     cache.set(key, output, 300)

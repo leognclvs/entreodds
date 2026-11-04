@@ -53,6 +53,8 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
           <tbody>
             {standings.map((s, i) => {
               const liveColor = s.live?.result === "win" ? "text-emerald-700" : s.live?.result === "loss" ? "text-red-600" : "text-blue-700";
+              const [lowerScore, higherScore] = s.live ? [Math.min(s.live.home_score, s.live.away_score), Math.max(s.live.home_score, s.live.away_score)] : [0, 0];
+              const [goalsFor, goalsAgainst] = s.live?.result === "loss" ? [lowerScore, higherScore] : [higherScore, lowerScore];
               const liveTitle = s.live ? `Ao vivo: ${s.live.home_team_name} ${s.live.home_score}–${s.live.away_score} ${s.live.away_team_name} · ${s.live.clock ?? "Em andamento"}. Números provisórios.` : undefined;
               return (
               <tr
@@ -79,7 +81,7 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
                       <span className="font-semibold text-stone-900">{s.team_name}</span>
                     </span>
                   )}
-                  {s.live && <Link to={`/partidas/${s.live.match_id}`} title={liveTitle} aria-label={liveTitle} className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-red-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-red-600"><span aria-hidden="true" className="live-clock-pulse h-1.5 w-1.5 rounded-full bg-red-500" />{s.live.home_score}–{s.live.away_score}<span className="ml-0.5">{s.live.clock ?? "Ao vivo"}</span></Link>}
+                  {s.live && <Link to={`/partidas/${s.live.match_id}`} title={liveTitle} aria-label={liveTitle} className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-red-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-red-600"><span aria-hidden="true" className="live-clock-pulse h-1.5 w-1.5 rounded-full bg-red-500" />{goalsFor}–{goalsAgainst}<span className="ml-0.5">{s.live.clock ?? "Ao vivo"}</span></Link>}
                   </div>
                 </td>
                 {probabilities && (() => {

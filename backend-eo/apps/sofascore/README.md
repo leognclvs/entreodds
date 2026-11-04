@@ -94,6 +94,12 @@ com o mesmo código e NEON_DATABASE_URL do backend:
     python manage.py run_live_scores_worker
 
 A linha live do Procfile documenta esse processo; configure o serviço no Railway.
+No modo online, a leitura dos placares também agenda confirmações individuais
+em segundo plano, sem aguardar estatísticas ou a fila de coletas. A tentativa é
+limitada entre os processos web pelo Neon; cada rodada consulta até quatro
+partidas, alternando as pendentes para que uma falha não bloqueie as demais.
+Um encerramento já confirmado no cache ou no catálogo prevalece sobre uma
+cópia antiga da lista ao vivo. Não se declara o fim apenas pelo tempo decorrido.
 Com SOFASCORE_OFFLINE=True, visitantes leem apenas os dados já gravados no Neon.
 Um HTTP 403/429 da fonte é registrado em live:attempt, sem criar dados simulados.
 O indicador não garante acesso à fonte se o Sofascore bloquear a conexão do servidor.
@@ -235,7 +241,16 @@ já carregadas, documentados em `season_forecast.py`, com referências oficiais.
 Critérios sem modelo (cartões futuros, sorteio e jogo extra) deixam a chance
 compartilhada entre os empatados; essa limitação aparece na metodologia.
 O cache é invalidado pelo conteúdo da classificação, jogos, formato ou regras
-e dura até cinco minutos. As visitas consultam novamente a cada minuto.
+e dura até cinco minutos para entradas idênticas. A tela consulta novamente a cada cinco segundos.
+Durante jogos ao vivo, o placar atual é fixado em cada simulação e apenas os
+gols do tempo restante são sorteados. O tempo confirmado pela fonte é agrupado
+em intervalos de 15 segundos; um gol ou correção de placar invalida o cálculo
+imediatamente. A mesma semente da temporada é usada entre mudanças de placar,
+reduzindo oscilações causadas apenas por sorteios diferentes.
+A base usa os jogos encerrados do catálogo, preservando ajustes de pontos.
+Uma tabela que já inclui o jogo ao vivo é normalizada para não somá-lo duas
+vezes; um apito final já confirmado pode ser usado antes da próxima tabela da
+fonte. Histórico realmente incompleto continua impedindo a projeção.
 
 0%/100% exigem prova independente das simulações: limites conservadores de
 pontos, vitórias e posições finais. O tooltip informa os limites usados;
@@ -243,15 +258,15 @@ se um empate ainda puder mudar a situação, não se declara certeza.
 As demais probabilidades próximas dos extremos continuam como <0,1%/>99,9%.
 
 Os workers `run_live_scores_worker` e `run_sofascore_worker` detectam cada
-novo resultado encerrado, correção de placar, reabertura/remoção de resultado
+novo resultado encerrado, gols e tempo dos jogos ao vivo, correção de placar, reabertura/remoção de resultado
 e ajuste de pontos. Atualizam a classificação, se necessário, e recalculam
 a projeção sem depender de uma visita. O resultado fica compartilhado no
-Neon em `season-forecast:v3:<torneio>:<temporada>`. A versão do modelo participa
+Neon em `season-forecast:v4:<torneio>:<temporada>`. A versão do modelo participa
 da chave de conteúdo e da revisão do worker, evitando reaproveitar estimativas
 da versão anterior. Uma falha da fonte mantém
 a tarefa pendente em `forecast-job:<torneio>:<temporada>`, com nova tentativa
 após 60 segundos. A detecção acompanha os ciclos do worker e a disponibilidade
-do resultado na fonte; a página aberta consulta novamente a cada minuto.
+do resultado na fonte; a página aberta consulta novamente a cada cinco segundos.
 
     python manage.py test apps.catalog apps.sofascore --settings=config.test_settings --noinput
     python manage.py check --settings=config.test_settings
