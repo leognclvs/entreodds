@@ -57,16 +57,20 @@ QUEUE = [
     {"key": "paranaense", "tid": 382, "url": f"{BASE}/brazil/paranaense/382", "country": "Brazil"},
     {"key": "paranaense-2", "tid": 20096, "url": f"{BASE}/brazil/paranaense-2a-divisao/20096", "country": "Brazil"},
 ]
-# Alemanha: as 3 temporadas anteriores à atual (25/26, 24/25, 23/24) dos 4 campeonatos. Regras conferidas em docs/regras-alemanha-2324-2526.md.
-for _slug, _tid, _path, _name in (
-    ("bundesliga", 35, "germany/bundesliga/35", "Bundesliga"),
-    ("bundesliga-2", 44, "germany/2-bundesliga/44", "2. Bundesliga"),
-    ("3-liga", 491, "germany/3-liga/491", "3. Liga"),
-    ("dfb-pokal", 217, "germany/dfb-pokal/217", "DFB Pokal"),
+# Temporadas anteriores (25/26, 24/25, 23/24), uma entrada por campeonato e temporada; a chave vira o slug (ex.: bundesliga-2526).
+# Regras conferidas em docs/regras-alemanha-2324-2526.md e docs/regras-portugal-2324-2526.md.
+for _slug, _tid, _path, _country in (
+    ("bundesliga", 35, "germany/bundesliga/35", "Germany"),
+    ("bundesliga-2", 44, "germany/2-bundesliga/44", "Germany"),
+    ("3-liga", 491, "germany/3-liga/491", "Germany"),
+    ("dfb-pokal", 217, "germany/dfb-pokal/217", "Germany"),
+    ("primeira-liga", 238, "portugal/liga-portugal-betclic/238", "Portugal"),
+    ("segunda-liga", 239, "portugal/liga-portugal-2/239", "Portugal"),
+    ("taca-de-portugal", 336, "portugal/taca-de-portugal/336", "Portugal"),
 ):
     for _year in (2025, 2024, 2023):
         QUEUE.append({"key": f"{_slug}-{str(_year)[2:]}{str(_year + 1)[2:]}", "slug": _slug, "tid": _tid, "year": _year,
-                      "url": f"{BASE}/{_path}", "country": "Germany"})
+                      "url": f"{BASE}/{_path}", "country": _country})
 BLOCK = re.compile(r"HTTP (403|429)|bloque", re.I)
 
 

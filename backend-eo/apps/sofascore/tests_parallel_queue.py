@@ -50,13 +50,18 @@ class FilasEmParaleloTests(TestCase):
         self.assertNotEqual(run_b.status, 'pending')
         self.assertFalse(process_next(self.liga('c', 3)))  # sem pendência própria: nada a fazer
 
-    def test_entradas_da_alemanha_estao_na_fila(self):
-        keys = [item['key'] for item in queue.QUEUE if item.get('year')]
-        self.assertEqual(len(keys), 12)
-        self.assertEqual(len(set(keys)), 12)
+    def test_temporadas_anteriores_da_alemanha_e_de_portugal_estao_na_fila(self):
+        past = [item for item in queue.QUEUE if item.get('year')]
+        keys = [item['key'] for item in past]
+        self.assertEqual(len(keys), 21)
+        self.assertEqual(len(set(keys)), 21)
         self.assertIn('bundesliga-2526', keys)
         self.assertIn('dfb-pokal-2324', keys)
-        self.assertEqual({i['tid'] for i in queue.QUEUE if i.get('year')}, {35, 44, 491, 217})
+        self.assertIn('primeira-liga-2425', keys)
+        self.assertIn('taca-de-portugal-2324', keys)
+        self.assertEqual({i['tid'] for i in past if i['country'] == 'Germany'}, {35, 44, 491, 217})
+        self.assertEqual({i['tid'] for i in past if i['country'] == 'Portugal'}, {238, 239, 336})
+        self.assertEqual({i['year'] for i in past}, {2023, 2024, 2025})
 
     def test_cadastro_escolhe_a_temporada_pedida_e_gera_o_slug_certo(self):
         meta = dict(name='Bundesliga', country='Germany', seasons=[
