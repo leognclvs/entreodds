@@ -11,6 +11,7 @@ NÃO confirmado: critérios de desempate da tabela (remetem ao RGCP; usamos pont
 import hashlib
 import json
 import re
+from django.db.models import Q, Max
 
 from django.core.cache import cache
 
@@ -24,8 +25,9 @@ from .transform import regular_goals
 PROFILES = {
     372: dict(
         name='Campeonato Paulista Série A1',
+        regulation_url='https://futebolpaulista.com.br/Repositorio/Noticia/30548/30548_0.pdf',
         spec=dict(
-            table=dict(criteria=['points', 'wins', 'goal_diff', 'goals_for'], advance={None: 8}, relegation=2,
+            table=dict(criteria=['points', 'wins', 'goal_diff', 'goals_for'], expected_teams=16, games_per_team=8, advance={None: 8}, relegation=2,
                        relegation_label='Rebaixado', label='Classificado às quartas'),
             rounds=[
                 dict(id='QF', name='Quartas de final', legs=1, second_leg_home='best_points',
@@ -46,8 +48,11 @@ PROFILES = {
     ),
     382: dict(
         name='Campeonato Paranaense',
+        regulation_url='https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2023/09/19162139/REC-1a-Divisao-2026.pdf',
         spec=dict(
-            table=dict(criteria=['points', 'wins', 'goal_diff', 'goals_for'], advance={'A': 4, 'B': 4}, bottom={'A': [5, 6], 'B': [5, 6]},
+            table=dict(criteria=['points', 'wins', 'goal_diff', 'goals_for', 'h2h_points', 'h2h_goal_diff'], expected_teams=12, games_per_team=6,
+                       seed_criteria=['points', 'wins', 'goal_diff', 'goals_for', 'h2h_points', 'h2h_goal_diff'], h2h_two_only=True,
+                       advance={'A': 4, 'B': 4}, bottom={'A': [5, 6], 'B': [5, 6]},
                        label='Classificado às quartas'),
             rounds=[
                 dict(id='RP', name='Descenso (playoff de rebaixamento)', legs=2, rule='points_gd_pens', second_leg_home='best_points',
@@ -61,6 +66,8 @@ PROFILES = {
             champion_round='F',
         ),
         trees={'relegation': ['RP'], 'main': ['QF', 'SF', 'F']},
+        tiebreak_note=('Desempate conforme o RGCP 2026 da FPF, art. 12: vitórias, saldo, gols pró e confronto direto apenas entre dois clubes. '
+                       'Cartões e sorteio não são modelados; empates restantes são sorteados nas simulações.'),
         rule_note=('Confrontos de ida e volta (quartas, semifinal, final e descenso): vence quem somar mais pontos nos dois jogos. '
                    'Empatando em pontos, vale o saldo de gols nos dois jogos; persistindo o empate, vão direto aos pênaltis '
                    '(não há prorrogação nem gol fora). A partida de volta é do melhor ranqueado. Fonte: Regulamento Específico da '
@@ -166,8 +173,10 @@ def load_inputs(league):
             provider_order.setdefault(group, []).append((row.get('position') or 99, len(teams)))
             teams.append(dict(team_id=str(team['id']), team_name=team.get('name') or '', group=group, played=0, wins=0, draws=0,
                               losses=0, goals_for=0, goals_against=0, goal_diff=0, points=0))
-    if len(teams) < 4:
+    if len(teams) < 4 or len(index) != len(teams):
         return None, 'A classificação ainda não tem os grupos do campeonato.'
+    if spec['table'].get('expected_teams') and len(teams) != spec['table']['expected_teams']:
+        return None, 'A classificação não contém todos os participantes previstos no regulamento.'
     fixed_order = {g: [i for _, i in sorted(pairs)] for g, pairs in provider_order.items()}
 
     league_events, events = _events_by_id(league.tournament_id, league.season_id)
@@ -200,6 +209,12 @@ def load_inputs(league):
             remaining.append((h, a))
     if not results and not remaining:
         return None, 'O calendário da fase de grupos ainda não foi coletado.'
+    expected_games = spec['table'].get('games_per_team')
+    if expected_games:
+        from collections import Counter
+        scheduled = Counter(side for h, a in [*(result[:2] for result in results), *remaining] for side in (h, a))
+        if any(scheduled[i] != expected_games for i in range(len(teams))):
+            return None, 'O calendário da primeira fase não está completo conforme o regulamento; a projeção aguarda a coleta das partidas restantes.'
 
     known = {}
     trees = ApiCache.objects.filter(cache_key=f'cuptrees:{league.tournament_id}:{league.season_id}').first()
@@ -213,8 +228,10 @@ def load_inputs(league):
                 if tie:
                     known[f'{round_id}{number}'] = tie
 
+    stamp = ApiCache.objects.filter(Q(cache_key__in=[f'standings:{league.tournament_id}:{league.season_id}', f'cuptrees:{league.tournament_id}:{league.season_id}'])
+                                   | Q(cache_key__startswith=f'json-round:{league.tournament_id}:{league.season_id}:')).aggregate(value=Max('fetched_at'))['value']
     return dict(profile=profile, spec=spec, teams=teams, results=results, result_times=result_times, remaining=remaining, known=known,
-                fixed_order=fixed_order, stamp=standings.fetched_at), None
+                fixed_order=fixed_order, stamp=stamp), None
 
 
 def rows_from_results(teams, results):
@@ -303,7 +320,7 @@ def forecast_mixed(league):
         groups={t['team_id']: t['group'] for t in teams}, team_names={t['team_id']: t['team_name'] for t in teams},
         simulations=out['simulations'], remaining_matches=len(remaining), experimental=True,
         sample_games_min=min(t['played'] for t in teams), sample_games_max=max(t['played'] for t in teams),
-        fetched_at=stamp.isoformat() if stamp else None,
+        fetched_at=stamp.isoformat() if stamp else None, regulation_url=data['profile'].get('regulation_url'),
         notes=['Estimativas por simulação da fase de grupos e do mata-mata. ' + data['profile']['rule_note'],
                'Nos confrontos já decididos, a probabilidade original é a que o modelo daria antes do primeiro jogo, usando só os resultados anteriores.',
                data['profile'].get('tiebreak_note', 'Os critérios de desempate da tabela dos grupos remetem ao Regulamento Geral (RGCP) e ainda não foram confirmados: usamos pontos, vitórias, saldo e gols pró.'),

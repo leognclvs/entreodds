@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "premier-league-2627",
+    "status": 200,
+    "available": true,
+    "remaining": 240,
+    "table_visible": true,
+    "page_errors": [],
+    "overflow": false
+  },
+  {
+    "slug": "serie-a",
+    "status": 200,
+    "available": true,
+    "remaining": 0,
+    "table_visible": true,
+    "page_errors": [],
+    "overflow": false
+  },
+  {
+    "slug": "bundesliga-2627",
+    "status": 200,
+    "available": true,
+    "remaining": 198,
+    "table_visible": true,
+    "page_errors": [],
+    "overflow": false
+  },
+  {
+    "slug": "brasileirao-serie-b-2026",
+    "status": 200,
+    "available": true,
+    "remaining": 0,
+    "table_visible": true,
+    "page_errors": [],
+    "overflow": false
+  },
+  {
+    "slug": "paranaense-2026",
+    "status": 200,
+    "available": true,
+    "remaining": 0,
+    "table_visible": true,
+    "page_errors": [],
+    "overflow": false
+  },
+  {
+    "slug": "paulista-a1-2026",
+    "status": 200,
+    "available": true,
+    "remaining": 0,
+    "table_visible": true,
+    "page_errors": [],
+    "overflow": false
+  },
+  {
+    "slug": "primeira-liga-2627",
+    "status": 200,
+    "available": true,
+    "remaining": 190,
+    "table_visible": true,
+    "page_errors": [],
+    "overflow": false
+  },
+  {
+    "regression": "sampled_extreme_is_not_certainty",
+    "passed": true
+  }
+]

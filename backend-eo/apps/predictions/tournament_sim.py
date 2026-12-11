@@ -24,7 +24,7 @@ from collections import Counter
 
 from .season_forecast import draw_strengths, fit_strengths, rank_groups, sample_goals
 
-MODEL_VERSION = 'tournament-1-gamma-poisson'
+MODEL_VERSION = 'tournament-2-known-home-and-campaign'
 EXTRA_TIME_SCALE = 0.3  # 30 min = 1/3 do jogo, reduzido ~10% pelo cansaço
 PENALTY_TILT_MAX = 0.03  # pênaltis são quase sorteio: a vantagem do mais forte é limitada a 3 pontos percentuais
 DEFAULT_CRITERIA = ['points', 'wins', 'goal_diff', 'goals_for']
@@ -49,20 +49,25 @@ def leg_order(tie, a, b):
     return [(b, a), (a, b)] if tie.get('second_leg_home', 'first') in ('first', 'best_points') else [(a, b), (b, a)]
 
 
-def play_tie(rng, model, attack, defense, tie, a, b, known_legs=(), points_out=None):
+def play_tie(rng, model, attack, defense, tie, a, b, known_legs=(), points_out=None, games_out=None):
     """Vencedor (`a` ou `b`) de um confronto. `known_legs` = jogos já realizados [(h, a, hg, ag)], na ordem dos jogos.
     `points_out` (dict opcional) recebe os pontos de cada time nos jogos do confronto (3/1/0), usados para o mando da volta."""
     order = leg_order(tie, a, b)
+    if known_legs:
+        home, away = known_legs[0][:2]
+        order = [(home, away), (away, home)] if len(order) == 2 else [(home, away)]
     neutral = bool(tie.get('neutral'))
     scores = {a: 0, b: 0}
     points = {a: 0, b: 0}
     last_home = last_away = None
     for index, (home, away) in enumerate(order):
         if index < len(known_legs):
-            _, _, hg, ag = known_legs[index]
+            home, away, hg, ag = known_legs[index]
         else:
             home_rate, away_rate = _rates(model, attack, defense, home, away, neutral)
             hg, ag = sample_goals(rng, home_rate), sample_goals(rng, away_rate)
+        if games_out is not None:
+            games_out.append((home, away, hg, ag))
         scores[home] += hg
         scores[away] += ag
         points[home] += 3 if hg > ag else 1 if hg == ag else 0
@@ -87,13 +92,13 @@ def play_tie(rng, model, attack, defense, tie, a, b, known_legs=(), points_out=N
     return _penalty_winner(rng, attack, defense, a, b)
 
 
-def _rank_partition(rows, games, members, criteria, rng):
+def _rank_partition(rows, games, members, criteria, rng, *, h2h_two_only=False):
     """Ordena `members` (índices globais) pela tabela; empates não resolvidos são sorteados."""
     local = {g: i for i, g in enumerate(members)}
     sub_rows = [rows[g] for g in members]
     sub_games = [(local[h], local[a], hg, ag) for h, a, hg, ag in games if h in local and a in local]
     ordered = []
-    for group in rank_groups(sub_rows, sub_games, criteria):
+    for group in rank_groups(sub_rows, sub_games, criteria, h2h_two_only=h2h_two_only):
         group = list(group)
         rng.shuffle(group)
         ordered.extend(members[i] for i in group)
@@ -151,25 +156,32 @@ def simulate_tournament(teams, results, remaining, spec, *, known_ties=None, fix
                 row['goals_against'] += ga
                 row['goal_diff'] += gf - ga
             rows[a]['away_goals'] += ag
-        table = fixed_table if fixed_table else {group: _rank_partition(rows, games, ids, criteria, rng) for group, ids in members.items()}
+        table = fixed_table if fixed_table else {group: _rank_partition(rows, games, ids, criteria, rng, h2h_two_only=table_spec.get('h2h_two_only', False)) for group, ids in members.items()}
         qualified = []
         for group, take in (table_spec.get('advance') or {}).items():
             qualified.extend(table[group][:take])
         for i in qualified:
             reach[i]['qualify'] += 1
-        seeds = sorted(qualified, key=lambda i: tuple(-rows[i][k] for k in seed_criteria) + (rng.random(),))
+        seeds = _rank_partition(rows, games, qualified, seed_criteria, rng, h2h_two_only=table_spec.get('h2h_two_only', False))
         pool = [table[g][p - 1] for g, positions in (table_spec.get('bottom') or {}).items() for p in positions]
-        bottom = sorted(pool, key=lambda i: tuple(-rows[i][k] for k in seed_criteria) + (rng.random(),))
-        cumulative = {i: rows[i]['points'] for i in range(len(teams))}  # pontos acumulados: decidem o mando da volta
-        seed_pos = {i: n for n, i in enumerate(seeds)}
+        bottom = _rank_partition(rows, games, pool, seed_criteria, rng, h2h_two_only=table_spec.get('h2h_two_only', False))
+        # Regulations compare the complete campaign, including the knockout
+        # games already played, when deciding the next pairing and home leg.
+        campaign = [dict(row) for row in rows]
+        campaign_games = list(games)
+        def campaign_order(ids):
+            return _rank_partition(campaign, campaign_games, list(ids), seed_criteria, rng, h2h_two_only=table_spec.get('h2h_two_only', False))
         for ids in table.values():
             for i in ids[len(ids) - relegation:] if relegation else ():
                 reach[i]['relegated'] += 1
 
+        round_campaign_orders = {}
         def token(t):
             if isinstance(t, str) and t.startswith('C') and ':' in t:  # 'C2:QF' = 2º de melhor campanha entre os vencedores de QF
                 n, round_id = t[1:].split(':')
-                ranked = sorted((winners[x] for x in tie_ids[round_id]), key=lambda i: (-cumulative[i], seed_pos.get(i, 99)))
+                if round_id not in round_campaign_orders:
+                    round_campaign_orders[round_id] = campaign_order(winners[x] for x in tie_ids[round_id])
+                ranked = round_campaign_orders[round_id]
                 return ranked[int(n) - 1]
             return _resolve(t, table, seeds, winners, bottom)
         winners = {}
@@ -178,20 +190,27 @@ def simulate_tournament(teams, results, remaining, spec, *, known_ties=None, fix
                 tie_id = f"{round_spec['id']}{number}"
                 known = known_ties.get(tie_id)
                 a, b = known['pair'] if known else (token(left), token(right))
-                if not known and round_spec.get('second_leg_home') == 'best_points' and cumulative[b] > cumulative[a]:
-                    a, b = b, a  # o melhor ranqueado (quem somou mais pontos até aqui) é o 1º citado e joga a volta em casa
+                if not known and round_spec.get('second_leg_home') == 'best_points':
+                    a, b = campaign_order((a, b))
                 reach[a][f"r:{round_spec['id']}"] += 1
                 reach[b][f"r:{round_spec['id']}"] += 1
-                tie_points = {}
+                tie_games = []
                 if known and known.get('winner') is not None:
                     winner = known['winner']
                     for h, v, hg, ag in known.get('legs', ()):
-                        tie_points[h] = tie_points.get(h, 0) + (3 if hg > ag else 1 if hg == ag else 0)
-                        tie_points[v] = tie_points.get(v, 0) + (3 if ag > hg else 1 if hg == ag else 0)
+                        tie_games.append((h, v, hg, ag))
                 else:
-                    winner = play_tie(rng, model, attack, defense, round_spec, a, b, (known or {}).get('legs', ()), tie_points)
-                for team, earned in tie_points.items():
-                    cumulative[team] += earned
+                    winner = play_tie(rng, model, attack, defense, round_spec, a, b, (known or {}).get('legs', ()), games_out=tie_games)
+                campaign_games.extend(tie_games)
+                for h, v, hg, ag in tie_games:
+                    for team, gf, ga in ((h, hg, ag), (v, ag, hg)):
+                        row = campaign[team]
+                        row['points'] += 3 if gf > ga else int(gf == ga)
+                        row['wins'] += int(gf > ga)
+                        row['goals_for'] += gf
+                        row['goals_against'] += ga
+                        row['goal_diff'] += gf - ga
+                    campaign[v]['away_goals'] += ag
                 winners[tie_id] = winner
                 if round_spec.get('loser_column'):
                     reach[b if winner == a else a][round_spec['loser_column']] += 1

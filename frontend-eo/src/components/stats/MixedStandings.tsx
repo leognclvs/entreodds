@@ -76,7 +76,7 @@ function Confrontos({ data }: { data: MixedProjection }) {
                         <span><strong>{o.first}</strong> <span className="text-stone-400">x</span> <strong>{o.second}</strong></span>
                         <span className="font-mono text-xs text-stone-500">
                           {o.probability < 0.999 && `${percentual(o.probability, false)} de chance de ocorrer · `}
-                          {percentual(o.advance_first, o.probability > 0.999 && (o.advance_first === 0 || o.advance_first === 1))} {o.first.split(" ")[0]} avança
+                          {percentual(o.advance_first, false)} {o.first} avança
                         </span>
                       </p>
                     ))}
@@ -115,12 +115,14 @@ export function MixedStandings({ slug, children }: { slug: string; children: Rea
         <>
           <p className="mb-3 text-xs text-stone-500">
             {data.simulations?.toLocaleString("pt-BR")} {data.simulations === 1 ? "cenário (resultado definido)" : "simulações"} · {data.remaining_matches} partidas da fase de pontos restantes · Projeção experimental, sem validação histórica de calibração.
+            {data.fetched_at && <> · Dados coletados em {new Date(data.fetched_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}</>}
           </p>
           {Array.from(grupos.entries()).sort(([a], [b]) => a.localeCompare(b)).map(([nome, ids]) => <Grupo key={nome} nome={nome} data={data} ids={ids} />)}
           <Confrontos data={data} />
           <details className="mt-6 text-xs leading-relaxed text-stone-500">
             <summary className="cursor-pointer font-semibold">Como são calculadas as probabilidades</summary>
             <div className="mt-2 space-y-2">{data.notes?.map((n) => <p key={n}>{n}</p>)}</div>
+            {data.regulation_url && <a href={data.regulation_url} target="_blank" rel="noreferrer" className="mt-2 inline-block underline">Consultar regulamento</a>}
           </details>
         </>
       )}

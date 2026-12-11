@@ -88,6 +88,11 @@ class PaulistaoTests(TestCase):
         ids = list(range(101, 117))
         rows = [dict(position=i + 1, team={'id': tid, 'name': f'T{tid}'}, matches=8) for i, tid in enumerate(ids)]
         ApiCache.objects.create(cache_key='standings:372:2', kind='standings', payload=[dict(name='Paulista, Serie A1 2026', rows=rows)], fetched_at=timezone.now())
+        # A valid 8-game calendar for every team. Partial fixtures must not
+        # silently masquerade as a completed first phase.
+        calendar = [evento(1000 + i*4 + offset, ids[i], ids[(i+offset) % 16], 0, 0, status='notstarted', ts=1000+i)
+                    for i in range(16) for offset in range(1, 5)]
+        ApiCache.objects.create(cache_key='json-round:372:2:0', kind='json-round', payload=calendar, fetched_at=timezone.now())
 
     def test_tabela_unica_e_jogo_adiado_remarcado_vale_o_disputado(self):
         from .tournament_forecast import load_inputs
@@ -99,7 +104,15 @@ class PaulistaoTests(TestCase):
         self.assertIsNone(reason)
         self.assertEqual(len(data['teams']), 16)
         self.assertEqual(sorted(data['results']), [(0, 1, 3, 0), (2, 3, 1, 1)])
-        self.assertEqual(data['remaining'], [])
+        self.assertEqual(len(data['remaining']), 62)
+
+    def test_incomplete_calendar_cannot_claim_first_phase_is_finished(self):
+        calendar = ApiCache.objects.get(cache_key='json-round:372:2:0')
+        calendar.payload.pop()
+        calendar.save()
+        out = forecast(self.league)
+        self.assertFalse(out['available'])
+        self.assertIn('calendário', out['reason'])
 
     def test_projecao_do_paulistao_inclui_rebaixamento(self):
         ApiCache.objects.create(cache_key='json-round:372:2:1', kind='json-round', payload=[evento(1, 101, 102, 1, 0, ts=1), evento(2, 103, 104, 0, 0, status='notstarted', ts=5)], fetched_at=timezone.now())

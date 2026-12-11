@@ -36,6 +36,16 @@ class ConfrontoTests(SimpleTestCase):
         self.assertEqual(leg_order(dict(legs=2, second_leg_home='second'), 0, 1), [(0, 1), (1, 0)])
         self.assertEqual(leg_order(dict(legs=1), 0, 1), [(0, 1)])
 
+    def test_known_home_orientation_overrides_participant_order(self):
+        from unittest.mock import patch
+        # Team 0 won 5-0 at home, despite being listed first in a bracket
+        # whose default would put team 1 at home in the first leg.
+        games = []
+        with patch('apps.predictions.tournament_sim.sample_goals', return_value=0):
+            winner = play_tie(self.rng, self.model, *self.flat, dict(legs=2), 0, 1, [(0, 1, 5, 0)], games_out=games)
+        self.assertEqual(winner, 0)
+        self.assertEqual(games, [(0, 1, 5, 0), (1, 0, 0, 0)])
+
     def test_pontos_saldo_decide_antes_dos_penaltis_e_sem_prorrogacao(self):
         # b vence a ida por 3 x 0, a vence a volta por 1 x 0: 3 pontos para cada; saldo 3 x 1 decide por b
         known = [(1, 0, 3, 0), (0, 1, 1, 0)]
@@ -44,6 +54,18 @@ class ConfrontoTests(SimpleTestCase):
 
 
 class TorneioTests(SimpleTestCase):
+    def test_return_home_uses_goal_difference_accumulated_in_knockout(self):
+        teams = [dict(equipe(), points=10, wins=3, played=4) for _ in range(4)]
+        teams[0].update(goals_for=5, goals_against=2, goal_diff=3)
+        teams[1].update(goals_for=3, goals_against=2, goal_diff=1)
+        spec = dict(table=dict(advance={None: 4}), rounds=[
+            dict(id='SF', name='Semifinal', legs=1, pairs=[('S1', 'S4'), ('S2', 'S3')]),
+            dict(id='F', name='Final', legs=2, second_leg_home='best_points', pairs=[('W:SF1', 'W:SF2')])])
+        known = {'SF1': dict(pair=(0, 3), winner=0, legs=[(0, 3, 1, 0)]),
+                 'SF2': dict(pair=(1, 2), winner=1, legs=[(1, 2, 5, 0)])}
+        result = simulate_tournament(teams, [], [], spec, known_ties=known, fixed_table={None: [0, 1, 2, 3]}, simulations=1)
+        self.assertEqual(result['ties']['F1'][0]['pair'], [1, 0])
+
     def formato(self):
         teams = [equipe('A') for _ in range(5)] + [equipe('B') for _ in range(5)]
         remaining = [(a, b) for a in range(5) for b in range(5, 10)]

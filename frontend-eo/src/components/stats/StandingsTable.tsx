@@ -67,7 +67,7 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
                     : qualifyingCount && i < qualifyingCount
                       ? { borderLeft: "3px solid #10b981" }
                       : undefined
-                } title={s.tied ? "Posição compartilhada conforme o regulamento" : s.zone_description ?? undefined}>{s.position ?? i + 1}{s.playoff_required ? "*" : ""}</td>
+                } title={s.tied ? "Posição compartilhada conforme o regulamento" : s.zone_footnote ?? s.zone_description ?? undefined}>{s.position ?? i + 1}{s.playoff_required || s.zone_footnote ? "*" : ""}</td>
                 <td className="py-2">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">{s.team_id ? (
                     <Link to={`/times/${s.team_id}`} className="flex items-center gap-2 hover:underline">
@@ -118,6 +118,9 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
       </div>
 
       {standings[0]?.rules_notice && <p className="mt-3 text-xs leading-relaxed text-stone-500">{standings[0].rules_notice}</p>}
+      {Array.from(new Set(standings.map((s) => s.zone_footnote).filter(Boolean))).map((nota) => (
+        <p key={nota} className="mt-3 text-xs leading-relaxed text-stone-500">{nota}</p>
+      ))}
       {zonas.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-500">
           {zonas.map(([descricao, cor]) => (

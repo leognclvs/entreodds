@@ -68,6 +68,20 @@ class SeasonForecastTests(TestCase):
         self.assertEqual(result['remaining_matches'], 1)
         self.assertEqual(result['teams'][0]['points_current'], 3)
 
+    def test_playoff_result_is_not_counted_again_in_regular_season(self):
+        c.Match.objects.create(competition=self.competition, season=self.season, home_team=self.teams[0], away_team=self.teams[1],
+                               home_score=4, away_score=0, date=timezone.now(), status='finished',
+                               source_coverage={'round_info': {'slug': 'final', 'name': 'Final'}})
+        result = forecast(self.league)
+        self.assertTrue(result['available'])
+        self.assertEqual(result['remaining_matches'], 2)
+        self.assertEqual(result['teams'][0]['points_current'], 0)
+
+    def test_empty_regular_round_slug_is_not_mistaken_for_knockout(self):
+        c.Match.objects.create(competition=self.competition, season=self.season, home_team=self.teams[0], away_team=self.teams[1],
+                               home_score=1, away_score=0, date=timezone.now(), status='finished', source_coverage={'round_info': {'slug': ''}})
+        self.assertEqual(forecast(self.league)['remaining_matches'], 1)
+
     def test_live_game_does_not_hide_missing_historical_results(self):
         self.live_snapshot()
         for row in self.source.payload[0]['rows']:
@@ -113,6 +127,18 @@ class SeasonForecastTests(TestCase):
         self.assertEqual(data['teams'][0]['points_maximum'], 6)
         self.assertEqual(data['league_points_remaining_min'], 4)
         self.assertEqual(data['league_points_remaining_max'], 6)
+
+    def test_duplicate_participant_ids_do_not_produce_probabilities(self):
+        self.source.payload[0]['rows'][1]['team'] = self.source.payload[0]['rows'][0]['team']
+        self.source.save()
+        result = forecast(self.league)
+        self.assertFalse(result['available'])
+        self.assertIn('duplicados', result['reason'])
+
+    def test_official_regulations_source_is_exposed_when_no_direct_url_is_set(self):
+        self.competition.format_config['sources'] = {'regulations': 'https://example.com/official-regulations.pdf'}
+        self.competition.save()
+        self.assertEqual(forecast(self.league)['regulation_url'], 'https://example.com/official-regulations.pdf')
 
     def test_incomplete_history_cannot_generate_a_forecast(self):
         self.source.payload[0]['rows'][0]['matches'] = 1
@@ -224,6 +250,16 @@ class FastCacheTests(SeasonForecastTests):
     def finished(self, hg=1, ag=0):
         return c.Match.objects.create(competition=self.competition, season=self.season, home_team=self.teams[0], away_team=self.teams[1], home_team_name='Team 0',
                                       away_team_name='Team 1', home_score=hg, away_score=ag, status='finished', date=timezone.now() - timedelta(days=2), sofascore_id=5001)
+
+    def test_offsetting_score_corrections_do_not_reuse_fast_cache(self):
+        from .season_forecast import fast_cache_key
+        first = self.finished(hg=1, ag=0)
+        second = c.Match.objects.create(competition=self.competition, season=self.season, home_team=self.teams[1], away_team=self.teams[0],
+                                        home_score=2, away_score=0, status='finished', date=timezone.now())
+        before = fast_cache_key(self.league, None)[0]
+        c.Match.objects.filter(pk=first.pk).update(home_score=2)
+        c.Match.objects.filter(pk=second.pk).update(home_score=1)
+        self.assertNotEqual(fast_cache_key(self.league, None)[0], before)
 
     def test_identical_call_is_served_from_cache_with_few_queries(self):
         _, first = self.calls()

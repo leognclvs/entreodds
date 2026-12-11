@@ -1,0 +1,72 @@
+{
+  "sources": [
+    {
+      "competition": "Premier League 2026/27",
+      "sections": [
+        "C.1-C.7",
+        "C.14",
+        "C.17"
+      ],
+      "url": "https://resources.premierleague.pulselive.com/premierleague/document/2026/10/22/24902579-d9e8-44b3-a9e4-777c7b3d7134/TM2040_PL-Handbook-and-Collateral-2026-27_Digital_21.10.pdf"
+    },
+    {
+      "competition": "Brasileirão Série A 2026",
+      "sections": [
+        "Art. 6-8",
+        "Art. 14-15"
+      ],
+      "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2026_c984f8cf05.pdf"
+    },
+    {
+      "competition": "Brasileirão Série B 2026",
+      "sections": [
+        "Art. 5",
+        "Art. 11-14"
+      ],
+      "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf"
+    },
+    {
+      "competition": "Bundesliga 2026/27",
+      "sections": [
+        "§2-4"
+      ],
+      "url": "https://media.dfl.de/sites/2/2026/06/Spielordnung-SpOL-2026-06-11-Stand.pdf"
+    },
+    {
+      "competition": "Primeira Liga 2026/27",
+      "sections": [
+        "Art. 17-18"
+      ],
+      "url": "https://www.ligaportugal.pt/backoffice/assets/20260701_RC_2026_27_f53785bcd4.pdf"
+    },
+    {
+      "competition": "Paulistão 2026",
+      "sections": [
+        "Art. 9-16"
+      ],
+      "url": "https://futebolpaulista.com.br/Repositorio/Noticia/30548/30548_0.pdf"
+    },
+    {
+      "competition": "Paranaense 2026",
+      "sections": [
+        "Art. 8-13"
+      ],
+      "url": "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2023/09/19162139/REC-1a-Divisao-2026.pdf"
+    },
+    {
+      "competition": "Paranaense RGCP 2026",
+      "sections": [
+        "Art. 12"
+      ],
+      "url": "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2025/12/19175333/RGCP-2026.pdf"
+    }
+  ],
+  "scope": "49 active season endpoints reviewed; 7 available projections compared with the listed rules. Other formats remain unavailable.",
+  "assumptions": [
+    "The project decision to redistribute Brazilian qualification slots in a cascade remains in force; this review does not claim new confirmation from CBF.",
+    "Card counts, drawn lots and neutral tiebreak playoffs are not predicted.",
+    "Models are experimental, without validated historical calibration."
+  ],
+  "available": 7,
+  "problems": 0
+}

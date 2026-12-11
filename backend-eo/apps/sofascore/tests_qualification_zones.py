@@ -54,7 +54,7 @@ class FaixasTests(TestCase):
         self.assertEqual(textos[5:7], ["Copa Libertadores Qualification"] * 2)
         self.assertEqual(textos[7:13], ["Copa Sudamericana"] * 6)
         self.assertEqual(textos[13:15], [None] * 2)
-        self.assertEqual(textos[15], "Copa Libertadores (vaga da Copa do Brasil)")  # Grêmio, vice da Copa
+        self.assertEqual(textos[15], "Copa Libertadores")  # Grêmio, vice da Copa (nota de rodapé à parte)
         self.assertEqual(textos[16:], ["Rebaixamento"] * 4)
         self.assertEqual((out[0]["zone_color"], out[5]["zone_color"], out[7]["zone_color"], out[16]["zone_color"]),
                          ("#10b981", "#84cc16", "#3b82f6", "#ef4444"))
@@ -62,7 +62,7 @@ class FaixasTests(TestCase):
     def test_vice_da_copa_fica_com_a_vaga_direta_quando_o_campeao_ganhou_a_libertadores(self):
         self.temporada(libertadores_winner=PALMEIRAS, continental_definido=True)
         out = {r["team_id"]: r for r in regulation_zones(linhas(), LIGA)}
-        self.assertEqual(out[GREMIO]["zone_description"], "Copa Libertadores (vaga da Copa do Brasil)")
+        self.assertEqual(out[GREMIO]["zone_description"], "Copa Libertadores"); self.assertIn("§5º", out[GREMIO]["zone_footnote"])
         self.assertEqual(out[GREMIO]["zone_color"], out["1"]["zone_color"])
 
     def test_outra_liga_nao_muda(self):

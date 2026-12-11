@@ -1,0 +1,4847 @@
+[
+  {
+    "slug": "premier-league-2627",
+    "seconds": 7.68,
+    "problems": [],
+    "result": {
+      "available": true,
+      "supported": true,
+      "columns": [
+        {
+          "id": "champion",
+          "label": "Campeão",
+          "positions": [
+            1
+          ],
+          "color": "#b8860b",
+          "kind": "champion"
+        },
+        {
+          "id": "b7f44c01-84d5-4e85-a2f0-8d79bec34153",
+          "label": "Zona de rebaixamento — três últimos",
+          "positions": [
+            18,
+            19,
+            20
+          ],
+          "color": "#dc2626",
+          "kind": "relegation"
+        },
+        {
+          "id": "837311f0-b5c4-4746-b57f-28715300bda3",
+          "label": "Europa League — posição-base provisória; depende de EPS e copas",
+          "positions": [
+            5
+          ],
+          "color": "#f97316",
+          "kind": "classification"
+        },
+        {
+          "id": "ffee8e98-5409-461b-8fb8-4138c68836ad",
+          "label": "Champions League — vagas padrão; classificação provisória",
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "color": "#2563eb",
+          "kind": "classification"
+        }
+      ],
+      "model_version": "5-live-conditioned-gamma-poisson-fixture-proofs",
+      "teams": [
+        {
+          "team_id": "42",
+          "probabilities": {
+            "champion": 0.4066666666666667,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.0,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.057666666666666665,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.8543333333333333
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 31,
+          "points_remaining": 72,
+          "points_maximum": 103
+        },
+        {
+          "team_id": "17",
+          "probabilities": {
+            "champion": 0.12266666666666666,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.0,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.12433333333333334,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.5763333333333334
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 27,
+          "points_remaining": 72,
+          "points_maximum": 99
+        },
+        {
+          "team_id": "44",
+          "probabilities": {
+            "champion": 0.04,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.0003333333333333333,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.1225,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.36466666666666664
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 25,
+          "points_remaining": 72,
+          "points_maximum": 97
+        },
+        {
+          "team_id": "30",
+          "probabilities": {
+            "champion": 0.26,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.0,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.08266666666666667,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.7816666666666666
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 24,
+          "points_remaining": 72,
+          "points_maximum": 96
+        },
+        {
+          "team_id": "34",
+          "probabilities": {
+            "champion": 0.029333333333333333,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.0006666666666666666,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.11016666666666666,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.28
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 23,
+          "points_remaining": 72,
+          "points_maximum": 95
+        },
+        {
+          "team_id": "50",
+          "probabilities": {
+            "champion": 0.10033333333333333,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.0,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.13166666666666665,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.5596666666666666
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 22,
+          "points_remaining": 72,
+          "points_maximum": 94
+        },
+        {
+          "team_id": "38",
+          "probabilities": {
+            "champion": 0.011666666666666667,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.005333333333333333,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.08366666666666667,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.16233333333333333
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 22,
+          "points_remaining": 72,
+          "points_maximum": 94
+        },
+        {
+          "team_id": "60",
+          "probabilities": {
+            "champion": 0.013333333333333334,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.005666666666666667,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.098,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.16366666666666665
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 22,
+          "points_remaining": 72,
+          "points_maximum": 94
+        },
+        {
+          "team_id": "96",
+          "probabilities": {
+            "champion": 0.011333333333333334,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.004333333333333333,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.07833333333333334,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.144
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 21,
+          "points_remaining": 72,
+          "points_maximum": 93
+        },
+        {
+          "team_id": "33",
+          "probabilities": {
+            "champion": 0.0026666666666666666,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.020666666666666667,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.03133333333333333,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.03966666666666667
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 20,
+          "points_remaining": 72,
+          "points_maximum": 92
+        },
+        {
+          "team_id": "40",
+          "probabilities": {
+            "champion": 0.0006666666666666666,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.05366666666666667,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.026333333333333334,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.024
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 19,
+          "points_remaining": 72,
+          "points_maximum": 91
+        },
+        {
+          "team_id": "39",
+          "probabilities": {
+            "champion": 0.001,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.048666666666666664,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.023,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.027
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 19,
+          "points_remaining": 72,
+          "points_maximum": 91
+        },
+        {
+          "team_id": "48",
+          "probabilities": {
+            "champion": 0.0003333333333333333,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.083,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.015333333333333332,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.012666666666666666
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 18,
+          "points_remaining": 72,
+          "points_maximum": 90
+        },
+        {
+          "team_id": "11",
+          "probabilities": {
+            "champion": 0.0,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.38033333333333336,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.0016666666666666668,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.0006666666666666666
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 15,
+          "points_remaining": 72,
+          "points_maximum": 87
+        },
+        {
+          "team_id": "14",
+          "probabilities": {
+            "champion": 0.0,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.11666666666666667,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.008,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.006
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 14,
+          "points_remaining": 72,
+          "points_maximum": 86
+        },
+        {
+          "team_id": "43",
+          "probabilities": {
+            "champion": 0.0,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.22833333333333333,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.004,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.0016666666666666668
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 13,
+          "points_remaining": 72,
+          "points_maximum": 85
+        },
+        {
+          "team_id": "32",
+          "probabilities": {
+            "champion": 0.0,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.47833333333333333,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.0003333333333333333,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.0003333333333333333
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 12,
+          "points_remaining": 72,
+          "points_maximum": 84
+        },
+        {
+          "team_id": "41",
+          "probabilities": {
+            "champion": 0.0,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.357,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.0006666666666666666,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.0006666666666666666
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 12,
+          "points_remaining": 72,
+          "points_maximum": 84
+        },
+        {
+          "team_id": "35",
+          "probabilities": {
+            "champion": 0.0,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.481,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.0003333333333333333,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.0006666666666666666
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 11,
+          "points_remaining": 72,
+          "points_maximum": 83
+        },
+        {
+          "team_id": "7",
+          "probabilities": {
+            "champion": 0.0,
+            "b7f44c01-84d5-4e85-a2f0-8d79bec34153": 0.736,
+            "837311f0-b5c4-4746-b57f-28715300bda3": 0.0,
+            "ffee8e98-5409-461b-8fb8-4138c68836ad": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 24,
+          "points_current": 8,
+          "points_remaining": 72,
+          "points_maximum": 80
+        }
+      ],
+      "simulations": 3000,
+      "remaining_matches": 240,
+      "sample_games_min": 14,
+      "sample_games_max": 14,
+      "season_games_per_team": 38,
+      "fetched_at": "2026-12-10T02:14:35.684715+00:00",
+      "generated_at": "2026-12-11T15:55:58.333248+00:00",
+      "stale": true,
+      "notes": [
+        "Estimativas por simulação dos jogos restantes, com gols, desempenho da temporada e mando de campo. Não são garantias.",
+        "A força ofensiva e defensiva é ajustada pelos adversários enfrentados e varia entre as temporadas simuladas, considerando a incerteza da amostra. Não usamos reputação do clube nem resultados de outras temporadas.",
+        "Modelo Gamma-Poisson aproximado, ainda sem validação histórica de calibração. As porcentagens expressam estimativas deste modelo.",
+        "0% e 100% só aparecem quando comprovados por limites matemáticos de pontos, vitórias e posições, inclusive pela combinação de resultados entre os jogos que faltam (quem joga contra quem), considerando os resultados e ajustes atuais. Sem comprovação, extremos da amostra aparecem como <0,1% ou >99,9%. Alterações de regulamento ou novas punições podem modificar essas conclusões.",
+        "No turno e returno, os confrontos restantes são reconstruídos a partir dos participantes e dos jogos encerrados, sem depender de datas já publicadas.",
+        "Vagas em copas representam as faixas atuais da tabela e podem mudar por títulos em outras competições, elegibilidade e regulamento.",
+        "Playoffs indicam a chance de disputar a repescagem; não a chance de vencê-la.",
+        "Desempates por cartões, sorteio ou jogo extra não são previstos: empates remanescentes dividem a probabilidade entre os clubes.",
+        "Nos jogos ao vivo, o placar atual é preservado e só os gols do tempo restante são simulados. O cálculo acompanha gols, correções de placar e a passagem do tempo confirmado pela fonte. Sem relógio disponível, o tempo restante não é reduzido.",
+        "Pontos provisórios não são somados duas vezes. As comprovações de 0% e 100% usam os jogos encerrados; um placar ao vivo não é considerado definitivo."
+      ],
+      "regulation_url": "https://resources.premierleague.pulselive.com/premierleague/document/2026/10/22/24902579-d9e8-44b3-a9e4-777c7b3d7134/TM2040_PL-Handbook-and-Collateral-2026-27_Digital_21.10.pdf",
+      "unresolved_ties": 2,
+      "experimental": true,
+      "live_matches": 0,
+      "live_updated_at": null,
+      "league_points_remaining_min": 480,
+      "league_points_remaining_max": 720,
+      "scenario": false,
+      "table": null
+    }
+  },
+  {
+    "slug": "serie-a",
+    "seconds": 2.12,
+    "problems": [],
+    "result": {
+      "available": true,
+      "supported": true,
+      "columns": [
+        {
+          "id": "champion",
+          "label": "Campeão",
+          "positions": [
+            1
+          ],
+          "color": "#b8860b",
+          "kind": "champion"
+        },
+        {
+          "id": "zone-0",
+          "label": "Libertadores",
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "color": "#10b981",
+          "kind": "qualification"
+        },
+        {
+          "id": "zone-1",
+          "label": "Pré-Libertadores",
+          "positions": [
+            6,
+            7
+          ],
+          "color": "#84cc16",
+          "kind": "qualification"
+        },
+        {
+          "id": "zone-2",
+          "label": "Sul-Americana",
+          "positions": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "color": "#3b82f6",
+          "kind": "qualification"
+        },
+        {
+          "id": "zone-3",
+          "label": "Rebaixamento direto",
+          "positions": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "color": "#ef4444",
+          "kind": "source_zone"
+        }
+      ],
+      "model_version": "5-live-conditioned-gamma-poisson-fixture-proofs",
+      "teams": [
+        {
+          "team_id": "5981",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 1,
+            "zone-3": 0,
+            "champion": 1
+          },
+          "certainties": {
+            "champion": {
+              "value": 1,
+              "best_position": 1,
+              "worst_position": 1,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 1º e 1º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 1,
+              "worst_position": 1,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 1º e 1º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 1,
+              "best_position": 1,
+              "worst_position": 1,
+              "reason": "Termina sempre entre o 1º e o 5º: com o campeão da Libertadores no topo, essa faixa vai à fase de grupos. A posição final só pode ficar entre 1º e 1º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 1,
+              "worst_position": 1,
+              "reason": "Nessa faixa a vaga é direta. A posição final só pode ficar entre 1º e 1º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 1,
+              "worst_position": 1,
+              "reason": "Classificado à Libertadores, fica fora da Sul-Americana. A posição final só pode ficar entre 1º e 1º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 82,
+          "points_remaining": 0,
+          "points_maximum": 82
+        },
+        {
+          "team_id": "1963",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 1,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 2,
+              "worst_position": 2,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 2º e 2º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 2,
+              "worst_position": 2,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 2º e 2º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 1,
+              "best_position": 2,
+              "worst_position": 2,
+              "reason": "Não pode mais ser rebaixado e é finalista da Copa do Brasil: vaga direta garantida. A posição final só pode ficar entre 2º e 2º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 2,
+              "worst_position": 2,
+              "reason": "Finalista da Copa do Brasil: tem a vaga direta ou a perde; nunca a preliminar. A posição final só pode ficar entre 2º e 2º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 2,
+              "worst_position": 2,
+              "reason": "Finalista da Copa do Brasil: ou vai à Libertadores ou cai; não disputa a Sul-Americana. A posição final só pode ficar entre 2º e 2º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 75,
+          "points_remaining": 0,
+          "points_maximum": 75
+        },
+        {
+          "team_id": "1954",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 1,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 3,
+              "worst_position": 3,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 3º e 3º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 3,
+              "worst_position": 3,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 3º e 3º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 1,
+              "best_position": 3,
+              "worst_position": 3,
+              "reason": "Termina sempre entre o 1º e o 5º: com o campeão da Libertadores no topo, essa faixa vai à fase de grupos. A posição final só pode ficar entre 3º e 3º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 3,
+              "worst_position": 3,
+              "reason": "Nessa faixa a vaga é direta. A posição final só pode ficar entre 3º e 3º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 3,
+              "worst_position": 3,
+              "reason": "Classificado à Libertadores, fica fora da Sul-Americana. A posição final só pode ficar entre 3º e 3º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 72,
+          "points_remaining": 0,
+          "points_maximum": 72
+        },
+        {
+          "team_id": "1961",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 1,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 4,
+              "worst_position": 4,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 4º e 4º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 4,
+              "worst_position": 4,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 4º e 4º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 1,
+              "best_position": 4,
+              "worst_position": 4,
+              "reason": "Termina sempre entre o 1º e o 5º: com o campeão da Libertadores no topo, essa faixa vai à fase de grupos. A posição final só pode ficar entre 4º e 4º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 4,
+              "worst_position": 4,
+              "reason": "Nessa faixa a vaga é direta. A posição final só pode ficar entre 4º e 4º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 4,
+              "worst_position": 4,
+              "reason": "Classificado à Libertadores, fica fora da Sul-Americana. A posição final só pode ficar entre 4º e 4º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 63,
+          "points_remaining": 0,
+          "points_maximum": 63
+        },
+        {
+          "team_id": "1955",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 1,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 5,
+              "worst_position": 5,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 5º e 5º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 5,
+              "worst_position": 5,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 5º e 5º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 1,
+              "best_position": 5,
+              "worst_position": 5,
+              "reason": "Termina sempre entre o 1º e o 5º: com o campeão da Libertadores no topo, essa faixa vai à fase de grupos. A posição final só pode ficar entre 5º e 5º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 5,
+              "worst_position": 5,
+              "reason": "Nessa faixa a vaga é direta. A posição final só pode ficar entre 5º e 5º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 5,
+              "worst_position": 5,
+              "reason": "Classificado à Libertadores, fica fora da Sul-Americana. A posição final só pode ficar entre 5º e 5º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 60,
+          "points_remaining": 0,
+          "points_maximum": 60
+        },
+        {
+          "team_id": "1967",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 1,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 6,
+              "worst_position": 6,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 6º e 6º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 6,
+              "worst_position": 6,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 6º e 6º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 6,
+              "worst_position": 6,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 6º e 6º."
+            },
+            "zone-1": {
+              "value": 1,
+              "best_position": 6,
+              "worst_position": 6,
+              "reason": "Termina sempre entre o 6º e o 7º: preliminar da Libertadores. A posição final só pode ficar entre 6º e 6º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 6,
+              "worst_position": 6,
+              "reason": "Classificado à Libertadores, fica fora da Sul-Americana. A posição final só pode ficar entre 6º e 6º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 58,
+          "points_remaining": 0,
+          "points_maximum": 58
+        },
+        {
+          "team_id": "1968",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 1,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 7,
+              "worst_position": 7,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 7º e 7º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 7,
+              "worst_position": 7,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 7º e 7º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 7,
+              "worst_position": 7,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 7º e 7º."
+            },
+            "zone-1": {
+              "value": 1,
+              "best_position": 7,
+              "worst_position": 7,
+              "reason": "Termina sempre entre o 6º e o 7º: preliminar da Libertadores. A posição final só pode ficar entre 7º e 7º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 7,
+              "worst_position": 7,
+              "reason": "Classificado à Libertadores, fica fora da Sul-Americana. A posição final só pode ficar entre 7º e 7º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 56,
+          "points_remaining": 0,
+          "points_maximum": 56
+        },
+        {
+          "team_id": "1999",
+          "probabilities": {
+            "zone-2": 1,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 8,
+              "worst_position": 8,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 8º e 8º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 8,
+              "worst_position": 8,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 8º e 8º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 8,
+              "worst_position": 8,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 8º e 8º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 8,
+              "worst_position": 8,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 8º e 8º."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 8,
+              "worst_position": 8,
+              "reason": "Termina sempre entre o 8º e o 13º: vaga na Sul-Americana. A posição final só pode ficar entre 8º e 8º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 53,
+          "points_remaining": 0,
+          "points_maximum": 53
+        },
+        {
+          "team_id": "1974",
+          "probabilities": {
+            "zone-2": 1,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 9,
+              "worst_position": 9,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 9º e 9º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 9,
+              "worst_position": 9,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 9º e 9º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 9,
+              "worst_position": 9,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 9º e 9º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 9,
+              "worst_position": 9,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 9º e 9º."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 9,
+              "worst_position": 9,
+              "reason": "Termina sempre entre o 8º e o 13º: vaga na Sul-Americana. A posição final só pode ficar entre 9º e 9º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 53,
+          "points_remaining": 0,
+          "points_maximum": 53
+        },
+        {
+          "team_id": "1977",
+          "probabilities": {
+            "zone-2": 1,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 10,
+              "worst_position": 10,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 10º e 10º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 10,
+              "worst_position": 10,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 10º e 10º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 10,
+              "worst_position": 10,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 10º e 10º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 10,
+              "worst_position": 10,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 10º e 10º."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 10,
+              "worst_position": 10,
+              "reason": "Termina sempre entre o 8º e o 13º: vaga na Sul-Americana. A posição final só pode ficar entre 10º e 10º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 52,
+          "points_remaining": 0,
+          "points_maximum": 52
+        },
+        {
+          "team_id": "1981",
+          "probabilities": {
+            "zone-2": 1,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 11,
+              "worst_position": 11,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 11º e 11º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 11,
+              "worst_position": 11,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 11º e 11º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 11,
+              "worst_position": 11,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 11º e 11º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 11,
+              "worst_position": 11,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 11º e 11º."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 11,
+              "worst_position": 11,
+              "reason": "Termina sempre entre o 8º e o 13º: vaga na Sul-Americana. A posição final só pode ficar entre 11º e 11º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 49,
+          "points_remaining": 0,
+          "points_maximum": 49
+        },
+        {
+          "team_id": "1957",
+          "probabilities": {
+            "zone-2": 1,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 12,
+              "worst_position": 12,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 12º e 12º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 12,
+              "worst_position": 12,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 12º e 12º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 12,
+              "worst_position": 12,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 12º e 12º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 12,
+              "worst_position": 12,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 12º e 12º."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 12,
+              "worst_position": 12,
+              "reason": "Termina sempre entre o 8º e o 13º: vaga na Sul-Americana. A posição final só pode ficar entre 12º e 12º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 47,
+          "points_remaining": 0,
+          "points_maximum": 47
+        },
+        {
+          "team_id": "1982",
+          "probabilities": {
+            "zone-2": 1,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 13,
+              "worst_position": 13,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 13º e 13º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 13,
+              "worst_position": 13,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 13º e 13º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 13,
+              "worst_position": 13,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 13º e 13º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 13,
+              "worst_position": 13,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 13º e 13º."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 13,
+              "worst_position": 13,
+              "reason": "Termina sempre entre o 8º e o 13º: vaga na Sul-Americana. A posição final só pode ficar entre 13º e 13º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 47,
+          "points_remaining": 0,
+          "points_maximum": 47
+        },
+        {
+          "team_id": "1962",
+          "probabilities": {
+            "zone-2": 0.0,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 14,
+              "worst_position": 14,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 14º e 14º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 14,
+              "worst_position": 14,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 14º e 14º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 14,
+              "worst_position": 14,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 14º e 14º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 14,
+              "worst_position": 14,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 14º e 14º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 44,
+          "points_remaining": 0,
+          "points_maximum": 44
+        },
+        {
+          "team_id": "21982",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 15º e 16º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 15º e 16º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 15º e 16º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 15º e 16º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Não pode terminar entre os 14 primeiros, limite das 6 vagas da Sul-Americana neste cenário. A posição final só pode ficar entre 15º e 16º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 44,
+          "points_remaining": 0,
+          "points_maximum": 44
+        },
+        {
+          "team_id": "5926",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 1,
+            "zone-3": 0,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 15º e 16º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 15º e 16º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 1,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Não pode mais ser rebaixado e é finalista da Copa do Brasil: vaga direta garantida. A posição final só pode ficar entre 15º e 16º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Finalista da Copa do Brasil: tem a vaga direta ou a perde; nunca a preliminar. A posição final só pode ficar entre 15º e 16º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 16,
+              "reason": "Finalista da Copa do Brasil: ou vai à Libertadores ou cai; não disputa a Sul-Americana. A posição final só pode ficar entre 15º e 16º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 44,
+          "points_remaining": 0,
+          "points_maximum": 44
+        },
+        {
+          "team_id": "1958",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 1,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 17,
+              "worst_position": 17,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 17º e 17º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 1,
+              "best_position": 17,
+              "worst_position": 17,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 17º e 17º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 17,
+              "worst_position": 17,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 17º e 17º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 17,
+              "worst_position": 17,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 17º e 17º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 17,
+              "worst_position": 17,
+              "reason": "Não pode terminar entre os 14 primeiros, limite das 6 vagas da Sul-Americana neste cenário. A posição final só pode ficar entre 17º e 17º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 43,
+          "points_remaining": 0,
+          "points_maximum": 43
+        },
+        {
+          "team_id": "1966",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 1,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 18,
+              "worst_position": 18,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 18º e 18º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 1,
+              "best_position": 18,
+              "worst_position": 18,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 18º e 18º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 18,
+              "worst_position": 18,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 18º e 18º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 18,
+              "worst_position": 18,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 18º e 18º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 18,
+              "worst_position": 18,
+              "reason": "Não pode terminar entre os 14 primeiros, limite das 6 vagas da Sul-Americana neste cenário. A posição final só pode ficar entre 18º e 18º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 41,
+          "points_remaining": 0,
+          "points_maximum": 41
+        },
+        {
+          "team_id": "2012",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 1,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 19,
+              "worst_position": 19,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 19º e 19º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 1,
+              "best_position": 19,
+              "worst_position": 19,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 19º e 19º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 19,
+              "worst_position": 19,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 19º e 19º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 19,
+              "worst_position": 19,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 19º e 19º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 19,
+              "worst_position": 19,
+              "reason": "Não pode terminar entre os 14 primeiros, limite das 6 vagas da Sul-Americana neste cenário. A posição final só pode ficar entre 19º e 19º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 32,
+          "points_remaining": 0,
+          "points_maximum": 32
+        },
+        {
+          "team_id": "21845",
+          "probabilities": {
+            "zone-2": 0,
+            "zone-1": 0,
+            "zone-0": 0,
+            "zone-3": 1,
+            "champion": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 20,
+              "worst_position": 20,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 20º e 20º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-3": {
+              "value": 1,
+              "best_position": 20,
+              "worst_position": 20,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 20º e 20º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 20,
+              "worst_position": 20,
+              "reason": "Não pode terminar entre o 1º e o 5º, a faixa da fase de grupos pela tabela. A posição final só pode ficar entre 20º e 20º."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 20,
+              "worst_position": 20,
+              "reason": "Não pode terminar entre o 6º e o 7º, a faixa da preliminar. A posição final só pode ficar entre 20º e 20º."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 20,
+              "worst_position": 20,
+              "reason": "Não pode terminar entre os 14 primeiros, limite das 6 vagas da Sul-Americana neste cenário. A posição final só pode ficar entre 20º e 20º."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 25,
+          "points_remaining": 0,
+          "points_maximum": 25
+        }
+      ],
+      "simulations": 1,
+      "remaining_matches": 0,
+      "sample_games_min": 38,
+      "sample_games_max": 38,
+      "season_games_per_team": 38,
+      "fetched_at": "2026-12-10T00:19:36.694559+00:00",
+      "generated_at": "2026-12-11T15:56:00.447677+00:00",
+      "stale": true,
+      "notes": [
+        "Estimativas por simulação dos jogos restantes, com gols, desempenho da temporada e mando de campo. Não são garantias.",
+        "A força ofensiva e defensiva é ajustada pelos adversários enfrentados e varia entre as temporadas simuladas, considerando a incerteza da amostra. Não usamos reputação do clube nem resultados de outras temporadas.",
+        "Modelo Gamma-Poisson aproximado, ainda sem validação histórica de calibração. As porcentagens expressam estimativas deste modelo.",
+        "0% e 100% só aparecem quando comprovados por limites matemáticos de pontos, vitórias e posições, inclusive pela combinação de resultados entre os jogos que faltam (quem joga contra quem), considerando os resultados e ajustes atuais. Sem comprovação, extremos da amostra aparecem como <0,1% ou >99,9%. Alterações de regulamento ou novas punições podem modificar essas conclusões.",
+        "No turno e returno, os confrontos restantes são reconstruídos a partir dos participantes e dos jogos encerrados, sem depender de datas já publicadas.",
+        "Vagas à Libertadores 2027 pelo regulamento da CBF (Art. 6º a 8º), com Palmeiras campeão da Libertadores 2026: o título continental ocupa uma vaga e libera a vaga nacional, que volta à tabela. Hoje, pela tabela: fase de grupos do 1º ao 5º (incluindo o campeão continental); preliminar do 6º ao 7º; Sul-Americana do 8º ao 13º.",
+        "Copa do Brasil 2026 decidida: Palmeiras é campeão da Copa e também campeão continental, então já tem vaga pelo título continental. A vaga direta da Copa passa ao vice, Grêmio (Art. 6º, §5º), com direito à fase de grupos da Libertadores 2027, condicionado à elegibilidade e à permanência na Série A; a vaga preliminar do vice volta à tabela, e essa vaga já está nas faixas acima. Grêmio não disputa a Sul-Americana.",
+        "Playoffs indicam a chance de disputar a repescagem; não a chance de vencê-la.",
+        "Desempates por cartões, sorteio ou jogo extra não são previstos: empates remanescentes dividem a probabilidade entre os clubes.",
+        "Nos jogos ao vivo, o placar atual é preservado e só os gols do tempo restante são simulados. O cálculo acompanha gols, correções de placar e a passagem do tempo confirmado pela fonte. Sem relógio disponível, o tempo restante não é reduzido.",
+        "Pontos provisórios não são somados duas vezes. As comprovações de 0% e 100% usam os jogos encerrados; um placar ao vivo não é considerado definitivo."
+      ],
+      "regulation_url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2026_c984f8cf05.pdf",
+      "unresolved_ties": 1,
+      "experimental": true,
+      "live_matches": 0,
+      "live_updated_at": null,
+      "league_points_remaining_min": 0,
+      "league_points_remaining_max": 0,
+      "scenario": false,
+      "table": null
+    }
+  },
+  {
+    "slug": "bundesliga-2627",
+    "seconds": 3.89,
+    "problems": [],
+    "result": {
+      "available": true,
+      "supported": true,
+      "columns": [
+        {
+          "id": "champion",
+          "label": "Campeão",
+          "positions": [
+            1
+          ],
+          "color": "#b8860b",
+          "kind": "champion"
+        },
+        {
+          "id": "zone-0",
+          "label": "Champions League",
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "color": "#10b981",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-1",
+          "label": "Europa League",
+          "positions": [
+            5
+          ],
+          "color": "#3b82f6",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-2",
+          "label": "Pré-Conference League",
+          "positions": [
+            6
+          ],
+          "color": "#c4b5fd",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-3",
+          "label": "Playoffs de rebaixamento",
+          "positions": [
+            16
+          ],
+          "color": "#f59e0b",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-4",
+          "label": "Rebaixamento direto",
+          "positions": [
+            17,
+            18
+          ],
+          "color": "#ef4444",
+          "kind": "source_zone"
+        }
+      ],
+      "model_version": "5-live-conditioned-gamma-poisson-fixture-proofs",
+      "teams": [
+        {
+          "team_id": "2673",
+          "probabilities": {
+            "champion": 0.12933333333333333,
+            "zone-0": 0.6536666666666666,
+            "zone-1": 0.11966666666666667,
+            "zone-2": 0.08566666666666667,
+            "zone-3": 0.0003333333333333333,
+            "zone-4": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 27,
+          "points_remaining": 66,
+          "points_maximum": 93
+        },
+        {
+          "team_id": "2672",
+          "probabilities": {
+            "champion": 0.543,
+            "zone-0": 0.928,
+            "zone-1": 0.03933333333333333,
+            "zone-2": 0.018666666666666668,
+            "zone-3": 0.0,
+            "zone-4": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 26,
+          "points_remaining": 66,
+          "points_maximum": 92
+        },
+        {
+          "team_id": "2681",
+          "probabilities": {
+            "champion": 0.11533333333333333,
+            "zone-0": 0.6183333333333333,
+            "zone-1": 0.13,
+            "zone-2": 0.09466666666666666,
+            "zone-3": 0.0003333333333333333,
+            "zone-4": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 25,
+          "points_remaining": 66,
+          "points_maximum": 91
+        },
+        {
+          "team_id": "2538",
+          "probabilities": {
+            "champion": 0.07833333333333334,
+            "zone-0": 0.5546666666666666,
+            "zone-1": 0.14633333333333334,
+            "zone-2": 0.107,
+            "zone-3": 0.0,
+            "zone-4": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 24,
+          "points_remaining": 66,
+          "points_maximum": 90
+        },
+        {
+          "team_id": "36360",
+          "probabilities": {
+            "champion": 0.10733333333333334,
+            "zone-0": 0.6376666666666667,
+            "zone-1": 0.11966666666666667,
+            "zone-2": 0.087,
+            "zone-3": 0.0,
+            "zone-4": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 22,
+          "points_remaining": 66,
+          "points_maximum": 88
+        },
+        {
+          "team_id": "2534",
+          "probabilities": {
+            "champion": 0.009666666666666667,
+            "zone-0": 0.187,
+            "zone-1": 0.111,
+            "zone-2": 0.13,
+            "zone-3": 0.003,
+            "zone-4": 0.0016666666666666668
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 19,
+          "points_remaining": 66,
+          "points_maximum": 85
+        },
+        {
+          "team_id": "2674",
+          "probabilities": {
+            "champion": 0.001,
+            "zone-0": 0.059666666666666666,
+            "zone-1": 0.04733333333333333,
+            "zone-2": 0.08433333333333333,
+            "zone-3": 0.017333333333333333,
+            "zone-4": 0.005333333333333333
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 19,
+          "points_remaining": 66,
+          "points_maximum": 85
+        },
+        {
+          "team_id": "2600",
+          "probabilities": {
+            "champion": 0.013,
+            "zone-0": 0.22333333333333333,
+            "zone-1": 0.13966666666666666,
+            "zone-2": 0.14233333333333334,
+            "zone-3": 0.003,
+            "zone-4": 0.0003333333333333333
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 18,
+          "points_remaining": 66,
+          "points_maximum": 84
+        },
+        {
+          "team_id": "2556",
+          "probabilities": {
+            "champion": 0.001,
+            "zone-0": 0.041,
+            "zone-1": 0.03833333333333333,
+            "zone-2": 0.06633333333333333,
+            "zone-3": 0.026,
+            "zone-4": 0.009666666666666667
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 16,
+          "points_remaining": 66,
+          "points_maximum": 82
+        },
+        {
+          "team_id": "2598",
+          "probabilities": {
+            "champion": 0.0013333333333333333,
+            "zone-0": 0.029666666666666668,
+            "zone-1": 0.03666666666666667,
+            "zone-2": 0.05466666666666667,
+            "zone-3": 0.027333333333333334,
+            "zone-4": 0.011666666666666667
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 16,
+          "points_remaining": 66,
+          "points_maximum": 82
+        },
+        {
+          "team_id": "2676",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0036666666666666666,
+            "zone-1": 0.006666666666666667,
+            "zone-2": 0.013333333333333334,
+            "zone-3": 0.10933333333333334,
+            "zone-4": 0.073
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 16,
+          "points_remaining": 66,
+          "points_maximum": 82
+        },
+        {
+          "team_id": "2677",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.018666666666666668,
+            "zone-1": 0.024666666666666667,
+            "zone-2": 0.03966666666666667,
+            "zone-3": 0.036333333333333336,
+            "zone-4": 0.02
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 14,
+          "points_remaining": 66,
+          "points_maximum": 80
+        },
+        {
+          "team_id": "2671",
+          "probabilities": {
+            "champion": 0.0003333333333333333,
+            "zone-0": 0.011,
+            "zone-1": 0.014,
+            "zone-2": 0.018666666666666668,
+            "zone-3": 0.07466666666666667,
+            "zone-4": 0.042666666666666665
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 13,
+          "points_remaining": 66,
+          "points_maximum": 79
+        },
+        {
+          "team_id": "2561",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.028333333333333332,
+            "zone-1": 0.019666666666666666,
+            "zone-2": 0.03966666666666667,
+            "zone-3": 0.043666666666666666,
+            "zone-4": 0.022
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 13,
+          "points_remaining": 66,
+          "points_maximum": 79
+        },
+        {
+          "team_id": "2569",
+          "probabilities": {
+            "champion": 0.0003333333333333333,
+            "zone-0": 0.005333333333333333,
+            "zone-1": 0.007,
+            "zone-2": 0.017,
+            "zone-3": 0.104,
+            "zone-4": 0.06166666666666667
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 13,
+          "points_remaining": 66,
+          "points_maximum": 79
+        },
+        {
+          "team_id": "2530",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.0,
+            "zone-2": 0.0003333333333333333,
+            "zone-3": 0.20466666666666666,
+            "zone-4": 0.5526666666666666
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 7,
+          "points_remaining": 66,
+          "points_maximum": 73
+        },
+        {
+          "team_id": "2547",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.0,
+            "zone-2": 0.0,
+            "zone-3": 0.14266666666666666,
+            "zone-4": 0.7166666666666667
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 7,
+          "points_remaining": 66,
+          "points_maximum": 73
+        },
+        {
+          "team_id": "2527",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.0,
+            "zone-2": 0.0006666666666666666,
+            "zone-3": 0.20733333333333334,
+            "zone-4": 0.4826666666666667
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 5,
+          "points_remaining": 66,
+          "points_maximum": 71
+        }
+      ],
+      "simulations": 3000,
+      "remaining_matches": 198,
+      "sample_games_min": 12,
+      "sample_games_max": 12,
+      "season_games_per_team": 34,
+      "fetched_at": "2026-12-10T10:37:19.749262+00:00",
+      "generated_at": "2026-12-11T15:56:04.353902+00:00",
+      "stale": true,
+      "notes": [
+        "Estimativas por simulação dos jogos restantes, com gols, desempenho da temporada e mando de campo. Não são garantias.",
+        "A força ofensiva e defensiva é ajustada pelos adversários enfrentados e varia entre as temporadas simuladas, considerando a incerteza da amostra. Não usamos reputação do clube nem resultados de outras temporadas.",
+        "Modelo Gamma-Poisson aproximado, ainda sem validação histórica de calibração. As porcentagens expressam estimativas deste modelo.",
+        "0% e 100% só aparecem quando comprovados por limites matemáticos de pontos, vitórias e posições, inclusive pela combinação de resultados entre os jogos que faltam (quem joga contra quem), considerando os resultados e ajustes atuais. Sem comprovação, extremos da amostra aparecem como <0,1% ou >99,9%. Alterações de regulamento ou novas punições podem modificar essas conclusões.",
+        "No turno e returno, os confrontos restantes são reconstruídos a partir dos participantes e dos jogos encerrados, sem depender de datas já publicadas.",
+        "Vagas em copas representam as faixas atuais da tabela e podem mudar por títulos em outras competições, elegibilidade e regulamento.",
+        "Playoffs indicam a chance de disputar a repescagem; não a chance de vencê-la.",
+        "Desempates por cartões, sorteio ou jogo extra não são previstos: empates remanescentes dividem a probabilidade entre os clubes.",
+        "Nos jogos ao vivo, o placar atual é preservado e só os gols do tempo restante são simulados. O cálculo acompanha gols, correções de placar e a passagem do tempo confirmado pela fonte. Sem relógio disponível, o tempo restante não é reduzido.",
+        "Pontos provisórios não são somados duas vezes. As comprovações de 0% e 100% usam os jogos encerrados; um placar ao vivo não é considerado definitivo."
+      ],
+      "regulation_url": "https://media.dfl.de/sites/2/2026/06/Spielordnung-SpOL-2026-06-11-Stand.pdf",
+      "unresolved_ties": 0,
+      "experimental": true,
+      "live_matches": 0,
+      "live_updated_at": null,
+      "league_points_remaining_min": 396,
+      "league_points_remaining_max": 594,
+      "scenario": false,
+      "table": null
+    }
+  },
+  {
+    "slug": "bundesliga-2-2324",
+    "seconds": 0.53,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "bundesliga-2-2425",
+    "seconds": 0.32,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "bundesliga-2-2627",
+    "seconds": 0.32,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "bundesliga-2-2526",
+    "seconds": 0.43,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "3-liga-2425",
+    "seconds": 0.73,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "3-liga-2526",
+    "seconds": 0.35,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "3-liga-2627",
+    "seconds": 0.36,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "3-liga-2324",
+    "seconds": 0.36,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "brasileirao-serie-b-2026",
+    "seconds": 2.29,
+    "problems": [],
+    "result": {
+      "available": true,
+      "supported": true,
+      "columns": [
+        {
+          "id": "champion",
+          "label": "Campeão",
+          "positions": [
+            1
+          ],
+          "color": "#b8860b",
+          "kind": "champion"
+        },
+        {
+          "id": "zone-0",
+          "label": "Acesso direto",
+          "positions": [
+            1,
+            2
+          ],
+          "color": "#10b981",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-1",
+          "label": "Playoffs de acesso",
+          "positions": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "color": "#84cc16",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-2",
+          "label": "Rebaixamento direto",
+          "positions": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "color": "#ef4444",
+          "kind": "source_zone"
+        }
+      ],
+      "model_version": "5-live-conditioned-gamma-poisson-fixture-proofs",
+      "teams": [
+        {
+          "team_id": "135514",
+          "probabilities": {
+            "champion": 1,
+            "zone-0": 1,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 1,
+              "best_position": 1,
+              "worst_position": 1,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 1º e 1º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 1,
+              "best_position": 1,
+              "worst_position": 1,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 1º e 1º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 1,
+              "worst_position": 1,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 1º e 1º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 1,
+              "worst_position": 1,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 1º e 1º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 73,
+          "points_remaining": 0,
+          "points_maximum": 73
+        },
+        {
+          "team_id": "1980",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 1,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 2,
+              "worst_position": 2,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 2º e 2º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 1,
+              "best_position": 2,
+              "worst_position": 2,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 2º e 2º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 2,
+              "worst_position": 2,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 2º e 2º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 2,
+              "worst_position": 2,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 2º e 2º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 71,
+          "points_remaining": 0,
+          "points_maximum": 71
+        },
+        {
+          "team_id": "2021",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 1,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 3,
+              "worst_position": 3,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 3º e 3º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 3,
+              "worst_position": 3,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 3º e 3º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 1,
+              "best_position": 3,
+              "worst_position": 3,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 3º e 3º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 3,
+              "worst_position": 3,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 3º e 3º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 66,
+          "points_remaining": 0,
+          "points_maximum": 66
+        },
+        {
+          "team_id": "2020",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 1,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 4,
+              "worst_position": 4,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 4º e 4º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 4,
+              "worst_position": 4,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 4º e 4º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 1,
+              "best_position": 4,
+              "worst_position": 4,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 4º e 4º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 4,
+              "worst_position": 4,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 4º e 4º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 65,
+          "points_remaining": 0,
+          "points_maximum": 65
+        },
+        {
+          "team_id": "1984",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 1,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 5,
+              "worst_position": 5,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 5º e 5º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 5,
+              "worst_position": 5,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 5º e 5º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 1,
+              "best_position": 5,
+              "worst_position": 5,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 5º e 5º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 5,
+              "worst_position": 5,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 5º e 5º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 62,
+          "points_remaining": 0,
+          "points_maximum": 62
+        },
+        {
+          "team_id": "7314",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 1,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 6,
+              "worst_position": 6,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 6º e 6º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 6,
+              "worst_position": 6,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 6º e 6º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 1,
+              "best_position": 6,
+              "worst_position": 6,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 6º e 6º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 6,
+              "worst_position": 6,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 6º e 6º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 61,
+          "points_remaining": 0,
+          "points_maximum": 61
+        },
+        {
+          "team_id": "22032",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 7,
+              "worst_position": 7,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 7º e 7º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 7,
+              "worst_position": 7,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 7º e 7º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 7,
+              "worst_position": 7,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 7º e 7º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 7,
+              "worst_position": 7,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 7º e 7º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 59,
+          "points_remaining": 0,
+          "points_maximum": 59
+        },
+        {
+          "team_id": "1960",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 8,
+              "worst_position": 8,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 8º e 8º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 8,
+              "worst_position": 8,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 8º e 8º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 8,
+              "worst_position": 8,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 8º e 8º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 8,
+              "worst_position": 8,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 8º e 8º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 58,
+          "points_remaining": 0,
+          "points_maximum": 58
+        },
+        {
+          "team_id": "1959",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 9,
+              "worst_position": 9,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 9º e 9º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 9,
+              "worst_position": 9,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 9º e 9º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 9,
+              "worst_position": 9,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 9º e 9º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 9,
+              "worst_position": 9,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 9º e 9º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 58,
+          "points_remaining": 0,
+          "points_maximum": 58
+        },
+        {
+          "team_id": "39634",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 10,
+              "worst_position": 10,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 10º e 10º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 10,
+              "worst_position": 10,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 10º e 10º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 10,
+              "worst_position": 10,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 10º e 10º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 10,
+              "worst_position": 10,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 10º e 10º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 57,
+          "points_remaining": 0,
+          "points_maximum": 57
+        },
+        {
+          "team_id": "47504",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 11,
+              "worst_position": 11,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 11º e 11º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 11,
+              "worst_position": 11,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 11º e 11º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 11,
+              "worst_position": 11,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 11º e 11º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 11,
+              "worst_position": 11,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 11º e 11º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 53,
+          "points_remaining": 0,
+          "points_maximum": 53
+        },
+        {
+          "team_id": "1979",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 12,
+              "worst_position": 12,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 12º e 12º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 12,
+              "worst_position": 12,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 12º e 12º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 12,
+              "worst_position": 12,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 12º e 12º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 12,
+              "worst_position": 12,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 12º e 12º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 51,
+          "points_remaining": 0,
+          "points_maximum": 51
+        },
+        {
+          "team_id": "342775",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 13,
+              "worst_position": 13,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 13º e 13º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 13,
+              "worst_position": 13,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 13º e 13º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 13,
+              "worst_position": 13,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 13º e 13º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 13,
+              "worst_position": 13,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 13º e 13º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 48,
+          "points_remaining": 0,
+          "points_maximum": 48
+        },
+        {
+          "team_id": "49202",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 14,
+              "worst_position": 14,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 14º e 14º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 14,
+              "worst_position": 14,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 14º e 14º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 14,
+              "worst_position": 14,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 14º e 14º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 14,
+              "worst_position": 14,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 14º e 14º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 47,
+          "points_remaining": 0,
+          "points_maximum": 47
+        },
+        {
+          "team_id": "2011",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 15,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 15º e 15º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 15,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 15º e 15º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 15,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 15º e 15º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 15,
+              "worst_position": 15,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 15º e 15º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 46,
+          "points_remaining": 0,
+          "points_maximum": 46
+        },
+        {
+          "team_id": "2001",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 0
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 16,
+              "worst_position": 16,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 16º e 16º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 16,
+              "worst_position": 16,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 16º e 16º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 16,
+              "worst_position": 16,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 16º e 16º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 0,
+              "best_position": 16,
+              "worst_position": 16,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 16º e 16º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 44,
+          "points_remaining": 0,
+          "points_maximum": 44
+        },
+        {
+          "team_id": "7315",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 1
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 17,
+              "worst_position": 17,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 17º e 17º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 17,
+              "worst_position": 17,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 17º e 17º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 17,
+              "worst_position": 17,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 17º e 17º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 17,
+              "worst_position": 17,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 17º e 17º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 43,
+          "points_remaining": 0,
+          "points_maximum": 43
+        },
+        {
+          "team_id": "2022",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 1
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 18,
+              "worst_position": 18,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 18º e 18º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 18,
+              "worst_position": 18,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 18º e 18º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 18,
+              "worst_position": 18,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 18º e 18º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 18,
+              "worst_position": 18,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 18º e 18º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 35,
+          "points_remaining": 0,
+          "points_maximum": 35
+        },
+        {
+          "team_id": "1973",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 1
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 19,
+              "worst_position": 19,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 19º e 19º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 19,
+              "worst_position": 19,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 19º e 19º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 19,
+              "worst_position": 19,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 19º e 19º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 19,
+              "worst_position": 19,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 19º e 19º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 29,
+          "points_remaining": 0,
+          "points_maximum": 29
+        },
+        {
+          "team_id": "1969",
+          "probabilities": {
+            "champion": 0,
+            "zone-0": 0,
+            "zone-1": 0,
+            "zone-2": 1
+          },
+          "certainties": {
+            "champion": {
+              "value": 0,
+              "best_position": 20,
+              "worst_position": 20,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 20º e 20º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-0": {
+              "value": 0,
+              "best_position": 20,
+              "worst_position": 20,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 20º e 20º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-1": {
+              "value": 0,
+              "best_position": 20,
+              "worst_position": 20,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 20º e 20º; esta faixa comprova o resultado desta coluna."
+            },
+            "zone-2": {
+              "value": 1,
+              "best_position": 20,
+              "worst_position": 20,
+              "reason": "Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre 20º e 20º; esta faixa comprova o resultado desta coluna."
+            }
+          },
+          "games_remaining": 0,
+          "points_current": 15,
+          "points_remaining": 0,
+          "points_maximum": 15
+        }
+      ],
+      "simulations": 1,
+      "remaining_matches": 0,
+      "sample_games_min": 38,
+      "sample_games_max": 38,
+      "season_games_per_team": 38,
+      "fetched_at": "2026-11-30T10:30:35.606283+00:00",
+      "generated_at": "2026-12-11T15:56:10.026600+00:00",
+      "stale": true,
+      "notes": [
+        "Estimativas por simulação dos jogos restantes, com gols, desempenho da temporada e mando de campo. Não são garantias.",
+        "A força ofensiva e defensiva é ajustada pelos adversários enfrentados e varia entre as temporadas simuladas, considerando a incerteza da amostra. Não usamos reputação do clube nem resultados de outras temporadas.",
+        "Modelo Gamma-Poisson aproximado, ainda sem validação histórica de calibração. As porcentagens expressam estimativas deste modelo.",
+        "0% e 100% só aparecem quando comprovados por limites matemáticos de pontos, vitórias e posições, inclusive pela combinação de resultados entre os jogos que faltam (quem joga contra quem), considerando os resultados e ajustes atuais. Sem comprovação, extremos da amostra aparecem como <0,1% ou >99,9%. Alterações de regulamento ou novas punições podem modificar essas conclusões.",
+        "No turno e returno, os confrontos restantes são reconstruídos a partir dos participantes e dos jogos encerrados, sem depender de datas já publicadas.",
+        "Vagas em copas representam as faixas atuais da tabela e podem mudar por títulos em outras competições, elegibilidade e regulamento.",
+        "Playoffs indicam a chance de disputar a repescagem; não a chance de vencê-la.",
+        "Desempates por cartões, sorteio ou jogo extra não são previstos: empates remanescentes dividem a probabilidade entre os clubes.",
+        "Nos jogos ao vivo, o placar atual é preservado e só os gols do tempo restante são simulados. O cálculo acompanha gols, correções de placar e a passagem do tempo confirmado pela fonte. Sem relógio disponível, o tempo restante não é reduzido.",
+        "Pontos provisórios não são somados duas vezes. As comprovações de 0% e 100% usam os jogos encerrados; um placar ao vivo não é considerado definitivo."
+      ],
+      "regulation_url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf",
+      "unresolved_ties": 0,
+      "experimental": true,
+      "live_matches": 0,
+      "live_updated_at": null,
+      "league_points_remaining_min": 0,
+      "league_points_remaining_max": 0,
+      "scenario": false,
+      "table": null
+    }
+  },
+  {
+    "slug": "brasileirao-serie-c-2026",
+    "seconds": 0.21,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "brasileirao-serie-d-2026",
+    "seconds": 0.43,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "bundesliga-2324",
+    "seconds": 0.28,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "bundesliga-2526",
+    "seconds": 0.28,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "bundesliga-2425",
+    "seconds": 0.3,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "recopa-sul-americana-2026",
+    "seconds": 0.09,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "paranaense-2026",
+    "seconds": 0.5,
+    "problems": [],
+    "result": {
+      "available": true,
+      "supported": true,
+      "mixed": true,
+      "columns": [
+        {
+          "id": "qualify",
+          "label": "Classificado às quartas",
+          "kind": "qualify"
+        },
+        {
+          "id": "r:QF",
+          "label": "Disputa: Quartas de final",
+          "kind": "round"
+        },
+        {
+          "id": "r:SF",
+          "label": "Disputa: Semifinal",
+          "kind": "round"
+        },
+        {
+          "id": "r:F",
+          "label": "Disputa: Final",
+          "kind": "round"
+        },
+        {
+          "id": "champion",
+          "label": "Campeão",
+          "kind": "champion"
+        },
+        {
+          "id": "relegated",
+          "label": "Rebaixado",
+          "kind": "relegated"
+        }
+      ],
+      "teams": [
+        {
+          "team_id": "2022",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 1.0,
+            "r:F": 1.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 1.0
+            },
+            "r:F": {
+              "value": 1.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "32780",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "1967",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 1.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 1.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "313924",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "135324",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "21891",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "375853",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "1982",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 1.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 1.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "21892",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "39634",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 1.0,
+            "r:F": 1.0,
+            "champion": 1.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 1.0
+            },
+            "r:F": {
+              "value": 1.0
+            },
+            "champion": {
+              "value": 1.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "344301",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 1.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 1.0
+            }
+          }
+        },
+        {
+          "team_id": "413395",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 1.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 1.0
+            }
+          }
+        }
+      ],
+      "ties": {
+        "RP1": [
+          {
+            "first": "Galo Maringá",
+            "second": "Maringá FC",
+            "probability": 1.0,
+            "advance_first": 0.0
+          }
+        ],
+        "RP2": [
+          {
+            "first": "Clube Andraus Brasil",
+            "second": "Cascavel",
+            "probability": 1.0,
+            "advance_first": 0.0
+          }
+        ],
+        "QF1": [
+          {
+            "first": "Operário-PR",
+            "second": "Azuriz",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ],
+        "QF2": [
+          {
+            "first": "Cianorte",
+            "second": "Coritiba",
+            "probability": 1.0,
+            "advance_first": 0.0
+          }
+        ],
+        "QF3": [
+          {
+            "first": "Independente São Joseense",
+            "second": "Londrina",
+            "probability": 1.0,
+            "advance_first": 0.0
+          }
+        ],
+        "QF4": [
+          {
+            "first": "Athletico",
+            "second": "Foz do Iguaçu",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ],
+        "SF1": [
+          {
+            "first": "Operário-PR",
+            "second": "Coritiba",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ],
+        "SF2": [
+          {
+            "first": "Londrina",
+            "second": "Athletico",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ],
+        "F1": [
+          {
+            "first": "Operário-PR",
+            "second": "Londrina",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ]
+      },
+      "tie_results": {
+        "QF1": {
+          "first": "Operário-PR",
+          "second": "Azuriz",
+          "games_before": 38,
+          "winner": "Operário-PR",
+          "original_first": 0.3835,
+          "original_second": 0.6165
+        },
+        "QF2": {
+          "first": "Cianorte",
+          "second": "Coritiba",
+          "games_before": 36,
+          "winner": "Coritiba",
+          "original_first": 0.4965,
+          "original_second": 0.5035000000000001
+        },
+        "QF3": {
+          "first": "Independente São Joseense",
+          "second": "Londrina",
+          "games_before": 37,
+          "winner": "Londrina",
+          "original_first": 0.2835,
+          "original_second": 0.7165
+        },
+        "QF4": {
+          "first": "Athletico",
+          "second": "Foz do Iguaçu",
+          "games_before": 40,
+          "winner": "Athletico",
+          "original_first": 0.58,
+          "original_second": 0.42000000000000004
+        },
+        "SF1": {
+          "first": "Operário-PR",
+          "second": "Coritiba",
+          "games_before": 48,
+          "winner": "Operário-PR",
+          "original_first": 0.4475,
+          "original_second": 0.5525
+        },
+        "SF2": {
+          "first": "Londrina",
+          "second": "Athletico",
+          "games_before": 49,
+          "winner": "Londrina",
+          "original_first": 0.534,
+          "original_second": 0.46599999999999997
+        },
+        "F1": {
+          "first": "Operário-PR",
+          "second": "Londrina",
+          "games_before": 52,
+          "winner": "Operário-PR",
+          "original_first": 0.3015,
+          "original_second": 0.6985
+        },
+        "RP1": {
+          "first": "Galo Maringá",
+          "second": "Maringá FC",
+          "games_before": 38,
+          "winner": "Maringá FC",
+          "original_first": 0.3225,
+          "original_second": 0.6775
+        },
+        "RP2": {
+          "first": "Clube Andraus Brasil",
+          "second": "Cascavel",
+          "games_before": 41,
+          "winner": "Cascavel",
+          "original_first": 0.4385,
+          "original_second": 0.5615
+        }
+      },
+      "model_version": "tournament-2-known-home-and-campaign",
+      "rounds": [
+        {
+          "id": "RP",
+          "name": "Descenso (playoff de rebaixamento)",
+          "ties": [
+            "RP1",
+            "RP2"
+          ]
+        },
+        {
+          "id": "QF",
+          "name": "Quartas de final",
+          "ties": [
+            "QF1",
+            "QF2",
+            "QF3",
+            "QF4"
+          ]
+        },
+        {
+          "id": "SF",
+          "name": "Semifinal",
+          "ties": [
+            "SF1",
+            "SF2"
+          ]
+        },
+        {
+          "id": "F",
+          "name": "Final",
+          "ties": [
+            "F1"
+          ]
+        }
+      ],
+      "groups": {
+        "2022": "A",
+        "32780": "A",
+        "1967": "A",
+        "313924": "A",
+        "135324": "A",
+        "21891": "A",
+        "375853": "B",
+        "1982": "B",
+        "21892": "B",
+        "39634": "B",
+        "344301": "B",
+        "413395": "B"
+      },
+      "team_names": {
+        "2022": "Londrina",
+        "32780": "Foz do Iguaçu",
+        "1967": "Athletico",
+        "313924": "Independente São Joseense",
+        "135324": "Maringá FC",
+        "21891": "Cascavel",
+        "375853": "Azuriz",
+        "1982": "Coritiba",
+        "21892": "Cianorte",
+        "39634": "Operário-PR",
+        "344301": "Clube Andraus Brasil",
+        "413395": "Galo Maringá"
+      },
+      "simulations": 1,
+      "remaining_matches": 0,
+      "experimental": true,
+      "sample_games_min": 6,
+      "sample_games_max": 6,
+      "fetched_at": "2026-11-04T15:22:00.953403+00:00",
+      "regulation_url": "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2023/09/19162139/REC-1a-Divisao-2026.pdf",
+      "notes": [
+        "Estimativas por simulação da fase de grupos e do mata-mata. Confrontos de ida e volta (quartas, semifinal, final e descenso): vence quem somar mais pontos nos dois jogos. Empatando em pontos, vale o saldo de gols nos dois jogos; persistindo o empate, vão direto aos pênaltis (não há prorrogação nem gol fora). A partida de volta é do melhor ranqueado. Fonte: Regulamento Específico da Competição 2026 da FPF, arts. 9 a 13.",
+        "Nos confrontos já decididos, a probabilidade original é a que o modelo daria antes do primeiro jogo, usando só os resultados anteriores.",
+        "Desempate conforme o RGCP 2026 da FPF, art. 12: vitórias, saldo, gols pró e confronto direto apenas entre dois clubes. Cartões e sorteio não são modelados; empates restantes são sorteados nas simulações.",
+        "Modelo experimental, sem validação histórica de calibração. As porcentagens não são garantias.",
+        "0% e 100% só aparecem quando o resultado já está definido; caso contrário os extremos aparecem como <0,1% ou >99,9%."
+      ]
+    }
+  },
+  {
+    "slug": "champions-league-2627",
+    "seconds": 0.25,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "conference-league-2627",
+    "seconds": 0.29,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "copa-del-rey-2627",
+    "seconds": 0.29,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "coppa-italia-2627",
+    "seconds": 0.37,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "coupe-de-france-2627",
+    "seconds": 0.28,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "dfb-pokal-2627",
+    "seconds": 0.13,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "dfb-pokal-2526",
+    "seconds": 0.14,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "efl-championship-2627",
+    "seconds": 0.4,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "efl-cup-2627",
+    "seconds": 0.23,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "efl-league-one-2627",
+    "seconds": 0.45,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "efl-league-two-2627",
+    "seconds": 0.5,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "europa-league-2627",
+    "seconds": 0.44,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "fa-cup-2627",
+    "seconds": 0.75,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "dfl-supercup-2627",
+    "seconds": 0.27,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "laliga-2627",
+    "seconds": 0.31,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "laliga-2-2627",
+    "seconds": 0.35,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "libertadores-2026",
+    "seconds": 0.2,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "ligue-1-2627",
+    "seconds": 0.25,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "ligue-2-2627",
+    "seconds": 0.39,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "paranaense-2-2026",
+    "seconds": 0.11,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "paulista-a1-2026",
+    "seconds": 0.5,
+    "problems": [],
+    "result": {
+      "available": true,
+      "supported": true,
+      "mixed": true,
+      "columns": [
+        {
+          "id": "qualify",
+          "label": "Classificado às quartas",
+          "kind": "qualify"
+        },
+        {
+          "id": "r:QF",
+          "label": "Disputa: Quartas de final",
+          "kind": "round"
+        },
+        {
+          "id": "r:SF",
+          "label": "Disputa: Semifinal",
+          "kind": "round"
+        },
+        {
+          "id": "r:F",
+          "label": "Disputa: Final",
+          "kind": "round"
+        },
+        {
+          "id": "champion",
+          "label": "Campeão",
+          "kind": "champion"
+        },
+        {
+          "id": "relegated",
+          "label": "Rebaixado",
+          "kind": "relegated"
+        }
+      ],
+      "teams": [
+        {
+          "team_id": "135514",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 1.0,
+            "r:F": 1.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 1.0
+            },
+            "r:F": {
+              "value": 1.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "1963",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 1.0,
+            "r:F": 1.0,
+            "champion": 1.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 1.0
+            },
+            "r:F": {
+              "value": 1.0
+            },
+            "champion": {
+              "value": 1.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "1999",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "21896",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "1957",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 1.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 1.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "1981",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 1.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 1.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "88738",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "1968",
+          "probabilities": {
+            "qualify": 1.0,
+            "r:QF": 1.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 1.0
+            },
+            "r:QF": {
+              "value": 1.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "1972",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "1979",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "21982",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "188777",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "47504",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "6962",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 0.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "team_id": "88736",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 1.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 1.0
+            }
+          }
+        },
+        {
+          "team_id": "1969",
+          "probabilities": {
+            "qualify": 0.0,
+            "r:QF": 0.0,
+            "r:SF": 0.0,
+            "r:F": 0.0,
+            "champion": 0.0,
+            "relegated": 1.0
+          },
+          "certainties": {
+            "qualify": {
+              "value": 0.0
+            },
+            "r:QF": {
+              "value": 0.0
+            },
+            "r:SF": {
+              "value": 0.0
+            },
+            "r:F": {
+              "value": 0.0
+            },
+            "champion": {
+              "value": 0.0
+            },
+            "relegated": {
+              "value": 1.0
+            }
+          }
+        }
+      ],
+      "ties": {
+        "QF1": [
+          {
+            "first": "Palmeiras",
+            "second": "Capivariano",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ],
+        "QF2": [
+          {
+            "first": "Red Bull Bragantino",
+            "second": "São Paulo",
+            "probability": 1.0,
+            "advance_first": 0.0
+          }
+        ],
+        "QF3": [
+          {
+            "first": "Grêmio Novorizontino",
+            "second": "Santos",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ],
+        "QF4": [
+          {
+            "first": "Portuguesa",
+            "second": "Corinthians",
+            "probability": 1.0,
+            "advance_first": 0.0
+          }
+        ],
+        "SF1": [
+          {
+            "first": "Palmeiras",
+            "second": "São Paulo",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ],
+        "SF2": [
+          {
+            "first": "Grêmio Novorizontino",
+            "second": "Corinthians",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ],
+        "F1": [
+          {
+            "first": "Palmeiras",
+            "second": "Grêmio Novorizontino",
+            "probability": 1.0,
+            "advance_first": 1.0
+          }
+        ]
+      },
+      "tie_results": {
+        "QF1": {
+          "first": "Palmeiras",
+          "second": "Capivariano",
+          "games_before": 65,
+          "winner": "Palmeiras",
+          "original_first": 0.721,
+          "original_second": 0.279
+        },
+        "QF2": {
+          "first": "Red Bull Bragantino",
+          "second": "São Paulo",
+          "games_before": 64,
+          "winner": "São Paulo",
+          "original_first": 0.8495,
+          "original_second": 0.15049999999999997
+        },
+        "QF3": {
+          "first": "Grêmio Novorizontino",
+          "second": "Santos",
+          "games_before": 66,
+          "winner": "Grêmio Novorizontino",
+          "original_first": 0.658,
+          "original_second": 0.34199999999999997
+        },
+        "QF4": {
+          "first": "Portuguesa",
+          "second": "Corinthians",
+          "games_before": 67,
+          "winner": "Corinthians",
+          "original_first": 0.624,
+          "original_second": 0.376
+        },
+        "SF1": {
+          "first": "Palmeiras",
+          "second": "São Paulo",
+          "games_before": 69,
+          "winner": "Palmeiras",
+          "original_first": 0.694,
+          "original_second": 0.30600000000000005
+        },
+        "SF2": {
+          "first": "Grêmio Novorizontino",
+          "second": "Corinthians",
+          "games_before": 68,
+          "winner": "Grêmio Novorizontino",
+          "original_first": 0.6695,
+          "original_second": 0.3305
+        },
+        "F1": {
+          "first": "Palmeiras",
+          "second": "Grêmio Novorizontino",
+          "games_before": 70,
+          "winner": "Palmeiras",
+          "original_first": 0.451,
+          "original_second": 0.5489999999999999
+        }
+      },
+      "model_version": "tournament-2-known-home-and-campaign",
+      "rounds": [
+        {
+          "id": "QF",
+          "name": "Quartas de final",
+          "ties": [
+            "QF1",
+            "QF2",
+            "QF3",
+            "QF4"
+          ]
+        },
+        {
+          "id": "SF",
+          "name": "Semifinal",
+          "ties": [
+            "SF1",
+            "SF2"
+          ]
+        },
+        {
+          "id": "F",
+          "name": "Final",
+          "ties": [
+            "F1"
+          ]
+        }
+      ],
+      "groups": {
+        "135514": null,
+        "1963": null,
+        "1999": null,
+        "21896": null,
+        "1957": null,
+        "1981": null,
+        "88738": null,
+        "1968": null,
+        "1972": null,
+        "1979": null,
+        "21982": null,
+        "188777": null,
+        "47504": null,
+        "6962": null,
+        "88736": null,
+        "1969": null
+      },
+      "team_names": {
+        "135514": "Grêmio Novorizontino",
+        "1963": "Palmeiras",
+        "1999": "Red Bull Bragantino",
+        "21896": "Portuguesa",
+        "1957": "Corinthians",
+        "1981": "São Paulo",
+        "88738": "Capivariano",
+        "1968": "Santos",
+        "1972": "Guarani",
+        "1979": "Botafogo-SP",
+        "21982": "Mirassol",
+        "188777": "EC Primavera",
+        "47504": "São Bernardo",
+        "6962": "EC Noroeste",
+        "88736": "AE Velo Clube",
+        "1969": "Ponte Preta"
+      },
+      "simulations": 1,
+      "remaining_matches": 0,
+      "experimental": true,
+      "sample_games_min": 8,
+      "sample_games_max": 8,
+      "fetched_at": "2026-11-04T15:09:15.796313+00:00",
+      "regulation_url": "https://futebolpaulista.com.br/Repositorio/Noticia/30548/30548_0.pdf",
+      "notes": [
+        "Estimativas por simulação da fase de grupos e do mata-mata. 16 clubes jogam turno único (8 jogos cada); os 8 primeiros vão às quartas e os 2 últimos caem. Quartas (1º x 8º, 2º x 7º, 3º x 6º, 4º x 5º) e semifinal (melhores campanhas contra as piores) são em jogo único, com mando do melhor colocado; empate vai direto aos pênaltis. A final pode ser em jogo único ou ida e volta; em ida e volta vence quem somar mais pontos e, empatando, o jogo de volta é decidido nos pênaltis. Fonte: Regulamento Específico do Paulistão A1 2026 da FPF, arts. 9 a 16.",
+        "Nos confrontos já decididos, a probabilidade original é a que o modelo daria antes do primeiro jogo, usando só os resultados anteriores.",
+        "Desempate da primeira fase conforme o regulamento: vitórias, saldo de gols e gols pró; cartões e sorteio não são modelados (empates restantes são sorteados).",
+        "Modelo experimental, sem validação histórica de calibração. As porcentagens não são garantias.",
+        "0% e 100% só aparecem quando o resultado já está definido; caso contrário os extremos aparecem como <0,1% ou >99,9%."
+      ]
+    }
+  },
+  {
+    "slug": "paulista-a2-2026",
+    "seconds": 0.17,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "primeira-liga-2627",
+    "seconds": 3.64,
+    "problems": [],
+    "result": {
+      "available": true,
+      "supported": true,
+      "columns": [
+        {
+          "id": "champion",
+          "label": "Campeão",
+          "positions": [
+            1
+          ],
+          "color": "#b8860b",
+          "kind": "champion"
+        },
+        {
+          "id": "zone-0",
+          "label": "Champions League",
+          "positions": [
+            1,
+            2
+          ],
+          "color": "#10b981",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-1",
+          "label": "Pré-Champions",
+          "positions": [
+            3
+          ],
+          "color": "#84cc16",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-2",
+          "label": "Pré-Europa League",
+          "positions": [
+            4
+          ],
+          "color": "#93c5fd",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-3",
+          "label": "Pré-Conference League",
+          "positions": [
+            5
+          ],
+          "color": "#c4b5fd",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-4",
+          "label": "Playoffs de rebaixamento",
+          "positions": [
+            16
+          ],
+          "color": "#f59e0b",
+          "kind": "source_zone"
+        },
+        {
+          "id": "zone-5",
+          "label": "Rebaixamento direto",
+          "positions": [
+            17,
+            18
+          ],
+          "color": "#ef4444",
+          "kind": "source_zone"
+        }
+      ],
+      "model_version": "5-live-conditioned-gamma-poisson-fixture-proofs",
+      "teams": [
+        {
+          "team_id": "3002",
+          "probabilities": {
+            "champion": 0.6243333333333333,
+            "zone-0": 0.9763333333333334,
+            "zone-1": 0.02033333333333333,
+            "zone-2": 0.002,
+            "zone-3": 0.001,
+            "zone-4": 0.0,
+            "zone-5": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 37,
+          "points_remaining": 63,
+          "points_maximum": 100
+        },
+        {
+          "team_id": "3006",
+          "probabilities": {
+            "champion": 0.36966666666666664,
+            "zone-0": 0.9293333333333333,
+            "zone-1": 0.055,
+            "zone-2": 0.011666666666666667,
+            "zone-3": 0.0026666666666666666,
+            "zone-4": 0.0,
+            "zone-5": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 34,
+          "points_remaining": 63,
+          "points_maximum": 97
+        },
+        {
+          "team_id": "3001",
+          "probabilities": {
+            "champion": 0.004333333333333333,
+            "zone-0": 0.042666666666666665,
+            "zone-1": 0.353,
+            "zone-2": 0.26766666666666666,
+            "zone-3": 0.145,
+            "zone-4": 0.0,
+            "zone-5": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 27,
+          "points_remaining": 63,
+          "points_maximum": 90
+        },
+        {
+          "team_id": "3011",
+          "probabilities": {
+            "champion": 0.0016666666666666668,
+            "zone-0": 0.04466666666666667,
+            "zone-1": 0.3516666666666667,
+            "zone-2": 0.2693333333333333,
+            "zone-3": 0.14266666666666666,
+            "zone-4": 0.0,
+            "zone-5": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 25,
+          "points_remaining": 63,
+          "points_maximum": 88
+        },
+        {
+          "team_id": "3010",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.001,
+            "zone-1": 0.07033333333333333,
+            "zone-2": 0.10266666666666667,
+            "zone-3": 0.15666666666666668,
+            "zone-4": 0.0003333333333333333,
+            "zone-5": 0.0
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 21,
+          "points_remaining": 63,
+          "points_maximum": 84
+        },
+        {
+          "team_id": "2999",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.001,
+            "zone-1": 0.029333333333333333,
+            "zone-2": 0.06533333333333333,
+            "zone-3": 0.11466666666666667,
+            "zone-4": 0.002,
+            "zone-5": 0.0003333333333333333
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 21,
+          "points_remaining": 63,
+          "points_maximum": 84
+        },
+        {
+          "team_id": "25777",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.002,
+            "zone-1": 0.04833333333333333,
+            "zone-2": 0.10266666666666667,
+            "zone-3": 0.135,
+            "zone-4": 0.002,
+            "zone-5": 0.0003333333333333333
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 21,
+          "points_remaining": 63,
+          "points_maximum": 84
+        },
+        {
+          "team_id": "3022",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.001,
+            "zone-1": 0.027666666666666666,
+            "zone-2": 0.05733333333333333,
+            "zone-3": 0.1,
+            "zone-4": 0.005,
+            "zone-5": 0.0003333333333333333
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 20,
+          "points_remaining": 63,
+          "points_maximum": 83
+        },
+        {
+          "team_id": "190328",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.001,
+            "zone-1": 0.03266666666666666,
+            "zone-2": 0.08066666666666666,
+            "zone-3": 0.11633333333333333,
+            "zone-4": 0.004333333333333333,
+            "zone-5": 0.0016666666666666668
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 18,
+          "points_remaining": 63,
+          "points_maximum": 81
+        },
+        {
+          "team_id": "49531",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0006666666666666666,
+            "zone-1": 0.005666666666666667,
+            "zone-2": 0.022,
+            "zone-3": 0.037,
+            "zone-4": 0.018666666666666668,
+            "zone-5": 0.007
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 16,
+          "points_remaining": 63,
+          "points_maximum": 79
+        },
+        {
+          "team_id": "3014",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0003333333333333333,
+            "zone-1": 0.0013333333333333333,
+            "zone-2": 0.005333333333333333,
+            "zone-3": 0.016,
+            "zone-4": 0.05633333333333333,
+            "zone-5": 0.042333333333333334
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 14,
+          "points_remaining": 63,
+          "points_maximum": 77
+        },
+        {
+          "team_id": "3035",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.002,
+            "zone-2": 0.008,
+            "zone-3": 0.017,
+            "zone-4": 0.04533333333333334,
+            "zone-5": 0.024666666666666667
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 14,
+          "points_remaining": 63,
+          "points_maximum": 77
+        },
+        {
+          "team_id": "3013",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.0,
+            "zone-2": 0.0013333333333333333,
+            "zone-3": 0.004333333333333333,
+            "zone-4": 0.13,
+            "zone-5": 0.11066666666666666
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 13,
+          "points_remaining": 63,
+          "points_maximum": 76
+        },
+        {
+          "team_id": "3009",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.0026666666666666666,
+            "zone-2": 0.0033333333333333335,
+            "zone-3": 0.010666666666666666,
+            "zone-4": 0.05633333333333333,
+            "zone-5": 0.03766666666666667
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 11,
+          "points_remaining": 63,
+          "points_maximum": 74
+        },
+        {
+          "team_id": "36365",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.0,
+            "zone-2": 0.0,
+            "zone-3": 0.0003333333333333333,
+            "zone-4": 0.21633333333333332,
+            "zone-5": 0.2806666666666667
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 10,
+          "points_remaining": 63,
+          "points_maximum": 73
+        },
+        {
+          "team_id": "3036",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.0,
+            "zone-2": 0.0,
+            "zone-3": 0.0,
+            "zone-4": 0.21133333333333335,
+            "zone-5": 0.4136666666666667
+          },
+          "certainties": {},
+          "games_remaining": 21,
+          "points_current": 9,
+          "points_remaining": 63,
+          "points_maximum": 72
+        },
+        {
+          "team_id": "3007",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.0,
+            "zone-2": 0.0006666666666666666,
+            "zone-3": 0.0006666666666666666,
+            "zone-4": 0.17666666666666667,
+            "zone-5": 0.24466666666666667
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 8,
+          "points_remaining": 66,
+          "points_maximum": 74
+        },
+        {
+          "team_id": "4500",
+          "probabilities": {
+            "champion": 0.0,
+            "zone-0": 0.0,
+            "zone-1": 0.0,
+            "zone-2": 0.0,
+            "zone-3": 0.0,
+            "zone-4": 0.07533333333333334,
+            "zone-5": 0.836
+          },
+          "certainties": {},
+          "games_remaining": 22,
+          "points_current": 3,
+          "points_remaining": 66,
+          "points_maximum": 69
+        }
+      ],
+      "simulations": 3000,
+      "remaining_matches": 190,
+      "sample_games_min": 12,
+      "sample_games_max": 13,
+      "season_games_per_team": 34,
+      "fetched_at": "2026-12-10T19:42:35.986008+00:00",
+      "generated_at": "2026-12-11T15:56:22.825656+00:00",
+      "stale": true,
+      "notes": [
+        "Estimativas por simulação dos jogos restantes, com gols, desempenho da temporada e mando de campo. Não são garantias.",
+        "A força ofensiva e defensiva é ajustada pelos adversários enfrentados e varia entre as temporadas simuladas, considerando a incerteza da amostra. Não usamos reputação do clube nem resultados de outras temporadas.",
+        "Modelo Gamma-Poisson aproximado, ainda sem validação histórica de calibração. As porcentagens expressam estimativas deste modelo.",
+        "0% e 100% só aparecem quando comprovados por limites matemáticos de pontos, vitórias e posições, inclusive pela combinação de resultados entre os jogos que faltam (quem joga contra quem), considerando os resultados e ajustes atuais. Sem comprovação, extremos da amostra aparecem como <0,1% ou >99,9%. Alterações de regulamento ou novas punições podem modificar essas conclusões.",
+        "No turno e returno, os confrontos restantes são reconstruídos a partir dos participantes e dos jogos encerrados, sem depender de datas já publicadas.",
+        "Vagas em copas representam as faixas atuais da tabela e podem mudar por títulos em outras competições, elegibilidade e regulamento.",
+        "Playoffs indicam a chance de disputar a repescagem; não a chance de vencê-la.",
+        "Desempates por cartões, sorteio ou jogo extra não são previstos: empates remanescentes dividem a probabilidade entre os clubes.",
+        "Nos jogos ao vivo, o placar atual é preservado e só os gols do tempo restante são simulados. O cálculo acompanha gols, correções de placar e a passagem do tempo confirmado pela fonte. Sem relógio disponível, o tempo restante não é reduzido.",
+        "Pontos provisórios não são somados duas vezes. As comprovações de 0% e 100% usam os jogos encerrados; um placar ao vivo não é considerado definitivo."
+      ],
+      "regulation_url": "https://www.ligaportugal.pt/backoffice/assets/20260701_RC_2026_27_f53785bcd4.pdf",
+      "unresolved_ties": 1,
+      "experimental": true,
+      "live_matches": 0,
+      "live_updated_at": null,
+      "league_points_remaining_min": 380,
+      "league_points_remaining_max": 570,
+      "scenario": false,
+      "table": null
+    }
+  },
+  {
+    "slug": "segunda-liga-2627",
+    "seconds": 0.56,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "serie-a-italia-2627",
+    "seconds": 0.35,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "serie-b-italia-2627",
+    "seconds": 0.38,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "As regras desta temporada ainda não foram validadas para a projeção."
+    }
+  },
+  {
+    "slug": "sudamericana-2026",
+    "seconds": 0.24,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "supercopa-do-brasil-2026",
+    "seconds": 0.15,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "taca-de-portugal-2627",
+    "seconds": 0.34,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  },
+  {
+    "slug": "copa-do-brasil-2026",
+    "seconds": 0.29,
+    "problems": [],
+    "result": {
+      "available": false,
+      "supported": false,
+      "reason": "Projeção indisponível para o formato desta temporada."
+    }
+  }
+]

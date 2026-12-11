@@ -202,6 +202,7 @@ export interface TeamStanding {
 
   zone_color: string | null;
   zone_description: string | null;
+  zone_footnote?: string | null;
 }
 
 /** Espelha `GroupStandingsSerializer` (`GET /catalog/competitions/{id}/group-standings/`). */
