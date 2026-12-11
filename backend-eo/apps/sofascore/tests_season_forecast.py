@@ -82,6 +82,11 @@ class SeasonForecastTests(TestCase):
                                home_score=1, away_score=0, date=timezone.now(), status='finished', source_coverage={'round_info': {'slug': ''}})
         self.assertEqual(forecast(self.league)['remaining_matches'], 1)
 
+    def test_null_regular_round_slug_is_not_mistaken_for_knockout(self):
+        c.Match.objects.create(competition=self.competition, season=self.season, home_team=self.teams[0], away_team=self.teams[1],
+                               home_score=1, away_score=0, date=timezone.now(), status='finished', source_coverage={'round_info': {'slug': None}})
+        self.assertEqual(forecast(self.league)['remaining_matches'], 1)
+
     def test_live_game_does_not_hide_missing_historical_results(self):
         self.live_snapshot()
         for row in self.source.payload[0]['rows']:
@@ -139,6 +144,17 @@ class SeasonForecastTests(TestCase):
         self.competition.format_config['sources'] = {'regulations': 'https://example.com/official-regulations.pdf'}
         self.competition.save()
         self.assertEqual(forecast(self.league)['regulation_url'], 'https://example.com/official-regulations.pdf')
+
+    def test_worker_refresh_rechecks_rules_changed_outside_this_process(self):
+        from . import season_forecast as module
+        forecast(self.league, persist=False)
+        # QuerySet.update does not send the local signal, as when a different
+        # process updates the shared database while this cache remains warm.
+        c.Season.objects.filter(pk=self.season.pk).update(format_config={'tiebreak_criteria': ['points', 'wins']})
+        with patch('apps.sofascore.season_forecast.simulate', wraps=module.simulate) as calculate:
+            result = forecast(self.league, persist=False, refresh=True)
+        self.assertTrue(result['available'])
+        self.assertEqual(calculate.call_count, 1)
 
     def test_incomplete_history_cannot_generate_a_forecast(self):
         self.source.payload[0]['rows'][0]['matches'] = 1
@@ -240,6 +256,18 @@ class SeasonForecastTests(TestCase):
 
 class FastCacheTests(SeasonForecastTests):
     """Cache rápido do resultado (chave barata, consultada antes das consultas pesadas). Herdar a classe repete os testes antigos com a chave nova."""
+
+    def test_explanatory_points_note_does_not_change_the_probability_sample(self):
+        from . import season_forecast as module
+        first = forecast(self.league)
+        original = module.present_standings
+        def annotated(payload):
+            return [dict(row, points_note='Nota de apresentação') for row in original(payload)]
+        with patch.object(module, 'present_standings', side_effect=annotated), patch.object(module, 'simulate', wraps=module.simulate) as calculate:
+            again = forecast(self.league, refresh=True)
+        self.assertEqual(calculate.call_count, 0)
+        self.assertEqual(first['generated_at'], again['generated_at'])
+        self.assertEqual(first['teams'], again['teams'])
 
     def calls(self, **kwargs):
         from apps.sofascore import season_forecast as module

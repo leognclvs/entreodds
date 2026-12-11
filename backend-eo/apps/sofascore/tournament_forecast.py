@@ -24,6 +24,7 @@ from .transform import regular_goals
 
 PROFILES = {
     372: dict(
+        season_id=86993,
         name='Campeonato Paulista Série A1',
         regulation_url='https://futebolpaulista.com.br/Repositorio/Noticia/30548/30548_0.pdf',
         spec=dict(
@@ -47,6 +48,7 @@ PROFILES = {
                    'e, empatando, o jogo de volta é decidido nos pênaltis. Fonte: Regulamento Específico do Paulistão A1 2026 da FPF, arts. 9 a 16.'),
     ),
     382: dict(
+        season_id=86658,
         name='Campeonato Paranaense',
         regulation_url='https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2023/09/19162139/REC-1a-Divisao-2026.pdf',
         spec=dict(
@@ -77,10 +79,14 @@ PROFILES = {
 
 
 def profile_for(league):
-    """Perfil do campeonato; `seasons={id_da_temporada: {...}}` sobrepõe campos quando o regulamento mudou entre edições."""
+    """Only validated editions; `seasons={id: {...}}` registers explicit overrides."""
     base = PROFILES.get(league.tournament_id)
-    override = (base or {}).get('seasons', {}).get(league.season_id)
-    return {**base, **override} if base and override else base
+    if not base:
+        return None
+    editions = base.get('seasons', {})
+    if league.season_id in editions:
+        return {**base, **editions[league.season_id], 'season_id': league.season_id}
+    return base if league.season_id == base['season_id'] else None
 
 
 def _events_by_id(tournament_id, season_id):
@@ -157,7 +163,7 @@ def load_inputs(league):
     """Lê o cache e monta as entradas do simulador. Devolve (inputs, None) ou (None, motivo_da_indisponibilidade)."""
     profile = profile_for(league)
     if not profile:
-        return None, 'Este formato misto ainda não tem projeção.'
+        return None, 'A projeção deste formato ainda não foi validada para esta temporada.'
     spec = profile['spec']
     standings = ApiCache.objects.filter(cache_key=f'standings:{league.tournament_id}:{league.season_id}').first()
     if not standings or not isinstance(standings.payload, list):

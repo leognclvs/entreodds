@@ -9,6 +9,17 @@ def table(name, teams, text=None, tid=1281):
 
 
 class StandingsPhasesTests(TestCase):
+    def test_promotion_preliminary_playoffs_have_a_translated_promotion_zone(self):
+        for tournament in (18, 53):
+            row = transform.standings([table('League', ['A'], 'Qualification Playoffs', tid=tournament)])[0]
+            self.assertEqual(row['zone_description'], 'Playoff de acesso (fase preliminar)')
+            self.assertEqual(row['zone_color'], '#84cc16')
+
+    def test_italian_playout_does_not_claim_an_opponent_from_another_division(self):
+        row = transform.standings([table('Serie B', ['A'], 'Relegation Playoffs', tid=53)])[0]
+        self.assertEqual(row['zone_description'], 'Playoff de permanência (entre clubes da Série B)')
+        self.assertEqual(row['zone_color'], '#f59e0b')
+
     def test_tabela_unica_seguida_de_grupos_vira_primeira_e_segunda_fase(self):
         rows = transform.standings([
             table("Brasileiro Serie C 2026", ["A", "B", "C"], "Main round"),

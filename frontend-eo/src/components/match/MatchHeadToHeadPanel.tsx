@@ -51,6 +51,7 @@ export function MatchHeadToHeadPanel({
           <Link
             key={m.id}
             to={`/partidas/${m.id}`}
+            title={m.walkover?.reason}
             className="flex items-center justify-between border-b border-stone-100 py-2 text-sm hover:bg-stone-50"
           >
             <span className="flex flex-1 items-center justify-end gap-2 text-right text-stone-700">
@@ -58,7 +59,7 @@ export function MatchHeadToHeadPanel({
               <TeamLogo name={m.home_team_name} logoUrl={m.home_team_logo ?? logos.get(m.home_team_name)} size={18} />
             </span>
             <span className="mx-4 font-mono font-bold text-stone-900">
-              {m.home_score} - {m.away_score}
+              {m.walkover?.home_score ?? m.home_score} - {m.walkover?.away_score ?? m.away_score}
             </span>
             <span className="flex flex-1 items-center gap-2 text-stone-700">
               <TeamLogo name={m.away_team_name} logoUrl={m.away_team_logo ?? logos.get(m.away_team_name)} size={18} />

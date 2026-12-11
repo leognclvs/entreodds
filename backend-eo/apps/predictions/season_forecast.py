@@ -3,7 +3,7 @@ from collections import Counter
 import math
 import random
 
-MODEL_VERSION = '5-live-conditioned-gamma-poisson-fixture-proofs'
+MODEL_VERSION = '6-live-conditioned-finished-qualification-ties'
 PROOFS_VERSION = '2-consistent-fixture-bounds'
 PRIOR_GAMES = 6
 
@@ -67,12 +67,19 @@ def sample_goals(rng, rate):
     while product > limit:
         product *= rng.random()
         count += 1
-    return count - 1
+    # Very small positive rates round exp(-rate) to 1: the loop then has no
+    # iterations, which still represents zero goals rather than minus one.
+    return max(0, count - 1)
 
 
-def rank_groups(rows, results, criteria, *, h2h_two_only=False):
+def rank_groups(rows, results, criteria, *, h2h_two_only=False, h2h_requires_complete=False,
+                h2h_goal_diff_requires_complete=False, away_goals_requires_complete=False):
     """Resolve tied groups recursively, using the mini-table for direct games."""
     groups = [list(range(len(rows)))]
+    needs_complete = h2h_requires_complete or h2h_goal_diff_requires_complete or away_goals_requires_complete
+    played_pairs = Counter((h, a) for h, a, _, _ in results) if needs_complete else {}
+    def complete(group):
+        return all(played_pairs.get((h, a), 0) >= 1 for h in group for a in group if h != a)
     head_tables = {}
     previous_was_head = False
     for criterion in criteria:
@@ -94,19 +101,25 @@ def rank_groups(rows, results, criteria, *, h2h_two_only=False):
                         head[a]['goals_for'] += ag
                         head[a]['away_goals'] += ag
                 for i in group:
-                    head_tables[i] = (head, len(group))
+                    head_tables[i] = (head, len(group), complete(group) if needs_complete else True)
         following = []
         for group in groups:
             if len(group) == 1:
                 following.append(group)
                 continue
             if criterion.startswith('h2h_'):
-                head, original_size = head_tables[group[0]]
+                head, original_size, completed = head_tables[group[0]]
                 if h2h_two_only and original_size != 2:
+                    following.append(group)
+                    continue
+                if not completed and (h2h_requires_complete or (h2h_goal_diff_requires_complete and criterion == 'h2h_goal_diff')):
                     following.append(group)
                     continue
                 key = lambda i: head[i][criterion[4:]]
             else:
+                if criterion == 'away_goals' and away_goals_requires_complete and not complete(group):
+                    following.append(group)
+                    continue
                 key = lambda i: rows[i][criterion] * (-1 if criterion in ('goals_against',) else 1)
             buckets = {}
             for i in group:
@@ -115,6 +128,17 @@ def rank_groups(rows, results, criteria, *, h2h_two_only=False):
         groups = following
         previous_was_head = criterion.startswith('h2h_')
     return groups
+
+
+def simulation_count(standings, results, remaining, criteria, *, simulations=3000, h2h_two_only=False, resolver=None):
+    """Completed fixtures do not settle unresolved ties in dependent allocations."""
+    if remaining:
+        return simulations
+    if resolver:
+        fixed = [dict(s, away_goals=sum(ag for h, a, hg, ag in results if a == i)) for i, s in enumerate(standings)]
+        if any(len(group) > 1 for group in rank_groups(fixed, results, criteria, h2h_two_only=h2h_two_only)):
+            return simulations
+    return 1
 
 
 def simulate(standings, results, remaining, columns, criteria, *, simulations=3000, seed=0, h2h_two_only=False, live_games=None, resolver=None):
@@ -129,7 +153,8 @@ def simulate(standings, results, remaining, columns, criteria, *, simulations=30
         for column_id in policy_ids:
             total[column_id] += 0   # todo time tem a chave (0 quando nunca entra): a tela mostra '—' para chave ausente
     unresolved = 0
-    count = simulations if remaining else 1
+    count = simulation_count(standings, results, remaining, criteria, simulations=simulations,
+                             h2h_two_only=h2h_two_only, resolver=resolver)
     for _ in range(count):
         attack, defense = draw_strengths(model, rng)
         rows = [dict(s, away_goals=sum(ag for h, a, hg, ag in results if a == i)) for i, s in enumerate(standings)]

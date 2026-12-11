@@ -9,7 +9,7 @@ from django.db.models import Q
 from django.utils import timezone
 from apps.catalog import models as c
 from apps.catalog.standings import resolve_season_rules
-from apps.predictions.season_forecast import simulate, mathematical_certainties, remaining_point_limits, refine_with_fixtures, MODEL_VERSION, PROOFS_VERSION
+from apps.predictions.season_forecast import simulate, simulation_count, mathematical_certainties, remaining_point_limits, refine_with_fixtures, MODEL_VERSION, PROOFS_VERSION
 from .models import ApiCache
 from .transform import standings as present_standings, _zone
 from . import qualification
@@ -45,7 +45,7 @@ FAST_CACHE_SECONDS = 300
 DEFAULT_SIMULATIONS = 3000
 SCENARIO_SIMULATIONS = 10000
 RULES_REVISION_KEY = 'season-forecast-rules-revision'
-PRESENTATION_VERSION = '3-regulation-review'
+PRESENTATION_VERSION = '5-null-round-review'
 
 
 def league_matches(league):
@@ -54,7 +54,10 @@ def league_matches(league):
     from .live_overlay import knockout_event_ids
     games = c.Match.objects.filter(competition__sofascore_id=league.tournament_id, season__sofascore_id=league.season_id)
     games = games.exclude(sofascore_id__in=knockout_event_ids(league))
-    named_slug = Q(source_coverage__round_info__slug__isnull=False) & ~Q(source_coverage__round_info__slug__in=['', None])
+    # IN drops Python None; JSON null needs its own explicit comparison.
+    named_slug = (Q(source_coverage__round_info__slug__isnull=False)
+                  & ~Q(source_coverage__round_info__slug='')
+                  & ~Q(source_coverage__round_info__slug=None))
     playoff_name = Q(source_coverage__round_info__name__isnull=False) & Q(source_coverage__round_info__name__iregex=r'play[ -]?off')
     games = games.exclude(named_slug | playoff_name)
     return hide_superseded(games)
@@ -68,7 +71,7 @@ def bump_rules_revision(**_kwargs):
 
 def fast_cache_key(league, scenario_scores, simulations=None):
     """Chave BARATA do resultado completo, consultada antes das consultas pesadas (≈ 4 consultas simples em vez de ≈ 8 e da tabela inteira).
-    Muda quando: sai um resultado novo ou um placar é corrigido (nº, data do último e soma de gols dos jogos encerrados), a classificação da fonte
+    Muda quando: sai um resultado novo ou um placar é corrigido (identidade dos jogos, participantes e placares), a classificação da fonte
     é atualizada (hora da coleta), muda o jogo ao vivo (placar, tempo restante, jogos) ou mudam os placares hipotéticos do cenário.
     Devolve (chave, jogos ao vivo lidos), para o chamador não repetir a leitura."""
     live = live_forecast_games(league)
@@ -81,7 +84,7 @@ def fast_cache_key(league, scenario_scores, simulations=None):
         sources['catalog_results'] = catalog_results_timestamp(league)
     scenario = None if scenario_scores is None else sorted((str(k), list(v)) for k, v in scenario_scores.items())
     simulations = simulations or (SCENARIO_SIMULATIONS if scenario_scores is not None else DEFAULT_SIMULATIONS)
-    raw = json.dumps([MODEL_VERSION, PROOFS_VERSION, PRESENTATION_VERSION, simulations, league.tournament_id, league.season_id, finished, sources, live_forecast_revision(live), scenario, cache.get(RULES_REVISION_KEY)], sort_keys=True, default=str)
+    raw = json.dumps([MODEL_VERSION, PROOFS_VERSION, qualification.RULES_VERSION, PRESENTATION_VERSION, simulations, league.tournament_id, league.season_id, finished, sources, live_forecast_revision(live), scenario, cache.get(RULES_REVISION_KEY)], sort_keys=True, default=str)
     return f'season-forecast-fast:{MODEL_VERSION}:{hashlib.sha256(raw.encode()).hexdigest()}', live
 
 
@@ -245,14 +248,14 @@ def qualification_notes(q, rows, columns):
     return [base, 'As colunas de Libertadores, Pré e Sul-Americana supõem o cenário-base: nenhum time brasileiro campeão continental (Libertadores e Sul-Americana de 2026). Um título continental brasileiro libera vagas na tabela e muda esses percentuais.']
 
 
-def forecast(league, *, scenario_scores=None, persist=True):
+def forecast(league, *, scenario_scores=None, persist=True, refresh=False):
     from .tournament_forecast import PROFILES as MIXED_PROFILES, forecast_mixed
     if league.tournament_id in MIXED_PROFILES:
         return forecast_mixed(league)
     simulations = SCENARIO_SIMULATIONS if scenario_scores is not None else DEFAULT_SIMULATIONS
     fast_key, live_now = fast_cache_key(league, scenario_scores, simulations)
     fast_hit = cache.get(fast_key)
-    if fast_hit:
+    if fast_hit and not refresh:
         return from_fast_cache(fast_hit, live_now)
     competition = c.Competition.objects.filter(sofascore_id=league.tournament_id).first()
     season = c.Season.objects.filter(sofascore_id=league.season_id).first()
@@ -420,7 +423,10 @@ def forecast(league, *, scenario_scores=None, persist=True):
         for group in ordered:
             position = len(scenario_table) + 1
             scenario_table.extend(dict(rows[i], position=position) for i in group)
-    baseline_fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, rows, results, remaining, config, columns, scenario_scores is not None] + ([simulations] if simulations != DEFAULT_SIMULATIONS else []) + ([qualification.RULES_VERSION] if policy else []), sort_keys=True, default=str).encode()).hexdigest()
+    # Points already include the source deduction. Its explanatory metadata
+    # must not change the simulation seed when the numerical inputs are equal.
+    calculation_rows = [{key: value for key, value in row.items() if key not in ('points_note', 'points_adjustment')} for row in rows]
+    baseline_fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, calculation_rows, results, remaining, config, columns, scenario_scores is not None] + ([simulations] if simulations != DEFAULT_SIMULATIONS else []) + ([qualification.RULES_VERSION] if policy else []), sort_keys=True, default=str).encode()).hexdigest()
     fingerprint = hashlib.sha256(json.dumps([baseline_fingerprint, live_forecast_revision(live_snapshot), PROOFS_VERSION], sort_keys=True).encode()).hexdigest()
     key = f'season-forecast:{MODEL_VERSION}:{PRESENTATION_VERSION}:{fingerprint}'
     live_stamp = max((game['confirmed_at'] for game in live_snapshot), default=None)
@@ -460,7 +466,8 @@ def forecast(league, *, scenario_scores=None, persist=True):
         probabilities.update({key: proof['value'] for key, proof in proofs.items()})
     output = dict(available=True, supported=True, columns=columns, model_version=MODEL_VERSION,
                   teams=[dict(team_id=row['team_id'], probabilities=value, certainties=proof) for row, value, proof in zip(rows, values, certainties)],
-                  simulations=simulations if remaining else 1, remaining_matches=len(remaining),
+                  simulations=simulation_count(rows, results, remaining, criteria, simulations=simulations,
+                                               h2h_two_only=config.get('h2h_two_only', False), resolver=policy), remaining_matches=len(remaining),
                   sample_games_min=min(row['played'] for row in rows), sample_games_max=max(row['played'] for row in rows), season_games_per_team=legs * (n - 1),
                   fetched_at=stamp.isoformat() if stamp else None, generated_at=timezone.now().isoformat(),
                   stale=not stamp or (timezone.now() - stamp).total_seconds() > 1800,

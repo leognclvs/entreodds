@@ -82,7 +82,7 @@ export default function MatchPage() {
           <div className="flex flex-col items-center">
             {disputada ? (
               <span className="font-mono text-3xl font-black text-stone-900 sm:text-4xl">
-                {match.home_score} - {match.away_score}
+                {match.walkover?.home_score ?? match.home_score} - {match.walkover?.away_score ?? match.away_score}
               </span>
             ) : (
               <span className="text-center">
@@ -100,6 +100,7 @@ export default function MatchPage() {
           <TimeDoJogo id={match.away_team} nome={match.away_team_name} logo={match.away_team_logo} />
         </div>
 
+        {match.walkover && <p className="mx-auto mt-4 max-w-2xl text-center text-xs leading-relaxed text-stone-500">{match.walkover.reason}</p>}
         <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-stone-400">
           {match.venue_name && <span>{match.venue_name}{match.venue_city && `, ${match.venue_city}`}</span>}
           {match.referee_name && <Link className="hover:underline" to={`/arbitros/${encodeURIComponent(match.referee_name)}`}>Árbitro: {match.referee_name}</Link>}

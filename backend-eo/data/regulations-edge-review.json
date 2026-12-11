@@ -1,0 +1,77 @@
+{
+  "review_date": "2026-12-11",
+  "scope": {
+    "active_seasons_checked": 49,
+    "available_projections_checked": 7,
+    "unavailable_projections": 42,
+    "sporting_records_changed": false,
+    "derived_forecast_caches_refreshed": true,
+    "all_current_catalog_rows_checked": true
+  },
+  "validation": {
+    "automated_tests_passed": 475,
+    "test_command": "python manage.py test apps.predictions apps.sofascore apps.catalog --settings=config.test_settings --noinput",
+    "projection_audit_errors": 0,
+    "browser_screens_passed": 7,
+    "browser_javascript_errors": 0,
+    "sampled_extreme_without_proof_regression_passed": true,
+    "statistics_browser_pages_passed": 49,
+    "statistics_browser_initial_timeouts": 1,
+    "statistics_browser_retry_passed": true,
+    "frontend_build_passed": true,
+    "completed_season_copy_browser_check": true
+  },
+  "corrected_cases": [
+    "Portuguese multi-club ties now use a common head-to-head mini-table rather than non-transitive pairwise comparisons.",
+    "German provisional standings apply head-to-head away goals, defer additional tiebreakers until both fixtures have been played, and preserve shared positions when required.",
+    "A shared position crossing qualification zones is shown without assigning an unproved zone.",
+    "Unverified tiebreaker priorities no longer override the provider's existing order on equal points.",
+    "Qualification certainty claims agree with the configured allocation when final positions are established; cup finalists are not automatically guaranteed a direct place without sufficient proof.",
+    "Duplicate participant or finalist identifiers are rejected before qualification calculations.",
+    "Automatic forecast updates include regulation configuration, allocation/proof/model versions, fixtures, rounds and elimination trees in their revision.",
+    "A worker recalculation rechecks the actual inputs even when a different process changed the rules while the short cache remained warm.",
+    "Explicit JSON-null round slugs remain in the regular-season history; regression reproduced before the fix.",
+    "Poisson sampling at an extremely small positive rate cannot return minus one goal; regression reproduced before the fix.",
+    "The probability screen uses singular wording for one calculated scenario and one remaining game, and omits future-performance uncertainty copy when no games remain."
+  ],
+  "official_sources_rechecked": [
+    {
+      "competition": "Liga Portugal 2026/27",
+      "section": "Art. 18",
+      "url": "https://www.ligaportugal.pt/backoffice/assets/20260701_RC_2026_27_f53785bcd4.pdf"
+    },
+    {
+      "competition": "DFL licensed leagues 2026/27",
+      "section": "Section II, paragraph 2, item 3(c)",
+      "url": "https://media.dfl.de/sites/2/2026/06/Spielordnung-SpOL-2026-06-11-Stand.pdf"
+    },
+    {
+      "competition": "Brasileirao Serie A 2026",
+      "section": "Art. 6-8",
+      "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2026_c984f8cf05.pdf"
+    }
+  ],
+  "limitations": [
+    "This review does not implement the 42 currently unavailable projection formats.",
+    "The owner's existing cascade redistribution and qualification settings were preserved; no additional confirmation of that interpretation by CBF is claimed.",
+    "The statistical models remain experimental and lack validated historical calibration."
+  ],
+  "catalog_audit": {
+    "checked_at": "2026-12-11T17:02:40.339396+00:00",
+    "counts": {
+      "leagues": 49,
+      "matches": 15222,
+      "teams": 1520,
+      "players": 41873,
+      "player_match_stats": 400901,
+      "image_files": 20339,
+      "teams_with_logo": 1327,
+      "players_with_photo": 18972
+    },
+    "finding_counts": {
+      "optional_resource_unavailable": 32,
+      "retained_provider_duplicate": 1
+    },
+    "interpretation": "32 unavailable optional phase resources; one provider duplicate retained in history and shown once publicly. No other catalog consistency findings."
+  }
+}

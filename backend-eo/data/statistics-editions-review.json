@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-12-11T22:22:43.862045+00:00",
+  "scope": "Edition-specific mixed regulation profiles; single-table standings reconciled with completed catalog games and verified administrative results.",
+  "fixes": [
+    {
+      "case": "Mixed tournament profiles accepted every season of the same tournament.",
+      "action": "Restrict the base regulations to Paulista season 86993 and Paranaense season 86658; other editions require explicit registration. Public support flags and the forecast worker use the same edition check.",
+      "current_active_editions_changed": false
+    },
+    {
+      "case": "Union Berlin v Bochum 2024/25 had a played 1-1 score while the official table correctly used the DFB-awarded 0-2 result.",
+      "event_id": 12499586,
+      "action": "Apply the administrative result in catalog standings and official head-to-head totals; show it in fixtures and the match header with an explanation of the played score. Preserve the finished 1-1 database record and all played statistics.",
+      "source": "https://www.dfb.de/news/schiedsgericht-bestaetigt-sportgerichtsurteil-nach-feuerzeugwurf/"
+    }
+  ],
+  "validation": {
+    "automated_tests_passed": 480,
+    "frontend_build_passed": true,
+    "frontend_lint_exit_code": 0,
+    "single_table_seasons_reconciled": 26,
+    "remaining_standings_differences": 0,
+    "projection_seasons_checked": 49,
+    "available_projections": 7,
+    "projection_errors": 0,
+    "probability_browser_review": [
+      {
+        "slug": "premier-league-2627",
+        "status": 200,
+        "available": true,
+        "remaining": 240,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "serie-a",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "bundesliga-2627",
+        "status": 200,
+        "available": true,
+        "remaining": 198,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "brasileirao-serie-b-2026",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "paranaense-2026",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "paulista-a1-2026",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "primeira-liga-2627",
+        "status": 200,
+        "available": true,
+        "remaining": 190,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "regression": "sampled_extreme_is_not_certainty",
+        "passed": true
+      }
+    ],
+    "administrative_result_browser_review": [
+      {
+        "case": "round_14_official_result_and_decision_label",
+        "passed": true
+      },
+      {
+        "case": "match_decision_and_played_score",
+        "width": 1440,
+        "overflow": false,
+        "page_errors": []
+      },
+      {
+        "case": "match_decision_and_played_score",
+        "width": 390,
+        "overflow": false,
+        "page_errors": []
+      }
+    ]
+  },
+  "official_sources_rechecked": [
+    "https://futebolpaulista.com.br/Repositorio/Noticia/30548/30548_0.pdf",
+    "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2023/09/19162139/REC-1a-Divisao-2026.pdf",
+    "https://www.dfb.de/news/schiedsgericht-bestaetigt-sportgerichtsurteil-nach-feuerzeugwurf/"
+  ],
+  "limitations": [
+    "42 projection formats remain unavailable.",
+    "Agreement with catalog games does not independently verify every sporting fact against official sources.",
+    "The adopted Brazilian cascade interpretation is unchanged and has no additional official confirmation in this review.",
+    "Statistical models remain experimental and have no validated historical calibration.",
+    "The historical Union-Bochum page has no detailed match statistics in the current collected dataset."
+  ]
+}

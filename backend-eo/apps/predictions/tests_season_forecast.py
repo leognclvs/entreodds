@@ -7,6 +7,26 @@ def row(points=0, wins=0, gf=0, ga=0, played=0):
 
 
 class SeasonSimulationTests(SimpleTestCase):
+    def test_finished_unresolved_tie_is_sampled_for_dependent_qualification(self):
+        class FirstPlacePolicy:
+            ids = ('qualification',)
+
+            def __call__(self, order):
+                return {'qualification': {order[0]}}
+
+        probabilities, _ = simulate([row(), row()], [], [],
+                                    [{'id': 'qualification', 'positions': [1]}], ['points'],
+                                    simulations=3000, resolver=FirstPlacePolicy())
+        for team in probabilities:
+            self.assertAlmostEqual(team['qualification'], .5, delta=.04)
+
+    def test_near_zero_goal_rate_never_produces_negative_goals(self):
+        import random
+        from .season_forecast import sample_goals
+        rng = random.Random(42)
+        for rate in (0, 1e-300, 1e-20, 1e-10):
+            self.assertEqual(sample_goals(rng, rate), 0)
+
     def test_live_score_is_preserved_and_only_remaining_goals_are_simulated(self):
         from unittest.mock import patch
         from . import season_forecast

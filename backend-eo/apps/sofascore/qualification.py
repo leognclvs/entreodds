@@ -18,7 +18,7 @@ não pode ter), a chance dele é 1 − P(rebaixamento) e ele não disputa a Sul-
 from __future__ import annotations
 
 POLICY_NAME = "brasileirao_a_2026"
-RULES_VERSION = "qualificacao-2027-v14-devolucao-cascata"   # mude sempre que a regra mudar: invalida o cache de projeção guardado
+RULES_VERSION = "qualificacao-2027-v15-provas-condicionais-cascata"   # invalida projeções com provas antigas; distribuição preservada
 GROUPS, PRE, SULA, REB = "zone-0", "zone-1", "zone-2", "zone-3"
 #: Vagas nacionais à Libertadores (5 do Brasileirão + 2 da Copa do Brasil) e vagas da Sul-Americana (Art. 7º).
 NATIONAL_SLOTS, SULA_SLOTS = 7, 6
@@ -31,6 +31,8 @@ class QualificationPolicy:
 
     def __init__(self, team_ids, finalists, *, relegated=4, libertadores_winner=None, sudamericana_winner=None, redistribution="cascata", devolve_rebaixado=False, finalista_desloca_sula=False):
         ids = [str(t) for t in team_ids]
+        if len(set(ids)) != len(ids) or len(set(map(str, finalists))) != 2:
+            raise ValueError('Participantes e finalistas devem ter identificadores distintos.')
         missing = [str(t) for t in list(finalists) + [x for x in (libertadores_winner, sudamericana_winner) if x] if str(t) not in ids]
         if missing or len(finalists) != 2:
             raise ValueError(f"Configuração de vagas inconsistente: times ausentes da tabela {missing} / finalistas {len(finalists)}")
@@ -229,6 +231,16 @@ def policy_certainties(rows, proofs, policy):
     """Comprovações de 0%/100% das colunas de vagas, derivadas dos limites matemáticos de posição (`proofs` das colunas auxiliares
     `aux-top4`, `aux-gar`, `aux-lib`, `aux-sula` e `aux-reb`, calculadas por `mathematical_certainties`). Só afirma o que vale em QUALQUER
     cenário da árvore de vagas."""
+    # If every final position is proved, apply the configured allocation
+    # directly. A generic assertion about cup finalists must not contradict it.
+    bounds = [next((proof for proof in team.values() if 'best_position' in proof), None) for team in proofs]
+    if all(bound and isinstance(bound['best_position'], int) and bound['best_position'] == bound['worst_position'] for bound in bounds):
+        positions = [bound['best_position'] for bound in bounds]
+        if sorted(positions) == list(range(1, policy.n+1)):
+            allocation = policy(sorted(range(policy.n), key=lambda i: positions[i]))
+            return [{column: dict(value=int(i in allocation[column]), best_position=positions[i], worst_position=positions[i],
+                                  reason='A posição final de todos os clubes está comprovada; a vaga segue a política de classificação configurada.')
+                     for column in (GROUPS, PRE, SULA)} for i in range(policy.n)]
     out = []
     finalists = set(policy.finalists)
 
@@ -252,13 +264,15 @@ def policy_certainties(rows, proofs, policy):
             return (p.get(chave) or {}).get("value") == valor
         t = {}
         if i in finalists:
-            # Chance de Libertadores = 1 − P(rebaixamento); nunca disputa a preliminar nem a Sul-Americana.
-            if sure("aux-reb", 0):
+            direct = i in policy.continental or bool(policy.continental & finalists) or any(_sim(f, 'aux-top4', 1) for f in finalists)
+            if sure("aux-reb", 0) and direct:
                 t[GROUPS] = prova(1, "Não pode mais ser rebaixado e é finalista da Copa do Brasil: vaga direta garantida.")
             elif sure("aux-reb", 1):
                 t[GROUPS] = prova(0, "Rebaixamento definido: perde a vaga da Copa do Brasil (exige Série A 2027).")
-            t[PRE] = prova(0, "Finalista da Copa do Brasil: tem a vaga direta ou a perde; nunca a preliminar.")
-            t[SULA] = prova(0, "Finalista da Copa do Brasil: ou vai à Libertadores ou cai; não disputa a Sul-Americana.")
+            if direct or sure('aux-reb', 1):
+                t[PRE] = prova(0, "A configuração das vagas da Copa e da tabela exclui a preliminar para este finalista.")
+            if (policy.finalista_desloca_sula and sure('aux-reb', 0)) or i in policy.continental or sure('aux-gar', 1) or sure('aux-sula', 0):
+                t[SULA] = prova(0, "Pelas posições possíveis e pela configuração de vagas, este finalista não disputa a Sul-Americana.")
         else:
             if campeao:
                 grupos, sem_grupos, pre, sem_pre, sula = campeao

@@ -1,14 +1,25 @@
 {
   "pages": [
     {
-      "slug": "bundesliga-2627",
+      "slug": "serie-a",
+      "errors": [],
+      "broken_images": [],
+      "horizontal_overflow": false,
+      "alerts": [],
+      "links": 20,
+      "collection": [
+        "Dados coletados em 09/12/2026, 21:19 (Brasília).Esta seção pode estar desatualizada."
+      ]
+    },
+    {
+      "slug": "bundesliga-2-2324",
       "errors": [],
       "broken_images": [],
       "horizontal_overflow": false,
       "alerts": [],
       "links": 18,
       "collection": [
-        "Dados coletados em 10/12/2026, 07:37 (Brasília).Esta seção pode estar desatualizada."
+        "Dados coletados em 04/11/2026, 17:29 (Brasília).Esta seção pode estar desatualizada."
       ]
     },
     {
@@ -23,17 +34,6 @@
       ]
     },
     {
-      "slug": "serie-a",
-      "errors": [],
-      "broken_images": [],
-      "horizontal_overflow": false,
-      "alerts": [],
-      "links": 20,
-      "collection": [
-        "Dados coletados em 09/12/2026, 21:19 (Brasília).Esta seção pode estar desatualizada."
-      ]
-    },
-    {
       "slug": "bundesliga-2-2627",
       "errors": [],
       "broken_images": [],
@@ -42,17 +42,6 @@
       "links": 18,
       "collection": [
         "Dados coletados em 10/12/2026, 14:56 (Brasília).Esta seção pode estar desatualizada."
-      ]
-    },
-    {
-      "slug": "bundesliga-2-2324",
-      "errors": [],
-      "broken_images": [],
-      "horizontal_overflow": false,
-      "alerts": [],
-      "links": 18,
-      "collection": [
-        "Dados coletados em 04/11/2026, 17:29 (Brasília).Esta seção pode estar desatualizada."
       ]
     },
     {
@@ -166,6 +155,17 @@
       ]
     },
     {
+      "broken_images": [],
+      "horizontal_overflow": false,
+      "alerts": [],
+      "links": 18,
+      "collection": [
+        "Dados coletados em 10/12/2026, 07:37 (Brasília).Esta seção pode estar desatualizada."
+      ],
+      "slug": "bundesliga-2627",
+      "errors": []
+    },
+    {
       "slug": "bundesliga-2526",
       "errors": [],
       "broken_images": [],
@@ -210,14 +210,14 @@
       ]
     },
     {
-      "slug": "champions-league-2627",
+      "slug": "copa-del-rey-2627",
       "errors": [],
       "broken_images": [],
       "horizontal_overflow": false,
       "alerts": [],
-      "links": 36,
+      "links": 80,
       "collection": [
-        "Dados coletados em 10/12/2026, 16:50 (Brasília).Esta seção pode estar desatualizada."
+        "Dados coletados em 04/11/2026, 08:55 (Brasília).Esta seção pode estar desatualizada."
       ]
     },
     {
@@ -229,17 +229,6 @@
       "links": 36,
       "collection": [
         "Dados coletados em 10/12/2026, 13:34 (Brasília).Esta seção pode estar desatualizada."
-      ]
-    },
-    {
-      "slug": "copa-del-rey-2627",
-      "errors": [],
-      "broken_images": [],
-      "horizontal_overflow": false,
-      "alerts": [],
-      "links": 80,
-      "collection": [
-        "Dados coletados em 04/11/2026, 08:55 (Brasília).Esta seção pode estar desatualizada."
       ]
     },
     {
@@ -287,17 +276,6 @@
       ]
     },
     {
-      "slug": "efl-championship-2627",
-      "errors": [],
-      "broken_images": [],
-      "horizontal_overflow": false,
-      "alerts": [],
-      "links": 24,
-      "collection": [
-        "Dados coletados em 10/12/2026, 14:24 (Brasília).Esta seção pode estar desatualizada."
-      ]
-    },
-    {
       "slug": "efl-cup-2627",
       "errors": [],
       "broken_images": [],
@@ -309,14 +287,14 @@
       ]
     },
     {
-      "slug": "efl-league-one-2627",
+      "slug": "champions-league-2627",
       "errors": [],
       "broken_images": [],
       "horizontal_overflow": false,
       "alerts": [],
-      "links": 24,
+      "links": 36,
       "collection": [
-        "Dados coletados em 10/12/2026, 14:37 (Brasília).Esta seção pode estar desatualizada."
+        "Dados coletados em 10/12/2026, 16:50 (Brasília).Esta seção pode estar desatualizada."
       ]
     },
     {
@@ -342,6 +320,28 @@
       ]
     },
     {
+      "slug": "efl-championship-2627",
+      "errors": [],
+      "broken_images": [],
+      "horizontal_overflow": false,
+      "alerts": [],
+      "links": 24,
+      "collection": [
+        "Dados coletados em 10/12/2026, 14:24 (Brasília).Esta seção pode estar desatualizada."
+      ]
+    },
+    {
+      "slug": "efl-league-one-2627",
+      "errors": [],
+      "broken_images": [],
+      "horizontal_overflow": false,
+      "alerts": [],
+      "links": 24,
+      "collection": [
+        "Dados coletados em 10/12/2026, 14:37 (Brasília).Esta seção pode estar desatualizada."
+      ]
+    },
+    {
       "slug": "dfl-supercup-2627",
       "errors": [],
       "broken_images": [],
@@ -353,17 +353,6 @@
       ]
     },
     {
-      "slug": "fa-cup-2627",
-      "errors": [],
-      "broken_images": [],
-      "horizontal_overflow": false,
-      "alerts": [],
-      "links": 490,
-      "collection": [
-        "Dados coletados em 03/11/2026, 21:26 (Brasília).Esta seção pode estar desatualizada."
-      ]
-    },
-    {
       "slug": "laliga-2627",
       "errors": [],
       "broken_images": [],
@@ -372,6 +361,17 @@
       "links": 20,
       "collection": [
         "Dados coletados em 10/12/2026, 09:45 (Brasília).Esta seção pode estar desatualizada."
+      ]
+    },
+    {
+      "slug": "fa-cup-2627",
+      "errors": [],
+      "broken_images": [],
+      "horizontal_overflow": false,
+      "alerts": [],
+      "links": 490,
+      "collection": [
+        "Dados coletados em 03/11/2026, 21:26 (Brasília).Esta seção pode estar desatualizada."
       ]
     },
     {
@@ -408,17 +408,6 @@
       ]
     },
     {
-      "slug": "paranaense-2-2026",
-      "errors": [],
-      "broken_images": [],
-      "horizontal_overflow": false,
-      "alerts": [],
-      "links": 10,
-      "collection": [
-        "Dados coletados em 04/11/2026, 12:39 (Brasília).Esta seção pode estar desatualizada."
-      ]
-    },
-    {
       "slug": "ligue-2-2627",
       "errors": [],
       "broken_images": [],
@@ -427,6 +416,17 @@
       "links": 18,
       "collection": [
         "Dados coletados em 10/12/2026, 15:32 (Brasília).Esta seção pode estar desatualizada."
+      ]
+    },
+    {
+      "slug": "paranaense-2-2026",
+      "errors": [],
+      "broken_images": [],
+      "horizontal_overflow": false,
+      "alerts": [],
+      "links": 10,
+      "collection": [
+        "Dados coletados em 04/11/2026, 12:39 (Brasília).Esta seção pode estar desatualizada."
       ]
     },
     {
@@ -463,17 +463,6 @@
       ]
     },
     {
-      "slug": "serie-a-italia-2627",
-      "errors": [],
-      "broken_images": [],
-      "horizontal_overflow": false,
-      "alerts": [],
-      "links": 20,
-      "collection": [
-        "Dados coletados em 10/12/2026, 10:40 (Brasília).Esta seção pode estar desatualizada."
-      ]
-    },
-    {
       "slug": "segunda-liga-2627",
       "errors": [],
       "broken_images": [],
@@ -485,14 +474,14 @@
       ]
     },
     {
-      "slug": "supercopa-do-brasil-2026",
+      "slug": "serie-a-italia-2627",
       "errors": [],
       "broken_images": [],
       "horizontal_overflow": false,
       "alerts": [],
-      "links": 1,
+      "links": 20,
       "collection": [
-        "Dados coletados em 06/11/2026, 11:34 (Brasília).Esta seção pode estar desatualizada."
+        "Dados coletados em 10/12/2026, 10:40 (Brasília).Esta seção pode estar desatualizada."
       ]
     },
     {
@@ -515,6 +504,17 @@
       "links": 32,
       "collection": [
         "Dados coletados em 10/12/2026, 14:20 (Brasília).Esta seção pode estar desatualizada."
+      ]
+    },
+    {
+      "slug": "supercopa-do-brasil-2026",
+      "errors": [],
+      "broken_images": [],
+      "horizontal_overflow": false,
+      "alerts": [],
+      "links": 1,
+      "collection": [
+        "Dados coletados em 06/11/2026, 11:34 (Brasília).Esta seção pode estar desatualizada."
       ]
     },
     {
@@ -543,5 +543,12 @@
   "mobile": {
     "horizontal_overflow": false,
     "scorer_links": 40
-  }
+  },
+  "initial_timeouts": [
+    {
+      "slug": "bundesliga-2627",
+      "timeout_seconds": 30,
+      "retry_passed": true
+    }
+  ]
 }

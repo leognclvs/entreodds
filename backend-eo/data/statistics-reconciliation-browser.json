@@ -1,0 +1,14 @@
+{
+  "removed_stale_scheduled_ids": [
+    "16418261",
+    "16418264",
+    "16418330"
+  ],
+  "retained_finished_ids": [
+    "17554759",
+    "17554798",
+    "17578595"
+  ],
+  "fixture_count": 462,
+  "page_errors": []
+}

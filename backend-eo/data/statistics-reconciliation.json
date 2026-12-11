@@ -1,0 +1,205 @@
+{
+  "checked_at": "2026-12-11T18:02:35.887600+00:00",
+  "seasons": [
+    {
+      "slug": "premier-league-2627",
+      "fixtures_checked": 380
+    },
+    {
+      "slug": "serie-a",
+      "fixtures_checked": 380
+    },
+    {
+      "slug": "bundesliga-2627",
+      "fixtures_checked": 306
+    },
+    {
+      "slug": "bundesliga-2-2324",
+      "fixtures_checked": 308
+    },
+    {
+      "slug": "bundesliga-2-2425",
+      "fixtures_checked": 308
+    },
+    {
+      "slug": "bundesliga-2-2627",
+      "fixtures_checked": 306
+    },
+    {
+      "slug": "bundesliga-2-2526",
+      "fixtures_checked": 308
+    },
+    {
+      "slug": "3-liga-2425",
+      "fixtures_checked": 380
+    },
+    {
+      "slug": "3-liga-2526",
+      "fixtures_checked": 380
+    },
+    {
+      "slug": "3-liga-2627",
+      "fixtures_checked": 380
+    },
+    {
+      "slug": "3-liga-2324",
+      "fixtures_checked": 380
+    },
+    {
+      "slug": "brasileirao-serie-b-2026",
+      "fixtures_checked": 384
+    },
+    {
+      "slug": "brasileirao-serie-c-2026",
+      "fixtures_checked": 216
+    },
+    {
+      "slug": "brasileirao-serie-d-2026",
+      "fixtures_checked": 610
+    },
+    {
+      "slug": "bundesliga-2324",
+      "fixtures_checked": 308
+    },
+    {
+      "slug": "bundesliga-2526",
+      "fixtures_checked": 308
+    },
+    {
+      "slug": "bundesliga-2425",
+      "fixtures_checked": 308
+    },
+    {
+      "slug": "recopa-sul-americana-2026",
+      "fixtures_checked": 2
+    },
+    {
+      "slug": "paranaense-2026",
+      "fixtures_checked": 54
+    },
+    {
+      "slug": "champions-league-2627",
+      "fixtures_checked": 234
+    },
+    {
+      "slug": "conference-league-2627",
+      "fixtures_checked": 366
+    },
+    {
+      "slug": "copa-del-rey-2627",
+      "fixtures_checked": 120
+    },
+    {
+      "slug": "coppa-italia-2627",
+      "fixtures_checked": 36
+    },
+    {
+      "slug": "coupe-de-france-2627",
+      "fixtures_checked": 176
+    },
+    {
+      "slug": "dfb-pokal-2627",
+      "fixtures_checked": 56
+    },
+    {
+      "slug": "dfb-pokal-2526",
+      "fixtures_checked": 63
+    },
+    {
+      "slug": "efl-championship-2627",
+      "fixtures_checked": 552
+    },
+    {
+      "slug": "efl-cup-2627",
+      "fixtures_checked": 88
+    },
+    {
+      "slug": "efl-league-one-2627",
+      "fixtures_checked": 552
+    },
+    {
+      "slug": "efl-league-two-2627",
+      "fixtures_checked": 552
+    },
+    {
+      "slug": "europa-league-2627",
+      "fixtures_checked": 224
+    },
+    {
+      "slug": "fa-cup-2627",
+      "fixtures_checked": 418
+    },
+    {
+      "slug": "dfl-supercup-2627",
+      "fixtures_checked": 1
+    },
+    {
+      "slug": "laliga-2627",
+      "fixtures_checked": 380
+    },
+    {
+      "slug": "laliga-2-2627",
+      "fixtures_checked": 462
+    },
+    {
+      "slug": "libertadores-2026",
+      "fixtures_checked": 155
+    },
+    {
+      "slug": "ligue-1-2627",
+      "fixtures_checked": 306
+    },
+    {
+      "slug": "ligue-2-2627",
+      "fixtures_checked": 306
+    },
+    {
+      "slug": "paranaense-2-2026",
+      "fixtures_checked": 59
+    },
+    {
+      "slug": "paulista-a1-2026",
+      "fixtures_checked": 72
+    },
+    {
+      "slug": "paulista-a2-2026",
+      "fixtures_checked": 150
+    },
+    {
+      "slug": "primeira-liga-2627",
+      "fixtures_checked": 306
+    },
+    {
+      "slug": "segunda-liga-2627",
+      "fixtures_checked": 306
+    },
+    {
+      "slug": "serie-a-italia-2627",
+      "fixtures_checked": 380
+    },
+    {
+      "slug": "serie-b-italia-2627",
+      "fixtures_checked": 380
+    },
+    {
+      "slug": "sudamericana-2026",
+      "fixtures_checked": 157
+    },
+    {
+      "slug": "supercopa-do-brasil-2026",
+      "fixtures_checked": 1
+    },
+    {
+      "slug": "taca-de-portugal-2627",
+      "fixtures_checked": 140
+    },
+    {
+      "slug": "copa-do-brasil-2026",
+      "fixtures_checked": 155
+    }
+  ],
+  "fixtures_checked": 13159,
+  "finding_counts": {},
+  "findings": [],
+  "scope": "Snapshot/catalog agreement only; differences require checking source freshness and result verification before repair."
+}

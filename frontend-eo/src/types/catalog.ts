@@ -149,6 +149,8 @@ export interface TeamStanding {
   tied?: boolean;
   playoff_required?: boolean;
   rules_notice?: string;
+  points_adjustment?: number;
+  points_note?: string | null;
   team_id: string | null;
   team_name: string;
   /** Campos opcionais que o catálogo não preenche hoje (reservados para uma futura fonte de logos/forma). */

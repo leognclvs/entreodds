@@ -190,7 +190,8 @@ def aggregate_standings(matches, adjustments=None) -> list[TeamStanding]:
         return tabela[chave]
 
     for m in matches:
-        if m.home_score is None or m.away_score is None:
+        home_score, away_score = decreed.standings_score(m)
+        if home_score is None or away_score is None:
             continue
 
         casa = linha(m.home_team_id, m.home_team_name)
@@ -198,16 +199,16 @@ def aggregate_standings(matches, adjustments=None) -> list[TeamStanding]:
 
         casa.played += 1
         fora.played += 1
-        casa.goals_for += m.home_score
-        casa.goals_against += m.away_score
-        fora.goals_for += m.away_score
-        fora.goals_against += m.home_score
+        casa.goals_for += home_score
+        casa.goals_against += away_score
+        fora.goals_for += away_score
+        fora.goals_against += home_score
 
-        if m.home_score > m.away_score:
+        if home_score > away_score:
             casa.wins += 1
             casa.points += 3
             fora.losses += 1
-        elif m.home_score < m.away_score:
+        elif home_score < away_score:
             fora.wins += 1
             fora.points += 3
             casa.losses += 1
@@ -292,21 +293,22 @@ def compute_h2h(team_a: str, team_b: str, matches) -> dict:
     gols = {team_a: 0, team_b: 0}
 
     for m in matches:
-        if m.home_score is None or m.away_score is None:
+        home_score, away_score = decreed.standings_score(m)
+        if home_score is None or away_score is None:
             continue
         nomes = {m.home_team_name, m.away_team_name}
         if nomes != {team_a, team_b}:
             continue
 
         mandante, visitante = m.home_team_name, m.away_team_name
-        gols[mandante] += m.home_score
-        gols[visitante] += m.away_score
-        saldo[mandante] += m.home_score - m.away_score
-        saldo[visitante] += m.away_score - m.home_score
+        gols[mandante] += home_score
+        gols[visitante] += away_score
+        saldo[mandante] += home_score - away_score
+        saldo[visitante] += away_score - home_score
 
-        if m.home_score > m.away_score:
+        if home_score > away_score:
             pontos[mandante] += 3
-        elif m.home_score < m.away_score:
+        elif home_score < away_score:
             pontos[visitante] += 3
         else:
             pontos[mandante] += 1

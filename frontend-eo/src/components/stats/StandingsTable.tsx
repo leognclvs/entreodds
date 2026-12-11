@@ -32,11 +32,11 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
   return (
     <div>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full min-w-[600px] text-sm">
           <thead>
             <tr className="border-b-2 border-stone-900 text-xs font-bold text-stone-900">
               <th className="w-8 py-2 text-left">#</th>
-              <th className="py-2 text-left">Time</th>
+              <th className="min-w-44 py-2 text-left">Time</th>
               {probabilities && <><th className="min-w-24 px-3 py-2 text-center" title="Jogos restantes e máximo de pontos que o time ainda pode conquistar">A disputar</th><th className="px-3 py-2 text-center" title="Pontos atuais mais três pontos por jogo restante">Máx. pts</th></>}
               {probabilities ? probabilities.columns?.map(column => <th key={column.id} className="min-w-28 px-3 py-2 text-center" title={`Posições: ${column.positions.join(", ")}`}><span className="inline-block border-b-2 pb-1" style={{ borderColor: column.color ?? undefined }}>{column.label}</span></th>) : <>
               <th className="w-10 py-2 text-center">J</th>
@@ -109,7 +109,7 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
                 >
                   {s.goal_diff > 0 ? `+${s.goal_diff}` : s.goal_diff}
                 </td>
-                <td title={liveTitle} className={`text-center font-mono font-bold ${s.live ? `${liveColor} live-clock-pulse` : "text-stone-900"}`}>{s.points}</td>
+                <td title={[liveTitle, s.points_note].filter(Boolean).join(' · ') || undefined} className={`text-center font-mono font-bold ${s.live ? `${liveColor} live-clock-pulse` : "text-stone-900"}`}>{s.points}{s.points_note && <sup aria-label={s.points_note}>†</sup>}</td>
                 </>}
               </tr>
             );})}
@@ -118,6 +118,9 @@ export function StandingsTable({ standings, qualifyingCount, probabilities }: { 
       </div>
 
       {standings[0]?.rules_notice && <p className="mt-3 text-xs leading-relaxed text-stone-500">{standings[0].rules_notice}</p>}
+      {standings.filter(s => s.points_note).map(s => (
+        <p key={`points-${s.team_id ?? s.team_name}`} className="mt-3 text-xs leading-relaxed text-stone-500">† {s.team_name}: {s.points_note}</p>
+      ))}
       {Array.from(new Set(standings.map((s) => s.zone_footnote).filter(Boolean))).map((nota) => (
         <p key={nota} className="mt-3 text-xs leading-relaxed text-stone-500">{nota}</p>
       ))}

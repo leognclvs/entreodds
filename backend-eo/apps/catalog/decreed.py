@@ -4,14 +4,22 @@ Por que fora do banco: a coleta relê cada partida da fonte; o que fosse corrigi
 resultado decretado fica em código (como `visibility.DEFINITIVE_CANCELLATION_IDS`) e é aplicado SÓ onde faz sentido:
   * apresentação: o rótulo "W.O. 3×0 (decisão da Conmebol)" no lugar de "Adiada"/"Agendada" (campo `walkover` das APIs de partidas);
   * classificação do catálogo (`standings.aggregate_standings`): pontos, vitórias/derrotas, gols e saldo conforme a decisão.
-NÃO é jogo disputado: a linha de `Match` continua `scheduled` com 0 x 0, e TODAS as demais leituras (forças de ataque e defesa, médias de
+No W.O. sem jogo disputado, a linha de `Match` continua `scheduled` com 0 x 0, e as demais leituras (forças de ataque e defesa, médias de
 liga, Elo, estatísticas de time e jogador, correlação, rankings, Destaques, experimentos e lacrado) filtram `status = 'finished'` e, por
 isso, nunca o enxergam. Os testes de `tests_decreed.py` garantem isso camada por camada.
+Quando houve jogo em campo (Union x Bochum 2024/25), o registro encerrado preserva o placar e as estatísticas disputadas. O placar
+administrativo substitui somente os totais da classificação, o retrospecto oficial e a apresentação, com explicação da decisão.
 """
 from types import SimpleNamespace
 
 # id Sofascore -> resultado decretado. Placar na orientação da partida do banco (mandante x visitante).
 DECREED_RESULTS = {
+    12499586: {                      # Union Berlin x Bochum, Bundesliga 2024/25, rodada 14
+        "home_score": 0, "away_score": 2, "decided_by": "DFB", "decided_on": "2025-01-09",
+        "label": "Decisão da DFB",
+        "reason": "Em campo: 1×1. Resultado oficial: 0×2 para o Bochum por decisão da DFB, confirmada em 28/04/2025. As estatísticas descrevem o jogo disputado.",
+        "source_url": "https://www.dfb.de/news/schiedsgericht-bestaetigt-sportgerichtsurteil-nach-feuerzeugwurf/",
+    },
     15832760: {                      # Libertadores 2026, grupo A, rodada 4: Independiente Medellín x Flamengo
         "home_score": 0, "away_score": 3, "decided_by": "Conmebol", "decided_on": "2026-05-21", "abandoned_on": "2026-05-07",
         "reason": "Jogo abandonado em 07/05/2026 por tumulto da torcida; W.O. 3×0 para o Flamengo decretado pela Conmebol em 21/05/2026.",
@@ -25,6 +33,8 @@ def decreed_info(sofascore_id):
 
 def label(info):
     """"W.O. 3×0 (decisão da Conmebol)": placar do vencedor primeiro."""
+    if info.get('label'):
+        return info['label']
     hi, lo = max(info["home_score"], info["away_score"]), min(info["home_score"], info["away_score"])
     return f"W.O. {hi}×{lo} (decisão da {info['decided_by']})"
 
@@ -36,6 +46,12 @@ def walkover_payload(sofascore_id):
         return None
     return {"home_score": info["home_score"], "away_score": info["away_score"], "label": label(info), "decided_by": info["decided_by"],
             "decided_on": info["decided_on"], "reason": info["reason"]}
+
+
+def standings_score(match):
+    """Official table result; keep the played score on the original match."""
+    info = decreed_info(getattr(match, 'sofascore_id', None))
+    return (info['home_score'], info['away_score']) if info else (match.home_score, match.away_score)
 
 
 def pseudo_matches(matches):

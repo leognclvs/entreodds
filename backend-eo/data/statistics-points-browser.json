@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "efl-championship-2627",
+    "team": "Southampton",
+    "points": 32,
+    "deduction": -4,
+    "width": 1440,
+    "body_overflow": false,
+    "overlapping_rows": 0,
+    "internal_scroll": false,
+    "page_errors": []
+  },
+  {
+    "slug": "efl-championship-2627",
+    "team": "Southampton",
+    "points": 32,
+    "deduction": -4,
+    "width": 390,
+    "body_overflow": false,
+    "overlapping_rows": 0,
+    "internal_scroll": true,
+    "page_errors": []
+  },
+  {
+    "slug": "serie-b-italia-2627",
+    "team": "Juve Stabia",
+    "points": 16,
+    "deduction": -4,
+    "width": 1440,
+    "body_overflow": false,
+    "overlapping_rows": 0,
+    "internal_scroll": false,
+    "page_errors": []
+  },
+  {
+    "slug": "serie-b-italia-2627",
+    "team": "Juve Stabia",
+    "points": 16,
+    "deduction": -4,
+    "width": 390,
+    "body_overflow": false,
+    "overlapping_rows": 0,
+    "internal_scroll": true,
+    "page_errors": []
+  }
+]

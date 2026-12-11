@@ -73,6 +73,19 @@ class HideSupersededEventsTests(SimpleTestCase):
         return {"id": eid, "status": {"type": status}, "roundInfo": {"round": rnd}, "homeTeam": {"id": 1}, "awayTeam": {"id": 2},
                 "tournament": {"uniqueTournament": {"id": 325}}, "season": {"id": 87678}}
 
+    def test_stale_scheduled_copy_is_hidden_after_later_fixture_finished(self):
+        old = {**self.event(1, 'notstarted'), 'startTimestamp': 100}
+        played = {**self.event(2, 'finished'), 'startTimestamp': 200, 'homeScore': {'current': 2}, 'awayScore': {'current': 0}}
+        self.assertEqual([e['id'] for e in hide_superseded_events([old, played])], [2])
+
+    def test_future_replay_other_phase_and_incomplete_identity_are_preserved(self):
+        played = {**self.event(1, 'finished'), 'startTimestamp': 200, 'homeScore': {'current': 2}, 'awayScore': {'current': 0}}
+        replay = {**self.event(2, 'notstarted'), 'startTimestamp': 300}
+        other_phase = {**self.event(3, 'notstarted'), 'startTimestamp': 100, 'roundInfo': {'round': 2, 'slug': 'final'}}
+        incomplete = {**self.event(4, 'notstarted'), 'startTimestamp': 100, 'season': {}}
+        rows = [played, replay, other_phase, incomplete]
+        self.assertEqual([e['id'] for e in hide_superseded_events(rows)], [1, 2, 3, 4])
+
     def test_exact_duplicate_ids_collapse_but_replays_and_different_scores_survive(self):
         first = {**self.event(1, 'finished'), 'startTimestamp': 100, 'homeScore': {'current': 2}, 'awayScore': {'current': 1}}
         second = {**first, 'id': 2, 'homeScore': {'current': 2, 'period1': 1, 'period2': 1, 'aggregated': 5}}

@@ -10,8 +10,8 @@ class TrackedLeagueSerializer(serializers.ModelSerializer):
     mixed_projection = serializers.SerializerMethodField()
 
     def get_mixed_projection(self, obj):
-        from .tournament_forecast import PROFILES
-        return obj.tournament_id in PROFILES
+        from .tournament_forecast import profile_for
+        return profile_for(obj) is not None
 
     def get_competition_format(self, obj):
         from apps.catalog.models import Competition, Season

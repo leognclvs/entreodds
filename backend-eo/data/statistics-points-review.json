@@ -1,0 +1,168 @@
+{
+  "checked_at": "2026-12-11T22:38:10.161660+00:00",
+  "fixes": [
+    "The Southampton and Juve Stabia four-point deductions were present in source totals but their explanations were discarded. Explicit source deductions now appear as a points marker and a translated note. The already adjusted points are preserved.",
+    "The standings audit now checks points against completed official results plus declared source deductions, in addition to played games, wins, draws, losses and goals.",
+    "Points-note metadata does not change the numerical forecast fingerprint or the Monte Carlo sample. A regression verified that changing only this note reuses the computed forecast.",
+    "Narrow screens no longer compress team names into statistical columns. The table retains readable column widths and scrolls inside its container.",
+    "Championship and Italian Serie B preliminary promotion playoffs now have translated labels and the promotion-playoff color.",
+    "The Italian Serie B relegation playoff no longer claims to involve a team from the lower division. The generic relegation-playoff label no longer assumes the same opponent in every country."
+  ],
+  "source_deductions": [
+    {
+      "slug": "efl-championship-2627",
+      "deductions": [
+        {
+          "team_id": "45",
+          "points_delta": -4
+        }
+      ]
+    },
+    {
+      "slug": "serie-b-italia-2627",
+      "deductions": [
+        {
+          "team_id": "5324",
+          "points_delta": -4
+        }
+      ]
+    }
+  ],
+  "official_sources": [
+    "https://www.southamptonfc.com/en/news/article/club-statement-20th-may-2026",
+    "https://www.legab.it/seriebkt/squadra/juve-stabia",
+    "https://www.efl.com/news/2026/march/05/efl-statement--sky-bet-championship-play-off-format/",
+    "https://www.seriec.com/storage/app/media/comunicati/2026-2027/Lega/2627-26L.pdf"
+  ],
+  "validation": {
+    "automated_tests_passed": 486,
+    "frontend_build_passed": true,
+    "frontend_lint_exit_code": 0,
+    "single_table_seasons_checked_including_points": 26,
+    "standings_differences": 0,
+    "projection_seasons_checked": 49,
+    "projection_problems": 0,
+    "available_projection_count": 7,
+    "probability_browser": [
+      {
+        "slug": "premier-league-2627",
+        "status": 200,
+        "available": true,
+        "remaining": 240,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "serie-a",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "bundesliga-2627",
+        "status": 200,
+        "available": true,
+        "remaining": 198,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "brasileirao-serie-b-2026",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "paranaense-2026",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "paulista-a1-2026",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "primeira-liga-2627",
+        "status": 200,
+        "available": true,
+        "remaining": 190,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "regression": "sampled_extreme_is_not_certainty",
+        "passed": true
+      }
+    ],
+    "points_and_layout_browser": [
+      {
+        "slug": "efl-championship-2627",
+        "team": "Southampton",
+        "points": 32,
+        "deduction": -4,
+        "width": 1440,
+        "body_overflow": false,
+        "overlapping_rows": 0,
+        "internal_scroll": false,
+        "page_errors": []
+      },
+      {
+        "slug": "efl-championship-2627",
+        "team": "Southampton",
+        "points": 32,
+        "deduction": -4,
+        "width": 390,
+        "body_overflow": false,
+        "overlapping_rows": 0,
+        "internal_scroll": true,
+        "page_errors": []
+      },
+      {
+        "slug": "serie-b-italia-2627",
+        "team": "Juve Stabia",
+        "points": 16,
+        "deduction": -4,
+        "width": 1440,
+        "body_overflow": false,
+        "overlapping_rows": 0,
+        "internal_scroll": false,
+        "page_errors": []
+      },
+      {
+        "slug": "serie-b-italia-2627",
+        "team": "Juve Stabia",
+        "points": 16,
+        "deduction": -4,
+        "width": 390,
+        "body_overflow": false,
+        "overlapping_rows": 0,
+        "internal_scroll": true,
+        "page_errors": []
+      }
+    ]
+  },
+  "limitations": [
+    "42 projection formats remain unavailable.",
+    "The models remain experimental without validated historical calibration.",
+    "The adopted Brazilian cascade qualification interpretation is unchanged, without additional official confirmation in this review.",
+    "Catalog consistency checks do not independently verify every sporting fact against official sources."
+  ]
+}

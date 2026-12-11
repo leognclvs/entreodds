@@ -85,7 +85,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
               ) : (
                 <span className="text-xs text-stone-400">{formatDataBR(m.date)}</span>
               )}
-              <span title={m.status === "scheduled" ? "Horário de Brasília" : undefined} className={`inline-flex items-center gap-1 text-[10px] tracking-wider uppercase ${m.status === "live" ? "live-clock-pulse font-semibold text-red-600" : "text-stone-400"}`}>{m.status === "live" && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-red-500" />}{m.leg ? `${m.leg} · ` : ""}{m.status === "scheduled" ? (m.walkover ? m.walkover.label : m.postponed ? "Adiada" : m.kickoff_tbc ? "A confirmar" : formatHoraBR(m.date)) : m.status === "live" ? m.live_time ?? "Ao vivo" : STATUS_LABEL[m.status]}</span>
+              <span title={m.walkover?.reason ?? (m.status === "scheduled" ? "Horário de Brasília" : undefined)} className={`inline-flex items-center gap-1 text-[10px] tracking-wider uppercase ${m.status === "live" ? "live-clock-pulse font-semibold text-red-600" : "text-stone-400"}`}>{m.status === "live" && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-red-500" />}{m.leg ? `${m.leg} · ` : ""}{m.walkover ? m.walkover.label : m.status === "scheduled" ? (m.postponed ? "Adiada" : m.kickoff_tbc ? "A confirmar" : formatHoraBR(m.date)) : m.status === "live" ? m.live_time ?? "Ao vivo" : STATUS_LABEL[m.status]}</span>
             </span>
             <span className="flex flex-1 items-center gap-2 text-sm font-semibold text-stone-800">
               <TeamLogo name={m.away_team_name} logoUrl={m.away_team_logo ?? logos.get(m.away_team_name)} size={22} />

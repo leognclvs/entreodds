@@ -98,7 +98,7 @@ _ZONE_TEXT = {"main round": "Classificado à 2ª fase", "relegation": "Rebaixame
               "championship round": "Classificado à fase seguinte",
               "playoffs": "Classificado ao mata-mata", "play-offs": "Classificado ao mata-mata",
               "promotion playoffs": "Playoff de acesso (disputa a vaga na divisão acima)",
-              "relegation playoffs": "Playoff de permanência (disputa contra o 3º da divisão abaixo)"}
+              "relegation playoffs": "Playoff de permanência"}
 #: Regra específica por competição e fase (conferida no regulamento): (torneio, fase) -> texto da zona.
 _ZONE_OVERRIDES = {(1281, "Segunda fase"): "Acesso à Série B (os líderes dos grupos disputam o título)"}
 #: A fonte usa os mesmos rótulos ("Playoffs", "Qualification Playoffs") com sentidos diferentes em cada torneio:
@@ -106,10 +106,14 @@ _ZONE_OVERRIDES = {(1281, "Segunda fase"): "Acesso à Série B (os líderes dos 
 _UEFA_LEAGUE_PHASE = {"playoffs": "Oitavas de final (classificação direta)",
                       "qualification playoffs": "Playoff do mata-mata (disputa vaga nas oitavas)"}
 _ZONE_BY_SOURCE = {
+    **{(tid, 'qualification playoffs'): 'Playoff de acesso (fase preliminar)' for tid in (18, 53)},
+    (53, 'relegation playoffs'): 'Playoff de permanência (entre clubes da Série B)',
+    (382, 'relegation playoffs'): 'Descenso (playoff de rebaixamento)',
     **{(tid, label): text for tid in (7, 679, 17015) for label, text in _UEFA_LEAGUE_PHASE.items()},
     (384, "playoffs"): "Oitavas de final", (384, "copa sudamericana"): "Vai aos playoffs da Sudamericana",
     (480, "playoffs"): "Oitavas de final", (480, "qualification playoffs"): "Playoff das oitavas (contra um 3º da Libertadores)",
 }
+_ZONE_COLOR_BY_SOURCE = {(tid, 'qualification playoffs'): '#84cc16' for tid in (18, 53)}
 
 
 def _natural(value: str):
@@ -127,6 +131,21 @@ def _phase_of(name, has_ungrouped: bool) -> str:
     return "Segunda fase" if grouped and has_ungrouped else "Primeira fase"
 
 
+def _points_penalty(row):
+    """Explain explicit source deductions; never change the supplied points."""
+    penalties = {}
+    for description in row.get('descriptions') or []:
+        text = str(description.get('text') or '') if isinstance(description, dict) else ''
+        match = re.search(r'\b(\d+)\s+points?\s+deducted\b', text, re.I)
+        if match:
+            penalties[text.strip().casefold()] = int(match[1])
+    deducted = sum(penalties.values())
+    if not deducted:
+        return 0, None
+    note = '1 ponto descontado na classificação.' if deducted == 1 else f'{deducted} pontos descontados na classificação.'
+    return -deducted, note
+
+
 def standings(payload: list) -> list[dict]:
     """`payload` = `standings` cru (uma ou mais tabelas — grupos; achata todas numa lista só, ordenada por posição)."""
     out = []
@@ -139,12 +158,14 @@ def standings(payload: list) -> list[dict]:
         if phase == "Primeira fase" and tid_comp in _GROUP_STAGE_NAME:
             phase = _GROUP_STAGE_NAME[tid_comp]
         for row in tabela.get("rows", []) or []:
+            points_adjustment, points_note = _points_penalty(row)
             team = row.get("team") or {}
             raw_zone = (row.get("promotion") or {}).get("text")
             cor, desc = _zone(raw_zone)
             if desc:
                 source = str(raw_zone or "").strip().lower()
                 desc = _ZONE_OVERRIDES.get((tid_comp, phase)) or _ZONE_BY_SOURCE.get((tid_comp, source)) or _ZONE_TEXT.get(desc.strip().lower(), desc)
+                cor = _ZONE_COLOR_BY_SOURCE.get((tid_comp, source), cor)
             gf = row.get("scoresFor") or 0
             ga = row.get("scoresAgainst") or 0
             tid = team.get("id")
@@ -160,6 +181,8 @@ def standings(payload: list) -> list[dict]:
                 "goals_against": ga,
                 "goal_diff": gf - ga,
                 "points": row.get("points") or 0,
+                "points_adjustment": points_adjustment,
+                "points_note": points_note,
                 "form": "",
                 "position": row.get("position") or 999,
                 "group": group,
@@ -849,7 +872,8 @@ def head_to_head(payload: list, home_id, away_id, home_name: str, away_name: str
         partidas.append(row)
         h_id_ev = (item.get("homeTeam") or {}).get("id")
         a_id_ev = (item.get("awayTeam") or {}).get("id")
-        hs, as_ = row["home_score"], row["away_score"]
+        decision = row.get('walkover')
+        hs, as_ = (decision['home_score'], decision['away_score']) if decision else (row['home_score'], row['away_score'])
         for pid, gf, ga in ((h_id_ev, hs, as_), (a_id_ev, as_, hs)):
             nome = home_name if pid == home_id else away_name if pid == away_id else None
             if nome is None:

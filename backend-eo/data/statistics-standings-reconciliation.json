@@ -1,0 +1,168 @@
+[
+  {
+    "slug": "premier-league-2627",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "serie-a",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "bundesliga-2627",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "bundesliga-2-2324",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "bundesliga-2-2425",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "bundesliga-2-2627",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "bundesliga-2-2526",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "3-liga-2425",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "3-liga-2526",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "3-liga-2627",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "3-liga-2324",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "brasileirao-serie-b-2026",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "bundesliga-2324",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "bundesliga-2526",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "bundesliga-2425",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "efl-championship-2627",
+    "teams": 24,
+    "differences": [],
+    "source_deductions": [
+      {
+        "team_id": "45",
+        "points_delta": -4
+      }
+    ]
+  },
+  {
+    "slug": "efl-league-one-2627",
+    "teams": 24,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "efl-league-two-2627",
+    "teams": 24,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "laliga-2627",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "laliga-2-2627",
+    "teams": 22,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "ligue-1-2627",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "ligue-2-2627",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "primeira-liga-2627",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "segunda-liga-2627",
+    "teams": 18,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "serie-a-italia-2627",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": []
+  },
+  {
+    "slug": "serie-b-italia-2627",
+    "teams": 20,
+    "differences": [],
+    "source_deductions": [
+      {
+        "team_id": "5324",
+        "points_delta": -4
+      }
+    ]
+  }
+]

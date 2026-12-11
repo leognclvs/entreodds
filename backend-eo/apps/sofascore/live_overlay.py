@@ -64,7 +64,8 @@ def knockout_event_ids(league):
 
 def provisional_standings(rows, league):
     from apps.catalog import models as c
-    from apps.catalog.standings import TeamStanding, sort_standings
+    from apps.catalog.standings import TeamStanding
+    from apps.predictions.season_forecast import rank_groups
     from .season_forecast import PROFILES
     from .transform import live_clock, regular_goals
     rows = [dict(row) for row in rows]
@@ -104,7 +105,7 @@ def provisional_standings(rows, league):
             by_team[(group, str(event.get(f'{side}Team', {}).get('id')))].append((event, side))
     live_results = []
     for event in events:
-        live_results.append(SimpleNamespace(group_name=f"{event.get('tournament', {}).get('name', '')} {event.get('roundInfo', {}).get('name', '')}", home_team_name=event.get('homeTeam', {}).get('name', ''), away_team_name=event.get('awayTeam', {}).get('name', ''), home_score=regular_goals(event.get('homeScore')) or 0, away_score=regular_goals(event.get('awayScore')) or 0))
+        live_results.append(SimpleNamespace(group_name=f"{event.get('tournament', {}).get('name', '')} {event.get('roundInfo', {}).get('name', '')}", home_team_name=event.get('homeTeam', {}).get('name', ''), away_team_name=event.get('awayTeam', {}).get('name', ''), home_provider_id=str(event.get('homeTeam', {}).get('id')), away_provider_id=str(event.get('awayTeam', {}).get('id')), home_score=regular_goals(event.get('homeScore')) or 0, away_score=regular_goals(event.get('awayScore')) or 0))
     changed = False
     for row in rows:
         key = (group_key(row.get('group')), str(row['team_id']))
@@ -150,7 +151,14 @@ def provisional_standings(rows, league):
         competition = c.Competition.objects.filter(sofascore_id=league.tournament_id).first()
         season = c.Season.objects.filter(sofascore_id=league.season_id).first()
         config = {**PROFILES.get((league.tournament_id, league.season_id), {}), **(competition.format_config if competition else {}), **((season.format_config or {}) if season else {})}
-        criteria = config.get('tiebreak_criteria') or ['points', 'wins', 'goal_diff', 'goals_for']
+        fallback = PROFILES[(35, 97464)] if league.tournament_id == 44 else PROFILES[(238, 97436)] if league.tournament_id == 239 else {}
+        mixed_table = {}
+        if (league.tournament_id, league.season_id) in {(372, 86993), (382, 86658)}:
+            from .tournament_forecast import profile_for
+            mixed_table = (profile_for(league) or {}).get('spec', {}).get('table', {})
+        # A universal "wins before goal difference" fallback is wrong in many
+        # countries. Without verified rules, preserve provider order on ties.
+        criteria = config.get('tiebreak_criteria') or fallback.get('tiebreak_criteria') or mixed_table.get('criteria') or ['points']
         grouped = defaultdict(list)
         for row in rows:
             grouped[(row.get('phase'), row.get('group'))].append(row)
@@ -163,13 +171,50 @@ def provisional_standings(rows, league):
                 from apps.catalog.premier_league import rank_rows
                 ranked = rank_rows(objects, group_matches, completed=False)
             else:
-                ranked = [(item, {'position': position, 'tied': False, 'playoff_required': False}) for position, item in enumerate(sort_standings(objects, group_matches, criteria), 1)]
+                from .season_forecast import SUPPORTED
+                verified = []
+                for criterion in criteria:
+                    if criterion not in SUPPORTED:
+                        break  # Keep provider order when an unmodelled criterion is reached.
+                    verified.append(criterion)
+                index = {str(row['team_id']): i for i, row in enumerate(group)}
+                results = []
+                def provider_id(game, side):
+                    value = getattr(game, f'{side}_provider_id', None)
+                    if value is None:
+                        team = getattr(game, f'{side}_team', None)
+                        value = (team.sofascore_id or team.pk) if team else None
+                    return str(value)
+                for game in group_matches:
+                    h, a = index.get(provider_id(game, 'home')), index.get(provider_id(game, 'away'))
+                    if h is not None and a is not None:
+                        results.append((h, a, game.home_score, game.away_score))
+                current = [dict(row, away_goals=sum(ag for _, a, _, ag in results if a == i)) for i, row in enumerate(group)]
+                german = league.tournament_id in (35, 44)
+                portuguese = league.tournament_id in (238, 239)
+                partitions = rank_groups(current, results, verified,
+                                         h2h_two_only=config.get('h2h_two_only', mixed_table.get('h2h_two_only', False)),
+                                         h2h_requires_complete=german,
+                                         h2h_goal_diff_requires_complete=portuguese,
+                                         away_goals_requires_complete=german)
+                ranked = []
+                for partition in partitions:
+                    position = len(ranked) + 1
+                    shared = len(partition) > 1 and (german or portuguese)
+                    ranked.extend((objects[i], {'position': position if shared else position+offset, 'tied': shared, 'playoff_required': False})
+                                  for offset, i in enumerate(partition))
             data = {str(row['team_id']): row for row in group}
+            shared_sizes = defaultdict(int)
+            for _, ranking in ranked:
+                if ranking.get('tied'):
+                    shared_sizes[ranking['position']] += 1
             for item, ranking in ranked:
                 position = ranking['position']
                 row = data[str(item.team_id)]
                 row.update(ranking)
                 row['zone_color'], row['zone_description'] = zones[position]
+                if shared_sizes[position] > 1 and len({zones[p] for p in range(position, position+shared_sizes[position])}) > 1:
+                    row['zone_color'], row['zone_description'] = None, 'Posição compartilhada — zona ainda não definida'
                 output.append(row)
         return output
     return rows

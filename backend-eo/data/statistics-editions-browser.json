@@ -1,0 +1,18 @@
+[
+  {
+    "case": "round_14_official_result_and_decision_label",
+    "passed": true
+  },
+  {
+    "case": "match_decision_and_played_score",
+    "width": 1440,
+    "overflow": false,
+    "page_errors": []
+  },
+  {
+    "case": "match_decision_and_played_score",
+    "width": 390,
+    "overflow": false,
+    "page_errors": []
+  }
+]

@@ -45,17 +45,17 @@ class ConfrontoConhecidoTests(TestCase):
 
 class ProjecaoMistaTests(TestCase):
     def setUp(self):
-        self.league = TrackedLeague.objects.create(name='Paranaense', tournament_id=382, season_id=1, slug='paranaense-1')
+        self.league = TrackedLeague.objects.create(name='Paranaense', tournament_id=382, season_id=86658, slug='paranaense-1')
         names = {g: [(10 * (1 if g == 'A' else 2) + i) for i in range(1, 7)] for g in 'AB'}
         tables = [dict(name=f'Paranaense, Group {g}', rows=[dict(position=i + 1, team={'id': tid, 'name': f'T{tid}'}, matches=6) for i, tid in enumerate(ids)])
                   for g, ids in names.items()]
-        ApiCache.objects.create(cache_key='standings:382:1', kind='standings', payload=tables, fetched_at=timezone.now())
+        ApiCache.objects.create(cache_key='standings:382:86658', kind='standings', payload=tables, fetched_at=timezone.now())
         eid, events = 1, []
         for a in names['A']:
             for b in names['B']:
                 events.append(evento(eid, a, b, 2 if a < b else 0, 1, ts=eid))
                 eid += 1
-        ApiCache.objects.create(cache_key='json-round:382:1:1', kind='json-round', payload=events, fetched_at=timezone.now())
+        ApiCache.objects.create(cache_key='json-round:382:86658:1', kind='json-round', payload=events, fetched_at=timezone.now())
 
     def test_fase_de_grupos_encerrada_projeta_o_mata_mata_inteiro(self):
         out = forecast(self.league)
@@ -84,22 +84,22 @@ class ProjecaoMistaTests(TestCase):
 
 class PaulistaoTests(TestCase):
     def setUp(self):
-        self.league = TrackedLeague.objects.create(name='Paulistão', tournament_id=372, season_id=2, slug='paulista-a1-2')
+        self.league = TrackedLeague.objects.create(name='Paulistão', tournament_id=372, season_id=86993, slug='paulista-a1-2')
         ids = list(range(101, 117))
         rows = [dict(position=i + 1, team={'id': tid, 'name': f'T{tid}'}, matches=8) for i, tid in enumerate(ids)]
-        ApiCache.objects.create(cache_key='standings:372:2', kind='standings', payload=[dict(name='Paulista, Serie A1 2026', rows=rows)], fetched_at=timezone.now())
+        ApiCache.objects.create(cache_key='standings:372:86993', kind='standings', payload=[dict(name='Paulista, Serie A1 2026', rows=rows)], fetched_at=timezone.now())
         # A valid 8-game calendar for every team. Partial fixtures must not
         # silently masquerade as a completed first phase.
         calendar = [evento(1000 + i*4 + offset, ids[i], ids[(i+offset) % 16], 0, 0, status='notstarted', ts=1000+i)
                     for i in range(16) for offset in range(1, 5)]
-        ApiCache.objects.create(cache_key='json-round:372:2:0', kind='json-round', payload=calendar, fetched_at=timezone.now())
+        ApiCache.objects.create(cache_key='json-round:372:86993:0', kind='json-round', payload=calendar, fetched_at=timezone.now())
 
     def test_tabela_unica_e_jogo_adiado_remarcado_vale_o_disputado(self):
         from .tournament_forecast import load_inputs
         adiado = evento(1, 101, 102, 0, 0, status='postponed', ts=1)
         adiado['homeScore'], adiado['awayScore'] = {}, {}
         remarcado = evento(2, 101, 102, 3, 0, ts=2)
-        ApiCache.objects.create(cache_key='json-round:372:2:6', kind='json-round', payload=[adiado, remarcado, evento(3, 103, 104, 1, 1, ts=3)], fetched_at=timezone.now())
+        ApiCache.objects.create(cache_key='json-round:372:86993:6', kind='json-round', payload=[adiado, remarcado, evento(3, 103, 104, 1, 1, ts=3)], fetched_at=timezone.now())
         data, reason = load_inputs(self.league)
         self.assertIsNone(reason)
         self.assertEqual(len(data['teams']), 16)
@@ -107,7 +107,7 @@ class PaulistaoTests(TestCase):
         self.assertEqual(len(data['remaining']), 62)
 
     def test_incomplete_calendar_cannot_claim_first_phase_is_finished(self):
-        calendar = ApiCache.objects.get(cache_key='json-round:372:2:0')
+        calendar = ApiCache.objects.get(cache_key='json-round:372:86993:0')
         calendar.payload.pop()
         calendar.save()
         out = forecast(self.league)
@@ -115,7 +115,7 @@ class PaulistaoTests(TestCase):
         self.assertIn('calendário', out['reason'])
 
     def test_projecao_do_paulistao_inclui_rebaixamento(self):
-        ApiCache.objects.create(cache_key='json-round:372:2:1', kind='json-round', payload=[evento(1, 101, 102, 1, 0, ts=1), evento(2, 103, 104, 0, 0, status='notstarted', ts=5)], fetched_at=timezone.now())
+        ApiCache.objects.create(cache_key='json-round:372:86993:1', kind='json-round', payload=[evento(1, 101, 102, 1, 0, ts=1), evento(2, 103, 104, 0, 0, status='notstarted', ts=5)], fetched_at=timezone.now())
         out = forecast(self.league)
         self.assertTrue(out['available'])
         total = lambda col: sum(t['probabilities'][col] for t in out['teams'])
@@ -162,6 +162,15 @@ class ProbabilidadeOriginalTests(TestCase):
 
 
 class CalibracaoTests(TestCase):
+    def test_unverified_edition_does_not_inherit_the_2026_regulations(self):
+        from .tournament_forecast import profile_for
+        from .serializers import TrackedLeagueSerializer
+        for tournament in (372, 382):
+            league = TrackedLeague(tournament_id=tournament, season_id=777)
+            self.assertIsNone(profile_for(league))
+            self.assertFalse(TrackedLeagueSerializer().get_mixed_projection(league))
+            self.assertFalse(forecast(league)['available'])
+
     def test_resumo_com_previsao_perfeita_e_com_chute(self):
         from .tournament_forecast import summarize_calibration
         perfeita = summarize_calibration([dict(p_first=0.99, first_won=True), dict(p_first=0.01, first_won=False)])
@@ -174,7 +183,7 @@ class CalibracaoTests(TestCase):
     def test_perfil_por_temporada_sobrepoe_o_regulamento(self):
         from .tournament_forecast import PROFILES, profile_for
         liga = TrackedLeague(tournament_id=382, season_id=777)
-        self.assertIs(profile_for(liga), PROFILES[382])
+        self.assertIsNone(profile_for(liga))
         PROFILES[382]['seasons'] = {777: {'rule_note': 'regra antiga'}}
         try:
             self.assertEqual(profile_for(liga)['rule_note'], 'regra antiga')

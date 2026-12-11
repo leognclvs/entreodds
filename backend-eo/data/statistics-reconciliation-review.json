@@ -1,0 +1,122 @@
+{
+  "checked_at": "2026-12-11T18:03:23.502964+00:00",
+  "scope": "Additional review of snapshot/catalog agreement and completed-season dependent qualification ties.",
+  "fixes": [
+    {
+      "case": "Three obsolete LaLiga 2 scheduled events remained public alongside their completed reschedules.",
+      "obsolete_ids": [
+        16418264,
+        16418330,
+        16418261
+      ],
+      "completed_ids": [
+        17554759,
+        17578595,
+        17554798
+      ],
+      "action": "Hide only earlier scheduled copies with a complete matching competition, season, teams, round and phase identity and a later finished event with valid scores. Raw records retained."
+    },
+    {
+      "case": "Dependent qualification allocations used one random tie order when all fixtures were completed but modeled tiebreakers still left teams tied.",
+      "action": "Keep the requested Monte Carlo sample for unresolved allocation ties and report the actual sample count. Settled tables still use one deterministic scenario. Regression failed with 1.0 instead of approximately 0.5 before correction."
+    }
+  ],
+  "validation": {
+    "automated_tests_passed": 478,
+    "reconciled_fixtures": 13159,
+    "reconciliation_findings": {},
+    "projection_seasons_checked": 49,
+    "available_projections": 7,
+    "projection_errors": 0,
+    "projection_problems": 0,
+    "browser_review": [
+      {
+        "slug": "premier-league-2627",
+        "status": 200,
+        "available": true,
+        "remaining": 240,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "serie-a",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "bundesliga-2627",
+        "status": 200,
+        "available": true,
+        "remaining": 198,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "brasileirao-serie-b-2026",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "paranaense-2026",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "paulista-a1-2026",
+        "status": 200,
+        "available": true,
+        "remaining": 0,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "slug": "primeira-liga-2627",
+        "status": 200,
+        "available": true,
+        "remaining": 190,
+        "table_visible": true,
+        "page_errors": [],
+        "overflow": false
+      },
+      {
+        "regression": "sampled_extreme_is_not_certainty",
+        "passed": true
+      }
+    ],
+    "laliga_browser_review": {
+      "removed_stale_scheduled_ids": [
+        "16418261",
+        "16418264",
+        "16418330"
+      ],
+      "retained_finished_ids": [
+        "17554759",
+        "17554798",
+        "17578595"
+      ],
+      "fixture_count": 462,
+      "page_errors": []
+    }
+  },
+  "limitations": [
+    "Agreement with stored snapshots does not independently prove every sporting fact against an official source.",
+    "42 projection formats remain unavailable.",
+    "The previously chosen Brazilian cascade allocation policy is unchanged; no additional official confirmation is claimed.",
+    "Probability models remain experimental without validated historical calibration."
+  ]
+}

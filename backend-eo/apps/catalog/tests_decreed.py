@@ -12,6 +12,34 @@ from .standings import aggregate_standings, compute_group_standings
 WO_ID = 15832760
 
 
+class PlayedAdministrativeResultTests(TestCase):
+    def test_awarded_result_changes_table_and_h2h_while_preserving_played_data(self):
+        from .standings import compute_h2h
+        comp = c.Competition.objects.create(name='Bundesliga', sofascore_id=35)
+        season = c.Season.objects.create(competition=comp, year_start=2024, year_end=2025, sofascore_id=63516)
+        home = c.Team.objects.create(name='Union Berlin')
+        away = c.Team.objects.create(name='Bochum')
+        game = c.Match.objects.create(competition=comp, season=season, home_team=home, away_team=away,
+                                      home_team_name=home.name, away_team_name=away.name, date=timezone.now(),
+                                      sofascore_id=12499586, status='finished', home_score=1, away_score=1,
+                                      home_xg=1.3, away_xg=.8)
+        rows = {row.team_name: row for row in aggregate_standings([game])}
+        self.assertEqual((rows[home.name].points, rows[away.name].points), (0, 3))
+        self.assertEqual((rows[home.name].goals_for, rows[away.name].goals_for), (0, 2))
+        self.assertEqual((rows[home.name].played, rows[away.name].played), (1, 1))
+        self.assertEqual(rows[home.name].xg, 1.3)
+        self.assertEqual(compute_h2h(home.name, away.name, [game])['pontos'], {home.name: 0, away.name: 3})
+        game.refresh_from_db()
+        self.assertEqual((game.home_score, game.away_score, game.status), (1, 1, 'finished'))
+        self.assertIn('DFB', MatchListSerializer(game).data['walkover']['label'])
+        from apps.sofascore.transform import head_to_head
+        history = head_to_head([dict(id=12499586, homeTeam={'id': 2547}, awayTeam={'id': 2542},
+                                    homeScore={'current': 1}, awayScore={'current': 1}, status={'type': 'finished'})],
+                               2547, 2542, home.name, away.name)
+        self.assertEqual(history['retrospecto']['pontos'], {home.name: 0, away.name: 3})
+        self.assertEqual(history['partidas'][0]['home_score'], 1)
+
+
 @override_settings(CATALOG_ALLOWED_SEASONS=None)
 class DecreedTests(TestCase):
     """Grupo A com os resultados reais do Flamengo e do Independiente Medellín; o jogo abandonado fica `scheduled` 0 x 0, como no banco."""
