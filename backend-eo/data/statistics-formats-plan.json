@@ -1,0 +1,186 @@
+[
+  {
+    "slug": "brasileirao-serie-c-2026",
+    "season": "9939914d-514c-454f-943f-f0dce9807e66",
+    "competition": "40a3a215-266b-4d50-845a-598c6ac3c89d",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "brasileirao-serie-d-2026",
+    "season": "c2325a2a-7675-4a23-820a-841fc605295d",
+    "competition": "52dc4719-3fac-449d-a6ac-f75cfda1812d",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "recopa-sul-americana-2026",
+    "season": "0a2d0dba-4594-406a-bdf6-fc2fa1368c38",
+    "competition": "568c3a3a-5416-45d2-8973-3f4647d8a69f",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "paranaense-2026",
+    "season": "ddf40850-ec72-49ed-ba01-284c60c1c9f0",
+    "competition": "88a76304-1dde-482a-bc30-0517ca94cf74",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "champions-league-2627",
+    "season": "58a91663-fa86-4205-90ab-b9171277ace8",
+    "competition": "3293862e-2061-479e-842d-5fee43a70d4c",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "conference-league-2627",
+    "season": "e4422914-b720-41dc-9c16-0cad2b5330a9",
+    "competition": "507621d4-11f1-44ec-a8c0-f5e604868ef8",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "copa-del-rey-2627",
+    "season": "bfdd0480-7384-4ae6-9519-0df951e0b32a",
+    "competition": "f2141316-312d-4002-97c9-460aa61bf2ab",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "coppa-italia-2627",
+    "season": "9d65328b-c9fc-425d-b4bf-3740a38e723f",
+    "competition": "6df8db7e-1ef5-432e-b861-a0e04a18ba96",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "coupe-de-france-2627",
+    "season": "0f6851e5-d721-4295-af5f-a1fc18f7048f",
+    "competition": "65143b5a-746a-4534-a624-143778a84414",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "dfb-pokal-2627",
+    "season": "97495cbe-a68d-427a-9f0d-031ad67cb781",
+    "competition": "7dec5a00-0d3e-44ec-ae81-daa686c3ce88",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "dfb-pokal-2526",
+    "season": "96d72825-50d7-4a69-bf9a-77703eb6de5e",
+    "competition": "7dec5a00-0d3e-44ec-ae81-daa686c3ce88",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "efl-cup-2627",
+    "season": "5e28b046-8d88-4b80-8931-3cdd2f81fe6e",
+    "competition": "bb107f0e-4867-424c-afa7-67ff256b6668",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "europa-league-2627",
+    "season": "62a346d1-5af5-47e2-9a28-fd7ed1ff5bff",
+    "competition": "467f76da-2a96-4a39-a7db-ae8a8c2980b4",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "fa-cup-2627",
+    "season": "617478e3-39e2-405e-97d8-cf8465b8b302",
+    "competition": "f22e341f-918d-4bde-bce8-bdc405308f75",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "dfl-supercup-2627",
+    "season": "97a2cd1e-3661-4fca-ad51-94f80cf0f21f",
+    "competition": "f52917e6-c809-4752-b53c-87e20ebcb660",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "libertadores-2026",
+    "season": "e8d3eedc-81e2-4923-b394-7d48464e221f",
+    "competition": "916d15a1-27c7-47a7-a889-886268ca503e",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "paranaense-2-2026",
+    "season": "a0355591-6058-46cf-9c24-702acd08eac1",
+    "competition": "766c6f7d-72a5-4f9b-a8b7-9d6a33b74121",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "paulista-a1-2026",
+    "season": "f8061eda-c2ac-4672-8165-f23a44588f7f",
+    "competition": "5e0b9c95-e3c5-41d8-9ae9-1051811d8dbf",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "paulista-a2-2026",
+    "season": "afd86f3d-69f9-4a82-842e-a27ce754e8d5",
+    "competition": "49fe4fe9-00f1-46be-bf90-92a36bbb182e",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "sudamericana-2026",
+    "season": "ce83116f-f5b2-4b00-b911-edb9a8a53f89",
+    "competition": "46ad0c8c-fdea-4af8-b077-55c5e8345346",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "misto"
+  },
+  {
+    "slug": "supercopa-do-brasil-2026",
+    "season": "e95cb2d2-fdfb-413c-8da6-d715d5212e3a",
+    "competition": "d5afe5b9-e88c-487a-90b6-7b23e6ad2ae4",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "taca-de-portugal-2627",
+    "season": "afde4e53-336a-4515-ac9f-4c8b23929aa9",
+    "competition": "f2e648d2-6305-4d1c-b06e-d74595c7cb4f",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  },
+  {
+    "slug": "copa-do-brasil-2026",
+    "season": "66552e46-ed9a-41d6-96dc-ff1bf720f27d",
+    "competition": "8c12b66e-1a9c-43b8-b53b-adf12e9a124d",
+    "previous_season": null,
+    "previous_competition": "liga",
+    "observed": "copa"
+  }
+]

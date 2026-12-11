@@ -1,10 +1,17 @@
-/** Escudo do time. Sem imagem cadastrada, cai num quadrado com a inicial do nome — nunca deixa um espaço vazio/quebrado. */
+import { useEffect, useState } from "react";
+
+/** Escudo/logo. Sem imagem cadastrada — ou se ela falhar ao carregar — cai num quadrado com a inicial do nome: nunca deixa um ícone quebrado. */
 export function TeamLogo({ name, logoUrl, size = 20 }: { name: string; logoUrl?: string | null; size?: number }) {
-  if (logoUrl) {
+  const [falhou, setFalhou] = useState(false);
+  useEffect(() => setFalhou(false), [logoUrl]);
+
+  if (logoUrl && !falhou) {
     return (
       <img
         src={logoUrl}
         alt={name}
+        loading="lazy"
+        onError={() => setFalhou(true)}
         style={{ width: size, height: size }}
         className="object-contain"
       />

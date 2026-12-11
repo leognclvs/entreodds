@@ -1,0 +1,1491 @@
+{
+  "checked_at": "2026-12-11T13:01:19.630759+00:00",
+  "scope": "Internal consistency of every catalog row and active season; external accuracy requires source verification.",
+  "counts": {
+    "leagues": 49,
+    "matches": 15209,
+    "teams": 1520,
+    "players": 38104,
+    "player_match_stats": 388169,
+    "image_files": 20339
+  },
+  "finding_counts": {
+    "missing_resource": 36,
+    "scorers_older_than_results": 22,
+    "duplicate_match_at_kickoff": 1
+  },
+  "leagues": [
+    {
+      "slug": "premier-league-2627",
+      "tournament_id": 17,
+      "season_id": 96668,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T01:20:16.644052+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T01:59:27.327111+00:00",
+          "stale": true,
+          "records": 380
+        },
+        "topscorers": {
+          "fetched_at": "2026-12-11T12:59:57.196634+00:00",
+          "stale": false,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "serie-a",
+      "tournament_id": 325,
+      "season_id": 87678,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T00:19:36.694559+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T00:55:58.296779+00:00",
+          "stale": true,
+          "records": 388
+        },
+        "topscorers": {
+          "fetched_at": "2026-12-10T01:06:16.118262+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "bundesliga-2627",
+      "tournament_id": 35,
+      "season_id": 97464,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T10:37:19.749262+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T11:27:03.952442+00:00",
+          "stale": true,
+          "records": 306
+        },
+        "topscorers": {
+          "fetched_at": "2026-12-11T13:00:51.375338+00:00",
+          "stale": false,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "bundesliga-2-2324",
+      "tournament_id": 44,
+      "season_id": 52607,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T20:29:42.305638+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T20:44:28.914301+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T20:44:39.537406+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T20:45:30.890721+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2-2425",
+      "tournament_id": 44,
+      "season_id": 63514,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T20:13:18.805007+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T18:40:46.515982+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T20:13:19.880957+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T20:13:21.371022+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2-2627",
+      "tournament_id": 44,
+      "season_id": 97406,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:56:08.488568+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:58:05.926873+00:00",
+          "stale": true,
+          "records": 306
+        },
+        "topscorers": {
+          "fetched_at": "2026-12-11T13:01:20.527989+00:00",
+          "stale": false,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "bundesliga-2-2526",
+      "tournament_id": 44,
+      "season_id": 77354,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T16:01:49.026274+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T16:21:43.789120+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T16:21:54.594621+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T16:23:04.761466+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "3-liga-2425",
+      "tournament_id": 491,
+      "season_id": 63786,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:28:09.172352+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T19:07:33.670237+00:00",
+          "stale": true,
+          "records": 382
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:28:11.636436+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "3-liga-2526",
+      "tournament_id": 491,
+      "season_id": 77744,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:16:48.694575+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T16:25:41.396507+00:00",
+          "stale": true,
+          "records": 380
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:16:52.259705+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "3-liga-2627",
+      "tournament_id": 491,
+      "season_id": 98012,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:03:01.697918+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:05:13.325773+00:00",
+          "stale": true,
+          "records": 388
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T21:10:39.905398+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "3-liga-2324",
+      "tournament_id": 491,
+      "season_id": 52815,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-06T23:21:34.179167+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-06T14:42:19.266418+00:00",
+          "stale": true,
+          "records": 389
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T23:21:36.338119+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "brasileirao-serie-b-2026",
+      "tournament_id": 390,
+      "season_id": 89840,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-30T10:30:35.606283+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-30T10:37:25.963266+00:00",
+          "stale": true,
+          "records": 387
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T13:25:34.211831+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "brasileirao-serie-c-2026",
+      "tournament_id": 1281,
+      "season_id": 90642,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-24T21:07:11.366246+00:00",
+          "stale": true,
+          "records": 28
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-24T21:09:07.475301+00:00",
+          "stale": true,
+          "records": 217
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T21:39:05.067352+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-03T22:52:46.571309+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "brasileirao-serie-d-2026",
+      "tournament_id": 10326,
+      "season_id": 92447,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-25T01:58:53.746574+00:00",
+          "stale": true,
+          "records": 96
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-25T02:04:31.304834+00:00",
+          "stale": true,
+          "records": 614
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T22:47:16.625692+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-03T22:47:16.880135+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2324",
+      "tournament_id": 35,
+      "season_id": 52608,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:30:35.552887+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T20:50:04.837035+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:30:36.846453+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-05T01:30:44.091706+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2526",
+      "tournament_id": 35,
+      "season_id": 77333,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:16:34.698909+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T16:22:55.619761+00:00",
+          "stale": true,
+          "records": 311
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:16:43.247788+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-05T01:16:47.700465+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2425",
+      "tournament_id": 35,
+      "season_id": 63516,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:24:09.497427+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T18:44:34.604355+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:24:10.931946+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-05T01:24:18.003371+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "recopa-sul-americana-2026",
+      "tournament_id": 490,
+      "season_id": 87761,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:22:57.452677+00:00",
+          "stale": true,
+          "records": 2
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T14:25:26.081726+00:00",
+          "stale": true,
+          "records": 5
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-06T14:25:45.747350+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "paranaense-2026",
+      "tournament_id": 382,
+      "season_id": 86658,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T15:21:58.943897+00:00",
+          "stale": true,
+          "records": 12
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T13:29:09.132256+00:00",
+          "stale": true,
+          "records": 54
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T15:22:00.004060+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:22:00.953403+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "champions-league-2627",
+      "tournament_id": 7,
+      "season_id": 96518,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T19:50:24.988282+00:00",
+          "stale": true,
+          "records": 36
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:51:15.675163+00:00",
+          "stale": true,
+          "records": 234
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T10:09:26.032604+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T12:08:59.560850+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "conference-league-2627",
+      "tournament_id": 17015,
+      "season_id": 96529,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T16:34:32.870294+00:00",
+          "stale": true,
+          "records": 36
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:07:53.170514+00:00",
+          "stale": true,
+          "records": 366
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T10:32:01.041245+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T10:32:26.048219+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "copa-del-rey-2627",
+      "tournament_id": 329,
+      "season_id": 104108,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:05:53.164372+00:00",
+          "stale": true,
+          "records": 149
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T11:55:38.554177+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T11:55:39.549872+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "coppa-italia-2627",
+      "tournament_id": 328,
+      "season_id": 97028,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:18:48.443732+00:00",
+          "stale": true,
+          "records": 36
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T10:49:33.714100+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T10:49:35.657967+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "coupe-de-france-2627",
+      "tournament_id": 335,
+      "season_id": 107644,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:27:46.679834+00:00",
+          "stale": true,
+          "records": 176
+        },
+        "topscorers": null,
+        "cuptrees": {
+          "fetched_at": "2026-11-04T11:06:09.442425+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "dfb-pokal-2627",
+      "tournament_id": 217,
+      "season_id": 95860,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:00:28.185133+00:00",
+          "stale": true,
+          "records": 56
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T01:31:43.324511+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T01:31:44.027748+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "dfb-pokal-2526",
+      "tournament_id": 217,
+      "season_id": 76910,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-11-06T23:48:52.059596+00:00",
+          "stale": true,
+          "records": 63
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T23:48:56.429042+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-06T23:49:18.752046+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "efl-championship-2627",
+      "tournament_id": 18,
+      "season_id": 97037,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:24:21.328155+00:00",
+          "stale": true,
+          "records": 24
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:27:00.759741+00:00",
+          "stale": true,
+          "records": 554
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T19:25:31.795154+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "efl-cup-2627",
+      "tournament_id": 21,
+      "season_id": 96185,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:58:43.500718+00:00",
+          "stale": true,
+          "records": 89
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T09:53:08.899439+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T09:53:39.266401+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "efl-league-one-2627",
+      "tournament_id": 24,
+      "season_id": 97077,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:37:47.548231+00:00",
+          "stale": true,
+          "records": 24
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:40:29.203075+00:00",
+          "stale": true,
+          "records": 575
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T20:02:53.034979+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "efl-league-two-2627",
+      "tournament_id": 25,
+      "season_id": 97078,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:46:59.506326+00:00",
+          "stale": true,
+          "records": 24
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:49:39.232218+00:00",
+          "stale": true,
+          "records": 562
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T21:09:51.499989+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "europa-league-2627",
+      "tournament_id": 679,
+      "season_id": 96522,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T19:59:43.960180+00:00",
+          "stale": true,
+          "records": 36
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T20:00:55.018006+00:00",
+          "stale": true,
+          "records": 224
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T10:20:51.136188+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T10:21:30.347113+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "fa-cup-2627",
+      "tournament_id": 19,
+      "season_id": 102079,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:48:33.912382+00:00",
+          "stale": true,
+          "records": 419
+        },
+        "topscorers": null,
+        "cuptrees": {
+          "fetched_at": "2026-11-04T00:26:50.629170+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "dfl-supercup-2627",
+      "tournament_id": 799,
+      "season_id": 95403,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:25:04.203085+00:00",
+          "stale": true,
+          "records": 1
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T14:25:50.613469+00:00",
+          "stale": true,
+          "records": 3
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-06T14:26:02.518610+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "laliga-2627",
+      "tournament_id": 8,
+      "season_id": 97268,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T12:45:56.007614+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T13:18:16.995543+00:00",
+          "stale": true,
+          "records": 381
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T05:40:46.180233+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "laliga-2-2627",
+      "tournament_id": 54,
+      "season_id": 97280,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:10:32.814810+00:00",
+          "stale": true,
+          "records": 22
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:12:56.610892+00:00",
+          "stale": true,
+          "records": 466
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T06:53:36.765295+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "libertadores-2026",
+      "tournament_id": 384,
+      "season_id": 87760,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:18:12.900674+00:00",
+          "stale": true,
+          "records": 32
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:19:08.986870+00:00",
+          "stale": true,
+          "records": 155
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T12:09:40.711663+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T12:09:39.646232+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "ligue-1-2627",
+      "tournament_id": 34,
+      "season_id": 96127,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T14:44:46.938813+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T15:20:51.279088+00:00",
+          "stale": true,
+          "records": 306
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T03:56:14.788454+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "ligue-2-2627",
+      "tournament_id": 182,
+      "season_id": 96109,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:32:00.922449+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:33:57.976183+00:00",
+          "stale": true,
+          "records": 311
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T04:41:59.144037+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "paranaense-2-2026",
+      "tournament_id": 20096,
+      "season_id": 89491,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T15:39:43.006600+00:00",
+          "stale": true,
+          "records": 10
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T15:43:00.947187+00:00",
+          "stale": true,
+          "records": 59
+        },
+        "topscorers": null,
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:43:09.956404+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "paulista-a1-2026",
+      "tournament_id": 372,
+      "season_id": 86993,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T13:02:41.610963+00:00",
+          "stale": true,
+          "records": 16
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T13:04:51.437834+00:00",
+          "stale": true,
+          "records": 73
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T13:04:56.195550+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:09:15.796313+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "paulista-a2-2026",
+      "tournament_id": 1234,
+      "season_id": 87118,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T14:01:36.309314+00:00",
+          "stale": true,
+          "records": 24
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T14:12:45.334425+00:00",
+          "stale": true,
+          "records": 151
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T14:12:57.128870+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:14:28.083261+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "primeira-liga-2627",
+      "tournament_id": 238,
+      "season_id": 97436,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T19:42:35.986008+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:44:40.217497+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T03:13:50.624070+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "segunda-liga-2627",
+      "tournament_id": 239,
+      "season_id": 97470,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:38:55.083010+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:40:52.219580+00:00",
+          "stale": true,
+          "records": 312
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T21:33:36.353165+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "serie-a-italia-2627",
+      "tournament_id": 23,
+      "season_id": 95836,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T13:40:33.486201+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T14:25:54.294158+00:00",
+          "stale": true,
+          "records": 380
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T02:04:11.499926+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "serie-b-italia-2627",
+      "tournament_id": 53,
+      "season_id": 99067,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:20:14.980532+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:22:25.341968+00:00",
+          "stale": true,
+          "records": 380
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T02:58:23.082009+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "sudamericana-2026",
+      "tournament_id": 480,
+      "season_id": 87770,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:20:32.013249+00:00",
+          "stale": true,
+          "records": 32
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:21:27.132503+00:00",
+          "stale": true,
+          "records": 158
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T02:47:14.160685+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T02:47:14.682499+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "supercopa-do-brasil-2026",
+      "tournament_id": 14602,
+      "season_id": 88072,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:23:36.179921+00:00",
+          "stale": true,
+          "records": 1
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T14:34:00.257293+00:00",
+          "stale": true,
+          "records": 2
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-06T14:34:17.974493+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "taca-de-portugal-2627",
+      "tournament_id": 336,
+      "season_id": 100051,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:22:06.224374+00:00",
+          "stale": true,
+          "records": 146
+        },
+        "topscorers": null,
+        "cuptrees": {
+          "fetched_at": "2026-11-04T02:23:16.416146+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "copa-do-brasil-2026",
+      "tournament_id": 373,
+      "season_id": 89353,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T01:17:33.862762+00:00",
+          "stale": true,
+          "records": 155
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T15:18:07.279372+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:18:08.409698+00:00",
+          "stale": true
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "kind": "missing_resource",
+      "entity": "premier-league-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "serie-a",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "bundesliga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "bundesliga-2-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "3-liga-2425",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "3-liga-2526",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "3-liga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "3-liga-2627",
+      "matches": 40,
+      "latest_source": "2026-11-03T21:10:39.905398+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "3-liga-2324",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "brasileirao-serie-b-2026",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "brasileirao-serie-b-2026",
+      "matches": 24,
+      "latest_source": "2026-11-04T13:25:34.211831+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "recopa-sul-americana-2026",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "champions-league-2627",
+      "matches": 45,
+      "latest_source": "2026-11-04T10:09:26.032604+00:00"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "conference-league-2627",
+      "matches": 36,
+      "latest_source": "2026-11-04T10:32:01.041245+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "copa-del-rey-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "copa-del-rey-2627",
+      "matches": 44,
+      "latest_source": "2026-11-04T11:55:38.554177+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "coppa-italia-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "coppa-italia-2627",
+      "matches": 3,
+      "latest_source": "2026-11-04T10:49:33.714100+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "coupe-de-france-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "coupe-de-france-2627",
+      "resource": "topscorers"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "dfb-pokal-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "dfb-pokal-2627",
+      "matches": 8,
+      "latest_source": "2026-11-04T01:31:43.324511+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "dfb-pokal-2526",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "efl-championship-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "efl-championship-2627",
+      "matches": 84,
+      "latest_source": "2026-11-03T19:25:31.795154+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "efl-cup-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "efl-league-one-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "efl-league-one-2627",
+      "matches": 47,
+      "latest_source": "2026-11-03T20:02:53.034979+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "efl-league-two-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "efl-league-two-2627",
+      "matches": 49,
+      "latest_source": "2026-11-03T21:09:51.499989+00:00"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "europa-league-2627",
+      "matches": 45,
+      "latest_source": "2026-11-04T10:20:51.136188+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "fa-cup-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "fa-cup-2627",
+      "resource": "topscorers"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "dfl-supercup-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "laliga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "laliga-2627",
+      "matches": 43,
+      "latest_source": "2026-11-04T05:40:46.180233+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "laliga-2-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "laliga-2-2627",
+      "matches": 55,
+      "latest_source": "2026-11-04T06:53:36.765295+00:00"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "libertadores-2026",
+      "matches": 1,
+      "latest_source": "2026-11-04T12:09:40.711663+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "ligue-1-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "ligue-1-2627",
+      "matches": 36,
+      "latest_source": "2026-11-04T03:56:14.788454+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "ligue-2-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "ligue-2-2627",
+      "matches": 27,
+      "latest_source": "2026-11-04T04:41:59.144037+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "paranaense-2-2026",
+      "resource": "topscorers"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "primeira-liga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "primeira-liga-2627",
+      "matches": 26,
+      "latest_source": "2026-11-03T03:13:50.624070+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "segunda-liga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "segunda-liga-2627",
+      "matches": 35,
+      "latest_source": "2026-11-03T21:33:36.353165+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "serie-a-italia-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "serie-a-italia-2627",
+      "matches": 40,
+      "latest_source": "2026-11-04T02:04:11.499926+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "serie-b-italia-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "serie-b-italia-2627",
+      "matches": 60,
+      "latest_source": "2026-11-04T02:58:23.082009+00:00"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "sudamericana-2026",
+      "matches": 1,
+      "latest_source": "2026-11-04T02:47:14.160685+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "supercopa-do-brasil-2026",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "taca-de-portugal-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "taca-de-portugal-2627",
+      "resource": "topscorers"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "copa-do-brasil-2026",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "copa-do-brasil-2026",
+      "matches": 3,
+      "latest_source": "2026-11-04T15:18:07.279372+00:00"
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "1b16e178-6db5-479f-8c3e-5daf581e7996",
+      "ids": [
+        "1b16e178-6db5-479f-8c3e-5daf581e7996",
+        "d791b452-faf8-42f4-8e6d-cbe723e006da"
+      ]
+    }
+  ]
+}

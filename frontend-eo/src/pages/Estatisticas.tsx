@@ -61,12 +61,13 @@ function StandingsPorGrupo({ standings }: { standings: TeamStanding[] }) {
   );
 }
 
-function Atualizacao({ fetchedAt }: { fetchedAt: string | null }) {
-  if (!fetchedAt) return null;
+function Atualizacao({ fetchedAt, stale }: { fetchedAt: string | null; stale?: boolean }) {
+  if (!fetchedAt || Number.isNaN(new Date(fetchedAt).getTime())) return <p className="mb-3 text-xs text-stone-500">Data de coleta indisponível.</p>;
   const quando = new Date(fetchedAt).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
   return (
-    <p className="mb-3 text-xs text-stone-400">
-      Atualizado em {quando}
+    <p className="mb-3 text-xs text-stone-500">
+      Dados coletados em {quando} (Brasília).
+      {stale && <span className="ml-1 text-amber-800">Esta seção pode estar desatualizada.</span>}
     </p>
   );
 }
@@ -84,13 +85,13 @@ export default function Estatisticas() {
   const [aba, setAba] = useState<Aba | null>(null);
 
   const league = useSofaLeague(slug);
-  const { data: competicoes } = useSofaCompetitions();
+  const { data: competicoes, isLoading: carregandoLigas, isError: erroLigas } = useSofaCompetitions();
   // Serie C/D: um item no menu, com um torneio por girone; esta é a família do campeonato aberto.
   const familia = competicoes?.find((c) => c.membros && c.slugs.includes(slug ?? ""));
   const temporadas = useSofaSeasonsDoCampeonato(slug);
   const { data: standings, isLoading: carregandoStandings, isError: erroStandings } = useSofaStandings(slug);
-  const { data: fixtures, isLoading: carregandoFixtures } = useSofaFixtures(slug);
-  const { data: scorers, isLoading: carregandoScorers } = useSofaTopScorers(slug);
+  const { data: fixtures, isLoading: carregandoFixtures, isError: erroFixtures } = useSofaFixtures(slug);
+  const { data: scorers, isLoading: carregandoScorers, isError: erroScorers } = useSofaTopScorers(slug);
   const { data: chave } = useSofaBracket(slug);
   // Playoffs (de acesso ou de rebaixamento) têm menu próprio; o Chaveamento fica só com o mata-mata principal.
   const arvores = chave?.data?.trees ?? (chave?.data ? [{ name: chave.data.name, title: "", kind: "chave", rounds: chave.data.rounds }] : []);
@@ -135,7 +136,7 @@ export default function Estatisticas() {
           />
         )}
 
-        {slug && !league && <LoadingState />}
+        {slug && !league && (carregandoLigas ? <LoadingState /> : <EmptyState title={erroLigas ? "Não foi possível carregar os campeonatos" : "Campeonato não encontrado"} description="Selecione um campeonato na lista ou tente carregar a página novamente." />)}
 
         {slug && league && (
           <div>
@@ -215,7 +216,7 @@ export default function Estatisticas() {
                 <EmptyState title="Classificação indisponível para esta temporada" />
               ) : (
                 <>
-                  <Atualizacao fetchedAt={standings.fetched_at} />
+                  <Atualizacao fetchedAt={standings.fetched_at} stale={standings.stale} />
                   {faseAtual && league.mixed_projection && faseAtual === fases[0] ? (
                     // Campeonato misto: a primeira fase ganha o botão de probabilidades (projeção do torneio inteiro).
                     <MixedStandings key={`${slug}:${faseAtual}`} slug={slug}>
@@ -237,7 +238,7 @@ export default function Estatisticas() {
 
             {abaAtual === "chave" && chave?.data && (
               <>
-                <Atualizacao fetchedAt={chave.fetched_at} />
+                <Atualizacao fetchedAt={chave.fetched_at} stale={chave.stale} />
                 {chave.data.rule_note && <p className="mb-4 border-l-2 border-stone-300 pl-3 text-xs leading-relaxed text-stone-500"><strong className="text-stone-700">Como os confrontos são decididos.</strong> {chave.data.rule_note}</p>}
                 <KnockoutBracket bracket={{ ...chave.data, trees: arvoresChave }} jogos={jogos} />
               </>
@@ -245,7 +246,7 @@ export default function Estatisticas() {
 
             {abaAtual === "playoffs" && (
               <>
-                {chave && <Atualizacao fetchedAt={chave.fetched_at} />}
+                {chave && <Atualizacao fetchedAt={chave.fetched_at} stale={chave.stale} />}
                 {partidasPlayoffs.length > 0 ? (
                   <>
                     <Playoffs partidas={partidasPlayoffs} />
@@ -270,21 +271,25 @@ export default function Estatisticas() {
             {abaAtual === "partidas" &&
               (carregandoFixtures ? (
                 <LoadingState />
+              ) : erroFixtures ? (
+                <p role="alert" className="border border-stone-200 p-4 text-sm text-stone-500">Não foi possível carregar as partidas. Tente novamente em instantes.</p>
               ) : !fixtures || fixtures.data.length === 0 ? (
                 <EmptyState title="Sem partidas para esta temporada" />
               ) : (
                 <>
-                  <Atualizacao fetchedAt={fixtures.fetched_at} />
-                  <MatchesByRound matches={fixtures.data} />
+                  <Atualizacao fetchedAt={fixtures.fetched_at} stale={fixtures.stale} />
+                  <MatchesByRound key={slug} matches={fixtures.data} />
                 </>
               ))}
 
             {abaAtual === "artilheiros" &&
               (carregandoScorers ? (
                 <LoadingState />
+              ) : erroScorers ? (
+                <p role="alert" className="border border-stone-200 p-4 text-sm text-stone-500">Não foi possível carregar os artilheiros. Tente novamente em instantes.</p>
               ) : (
                 <>
-                  {scorers && <Atualizacao fetchedAt={scorers.fetched_at} />}
+                  {scorers && <Atualizacao fetchedAt={scorers.fetched_at} stale={scorers.stale} />}
                   <ScorersTable scorers={scorers?.data ?? []} />
                 </>
               ))}

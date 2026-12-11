@@ -24,6 +24,7 @@ class LazyParticipantsTests(SimpleTestCase):
 
 
 
+@override_settings(CATALOG_ALLOWED_SEASONS=((17, 96668),))
 class ParticipantsMemoTests(TestCase):
     """Os participantes permitidos são lidos inteiros uma vez; depois só se consulta a hora de gravação (sem o conteúdo)."""
 

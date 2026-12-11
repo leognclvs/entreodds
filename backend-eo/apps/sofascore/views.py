@@ -167,8 +167,9 @@ class TrackedLeagueViewSet(ModelViewSet):
             if season:
                 from apps.catalog.premier_league import standings_data
                 from .live_overlay import provisional_standings
-                ledger = ApiCache.objects.filter(cache_key="premier-official:96668").first()
-                return Response(_wrap(provisional_standings(standings_data(season, provider_ids=True), lg), ledger.fetched_at if ledger else None, not ledger or ledger.fetched_at < timezone.now() - timedelta(minutes=30)))
+                from .freshness import catalog_results_timestamp
+                stamp = catalog_results_timestamp(lg)
+                return Response(_wrap(provisional_standings(standings_data(season, provider_ids=True), lg), stamp, not stamp or stamp < timezone.now() - client.TTL['standings']))
         try:
             result = _cached_read(
                 f"standings:{lg.tournament_id}:{lg.season_id}",
@@ -189,11 +190,12 @@ class TrackedLeagueViewSet(ModelViewSet):
             from apps.catalog.premier_league import match_event
             matches = catalog.Match.objects.filter(season__sofascore_id=96668).select_related("home_team", "away_team", "competition", "season").order_by("date")
             if matches.exists():
-                ledger = ApiCache.objects.filter(cache_key="premier-official:96668").first()
+                from .freshness import catalog_results_timestamp
+                stamp = catalog_results_timestamp(lg)
                 from .live_overlay import LiveOverlay
                 events = [match_event(m) for m in matches]
                 overlay = LiveOverlay([event['id'] for event in events], tournament=lg.tournament_id, season=lg.season_id)
-                return Response(_wrap(transform.fixtures(overlay.fixtures(events)), ledger.fetched_at if ledger else None, not ledger or ledger.fetched_at < timezone.now() - timedelta(minutes=30)))
+                return Response(_wrap(transform.fixtures(overlay.fixtures(events)), stamp, not stamp or stamp < timezone.now() - client.TTL['fixtures']))
         try:
             payload, fetched_at, stale = client.get_cached(
                 f"fixtures:{lg.tournament_id}:{lg.season_id}",

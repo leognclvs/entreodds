@@ -604,7 +604,7 @@ def live_matches(payload: list, allowed_tournament_ids: set | None = None) -> li
 def top_scorers(payload: dict) -> list[dict]:
     """`payload` = `topPlayers` cru — combina o ranking de gols com as assistências do mesmo jogador (rankings separados no Sofascore)."""
     gols = payload.get("goals", []) or []
-    assist_por_jogador = {row["player"]["id"]: (row.get("statistics") or {}).get("assists", 0) for row in payload.get("assists", []) or []}
+    assist_por_jogador = {row["player"]["id"]: (row.get("statistics") or {}).get("assists") for row in payload.get("assists", []) or [] if (row.get('player') or {}).get('id')}
     out = []
     for row in gols:
         pl = row.get("player") or {}
@@ -614,9 +614,11 @@ def top_scorers(payload: dict) -> list[dict]:
             "player_id": pl.get("id"),
             "photo": player_photo_url(pl["id"]) if pl.get("id") else None,
             "team_name": (row.get("team") or {}).get("name") or "",
+            "team_id": (row.get("team") or {}).get("id"),
+            "team_logo": team_logo_url(row['team']['id']) if (row.get('team') or {}).get('id') else None,
             "goals": st.get("goals", 0) or 0,
-            "assists": assist_por_jogador.get(pl.get("id"), st.get("assists", 0) or 0),
-            "participacoes": st.get("appearances", 0) or 0,
+            "assists": st.get("assists") if st.get("assists") is not None else assist_por_jogador.get(pl.get("id")),
+            "participacoes": st.get("appearances"),
         })
     return out[:40]
 

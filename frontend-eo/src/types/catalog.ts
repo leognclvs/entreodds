@@ -220,13 +220,15 @@ export interface TeamCareerStanding extends TeamStanding {
 }
 
 export interface TopScorer {
+  team_id?: number | string | null;
+  team_logo?: string | null;
   player_name: string;
   player_id?: number | string | null;
   photo?: string | null;
   team_name: string;
   goals: number;
-  assists: number;
-  participacoes: number;
+  assists: number | null;
+  participacoes: number | null;
 }
 
 export interface TeamInsight {

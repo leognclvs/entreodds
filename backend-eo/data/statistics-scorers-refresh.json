@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "3-liga-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "brasileirao-serie-b-2026",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "champions-league-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "conference-league-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "copa-del-rey-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "coppa-italia-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "coupe-de-france-2627",
+    "status": "failed",
+    "error": "A competição não tem este recurso (HTTP 404)."
+  },
+  {
+    "slug": "dfb-pokal-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "efl-championship-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "efl-league-one-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "efl-league-two-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "europa-league-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "fa-cup-2627",
+    "status": "failed",
+    "error": "A competição não tem este recurso (HTTP 404)."
+  },
+  {
+    "slug": "laliga-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "laliga-2-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "libertadores-2026",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "ligue-1-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "ligue-2-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "paranaense-2-2026",
+    "status": "failed",
+    "error": "A competição não tem este recurso (HTTP 404)."
+  },
+  {
+    "slug": "primeira-liga-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "segunda-liga-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "serie-a-italia-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "serie-b-italia-2627",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "sudamericana-2026",
+    "status": "refreshed",
+    "players": 50
+  },
+  {
+    "slug": "taca-de-portugal-2627",
+    "status": "failed",
+    "error": "A competição não tem este recurso (HTTP 404)."
+  },
+  {
+    "slug": "copa-do-brasil-2026",
+    "status": "refreshed",
+    "players": 50
+  }
+]

@@ -29,25 +29,22 @@ def allows(tournament, season=None):
 
 
 def team_ids_por_par(pairs):
-    """Participantes de cada (campeonato, temporada) em lote: 1 consulta às tabelas e outra aos calendários dos pares sem tabela."""
+    """Participants from standings AND fixtures, including eliminated cup teams."""
     pairs = list(pairs)
-    # Tabelas em lote; calendários (maiores) só quando a tabela não informa participantes.
+    # A tabela atual não contém necessariamente os eliminados das fases anteriores.
     payloads = dict(ApiCache.objects.filter(cache_key__in=[f'standings:{t}:{s}' for t, s in pairs]).values_list('cache_key', 'payload'))
-    por_par, missing = {}, []
+    por_par = {}
     for t, s in pairs:
         participant_ids = set()
         standings = payloads.get(f"standings:{t}:{s}")
         if standings:
             participant_ids.update(r["team"]["id"] for table in standings for r in table.get("rows", []) if r.get("team", {}).get("id"))
         por_par[(t, s)] = participant_ids
-        if not participant_ids:
-            missing.append((t, s))
-    if missing:
-        fixtures_payloads = dict(ApiCache.objects.filter(cache_key__in=[f'fixtures:{t}:{s}' for t, s in missing]).values_list('cache_key', 'payload'))
-        for t, s in missing:
-            for event in fixtures_payloads.get(f"fixtures:{t}:{s}") or []:
-                if event.get("tournament", {}).get("uniqueTournament", {}).get("id") == t and event.get("season", {}).get("id") == s:
-                    por_par[(t, s)].update(event[side]["id"] for side in ("homeTeam", "awayTeam") if event.get(side, {}).get("id"))
+    fixtures_payloads = dict(ApiCache.objects.filter(cache_key__in=[f'fixtures:{t}:{s}' for t, s in pairs]).values_list('cache_key', 'payload'))
+    for t, s in pairs:
+        for event in fixtures_payloads.get(f"fixtures:{t}:{s}") or []:
+            if event.get("tournament", {}).get("uniqueTournament", {}).get("id") == t and event.get("season", {}).get("id") == s:
+                por_par[(t, s)].update(event[side]["id"] for side in ("homeTeam", "awayTeam") if event.get(side, {}).get("id"))
     return por_par
 
 

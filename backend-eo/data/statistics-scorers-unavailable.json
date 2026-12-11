@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "coupe-de-france-2627",
+    "status": "failed",
+    "error": "A competição não tem este recurso (HTTP 404)."
+  },
+  {
+    "slug": "fa-cup-2627",
+    "status": "failed",
+    "error": "A competição não tem este recurso (HTTP 404)."
+  },
+  {
+    "slug": "paranaense-2-2026",
+    "status": "failed",
+    "error": "A competição não tem este recurso (HTTP 404)."
+  },
+  {
+    "slug": "taca-de-portugal-2627",
+    "status": "failed",
+    "error": "A competição não tem este recurso (HTTP 404)."
+  }
+]

@@ -25,6 +25,13 @@ class HideSupersededTests(TestCase):
         self.assertEqual(ids, {new.pk})
         self.assertTrue(c.Match.objects.filter(pk=old.pk).exists())
 
+    def test_duplicate_provider_ids_are_hidden_without_deleting_history(self):
+        old = self.make(10, self.a, self.b, 2, 'finished', 'finished')
+        new = self.make(11, self.a, self.b, 2, 'finished', 'finished')
+        c.Match.objects.filter(pk=new.pk).update(date=old.date)
+        self.assertEqual(list(hide_superseded(c.Match.objects.all()).values_list('pk', flat=True)), [new.pk])
+        self.assertEqual(c.Match.objects.count(), 2)
+
     def test_canceled_is_treated_like_postponed(self):
         old = self.make(7, self.a, self.b, 2, "canceled")
         new = self.make(8, self.a, self.b, 2, "finished", "finished")
@@ -65,6 +72,13 @@ class HideSupersededEventsTests(SimpleTestCase):
     def event(self, eid, status, rnd=2):
         return {"id": eid, "status": {"type": status}, "roundInfo": {"round": rnd}, "homeTeam": {"id": 1}, "awayTeam": {"id": 2},
                 "tournament": {"uniqueTournament": {"id": 325}}, "season": {"id": 87678}}
+
+    def test_exact_duplicate_ids_collapse_but_replays_and_different_scores_survive(self):
+        first = {**self.event(1, 'finished'), 'startTimestamp': 100, 'homeScore': {'current': 2}, 'awayScore': {'current': 1}}
+        second = {**first, 'id': 2, 'homeScore': {'current': 2, 'period1': 1, 'period2': 1, 'aggregated': 5}}
+        replay = {**first, 'id': 3, 'startTimestamp': 200}
+        conflict = {**first, 'id': 4, 'homeScore': {'current': 3}}
+        self.assertEqual([e['id'] for e in hide_superseded_events([first, second, replay, conflict])], [2, 3, 4])
 
     def test_event_list_rule_matches_database_rule(self):
         kept = hide_superseded_events([self.event(1, "postponed"), self.event(2, "finished")])

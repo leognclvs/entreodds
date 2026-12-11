@@ -316,6 +316,9 @@ class Collector:
         t, s = self.run.league.tournament_id, self.run.league.season_id
         self.expect(2)  # classificação + artilharia
         self.resource("classificacao", f"standings:{t}:{s}", lambda: client.load_standings(t, s), "standings")
+        # Refresh the summary before traversing the calendar: an interrupted
+        # round discovery must not leave the scorer ranking weeks behind.
+        self.resource("artilharia", f"topscorers:{t}:{s}", lambda: client.load_top_scorers(t, s), "topscorers")
         # Discover all provider IDs through the 38 rounds, once per day.
         discovered = ApiCache.objects.filter(cache_key=f"json-calendar:{t}:{s}", fetched_at__gte=now - timedelta(days=1)).first()
         if not discovered or catalog.Match.objects.filter(competition__sofascore_id=t, season__sofascore_id=s, sofascore_id__isnull=True).exists():
@@ -329,7 +332,6 @@ class Collector:
                 key = f"json-round:{t}:{s}:{round_number}" + (f":{slug}" if slug else "")
                 self.resource("rodadas", key, lambda r=round_number, sl=slug, pf=prefix: self.save_round(r, sl, pf), "fixtures")
             ApiCache.objects.update_or_create(cache_key=f"json-calendar:{t}:{s}", defaults={"kind": "official", "payload": {}, "fetched_at": timezone.now()})
-        self.resource("artilharia", f"topscorers:{t}:{s}", lambda: client.load_top_scorers(t, s), "topscorers")
         rounds_row = ApiCache.objects.filter(cache_key=f"rounds:{t}:{s}").first()
         if any(r.get("slug") for r in ((rounds_row.payload if rounds_row else {}) or {}).get("rounds", [])):
             self.expect(1)  # chave de mata-mata (copas e fases eliminatórias)

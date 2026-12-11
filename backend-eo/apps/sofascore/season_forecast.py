@@ -61,7 +61,10 @@ def fast_cache_key(league, scenario_scores, simulations=None):
     live = live_forecast_games(league)
     finished = c.Match.objects.filter(competition__sofascore_id=league.tournament_id, season__sofascore_id=league.season_id, status='finished').aggregate(
         n=Count('pk'), last=Max('date'), home=Sum('home_score'), away=Sum('away_score'))
-    sources = dict(ApiCache.objects.filter(cache_key__in=[f'standings:{league.tournament_id}:{league.season_id}', 'premier-official:96668']).values_list('cache_key', 'fetched_at'))
+    sources = dict(ApiCache.objects.filter(cache_key__in=[f'standings:{league.tournament_id}:{league.season_id}', f'fixtures:{league.tournament_id}:{league.season_id}', 'premier-official:96668']).values_list('cache_key', 'fetched_at'))
+    if (league.tournament_id, league.season_id) == (17, 96668):
+        from .freshness import catalog_results_timestamp
+        sources['catalog_results'] = catalog_results_timestamp(league)
     scenario = None if scenario_scores is None else sorted((str(k), list(v)) for k, v in scenario_scores.items())
     simulations = simulations or (SCENARIO_SIMULATIONS if scenario_scores is not None else DEFAULT_SIMULATIONS)
     raw = json.dumps([MODEL_VERSION, PROOFS_VERSION, simulations, league.tournament_id, league.season_id, finished, sources, live_forecast_revision(live), scenario, cache.get(RULES_REVISION_KEY)], sort_keys=True, default=str)
@@ -227,8 +230,8 @@ def forecast(league, *, scenario_scores=None, persist=True):
     if config.get('policy') == 'premier_league_2026_27':
         from apps.catalog.premier_league import standings_data
         rows = standings_data(season, provider_ids=True)
-        stamp = ApiCache.objects.filter(cache_key='premier-official:96668').first()
-        stamp = stamp.fetched_at if stamp else source.fetched_at if source else None
+        from .freshness import catalog_results_timestamp
+        stamp = catalog_results_timestamp(league)
     else:
         rows = present_standings(source_payload)
         stamp = source.fetched_at if source else None

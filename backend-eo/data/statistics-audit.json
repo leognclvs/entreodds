@@ -1,0 +1,3341 @@
+{
+  "checked_at": "2026-12-11T12:56:26.773103+00:00",
+  "scope": "Internal consistency of every catalog row and active season; external accuracy requires source verification.",
+  "counts": {
+    "leagues": 49,
+    "matches": 15209,
+    "teams": 1365,
+    "players": 38104,
+    "player_match_stats": 388169,
+    "image_files": 20339
+  },
+  "finding_counts": {
+    "missing_resource": 36,
+    "scorers_older_than_results": 25,
+    "match_missing_team": 368,
+    "duplicate_match_at_kickoff": 40
+  },
+  "leagues": [
+    {
+      "slug": "premier-league-2627",
+      "tournament_id": 17,
+      "season_id": 96668,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T01:20:16.644052+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T01:59:27.327111+00:00",
+          "stale": true,
+          "records": 380
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T19:41:17.709570+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "serie-a",
+      "tournament_id": 325,
+      "season_id": 87678,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T00:19:36.694559+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T00:55:58.296779+00:00",
+          "stale": true,
+          "records": 388
+        },
+        "topscorers": {
+          "fetched_at": "2026-12-10T01:06:16.118262+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "bundesliga-2627",
+      "tournament_id": 35,
+      "season_id": 97464,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T10:37:19.749262+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T11:27:03.952442+00:00",
+          "stale": true,
+          "records": 306
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T02:25:03.234405+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "bundesliga-2-2324",
+      "tournament_id": 44,
+      "season_id": 52607,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T20:29:42.305638+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T20:44:28.914301+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T20:44:39.537406+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T20:45:30.890721+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2-2425",
+      "tournament_id": 44,
+      "season_id": 63514,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T20:13:18.805007+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T18:40:46.515982+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T20:13:19.880957+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T20:13:21.371022+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2-2627",
+      "tournament_id": 44,
+      "season_id": 97406,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:56:08.488568+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:58:05.926873+00:00",
+          "stale": true,
+          "records": 306
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T18:45:21.468810+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "bundesliga-2-2526",
+      "tournament_id": 44,
+      "season_id": 77354,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T16:01:49.026274+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T16:21:43.789120+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T16:21:54.594621+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T16:23:04.761466+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "3-liga-2425",
+      "tournament_id": 491,
+      "season_id": 63786,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:28:09.172352+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T19:07:33.670237+00:00",
+          "stale": true,
+          "records": 382
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:28:11.636436+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "3-liga-2526",
+      "tournament_id": 491,
+      "season_id": 77744,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:16:48.694575+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T16:25:41.396507+00:00",
+          "stale": true,
+          "records": 380
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:16:52.259705+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "3-liga-2627",
+      "tournament_id": 491,
+      "season_id": 98012,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:03:01.697918+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:05:13.325773+00:00",
+          "stale": true,
+          "records": 388
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T21:10:39.905398+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "3-liga-2324",
+      "tournament_id": 491,
+      "season_id": 52815,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-06T23:21:34.179167+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-06T14:42:19.266418+00:00",
+          "stale": true,
+          "records": 389
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T23:21:36.338119+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "brasileirao-serie-b-2026",
+      "tournament_id": 390,
+      "season_id": 89840,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-30T10:30:35.606283+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-30T10:37:25.963266+00:00",
+          "stale": true,
+          "records": 387
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T13:25:34.211831+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "brasileirao-serie-c-2026",
+      "tournament_id": 1281,
+      "season_id": 90642,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-24T21:07:11.366246+00:00",
+          "stale": true,
+          "records": 28
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-24T21:09:07.475301+00:00",
+          "stale": true,
+          "records": 217
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T21:39:05.067352+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-03T22:52:46.571309+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "brasileirao-serie-d-2026",
+      "tournament_id": 10326,
+      "season_id": 92447,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-25T01:58:53.746574+00:00",
+          "stale": true,
+          "records": 96
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-25T02:04:31.304834+00:00",
+          "stale": true,
+          "records": 614
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T22:47:16.625692+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-03T22:47:16.880135+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2324",
+      "tournament_id": 35,
+      "season_id": 52608,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:30:35.552887+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T20:50:04.837035+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:30:36.846453+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-05T01:30:44.091706+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2526",
+      "tournament_id": 35,
+      "season_id": 77333,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:16:34.698909+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T16:22:55.619761+00:00",
+          "stale": true,
+          "records": 311
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:16:43.247788+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-05T01:16:47.700465+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "bundesliga-2425",
+      "tournament_id": 35,
+      "season_id": 63516,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-05T01:24:09.497427+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T18:44:34.604355+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-05T01:24:10.931946+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-05T01:24:18.003371+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "recopa-sul-americana-2026",
+      "tournament_id": 490,
+      "season_id": 87761,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:22:57.452677+00:00",
+          "stale": true,
+          "records": 2
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T14:25:26.081726+00:00",
+          "stale": true,
+          "records": 5
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-06T14:25:45.747350+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "paranaense-2026",
+      "tournament_id": 382,
+      "season_id": 86658,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T15:21:58.943897+00:00",
+          "stale": true,
+          "records": 12
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T13:29:09.132256+00:00",
+          "stale": true,
+          "records": 54
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T15:22:00.004060+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:22:00.953403+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "champions-league-2627",
+      "tournament_id": 7,
+      "season_id": 96518,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T19:50:24.988282+00:00",
+          "stale": true,
+          "records": 36
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:51:15.675163+00:00",
+          "stale": true,
+          "records": 234
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T10:09:26.032604+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T12:08:59.560850+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "conference-league-2627",
+      "tournament_id": 17015,
+      "season_id": 96529,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T16:34:32.870294+00:00",
+          "stale": true,
+          "records": 36
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:07:53.170514+00:00",
+          "stale": true,
+          "records": 366
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T10:32:01.041245+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T10:32:26.048219+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "copa-del-rey-2627",
+      "tournament_id": 329,
+      "season_id": 104108,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:05:53.164372+00:00",
+          "stale": true,
+          "records": 149
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T11:55:38.554177+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T11:55:39.549872+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "coppa-italia-2627",
+      "tournament_id": 328,
+      "season_id": 97028,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:18:48.443732+00:00",
+          "stale": true,
+          "records": 36
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T10:49:33.714100+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T10:49:35.657967+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "coupe-de-france-2627",
+      "tournament_id": 335,
+      "season_id": 107644,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:27:46.679834+00:00",
+          "stale": true,
+          "records": 176
+        },
+        "topscorers": null,
+        "cuptrees": {
+          "fetched_at": "2026-11-04T11:06:09.442425+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "dfb-pokal-2627",
+      "tournament_id": 217,
+      "season_id": 95860,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:00:28.185133+00:00",
+          "stale": true,
+          "records": 56
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T01:31:43.324511+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T01:31:44.027748+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "dfb-pokal-2526",
+      "tournament_id": 217,
+      "season_id": 76910,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-11-06T23:48:52.059596+00:00",
+          "stale": true,
+          "records": 63
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T23:48:56.429042+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-06T23:49:18.752046+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "efl-championship-2627",
+      "tournament_id": 18,
+      "season_id": 97037,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:24:21.328155+00:00",
+          "stale": true,
+          "records": 24
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:27:00.759741+00:00",
+          "stale": true,
+          "records": 554
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T19:25:31.795154+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "efl-cup-2627",
+      "tournament_id": 21,
+      "season_id": 96185,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:58:43.500718+00:00",
+          "stale": true,
+          "records": 89
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T09:53:08.899439+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T09:53:39.266401+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "efl-league-one-2627",
+      "tournament_id": 24,
+      "season_id": 97077,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:37:47.548231+00:00",
+          "stale": true,
+          "records": 24
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:40:29.203075+00:00",
+          "stale": true,
+          "records": 575
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T20:02:53.034979+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "efl-league-two-2627",
+      "tournament_id": 25,
+      "season_id": 97078,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:46:59.506326+00:00",
+          "stale": true,
+          "records": 24
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:49:39.232218+00:00",
+          "stale": true,
+          "records": 562
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T21:09:51.499989+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "europa-league-2627",
+      "tournament_id": 679,
+      "season_id": 96522,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T19:59:43.960180+00:00",
+          "stale": true,
+          "records": 36
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T20:00:55.018006+00:00",
+          "stale": true,
+          "records": 224
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T10:20:51.136188+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T10:21:30.347113+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "fa-cup-2627",
+      "tournament_id": 19,
+      "season_id": 102079,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:48:33.912382+00:00",
+          "stale": true,
+          "records": 419
+        },
+        "topscorers": null,
+        "cuptrees": {
+          "fetched_at": "2026-11-04T00:26:50.629170+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "dfl-supercup-2627",
+      "tournament_id": 799,
+      "season_id": 95403,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:25:04.203085+00:00",
+          "stale": true,
+          "records": 1
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T14:25:50.613469+00:00",
+          "stale": true,
+          "records": 3
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-06T14:26:02.518610+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "laliga-2627",
+      "tournament_id": 8,
+      "season_id": 97268,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T12:45:56.007614+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T13:18:16.995543+00:00",
+          "stale": true,
+          "records": 381
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T05:40:46.180233+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "laliga-2-2627",
+      "tournament_id": 54,
+      "season_id": 97280,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:10:32.814810+00:00",
+          "stale": true,
+          "records": 22
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:12:56.610892+00:00",
+          "stale": true,
+          "records": 466
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T06:53:36.765295+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "libertadores-2026",
+      "tournament_id": 384,
+      "season_id": 87760,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:18:12.900674+00:00",
+          "stale": true,
+          "records": 32
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:19:08.986870+00:00",
+          "stale": true,
+          "records": 155
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T12:09:40.711663+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T12:09:39.646232+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "ligue-1-2627",
+      "tournament_id": 34,
+      "season_id": 96127,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T14:44:46.938813+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T15:20:51.279088+00:00",
+          "stale": true,
+          "records": 306
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T03:56:14.788454+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "ligue-2-2627",
+      "tournament_id": 182,
+      "season_id": 96109,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:32:00.922449+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:33:57.976183+00:00",
+          "stale": true,
+          "records": 311
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T04:41:59.144037+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "paranaense-2-2026",
+      "tournament_id": 20096,
+      "season_id": 89491,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T15:39:43.006600+00:00",
+          "stale": true,
+          "records": 10
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T15:43:00.947187+00:00",
+          "stale": true,
+          "records": 59
+        },
+        "topscorers": null,
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:43:09.956404+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "paulista-a1-2026",
+      "tournament_id": 372,
+      "season_id": 86993,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T13:02:41.610963+00:00",
+          "stale": true,
+          "records": 16
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T13:04:51.437834+00:00",
+          "stale": true,
+          "records": 73
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T13:04:56.195550+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:09:15.796313+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "paulista-a2-2026",
+      "tournament_id": 1234,
+      "season_id": 87118,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-11-04T14:01:36.309314+00:00",
+          "stale": true,
+          "records": 24
+        },
+        "fixtures": {
+          "fetched_at": "2026-11-04T14:12:45.334425+00:00",
+          "stale": true,
+          "records": 151
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T14:12:57.128870+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:14:28.083261+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "primeira-liga-2627",
+      "tournament_id": 238,
+      "season_id": 97436,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T19:42:35.986008+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:44:40.217497+00:00",
+          "stale": true,
+          "records": 308
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T03:13:50.624070+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "segunda-liga-2627",
+      "tournament_id": 239,
+      "season_id": 97470,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:38:55.083010+00:00",
+          "stale": true,
+          "records": 18
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:40:52.219580+00:00",
+          "stale": true,
+          "records": 312
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-03T21:33:36.353165+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "serie-a-italia-2627",
+      "tournament_id": 23,
+      "season_id": 95836,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T13:40:33.486201+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T14:25:54.294158+00:00",
+          "stale": true,
+          "records": 380
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T02:04:11.499926+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "serie-b-italia-2627",
+      "tournament_id": 53,
+      "season_id": 99067,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T18:20:14.980532+00:00",
+          "stale": true,
+          "records": 20
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T18:22:25.341968+00:00",
+          "stale": true,
+          "records": 380
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T02:58:23.082009+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": null
+      }
+    },
+    {
+      "slug": "sudamericana-2026",
+      "tournament_id": 480,
+      "season_id": 87770,
+      "resources": {
+        "standings": {
+          "fetched_at": "2026-12-10T17:20:32.013249+00:00",
+          "stale": true,
+          "records": 32
+        },
+        "fixtures": {
+          "fetched_at": "2026-12-10T17:21:27.132503+00:00",
+          "stale": true,
+          "records": 158
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T02:47:14.160685+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T02:47:14.682499+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "supercopa-do-brasil-2026",
+      "tournament_id": 14602,
+      "season_id": 88072,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:23:36.179921+00:00",
+          "stale": true,
+          "records": 1
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-06T14:34:00.257293+00:00",
+          "stale": true,
+          "records": 2
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-06T14:34:17.974493+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "taca-de-portugal-2627",
+      "tournament_id": 336,
+      "season_id": 100051,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T19:22:06.224374+00:00",
+          "stale": true,
+          "records": 146
+        },
+        "topscorers": null,
+        "cuptrees": {
+          "fetched_at": "2026-11-04T02:23:16.416146+00:00",
+          "stale": true
+        }
+      }
+    },
+    {
+      "slug": "copa-do-brasil-2026",
+      "tournament_id": 373,
+      "season_id": 89353,
+      "resources": {
+        "standings": null,
+        "fixtures": {
+          "fetched_at": "2026-12-10T01:17:33.862762+00:00",
+          "stale": true,
+          "records": 155
+        },
+        "topscorers": {
+          "fetched_at": "2026-11-04T15:18:07.279372+00:00",
+          "stale": true,
+          "records": 40
+        },
+        "cuptrees": {
+          "fetched_at": "2026-11-04T15:18:08.409698+00:00",
+          "stale": true
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "kind": "missing_resource",
+      "entity": "premier-league-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "premier-league-2627",
+      "matches": 50,
+      "latest_source": "2026-11-03T19:41:17.709570+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "serie-a",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "bundesliga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "bundesliga-2627",
+      "matches": 36,
+      "latest_source": "2026-11-03T02:25:03.234405+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "bundesliga-2-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "bundesliga-2-2627",
+      "matches": 36,
+      "latest_source": "2026-11-03T18:45:21.468810+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "3-liga-2425",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "3-liga-2526",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "3-liga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "3-liga-2627",
+      "matches": 40,
+      "latest_source": "2026-11-03T21:10:39.905398+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "3-liga-2324",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "brasileirao-serie-b-2026",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "brasileirao-serie-b-2026",
+      "matches": 24,
+      "latest_source": "2026-11-04T13:25:34.211831+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "recopa-sul-americana-2026",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "champions-league-2627",
+      "matches": 45,
+      "latest_source": "2026-11-04T10:09:26.032604+00:00"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "conference-league-2627",
+      "matches": 36,
+      "latest_source": "2026-11-04T10:32:01.041245+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "copa-del-rey-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "copa-del-rey-2627",
+      "matches": 44,
+      "latest_source": "2026-11-04T11:55:38.554177+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "coppa-italia-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "coppa-italia-2627",
+      "matches": 3,
+      "latest_source": "2026-11-04T10:49:33.714100+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "coupe-de-france-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "coupe-de-france-2627",
+      "resource": "topscorers"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "dfb-pokal-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "dfb-pokal-2627",
+      "matches": 8,
+      "latest_source": "2026-11-04T01:31:43.324511+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "dfb-pokal-2526",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "efl-championship-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "efl-championship-2627",
+      "matches": 84,
+      "latest_source": "2026-11-03T19:25:31.795154+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "efl-cup-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "efl-league-one-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "efl-league-one-2627",
+      "matches": 47,
+      "latest_source": "2026-11-03T20:02:53.034979+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "efl-league-two-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "efl-league-two-2627",
+      "matches": 49,
+      "latest_source": "2026-11-03T21:09:51.499989+00:00"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "europa-league-2627",
+      "matches": 45,
+      "latest_source": "2026-11-04T10:20:51.136188+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "fa-cup-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "fa-cup-2627",
+      "resource": "topscorers"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "dfl-supercup-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "laliga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "laliga-2627",
+      "matches": 43,
+      "latest_source": "2026-11-04T05:40:46.180233+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "laliga-2-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "laliga-2-2627",
+      "matches": 55,
+      "latest_source": "2026-11-04T06:53:36.765295+00:00"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "libertadores-2026",
+      "matches": 1,
+      "latest_source": "2026-11-04T12:09:40.711663+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "ligue-1-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "ligue-1-2627",
+      "matches": 36,
+      "latest_source": "2026-11-04T03:56:14.788454+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "ligue-2-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "ligue-2-2627",
+      "matches": 27,
+      "latest_source": "2026-11-04T04:41:59.144037+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "paranaense-2-2026",
+      "resource": "topscorers"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "primeira-liga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "primeira-liga-2627",
+      "matches": 26,
+      "latest_source": "2026-11-03T03:13:50.624070+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "segunda-liga-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "segunda-liga-2627",
+      "matches": 35,
+      "latest_source": "2026-11-03T21:33:36.353165+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "serie-a-italia-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "serie-a-italia-2627",
+      "matches": 40,
+      "latest_source": "2026-11-04T02:04:11.499926+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "serie-b-italia-2627",
+      "resource": "cuptrees"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "serie-b-italia-2627",
+      "matches": 60,
+      "latest_source": "2026-11-04T02:58:23.082009+00:00"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "sudamericana-2026",
+      "matches": 1,
+      "latest_source": "2026-11-04T02:47:14.160685+00:00"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "supercopa-do-brasil-2026",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "taca-de-portugal-2627",
+      "resource": "standings"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "taca-de-portugal-2627",
+      "resource": "topscorers"
+    },
+    {
+      "kind": "missing_resource",
+      "entity": "copa-do-brasil-2026",
+      "resource": "standings"
+    },
+    {
+      "kind": "scorers_older_than_results",
+      "entity": "copa-do-brasil-2026",
+      "matches": 3,
+      "latest_source": "2026-11-04T15:18:07.279372+00:00"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7e458b68-d865-4d30-b897-b5be0ac22451"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c24b00d4-5c30-40c6-aab1-23fa118a92c8"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "bc6248a4-884d-46a4-be2f-d28404e952c3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1b5b17af-a951-42c7-b6f2-24e32782fd52"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "b56710b8-5bfd-470e-86fd-bd1dbcd628d3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "fec2f3e4-5f38-4e44-9bae-c287c4a34b1a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3a3a989a-8604-48d5-b0f7-562465457eac"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4089bcf1-9879-4ca5-a9c7-5c243f7173bc"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "848d9e5d-bd3e-48a4-9e43-6375d59e0168"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1ac86834-dc9f-4b12-8cc1-bc4b6873616c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f55136f4-cbb8-482f-af4a-b5177475b62f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "802d9abd-950e-49cd-814e-bba88601506a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "28226c83-a4fd-4f61-aa66-5ad5acac83ec"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f1235e43-26a1-463f-9d7a-def0e4967db0"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a8c0dc21-cb05-449d-b13e-604b11add02a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "b49d1880-15a5-4201-a2ed-b260e6378e41"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4372d27d-ef73-4a54-ab07-9c3edcae6181"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1fcc85a3-2a56-42a0-b699-9dd766792513"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c3a01ff6-0c23-443a-a8e3-1bab13dad3fe"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "38ca4c0d-9a8e-4a20-b3af-d3d6887ef971"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "600495dc-668a-4df0-9e4d-26393308ebed"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "cf460c65-8c54-46f3-933d-d492e3c8a4cb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3d0249de-d5a1-4a45-a668-1e8ef481bca0"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6b2fa663-2153-4f1c-ad60-78d2ec541f47"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7b51984c-6727-433f-b153-3daf381d0c95"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d585b7d0-82c3-4c7a-a178-68ba30dd4ab3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3323dda3-8187-4150-9963-c0503e253bab"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "45647d7d-9aac-45e8-aa38-3189bb7c33fc"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f1dbcb1a-1894-4bbf-89c4-530be01ae48d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "72c81148-3ef9-4621-af4d-622a35fc877e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2d539405-cbad-496b-9ba0-b4cdd3e080c1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a28615c1-8319-41bc-babd-c19f3d452bf9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "814b66a4-bf27-471a-8407-4113aa9dc6d6"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "b5202919-20e8-404a-88fe-0c95f4cf07e0"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "21cb8125-1ab3-4dc8-a778-e3148102fbce"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6442e7d5-3fd1-4132-85e9-c7588c28ed82"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "149c7700-d87d-4695-a748-2d98db7fa551"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9ed017a1-f334-4475-a0a4-b5ca9c63a25b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "648f033d-9b19-44b8-8ac8-e145081aa054"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c93ebbed-f017-4fbb-8386-ff58f018c0c1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7c430b05-8fbc-4e9f-b5b3-56c26f0b7d59"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "353f6599-bb32-46dc-b62d-c37ecebebe34"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3d071b46-91b7-4eca-a4bd-e6f6fbfb3831"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7294c495-17a9-4e60-9f23-75c9cabb0096"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f3dd0705-ab0f-459d-866d-d8a12c9b5e00"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "ba5194cc-72b5-4e2f-9ecb-3b115c9b53be"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4c5575fe-a6f4-4587-a0fe-d7828ddb7e70"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "317d7c7c-5a0f-40d6-b540-482216cc3f9b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "dfd04f01-bda8-45b9-beed-5ed41b045ff4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0be8eb67-11b3-445f-964a-5ed8e697551e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "28551909-9eaa-4151-9c7d-b52e8bd28d87"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "29ec7c5a-11e6-46d8-a5ec-b42ff55dbcc1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a1854145-d717-43cc-88e6-ac64f8ce6349"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "880883a2-ba15-4911-9f83-11bd64ca8a19"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "625c6d65-ed81-4964-b968-1cca67888e8c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6cdfbcc5-937d-477d-abec-030be4a6e21a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "02decde7-3179-42f5-921a-83fee63a4e67"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1375f82b-7526-4bf0-bf0b-c28f346bd594"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "91256145-27a2-409f-93b5-ffbf4375a382"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9a735a19-8a9f-4a50-a606-37e7fbd995d9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "758433a2-bfd1-4381-b402-287e7a0fda91"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7e8bbb22-d77f-4221-8b1a-8d560f02540b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "75b8ebcc-0120-41b9-a4dd-0ed5893e9f7c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8935ba5f-069e-4b37-8783-b091691c6313"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "07a9a2e4-7fa8-4124-84f6-497389945842"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "268ce1ca-bf27-467e-8f10-53fa1d654078"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c001e42b-e24b-4c2f-9fb3-a3b08f19232d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d322bdd0-785e-46c0-b2c3-18c6e086476a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f5a3672f-3d10-4f23-97d2-adf68ea58d3a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7dce8683-a140-452a-9aaa-b5b0af9e6df8"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "cc166db1-afd6-4600-85a5-b36500e0cd7e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2640d48f-a46b-4d9a-9ea2-9dfe076ccf26"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "18607612-a71c-4008-b0f7-6bf3dff3a0c3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "305eb543-dce7-425c-92f3-a41d1ed4e8b0"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "88ccf5c7-f650-470f-8264-b739ee1601cb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "b1f5de6f-d9e8-4697-8557-35a5e05d5d05"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "63a69261-e032-4381-9412-13f7f932bc18"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "31d6d4e8-d4e5-48bd-b2f7-3a048cff8283"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c4f5c517-c04e-464e-9513-897ebd14b227"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1f865b1f-a9d0-43cf-97cf-47a8f88ce6a9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "46370556-3b88-4289-914c-88d7fbceb5b1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3c3c92ba-2575-478f-99a3-7ed81dffe713"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "be33b192-9ed3-4dbd-84cf-6dc68bbb142f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "141f34ec-5720-42ec-9543-f2ace25a22e9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "95279ed9-c15c-4357-bbf3-74b223b91166"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "598e3991-d4b5-4abb-8b3d-947326ddbf82"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d7e15bc7-2c61-455c-9d05-faa9aaa8860c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "edb925e4-3b03-461f-ba0d-d9e2fb94c5c9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "636a15dc-cd43-477f-968f-a2ca9812ce08"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e2769303-3c43-4626-a058-452ed6626fd9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a25c2fc3-0cff-4537-a493-22e42b29711b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "ad938833-5962-4874-8d8f-53632962573a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "61247518-f3de-4cb4-8b15-7e3db549b47c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3e2b3afe-62ef-4369-b2fa-c38d44859de3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6863fd7f-4fba-468d-9725-1ae61bbf3bb3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3959fb85-8884-49a1-bbfb-f053a2305618"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6543db3f-2374-4fb3-ba6c-ee21b9057574"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "dedd8bba-3e25-498e-a94a-8a3d7b658075"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "73fc5554-3d39-4f22-a927-aa376e85e195"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8871e4bc-3da0-4504-b945-e22b9af39453"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8fba8c7b-f726-4fec-b58b-a5162b0927d2"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c3518af2-a7bf-4462-b059-8715fa09dbee"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "26108287-4bae-4655-8bf6-d7c1cb99a39d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7041546b-f739-45d0-a1b4-c45182a1b945"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "990ece5e-64e8-4b0f-85bc-f5820c24c786"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4606c96f-c953-466d-b912-6347a8e868c4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "11072877-db0b-41cb-95ef-96ff00ef56dd"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "b9ada507-a2b3-418d-bff9-364a69cfa3d0"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "eaddf3cd-b8de-4100-8253-daf4877dec76"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c9eb25b0-2c2d-47db-8bf8-4d0b116138c5"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "61a0fb5c-09bf-4ead-af8f-890cdc070bbd"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "352f2c15-8ad1-43fd-80c6-16dd40a0e7a0"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8b5fdbcf-c419-4515-8c77-a0dacb40dbe4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "246b7e3e-c962-4a88-8733-2b8c99c1be58"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7e953512-9e6f-4dac-a253-588ffd1c6312"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "804bd4eb-bf41-4206-ac1c-62bdf5f300e5"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1b12669f-9104-4b80-9f35-d47cd7ab1b01"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f6efc569-e9dd-4c3e-ae34-a8003cd78de3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "23f7621f-8a60-4318-b2db-24b99f6cf950"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f94f7275-f2db-498a-9c4a-6e1976340f9b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "128470eb-55ab-4ad9-a826-558e3f211589"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a9cb4a5a-6fa3-4a42-8a88-4a15549ce9b1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "858528a4-3bbe-4aea-9638-15b9c4bac881"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "823ca2c8-98bd-4fe2-85f2-c79de5bba9fb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "61013fa9-0438-4214-a998-1cb784329a42"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f267c594-d839-4898-8864-a0425bf43efb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c21664ba-26b0-4327-af10-ea406849a29f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0c52d0b7-065d-4094-9e73-16289e486469"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c9bc71d6-c2df-4da1-81c9-18007614196e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "fc81f533-3188-4b90-b0ce-4c1882e24d2b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "048ec747-1c4a-447f-9fa4-bfeb065f166b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a667b91c-af36-43cd-af25-04c07886bc6e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "5bdcaffc-abe1-4aef-bf42-e0e889b2b305"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2cbbe550-e805-4463-ad9f-55ff903cbd7e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "77a99f24-781e-4d87-abfa-e1e6157407e9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d2aa0907-670f-41fe-a2d3-68f8f348693f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d68ece06-de3e-4fba-9076-faf1951598d5"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e1d2046f-0156-4c76-ac29-e1cc6fa1c6ca"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6c021df5-4b6a-4e94-8408-ef2478e15ccd"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "33f0aaa2-60b7-4548-8d14-348e7ce7ad13"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "10333709-06b3-468d-bbe4-470419759b28"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6849c81d-c0ff-4b3e-a2ad-c3ed892ecf94"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "44d3150a-51fe-4cd1-8595-b66d8bb1a20e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3ec9fec6-0e42-4e5a-abbf-7577dad2150c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3adcb1b6-f6b3-481b-95c3-369b764df2fc"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7a9c6d33-4d21-44fe-8265-6e4f526e6f85"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "81416382-c2fc-468d-8263-3df94da8c64b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "13192af3-3e9d-42b0-ae39-09c346d19fa3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e5f23944-4adf-4f1a-b924-56d408c48009"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "236048f6-72a3-4853-92b5-ebfb162a035e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "98d4e744-5c79-4d38-9f2e-3e7c511284ff"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "10f72a67-2131-4ae3-bf8f-11682e4d3e02"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6dabc15d-f141-4c44-b75f-09788221e335"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0dc105f8-358a-42ce-abd1-e9695ff59b50"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f4d870af-eb11-4de6-bc35-8d90b8cd2873"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "62d0cc97-dd4e-44b1-9d9a-92205ccdf37d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "08f8793d-a60e-4c1c-84c8-9aa321832efb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e5579d5f-9a58-45ed-9e94-f51650222feb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0601d9b3-275b-4bba-af49-c629ff14b7e7"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "03192bf5-1e79-4fdb-b07b-e001a07dfc59"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "60cedc71-638a-4436-8b99-df64a7399779"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f503f5e9-a4da-4439-a02a-00f862ff81d1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0d44520b-ffcd-4dbf-b7d3-b2e37318a29c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d3904679-4f4c-45fb-9247-a2a7841007ac"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "af65bd37-e0a1-4d9e-bb22-14bd5c4645cc"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1b0906d9-8414-4b83-81c3-c651fb7e8393"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "87128201-9256-4a38-ae26-8ec7576db9b0"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "04a572fe-c13f-400d-9c98-8f764da2fa01"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8abb9a4e-d5d9-4546-8168-2fd4d5c84154"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "eb83ece7-69a1-46a9-bb97-7f180f2dc7a0"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8c0fd2a9-3ee2-4477-93c9-95759dea2e6f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a4efbd3d-10c9-4112-9f7c-14c9fdc536a1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "50f0aa79-a3c7-48f8-8f10-ec5dbeab9722"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2a2972b9-f43a-48af-8c69-3f720e0e055a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a2cf89f2-2118-4e7d-8808-ae984f85c642"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "da9a51d1-ecc8-42fe-a961-e8accddc2e5f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f3a448e2-85ad-4a55-8996-cae37112947d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "65b3e4f5-213e-4a49-9dec-e6018e4255eb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "77d2ee52-b836-4084-a5bf-2fdee3aa591a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "14bc24d6-995c-462a-b75f-1acdbb7fa246"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d7dd93a5-ab75-4115-b48a-f5f19ef83344"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9f8a2392-a65a-4ae8-b090-bbd65c9c78d5"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "90baf3ee-6c64-413d-8de7-18ab864f6ee7"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8a38db3b-607e-445b-901e-071a6cb94f01"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7193a9e2-26a4-4412-8b3d-3312bf2f3b18"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "89e507db-c5af-475c-af48-f09e9a796af4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "b47a88df-fc2a-4270-a236-24d18281c8d9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2f36cca7-3a27-476f-bf13-8ce68c87bb42"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0f083c71-c03e-402b-b0d1-e8a5977c9dd1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7dda9181-2854-4455-a0c6-0154caf8817a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "5d60f0b3-8f97-461f-8254-a948e83f6694"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "385531ad-ad91-405c-916d-afe118c72f7a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e692bdf9-5fda-4883-8d58-c96aef66065a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7e4c3dea-f841-4879-8e3b-0b806654dd04"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a84fdba3-8823-45a3-a86d-00a6b4641414"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "005b3512-a387-45eb-a4fb-c9e5f776d172"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0f59bed0-cf3a-418c-982c-66f163e395b1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e473e32b-844c-4f11-bc3f-76dfd2e0cdaa"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "af2abb92-d33a-4e9d-9b02-533d1e1f6d47"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1ac08717-b4d0-4ebd-b4f7-c2fa1309ad47"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a9eb8e51-6ccd-45ad-ae70-6ff672f6ce62"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "697c5a58-cf28-4938-82aa-f3c7a1483663"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e5acdbb8-76a9-41a3-963d-682a3a722b89"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "fdea3c00-64a4-4df1-ba0c-dfe88c48ef52"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "80800bc3-caca-4f30-a5c5-f83f17d95c98"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "849aa8fa-7af0-43cd-bb47-ccaf6fbc8717"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "06118430-1ef0-4c12-9e1b-0179a2bb21c6"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "611428d3-5b52-45eb-b86f-5774ab4b8b23"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4957bd8f-3a1d-4af3-acee-2e5623b06beb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "ad22f94c-b3f8-4360-95c4-06f9a073f63a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "21f41b26-4f22-4f7b-b7df-bb2ce0f1d9f9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "87da9b1d-7383-464e-8f87-4e528907c969"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e3c56fcd-4e11-4807-b212-39f37c1c2598"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2d6a8e20-324e-44e7-a504-ffc5b470c99d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8949740c-a089-4de3-93c8-9c92c19d8729"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "eebfeda9-226f-41da-9e18-69ed315a3ec4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6aacd541-3057-439a-bd24-49a7e15c5c14"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "ddf9560b-7458-4239-a7a4-b2cd24d6e220"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "48122010-f432-4d76-9e55-aca065016c6a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f7a797c2-e627-4442-8c57-da35424d8544"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "bdfbfff5-edf7-457b-a19d-e355b292a8dd"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "93c215c2-00d1-44c2-aaec-5f7f4ff01c32"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9b156d38-b453-4157-99a5-5562bb252c70"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d6f64b49-6b78-4383-be85-dfd0fc4faccd"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c18650db-aaed-4d1b-bce5-130681daddda"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "20137aa9-043f-4d5b-9591-aa8c1ac14ec9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "cea52402-95f1-4511-8880-a70cf955df2f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c41de9ca-8251-405d-8bb4-923b8a29553e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "77b7ca5d-2f0d-4e4c-88f4-6785c03a180c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "983bc988-3783-40e6-8574-99f7a7efc205"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "fccee7b6-06d1-4afc-b9ac-261489c54d08"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "fee3586a-63c2-40e9-920d-762a7bc77dd8"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "04f53840-f200-494a-927f-acdb68e2f532"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "363effa5-dd90-4f86-a130-44cbdff53268"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6912aec1-d751-4349-a69d-5b80cd30a90a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e503862f-56ad-4818-a25a-dd319a0d8449"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "de528159-a558-4b60-bcac-27c723c27300"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2d4c385f-bd51-47fc-b61e-13b3176107e7"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "54509ac9-ca50-4669-b2a1-ff611c04d02a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d4797040-d5f8-4046-8af8-de4a41f5d832"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "5d3de577-5464-40a8-b32a-fecbd01834e4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "29e46e1b-d113-4174-9028-c83a4cbfe738"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "fe9fab70-1678-4630-b55d-1d5ffee9234e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "12579a22-a1d3-46ff-9f47-53b6dac7a07d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "ede8d081-2027-4c5e-b4d3-c6208d7f0538"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7c7191e6-8c1b-4133-8776-31119a705852"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "cfef6b36-ae60-41dc-8dee-3382abe88a78"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "92a4f455-109d-4b4d-a90a-8f80bd422c22"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0bafa7b3-658d-46c4-8a3f-e3f40ec58cdc"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a4a16e6e-d9c8-418a-a2e4-f3f3f4800173"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "64398a74-7b3d-465d-8d31-e80220824e63"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4077fa8e-d369-4382-aa2c-32f31239534c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "992e6a30-a4ff-4678-a788-2881fc5da1b4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9181febe-e9b4-43b7-8892-2e9b974b6abb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "97f0555d-b43b-43b0-a334-7b65d265f0b9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "42af93c4-97ee-4a0e-8003-ff0a9a028fb7"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e1b4315e-f856-4651-82b8-3fe58701b51f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "00e0a60c-3149-4dfd-907e-7b14afb12c91"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e636deff-5f21-463f-bfb9-9c50d5a48cfb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2d008bfd-8cdb-4508-b445-7af72f40eda4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "80fec49e-672f-449b-92a5-392727f4330d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8ded1c13-c765-4e61-a87a-89d0f58ce670"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d8a932c4-0b1a-4e8b-9c5e-4541ff9b12d9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0a837597-13ed-4b0d-9048-a2d86d312784"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "d4c1d4a0-fed3-4a14-8545-ea7f28be768b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "ca9fa232-10f4-43f1-90a6-7f94d1470425"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "920af7de-8c33-4325-9fb8-330390e581bf"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a18d2135-f9b8-4396-a83f-6af9c94e9ca4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1042eebc-64d1-4707-9b1c-41238793c1e5"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "80f91190-0690-4414-af42-fc91a0ed9669"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7cfb6c5c-6ceb-4ec6-a615-4a8a21eebfed"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8e67c176-3da5-4763-a840-8ae495895301"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c9598cea-dbe8-4e8f-8240-fcf03f90cce6"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1fa407d1-6f34-44c6-aa31-9b70b611035b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7048a27c-40ab-42e7-9524-fa3a64f76551"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "fb28efcb-64dc-44e5-ad22-f3884bfe657a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "47328e0c-7e04-4ef5-8584-ad5ee9b4623a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "02e41f67-893e-4b33-b63b-9ae10fdfd2db"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8a2996c9-dec7-4516-9bc5-960ea775e607"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1cbaf58b-ec86-434c-883f-ec5d1a689a57"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8216050a-09f7-487c-a7e8-02967ce61745"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "ec8a4bfa-4603-4b52-90e5-e98f300fa88f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2c0a24ca-a80b-42d4-8981-6cc48b5cf2dd"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "1d1ba4fc-13ee-4099-b1ba-e1732a7be588"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c8eedbd6-33fa-4225-9fb0-e8f8420d87ab"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "13a3ef45-8568-41b8-8699-8bae94a4ebb3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a000f05b-dc18-489c-8eb9-3b0224826150"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6dbec127-f0a7-4e55-b098-c083407bacb7"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "10f4402c-1978-46c9-b1c6-2ccae13eef9f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8e1b93af-eff7-4363-879e-149c31c4ff44"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "84525bd4-aa74-4c08-91c9-8cd71afdd9a8"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "be5b60f5-164e-4027-934d-554f624f73bc"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "63c775dd-66d5-4dc2-9024-f1dda6baa8ad"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "13bfe476-d598-4104-b569-ead04aa4b171"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "b69fb800-07fc-4b9f-8714-7176a4b64c41"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e0d13793-50b6-4464-a4ab-1e23e0b1ca84"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2982f9f3-e898-4bc6-986e-c36ac5df2be1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "fcf2488a-7ec8-43a9-ab22-63961f35b262"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9915d746-3c58-4084-b22f-3139e4164a55"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7388002c-7a71-4717-a414-25e8c48b9ec3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "b3e5125c-12e8-4dac-8b38-ef2d2fc2d6bb"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6f07bd7b-b3b3-4077-add4-c421f4f23363"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7da6f8f3-9853-432f-a767-52559cc96843"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "74c96006-3468-4fa2-a3f0-3be6fc1eda24"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "a7c90042-b269-4c2d-aad8-245bdfb8706f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7ffe89c8-3359-4e99-b420-bc9475cc52ed"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f5c4d40b-8f16-4aa3-9639-bef163a00666"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e43a7ad0-afaf-4509-b59b-eeae3169fe3f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4c852ce6-c44c-4a83-969c-8922ee6602cc"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "72c1a25f-3949-4844-be45-2bcf1acdb178"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "ab82c088-18e3-47bb-8bcb-63181f35835f"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "7299d5c7-7bed-4077-8d40-fc5ffd724dd8"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0867575e-e540-4699-a8de-fbedd1f8b8bd"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8f8ec802-3c86-4ce0-ba5d-6fa5e650673e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "35a72843-8954-41d4-b53a-9b4d7770e131"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "df9d66bf-833a-473c-8e3d-ec13fad313f8"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "03c26b9b-4694-4e22-863c-6c3c15581510"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c405746a-8627-44a7-b848-a73778a70e8a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3da6ebea-c26f-41f6-af85-b5b7ef26e454"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2d3ec412-7e0c-4797-b1ee-9da7556a0e12"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "43c02368-67cb-4ea6-ba56-ddb3775f5a7a"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c4030371-19c6-4048-98b0-4ddc715f3b7c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "94a347e9-c9bb-42b1-b871-8e1faec4ea89"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "5160d02b-4143-4f93-8e2e-ff50fa77f7de"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "eedd5753-37d8-4fd9-ac84-ddcb651ced16"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0d5dcffd-64b1-44a1-ba83-65b779cf274e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "007454d0-76a6-4ed8-878e-5b3983784da5"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "693a5fd9-b4af-44fe-acf5-c5cf377d281c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4bd451d1-9016-4643-81fc-c9417fbdd2b4"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8d449e35-8e19-4a59-a2ff-7f6929cdc353"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "47812996-1308-40b6-9518-e1fed383606e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "87c73340-614e-4cce-a06b-e4b404fda0e7"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9663aedc-43e4-45aa-8893-7de5997630ab"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "79535c64-7628-4c3a-90ea-4ced7408a643"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "02765e3f-1e7f-4dc3-9238-4ae7c55d1bab"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "82f38857-1336-411d-941f-eb2dadc0f43b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "31f98fc4-6039-474a-9754-7087ee511266"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "69426dee-cea5-457e-a50f-f13d11ae27a6"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8d3e7d92-4089-45de-9fd2-5e7b9ddd767e"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "63c9292d-8b47-45e1-8d81-f399cbaf5e57"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "44761e94-b618-4a67-a500-b5a18a90bdb3"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9e92ad55-94eb-4a4e-a81c-357af09fecc7"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "5ebd663a-d0da-4bba-b47f-6672c5831714"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0a10abd8-f57f-4c91-9c01-24b7f461c643"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "f924ee09-7e04-4e5f-8518-9b2529bd8be6"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "2929eb2d-b957-4c4b-b5a6-ea2cb0dfe334"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6424b420-243f-469e-bff4-c55343faf702"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "3dbcda82-6f0e-456d-84d5-3d2c2afa444c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "8c9be21a-9c0f-4785-a55e-f9d6fb5cbfc9"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "eb422562-3b61-4371-85ee-446b1817a65c"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9dd5fd14-e1fa-408c-a9b0-9255daaf16da"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "47f3b4f6-a6d6-4c17-9f38-cd823b36285b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4b42c0ae-9161-416f-b349-04b66e525abe"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "97d70a6e-96da-440a-95a5-ace2b316bf9b"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "aee865c5-638d-4ac9-abd5-503df4a6fa27"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "091f73ac-e3cd-4a69-9bc5-e9b9fd80d803"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "b3639745-1b4a-4d69-9957-a4315eb24b83"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "9974876b-4aef-4e57-98ee-f1569ed07c05"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "434cf49e-0c79-42f0-85a4-9897a5454376"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "dcfe00b0-1de5-4139-83c5-3f8ba080aaf0"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "4e067de5-e0c3-4334-801d-9c8245268630"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "c8fe0a77-ee59-44ae-b939-72e4a2a68c54"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "af06faf3-c52e-44b5-93f3-fbf39b1d813d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "ed1b478a-55f8-4b8d-af24-9d56f0669fe1"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "0f18ca30-15b7-4ca4-95b8-eef7641245db"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "6cb94bd3-662c-41f3-9bea-cc89c91d5c87"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "42fb67ab-f523-4ec7-a887-bee8f580ea2d"
+    },
+    {
+      "kind": "match_missing_team",
+      "entity": "e6ab1c18-11da-4c19-8bac-be6bbe272dc1"
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "d791b452-faf8-42f4-8e6d-cbe723e006da",
+      "ids": [
+        "d791b452-faf8-42f4-8e6d-cbe723e006da",
+        "1b16e178-6db5-479f-8c3e-5daf581e7996"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "880883a2-ba15-4911-9f83-11bd64ca8a19",
+      "ids": [
+        "880883a2-ba15-4911-9f83-11bd64ca8a19",
+        "1375f82b-7526-4bf0-bf0b-c28f346bd594"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "758433a2-bfd1-4381-b402-287e7a0fda91",
+      "ids": [
+        "758433a2-bfd1-4381-b402-287e7a0fda91",
+        "75b8ebcc-0120-41b9-a4dd-0ed5893e9f7c",
+        "8935ba5f-069e-4b37-8783-b091691c6313"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "f5a3672f-3d10-4f23-97d2-adf68ea58d3a",
+      "ids": [
+        "f5a3672f-3d10-4f23-97d2-adf68ea58d3a",
+        "cc166db1-afd6-4600-85a5-b36500e0cd7e"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "31d6d4e8-d4e5-48bd-b2f7-3a048cff8283",
+      "ids": [
+        "31d6d4e8-d4e5-48bd-b2f7-3a048cff8283",
+        "c4f5c517-c04e-464e-9513-897ebd14b227"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "3c3c92ba-2575-478f-99a3-7ed81dffe713",
+      "ids": [
+        "3c3c92ba-2575-478f-99a3-7ed81dffe713",
+        "be33b192-9ed3-4dbd-84cf-6dc68bbb142f"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "edb925e4-3b03-461f-ba0d-d9e2fb94c5c9",
+      "ids": [
+        "edb925e4-3b03-461f-ba0d-d9e2fb94c5c9",
+        "636a15dc-cd43-477f-968f-a2ca9812ce08",
+        "e2769303-3c43-4626-a058-452ed6626fd9"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "b9ada507-a2b3-418d-bff9-364a69cfa3d0",
+      "ids": [
+        "b9ada507-a2b3-418d-bff9-364a69cfa3d0",
+        "eaddf3cd-b8de-4100-8253-daf4877dec76",
+        "c9eb25b0-2c2d-47db-8bf8-4d0b116138c5"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "246b7e3e-c962-4a88-8733-2b8c99c1be58",
+      "ids": [
+        "246b7e3e-c962-4a88-8733-2b8c99c1be58",
+        "1b12669f-9104-4b80-9f35-d47cd7ab1b01",
+        "f6efc569-e9dd-4c3e-ae34-a8003cd78de3"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "c21664ba-26b0-4327-af10-ea406849a29f",
+      "ids": [
+        "c21664ba-26b0-4327-af10-ea406849a29f",
+        "0c52d0b7-065d-4094-9e73-16289e486469",
+        "c9bc71d6-c2df-4da1-81c9-18007614196e"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "a667b91c-af36-43cd-af25-04c07886bc6e",
+      "ids": [
+        "a667b91c-af36-43cd-af25-04c07886bc6e",
+        "5bdcaffc-abe1-4aef-bf42-e0e889b2b305"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "2cbbe550-e805-4463-ad9f-55ff903cbd7e",
+      "ids": [
+        "2cbbe550-e805-4463-ad9f-55ff903cbd7e",
+        "77a99f24-781e-4d87-abfa-e1e6157407e9",
+        "d68ece06-de3e-4fba-9076-faf1951598d5",
+        "33f0aaa2-60b7-4548-8d14-348e7ce7ad13"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "10333709-06b3-468d-bbe4-470419759b28",
+      "ids": [
+        "10333709-06b3-468d-bbe4-470419759b28",
+        "6849c81d-c0ff-4b3e-a2ad-c3ed892ecf94"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "44d3150a-51fe-4cd1-8595-b66d8bb1a20e",
+      "ids": [
+        "44d3150a-51fe-4cd1-8595-b66d8bb1a20e",
+        "3adcb1b6-f6b3-481b-95c3-369b764df2fc",
+        "7a9c6d33-4d21-44fe-8265-6e4f526e6f85",
+        "13192af3-3e9d-42b0-ae39-09c346d19fa3"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "236048f6-72a3-4853-92b5-ebfb162a035e",
+      "ids": [
+        "236048f6-72a3-4853-92b5-ebfb162a035e",
+        "98d4e744-5c79-4d38-9f2e-3e7c511284ff",
+        "10f72a67-2131-4ae3-bf8f-11682e4d3e02",
+        "6dabc15d-f141-4c44-b75f-09788221e335"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "0dc105f8-358a-42ce-abd1-e9695ff59b50",
+      "ids": [
+        "0dc105f8-358a-42ce-abd1-e9695ff59b50",
+        "62d0cc97-dd4e-44b1-9d9a-92205ccdf37d",
+        "08f8793d-a60e-4c1c-84c8-9aa321832efb",
+        "0601d9b3-275b-4bba-af49-c629ff14b7e7",
+        "03192bf5-1e79-4fdb-b07b-e001a07dfc59"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "d3904679-4f4c-45fb-9247-a2a7841007ac",
+      "ids": [
+        "d3904679-4f4c-45fb-9247-a2a7841007ac",
+        "af65bd37-e0a1-4d9e-bb22-14bd5c4645cc",
+        "87128201-9256-4a38-ae26-8ec7576db9b0",
+        "8abb9a4e-d5d9-4546-8168-2fd4d5c84154",
+        "eb83ece7-69a1-46a9-bb97-7f180f2dc7a0",
+        "8c0fd2a9-3ee2-4477-93c9-95759dea2e6f",
+        "a4efbd3d-10c9-4112-9f7c-14c9fdc536a1"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "50f0aa79-a3c7-48f8-8f10-ec5dbeab9722",
+      "ids": [
+        "50f0aa79-a3c7-48f8-8f10-ec5dbeab9722",
+        "2a2972b9-f43a-48af-8c69-3f720e0e055a"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "2f36cca7-3a27-476f-bf13-8ce68c87bb42",
+      "ids": [
+        "2f36cca7-3a27-476f-bf13-8ce68c87bb42",
+        "0f083c71-c03e-402b-b0d1-e8a5977c9dd1"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "7dda9181-2854-4455-a0c6-0154caf8817a",
+      "ids": [
+        "7dda9181-2854-4455-a0c6-0154caf8817a",
+        "5d60f0b3-8f97-461f-8254-a948e83f6694",
+        "385531ad-ad91-405c-916d-afe118c72f7a",
+        "e692bdf9-5fda-4883-8d58-c96aef66065a",
+        "7e4c3dea-f841-4879-8e3b-0b806654dd04"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "0f59bed0-cf3a-418c-982c-66f163e395b1",
+      "ids": [
+        "0f59bed0-cf3a-418c-982c-66f163e395b1",
+        "af2abb92-d33a-4e9d-9b02-533d1e1f6d47"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "611428d3-5b52-45eb-b86f-5774ab4b8b23",
+      "ids": [
+        "611428d3-5b52-45eb-b86f-5774ab4b8b23",
+        "87da9b1d-7383-464e-8f87-4e528907c969",
+        "e3c56fcd-4e11-4807-b212-39f37c1c2598"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "2d6a8e20-324e-44e7-a504-ffc5b470c99d",
+      "ids": [
+        "2d6a8e20-324e-44e7-a504-ffc5b470c99d",
+        "8949740c-a089-4de3-93c8-9c92c19d8729",
+        "eebfeda9-226f-41da-9e18-69ed315a3ec4",
+        "6aacd541-3057-439a-bd24-49a7e15c5c14",
+        "ddf9560b-7458-4239-a7a4-b2cd24d6e220"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "48122010-f432-4d76-9e55-aca065016c6a",
+      "ids": [
+        "48122010-f432-4d76-9e55-aca065016c6a",
+        "f7a797c2-e627-4442-8c57-da35424d8544",
+        "bdfbfff5-edf7-457b-a19d-e355b292a8dd",
+        "93c215c2-00d1-44c2-aaec-5f7f4ff01c32"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "9b156d38-b453-4157-99a5-5562bb252c70",
+      "ids": [
+        "9b156d38-b453-4157-99a5-5562bb252c70",
+        "d6f64b49-6b78-4383-be85-dfd0fc4faccd",
+        "20137aa9-043f-4d5b-9591-aa8c1ac14ec9",
+        "cea52402-95f1-4511-8880-a70cf955df2f",
+        "c41de9ca-8251-405d-8bb4-923b8a29553e"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "983bc988-3783-40e6-8574-99f7a7efc205",
+      "ids": [
+        "983bc988-3783-40e6-8574-99f7a7efc205",
+        "fccee7b6-06d1-4afc-b9ac-261489c54d08"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "0bafa7b3-658d-46c4-8a3f-e3f40ec58cdc",
+      "ids": [
+        "0bafa7b3-658d-46c4-8a3f-e3f40ec58cdc",
+        "a4a16e6e-d9c8-418a-a2e4-f3f3f4800173"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "992e6a30-a4ff-4678-a788-2881fc5da1b4",
+      "ids": [
+        "992e6a30-a4ff-4678-a788-2881fc5da1b4",
+        "9181febe-e9b4-43b7-8892-2e9b974b6abb",
+        "42af93c4-97ee-4a0e-8003-ff0a9a028fb7"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "2d008bfd-8cdb-4508-b445-7af72f40eda4",
+      "ids": [
+        "2d008bfd-8cdb-4508-b445-7af72f40eda4",
+        "80fec49e-672f-449b-92a5-392727f4330d",
+        "8ded1c13-c765-4e61-a87a-89d0f58ce670",
+        "d8a932c4-0b1a-4e8b-9c5e-4541ff9b12d9",
+        "0a837597-13ed-4b0d-9048-a2d86d312784",
+        "d4c1d4a0-fed3-4a14-8545-ea7f28be768b"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "ca9fa232-10f4-43f1-90a6-7f94d1470425",
+      "ids": [
+        "ca9fa232-10f4-43f1-90a6-7f94d1470425",
+        "920af7de-8c33-4325-9fb8-330390e581bf"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "a18d2135-f9b8-4396-a83f-6af9c94e9ca4",
+      "ids": [
+        "a18d2135-f9b8-4396-a83f-6af9c94e9ca4",
+        "1042eebc-64d1-4707-9b1c-41238793c1e5",
+        "80f91190-0690-4414-af42-fc91a0ed9669",
+        "7cfb6c5c-6ceb-4ec6-a615-4a8a21eebfed",
+        "8e67c176-3da5-4763-a840-8ae495895301"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "c9598cea-dbe8-4e8f-8240-fcf03f90cce6",
+      "ids": [
+        "c9598cea-dbe8-4e8f-8240-fcf03f90cce6",
+        "1fa407d1-6f34-44c6-aa31-9b70b611035b",
+        "7048a27c-40ab-42e7-9524-fa3a64f76551"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "ec8a4bfa-4603-4b52-90e5-e98f300fa88f",
+      "ids": [
+        "ec8a4bfa-4603-4b52-90e5-e98f300fa88f",
+        "1d1ba4fc-13ee-4099-b1ba-e1732a7be588"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "8e1b93af-eff7-4363-879e-149c31c4ff44",
+      "ids": [
+        "8e1b93af-eff7-4363-879e-149c31c4ff44",
+        "84525bd4-aa74-4c08-91c9-8cd71afdd9a8",
+        "be5b60f5-164e-4027-934d-554f624f73bc"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "63c775dd-66d5-4dc2-9024-f1dda6baa8ad",
+      "ids": [
+        "63c775dd-66d5-4dc2-9024-f1dda6baa8ad",
+        "13bfe476-d598-4104-b569-ead04aa4b171",
+        "b69fb800-07fc-4b9f-8714-7176a4b64c41"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "b3e5125c-12e8-4dac-8b38-ef2d2fc2d6bb",
+      "ids": [
+        "b3e5125c-12e8-4dac-8b38-ef2d2fc2d6bb",
+        "6f07bd7b-b3b3-4077-add4-c421f4f23363"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "74c96006-3468-4fa2-a3f0-3be6fc1eda24",
+      "ids": [
+        "74c96006-3468-4fa2-a3f0-3be6fc1eda24",
+        "f5c4d40b-8f16-4aa3-9639-bef163a00666",
+        "e43a7ad0-afaf-4509-b59b-eeae3169fe3f",
+        "4c852ce6-c44c-4a83-969c-8922ee6602cc"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "a7c90042-b269-4c2d-aad8-245bdfb8706f",
+      "ids": [
+        "a7c90042-b269-4c2d-aad8-245bdfb8706f",
+        "7ffe89c8-3359-4e99-b420-bc9475cc52ed"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "72c1a25f-3949-4844-be45-2bcf1acdb178",
+      "ids": [
+        "72c1a25f-3949-4844-be45-2bcf1acdb178",
+        "ab82c088-18e3-47bb-8bcb-63181f35835f",
+        "7299d5c7-7bed-4077-8d40-fc5ffd724dd8",
+        "8f8ec802-3c86-4ce0-ba5d-6fa5e650673e",
+        "35a72843-8954-41d4-b53a-9b4d7770e131"
+      ]
+    },
+    {
+      "kind": "duplicate_match_at_kickoff",
+      "entity": "03c26b9b-4694-4e22-863c-6c3c15581510",
+      "ids": [
+        "03c26b9b-4694-4e22-863c-6c3c15581510",
+        "c405746a-8627-44a7-b848-a73778a70e8a"
+      ]
+    }
+  ]
+}

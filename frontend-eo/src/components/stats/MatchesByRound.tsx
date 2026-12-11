@@ -32,7 +32,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
   }, [matches, rodadas]);
 
   const [rodada, setRodada] = useState<number | null>(null);
-  const rodadaAtual = rodada ?? rodadaPadrao;
+  const rodadaAtual = rodada !== null && rodadas.includes(rodada) ? rodada : rodadaPadrao;
   const indice = rodadas.indexOf(rodadaAtual);
   const logos = useTeamLogoMap();
 
@@ -48,6 +48,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
     <div>
       <div className="mb-6 flex items-center justify-center gap-3">
         <button
+          aria-label="Rodada anterior"
           onClick={() => setRodada(rodadas[Math.max(0, indice - 1)])}
           disabled={indice <= 0}
           className="text-stone-400 hover:text-stone-900 disabled:opacity-30"
@@ -56,6 +57,7 @@ export function MatchesByRound({ matches }: { matches: MatchListItem[] }) {
         </button>
         <span className="text-sm font-semibold tracking-wider text-stone-700 uppercase">{rotulo}</span>
         <button
+          aria-label="Próxima rodada"
           onClick={() => setRodada(rodadas[Math.min(rodadas.length - 1, indice + 1)])}
           disabled={indice >= rodadas.length - 1}
           className="text-stone-400 hover:text-stone-900 disabled:opacity-30"

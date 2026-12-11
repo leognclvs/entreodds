@@ -23,7 +23,13 @@ class TeamScopeBatchTests(TestCase):
         self.cache('fixtures:2:200', [self.event(2, 200, 21, 22), self.event(999, 999, 98, 99)])
         self.cache('standings:999:999', [{'rows': [{'team': {'id': 999}}]}])
         with patch.object(scope, 'allowed_pairs', return_value=pairs), self.assertNumQueries(2):
-            self.assertEqual(scope.team_ids(), {11, 21, 22})
+            self.assertEqual(scope.team_ids(), {11, 21, 22, 99, 100})
+
+    def test_eliminated_participants_remain_allowed_when_standings_exist(self):
+        self.cache('standings:7:100', [{'rows': [{'team': {'id': 11}}]}])
+        self.cache('fixtures:7:100', [self.event(7, 100, 11, 22), self.event(7, 999, 98, 99)])
+        with patch.object(scope, 'allowed_pairs', return_value={(7, 100)}):
+            self.assertEqual(scope.team_ids(7, 100), {11, 22})
 
     def test_season_filter_and_newly_saved_fixtures_are_respected(self):
         with patch.object(scope, 'allowed_pairs', return_value={(1, 100), (1, 101)}):
