@@ -6,6 +6,7 @@ from apps.catalog import models as c
 from apps.catalog.profiles import selected_matches, resolve
 from apps.catalog.metrics import aggregate, team_metrics, player_metrics, number, metric, periods
 from .seasons import SeasonPeriodField, filter_season
+from .zeros import fill_player, fill_team
 
 
 class ProfileScope(serializers.Serializer):
@@ -43,6 +44,7 @@ class AnalysisInput(serializers.Serializer):
         if not self.context.get('options') and attrs.get('competition') and attrs.get('season') and not filter_season(selected_matches().filter(
                 competition_id=attrs['competition']), attrs['season']).exists():
             raise serializers.ValidationError({'season': 'Escolha uma temporada deste campeonato.'})
+        attrs['metric'] = canonical_metric(attrs.get('metric', 'goals_for'), attrs.get('kind', 'teams'))
         return attrs
 
 
@@ -66,20 +68,77 @@ def query_matches(params):
     return rows
 
 
+EVENT_STATS_CHUNK = 500
+
+
+def load_event_stats(games):
+    """{sofascore_id: payload de event-stats} em lote: 1 consulta por 500 partidas (antes: 1 por partida e por lado)."""
+    from apps.sofascore.models import ApiCache
+    ids = [g.sofascore_id for g in games if g.sofascore_id]
+    loaded = {}
+    for i in range(0, len(ids), EVENT_STATS_CHUNK):
+        keys = [f'event-stats:{sid}' for sid in ids[i:i + EVENT_STATS_CHUNK]]
+        for key, payload in ApiCache.objects.filter(cache_key__in=keys).values_list('cache_key', 'payload'):
+            loaded[int(key.rsplit(':', 1)[1])] = payload
+    return loaded
+
+
+# A fonte chama as finalizações de times de `totalShotsOnGoal`; o Comparador sempre as pediu como `totalShots`. Apelido só na LEITURA (nada é gravado):
+# em times e campeonatos a chave exposta é `totalShots` (rótulo "Finalizações"); jogadores têm `totalShots` próprio e não passam por aqui.
+SHOTS_DATA_KEY, SHOTS_ALIAS = 'totalShotsOnGoal', 'totalShots'
+
+
+def canonical_metric(key, kind):
+    return SHOTS_ALIAS if key == SHOTS_DATA_KEY and kind in ('teams', 'competitions') else key
+
+
+def alias_shots(metrics):
+    if any(m['key'] == SHOTS_ALIAS for m in metrics):
+        return metrics
+    return [dict(m, key=SHOTS_ALIAS) if m['key'] == SHOTS_DATA_KEY else m for m in metrics]
+
+
+def team_game_metrics(game, side, period, stats_cache=None):
+    """Métricas de um lado numa partida: jogo completo, ou só o período pedido (1ST/2ND)."""
+    if period == 'ALL':
+        return alias_shots(fill_team(game, team_metrics(game, side, stats_cache), stats_cache))     # contagem ausente em jogo com estatísticas = 0
+    return alias_shots([dict(metric(item['key'], item[side + '_value']), label=item['label'])
+                        for p in periods(game, stats_cache) if p['period'] == period
+                        for group in p['groups'] for item in group['items'] if item[side + '_value'] is not None])
+
+
+def competition_game_metrics(game, stats_cache=None):
+    """Métricas de campeonato numa partida: gols e, quando os DOIS lados têm o dado, a soma das demais."""
+    metrics = [dict(metric('goals_total', game.home_score + game.away_score), label='Gols'),
+               dict(metric('home_goals', game.home_score), label='Gols dos mandantes'),
+               dict(metric('away_goals', game.away_score), label='Gols dos visitantes')]
+    sides = [{m['key']: number(m['value']) for m in team_game_metrics(game, side, 'ALL', stats_cache)} for side in ('home', 'away')]
+    for key in ('expectedGoals', 'totalShots', 'cornerKicks', 'yellowCards', 'redCards'):
+        if all(side.get(key) is not None for side in sides):
+            metrics.append(metric(key, sum(side[key] for side in sides)))
+    return metrics
+
+
+def player_game_values(rows, params):
+    """Linhas de jogador (da mais recente para a mais antiga) -> [(linha, métricas, minutos)] respeitando minutos mínimos e amostra."""
+    values = []
+    for row in rows:
+        minutes = number((row.extra_stats or {}).get('minutesPlayed', row.minutes_played)) or 0
+        if minutes < params['min_minutes'] or not row.is_starter and minutes <= 0:
+            continue
+        values.append((row, fill_player(row, player_metrics(row), minutes), minutes))
+        if params['last_matches'] is not None and len(values) >= params['last_matches']:
+            break
+    return values
+
+
 def observations(params, identifier):
     query = query_matches(params)
     if params['kind'] == 'competitions':
         obj = resolve(c.Competition.objects.all(), identifier)
-        values = []
-        for game in query.filter(competition=obj).order_by('-date')[:params['last_matches']]:
-            metrics = [dict(metric('goals_total', game.home_score + game.away_score), label='Gols'),
-                       dict(metric('home_goals', game.home_score), label='Gols dos mandantes'),
-                       dict(metric('away_goals', game.away_score), label='Gols dos visitantes')]
-            sides = [{m['key']: number(m['value']) for m in team_metrics(game, side)} for side in ('home', 'away')]
-            for key in ('expectedGoals', 'totalShots', 'cornerKicks', 'yellowCards', 'redCards'):
-                if all(side.get(key) is not None for side in sides):
-                    metrics.append(metric(key, sum(side[key] for side in sides)))
-            values.append((game, metrics))
+        games = list(query.filter(competition=obj).order_by('-date')[:params['last_matches']])
+        stats_cache = load_event_stats(games)
+        values = [(game, competition_game_metrics(game, stats_cache)) for game in games]
     elif params['kind'] == 'teams':
         obj = resolve(c.Team.objects.all(), identifier)
         query = query.filter(Q(home_team=obj) | Q(away_team=obj))
@@ -87,16 +146,9 @@ def observations(params, identifier):
             query = query.filter(**{params['venue'] + '_team': obj})
         if params.get('opponent'):
             query = query.filter(Q(home_team=obj, away_team_id=params['opponent']) | Q(away_team=obj, home_team_id=params['opponent']))
-        values = []
-        for game in query.order_by('-date')[:params['last_matches']]:
-            side = 'home' if game.home_team_id == obj.pk else 'away'
-            if params['period'] == 'ALL':
-                metrics = team_metrics(game, side)
-            else:
-                metrics = [dict(metric(item['key'], item[side + '_value']), label=item['label'])
-                           for period in periods(game) if period['period'] == params['period']
-                           for group in period['groups'] for item in group['items'] if item[side + '_value'] is not None]
-            values.append((game, metrics))
+        games = list(query.order_by('-date')[:params['last_matches']])
+        stats_cache = load_event_stats(games)
+        values = [(game, team_game_metrics(game, 'home' if game.home_team_id == obj.pk else 'away', params['period'], stats_cache)) for game in games]
     else:
         obj = resolve(c.Player.objects.select_related('team'), identifier)
         if params.get('position') and obj.position != params['position']:
@@ -106,19 +158,12 @@ def observations(params, identifier):
             rows = rows.filter(team=params['venue'])
         if params.get('opponent'):
             rows = rows.filter(Q(team='home', match__away_team_id=params['opponent']) | Q(team='away', match__home_team_id=params['opponent']))
-        values = []
-        for row in rows.order_by('-match__date'):
-            minutes = number((row.extra_stats or {}).get('minutesPlayed', row.minutes_played)) or 0
-            if minutes < params['min_minutes'] or not row.is_starter and minutes <= 0:
-                continue
-            values.append((row.match, player_metrics(row)))
-            if params['last_matches'] is not None and len(values) >= params['last_matches']:
-                break
+        values = [(row.match, metrics) for row, metrics, _ in player_game_values(rows.order_by('-match__date'), params)]
     return obj, list(reversed(values))
 
 
-def analyze(params):
-    profiles = []
+def analyze(params, with_comparison=False):
+    profiles, memo = [], {}
     for identifier in params['entities']:
         scope = params.get('entity_scopes', {}).get(identifier, {})
         profile_params = {**params, **scope}
@@ -131,9 +176,21 @@ def analyze(params):
             history.append(dict(match_id=str(game.pk), date=game.date.isoformat(), round=game.matchday,
                                 home=game.home_team_name, away=game.away_team_name, value=value,
                                 moving_average=round(sum(window[-params['rolling_window']:]) / len(window[-params['rolling_window']:]), 4) if window else None))
-        profiles.append(dict(id=str(obj.pk), name=obj.name, context=scope.get('label', ''), matches=len(observed), metrics=aggregate([m for _, m in observed]), series=history))
-    return dict(profiles=profiles, config=params, generated_at=timezone.now().isoformat(),
-                methodology='Métricas ausentes não entram como zero. Médias móveis usam as observações publicadas. Recortes e tamanho da amostra acompanham o relatório.')
+        profile = dict(id=str(obj.pk), name=obj.name, context=scope.get('label', ''), matches=len(observed), metrics=aggregate([m for _, m in observed]), series=history)
+        if with_comparison and params['kind'] == 'teams':
+            from .highlights import team_sequences           # só placar dos jogos do recorte; sem consulta extra
+            profile['sequences'] = team_sequences(obj.pk, [game for game, _ in observed])
+        if with_comparison:
+            from .comparison import compare_profile
+            profile['comparison'] = compare_profile(profile_params, params['kind'], obj, memo)
+        profiles.append(profile)
+    result = dict(profiles=profiles, config=params, generated_at=timezone.now().isoformat(),
+                  methodology='Métricas ausentes não entram como zero. Médias móveis usam as observações publicadas. Recortes e tamanho da amostra acompanham o relatório.')
+    if with_comparison:
+        from .comparison import NOTES
+        stamps = [p['comparison']['data_until'] for p in profiles if p['comparison']['data_until']]
+        result.update(data_until=max(stamps) if stamps else None, comparison_notes=NOTES)
+    return result
 
 
 class ScenarioInput(serializers.Serializer):

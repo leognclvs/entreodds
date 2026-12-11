@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { API_BASE_URL } from "@/lib/api";
-import { legacyGamesEnabled } from "@/config/productFeatures";
+import { legacyGamesEnabled, legacyPagesEnabled } from "@/config/productFeatures";
 
 const SECOES = [
   { to: "/noticias", label: "Notícias" },
@@ -20,7 +20,7 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t-2 border-stone-800">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-4">
+        <div className={legacyPagesEnabled ? "grid gap-8 md:grid-cols-4" : "grid gap-8 md:grid-cols-3"}>
           <div>
             <p className="font-serif text-xl font-bold text-stone-900">Entre Odds</p>
             <p className="mt-2 text-sm text-stone-500">
@@ -42,6 +42,7 @@ export function Footer() {
             </ul>
           </div>
 
+          {legacyPagesEnabled && (
           <div>
             <p className="text-xs tracking-widest text-stone-400 uppercase">Comunidade</p>
             <ul className="mt-3 space-y-2">
@@ -54,6 +55,7 @@ export function Footer() {
               ))}
             </ul>
           </div>
+          )}
 
           <div>
             <p className="text-xs tracking-widest text-stone-400 uppercase">Sobre</p>

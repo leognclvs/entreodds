@@ -42,6 +42,11 @@ LABELS = {
     "ballCarriesCount": "Conduções de bola", "totalProgression": "Progressão com a bola (m)", "bestBallCarryProgression": "Maior progressão com a bola (m)",
     "totalProgressiveBallCarriesDistance": "Distância em conduções progressivas (m)", "progressiveBallCarriesCount": "Conduções progressivas",
     "shotValueNormalized": "Índice de finalização", "passValueNormalized": "Índice de passe", "dribbleValueNormalized": "Índice de drible", "defensiveValueNormalized": "Índice defensivo",
+    # Rótulos que vinham em inglês do provedor (aprovados em 25/11/2026, H52): só texto.
+    "accurateThroughBall": "Passes enfiados certos", "errorsLeadToGoal": "Erros que levaram a gol", "kilometersCoveredOutfieldPlayers": "Distância percorrida (jogadores de linha, km)",
+    "penaltySaves": "Pênaltis defendidos", "keeperSaveValue": "Valor das defesas do goleiro", "goalkeeperValueNormalized": "Índice do goleiro",
+    "metersCoveredJoggingKm": "Distância em trote (km)", "metersCoveredWalkingKm": "Distância caminhando (km)", "penaltyMiss": "Pênaltis perdidos",
+    "penaltyShootoutGoal": "Gols em disputa de pênaltis", "penaltyShootoutMiss": "Pênaltis perdidos em disputa de pênaltis", "penaltyShootoutSave": "Pênaltis defendidos em disputa de pênaltis",
     "metersCoveredRunningKm": "Distância em corrida (km)", "metersCoveredHighSpeedRunningKm": "Distância em alta velocidade (km)", "metersCoveredSprintingKm": "Distância em arrancadas (km)",
 }
 
@@ -92,11 +97,15 @@ def aggregate(observations):
     return result
 
 
-def periods(match):
+def periods(match, stats_cache=None):
+    """`stats_cache` (opcional): {sofascore_id: payload de event-stats} já carregado em lote; sem ele, 1 consulta por partida."""
     from apps.sofascore.models import ApiCache
     from .premier_league import RESULTS_URL
     raw = []
-    if match.sofascore_id:
+    if match.sofascore_id and stats_cache is not None:
+        payload = stats_cache.get(match.sofascore_id)
+        raw = payload if isinstance(payload, list) else []
+    elif match.sofascore_id:
         cache = ApiCache.objects.filter(cache_key=f"event-stats:{match.sofascore_id}").first()
         raw = cache.payload if cache and isinstance(cache.payload, list) else []
     if not raw:
@@ -136,10 +145,10 @@ def periods(match):
     return data
 
 
-def team_metrics(match, side):
+def team_metrics(match, side, stats_cache=None):
     other = "away" if side == "home" else "home"
     values = [metric("goals_for", getattr(match, side + "_score")), metric("goals_against", getattr(match, other + "_score"))]
-    for period in periods(match):
+    for period in periods(match, stats_cache):
         if period["period"] == "ALL":
             for group in period["groups"]:
                 for item in group["items"]:

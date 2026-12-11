@@ -9,7 +9,7 @@ import { useCancelSubscription, useMySubscription, useMyWallet } from "@/hooks/u
 import { useChangePassword, useMyFullProfile, useUpdateMyAvatar, useUpdateMyBanner, useUpdateMyProfile } from "@/hooks/useProfile";
 import { useSavedPosts, useUnsaveArticle } from "@/hooks/useTools";
 import { articleUrl } from "@/lib/format";
-import { legacyGamesEnabled } from "@/config/productFeatures";
+import { legacyGamesEnabled, legacyPagesEnabled } from "@/config/productFeatures";
 import type { ProfileVisibility } from "@/types/profile";
 
 type Secao = "perfil" | "publico" | "senha" | "salvos" | "carteira" | "assinatura";
@@ -377,13 +377,16 @@ function SecaoCarteira() {
 
   return (
     <div className="space-y-4">
+      {legacyGamesEnabled && (
       <div className="border border-stone-200 bg-paper p-5">
         <p className="text-[10px] font-semibold tracking-wide text-stone-400 uppercase">Saldo de Tackle</p>
         {isLoading ? <LoadingState /> : <p className="font-serif text-3xl font-bold text-stone-900">{carteira?.balance ?? 0}</p>}
       </div>
+      )}
       <div className="border border-stone-200 bg-paper p-5">
         <h3 className="mb-4 font-serif text-base font-bold text-stone-900">Atividades</h3>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {legacyPagesEnabled && (
           <Link to="/comunidade" className="group flex items-center gap-3 border border-stone-200 p-3 transition-colors hover:border-stone-400 hover:bg-stone-50">
             <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border border-amber-100 bg-amber-50">
               <Trophy className="h-4 w-4 text-amber-600" />
@@ -394,6 +397,7 @@ function SecaoCarteira() {
             </div>
             <ExternalLink className="ml-auto h-3 w-3 flex-shrink-0 text-stone-300 group-hover:text-stone-500" />
           </Link>
+          )}
           <Link to="/loja" className="group flex items-center gap-3 border border-stone-200 p-3 transition-colors hover:border-stone-400 hover:bg-stone-50">
             <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border border-amber-100 bg-amber-50">
               <ShoppingBag className="h-4 w-4 text-amber-600" />

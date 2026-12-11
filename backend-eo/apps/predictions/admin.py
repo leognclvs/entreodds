@@ -13,9 +13,23 @@ from .models import (
 )
 
 
+#: Campos de `PredictionSettings` que o motor atual NÃO usa em nenhum cálculo (auditoria de 24/11/2026,
+#: confirmada por busca no código: só aparecem em modelos/serializers/admin). Mexer neles não muda nenhuma previsão.
+#: Aviso feito só no formulário do admin (não altera o modelo, então não gera migration).
+CAMPOS_SEM_EFEITO = {"weight_head_to_head", "matches_count", "home_advantage_mode", "competition_home_advantages"}
+AVISO_SEM_EFEITO = " ⚠ SEM EFEITO: o motor atual não usa este campo; alterá-lo não muda nenhuma previsão."
+
+
 @admin.register(PredictionSettings)
 class PredictionSettingsAdmin(ModelAdmin):
     list_display = ["id", "weight_xg", "weight_goals", "decay_factor", "home_advantage_factor", "updated_at"]
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        campo = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if campo is not None and db_field.name in CAMPOS_SEM_EFEITO:
+            campo.label = f"{campo.label} (sem efeito)"
+            campo.help_text = f"{campo.help_text or ''}{AVISO_SEM_EFEITO}".strip()
+        return campo
 
 
 @admin.register(ModelVersion)

@@ -1,6 +1,7 @@
 import { Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { legacyPagesEnabled } from "@/config/productFeatures";
 import { FollowButton } from "@/components/social/FollowButton";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { useUserSuggestions } from "@/hooks/useSocial";
@@ -30,7 +31,7 @@ export function UserSuggestions({ limit = 5, title = "Sugestões para você" }: 
               </div>
               <div className="min-w-0">
                 <p className="truncate text-xs font-bold text-stone-800">{s.name || s.username}</p>
-                <p className="text-[10px] text-stone-400">Nível {s.level}</p>
+                {legacyPagesEnabled && <p className="text-[10px] text-stone-400">Nível {s.level}</p>}
               </div>
             </Link>
             <FollowButton targetId={s.user_id} />

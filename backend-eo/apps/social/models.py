@@ -224,3 +224,69 @@ class Comment(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} em {self.article}"
+
+
+class FeedPost(models.Model):
+    """
+    Publicação do Feed do site: aviso/informação (`post`) ou enquete (`poll`).
+    Só a equipe (`is_staff`) publica; qualquer usuário logado vota nas enquetes.
+    Soft-delete (`deleted_at`) para não perder os votos de uma enquete removida.
+    """
+
+    class Kind(models.TextChoices):
+        POST = "post", "Postagem"
+        POLL = "poll", "Enquete"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    author = models.ForeignKey("accounts.User", on_delete=models.CASCADE, related_name="feed_posts")
+    kind = models.CharField(max_length=4, choices=Kind.choices, default=Kind.POST)
+    title = models.CharField(max_length=160, blank=True)
+    body = models.TextField(blank=True, max_length=4000)
+    image_url = models.URLField(blank=True, max_length=500)
+    pinned = models.BooleanField(default=False, help_text="Fixa a publicação no topo do Feed.")
+    closes_at = models.DateTimeField(blank=True, null=True, help_text="Enquete: depois desta data não aceita mais votos.")
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    deleted_at = models.DateTimeField(blank=True, null=True)
+
+    class Meta:
+        verbose_name = "Publicação do Feed"
+        verbose_name_plural = "Publicações do Feed"
+        ordering = ["-pinned", "-created_at"]
+        indexes = [models.Index(fields=["-created_at"])]
+
+    def __str__(self) -> str:
+        return self.title or f"{self.get_kind_display()} de {self.author}"
+
+
+class FeedPollOption(models.Model):
+    """Uma alternativa de uma enquete do Feed."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    post = models.ForeignKey(FeedPost, on_delete=models.CASCADE, related_name="options")
+    label = models.CharField(max_length=120)
+    position = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        verbose_name = "Opção de enquete"
+        verbose_name_plural = "Opções de enquete"
+        ordering = ["position"]
+
+    def __str__(self) -> str:
+        return self.label
+
+
+class FeedPollVote(models.Model):
+    """Voto de um usuário em uma enquete. `post` é redundante com `option.post` de propósito: permite a restrição de 1 voto por usuário por enquete no banco."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    post = models.ForeignKey(FeedPost, on_delete=models.CASCADE, related_name="votes")
+    option = models.ForeignKey(FeedPollOption, on_delete=models.CASCADE, related_name="votes")
+    user = models.ForeignKey("accounts.User", on_delete=models.CASCADE, related_name="feed_votes")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Voto em enquete"
+        verbose_name_plural = "Votos em enquetes"
+        constraints = [models.UniqueConstraint(fields=["post", "user"], name="feed_um_voto_por_enquete")]

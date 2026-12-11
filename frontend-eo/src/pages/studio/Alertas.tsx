@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 import { api } from "@/lib/api";
 import { nomeMetrica, useNotices, useRunner, useWatches, type Config } from "./shared";
-import { Aviso, Campo, Segmentado, Vazio, botaoPrimario, controle } from "./ui";
+import { Aviso, Campo, ComoLer, Segmentado, Vazio, botaoPrimario, controle } from "./ui";
 
 interface Props {
   config: Config;
@@ -33,27 +33,30 @@ export function Alertas({ config, names, owner, permitido, irParaComparador }: P
   const scope = perfil ? config.entity_scopes?.[perfil] : undefined;
   const refresh = () => client.invalidateQueries({ queryKey: ["studio-owned", owner] });
 
+  const th = "border-b border-stone-900 px-2 py-1.5 text-left text-[13px] font-semibold text-stone-600";
+  const td = "h-8 border-b border-stone-200 px-2";
+
   return (
-    <div className="grid gap-8 lg:grid-cols-2">
-      <section>
-        <h2 className="font-serif text-xl font-semibold">Acompanhamentos</h2>
-        <p className="mt-1 mb-4 text-sm text-stone-500">
-          Receba um aviso quando o perfil jogar, tiver escalação publicada ou cruzar um limite. Métricas avisam quando a média dos últimos 20 jogos passa do valor definido.
-        </p>
+    <div className="grid gap-x-8 gap-y-4 lg:grid-cols-2" data-bloco="alertas">
+      <section className="space-y-2">
+        <h2 className="text-base font-semibold">Acompanhamentos</h2>
+        <ComoLer>
+          <p>Receba um aviso quando o perfil jogar, tiver escalação publicada ou cruzar um limite. Métricas avisam quando a média dos últimos 20 jogos passa do valor definido.</p>
+        </ComoLer>
         {error && <Aviso tipo="erro">{error}</Aviso>}
         {message && <Aviso tipo="ok">{message}</Aviso>}
 
         {!perfil ? (
           <Vazio titulo="Nenhum perfil selecionado">
             Escolha um time ou jogador no Comparador para criar o acompanhamento.
-            <div className="mt-3"><button className={botaoPrimario} onClick={irParaComparador}>Ir para o Comparador</button></div>
+            <div className="mt-2"><button className={botaoPrimario} onClick={irParaComparador}>Ir para o Comparador</button></div>
           </Vazio>
         ) : (
-          <div className="space-y-4 border border-stone-200 p-4">
+          <div className="space-y-2 border-y border-stone-200 py-2">
             <p className="text-sm">Perfil: <strong>{names[perfil] ?? "selecionado"}</strong></p>
             <Segmentado rotulo="Avisar quando" value={tipo} opcoes={TIPOS.map((t) => ({ id: t.id, nome: t.nome }))} onChange={setTipo} />
             {tipo === "metric" && (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 <Segmentado rotulo={nomeMetrica(config.kind, config.metric)} value={direcao} opcoes={[{ id: "above", nome: "Pelo menos" }, { id: "below", nome: "No máximo" }]} onChange={setDirecao} />
                 <Campo rotulo="Limite"><input className={controle} aria-label="Limite da métrica" type="number" step="any" value={limite} onChange={(e) => setLimite(e.target.value)} /></Campo>
               </div>
@@ -76,45 +79,57 @@ export function Alertas({ config, names, owner, permitido, irParaComparador }: P
                 setMessage("Acompanhamento criado.");
               })}
             >
-              <Bell size={14} /> Acompanhar
+              <Bell size={13} /> Acompanhar
             </button>
           </div>
         )}
 
-        <ul className="mt-5 divide-y divide-stone-200 border-t border-stone-200">
-          {watches.data?.map((w) => (
-            <li key={w.id} className="flex items-center justify-between gap-3 py-3 text-sm">
-              <span>
-                <strong>{names[w.team ?? w.player ?? ""] ?? "Perfil acompanhado"}</strong>
-                <span className="block text-xs text-stone-500">
-                  {w.kind === "metric" ? `${nomeMetrica(config.kind, w.metric_key)} · limite ${w.threshold}` : w.kind === "lineup" ? "Escalações" : "Resultados finais"}
-                </span>
-              </span>
-              <button aria-label="Remover acompanhamento" className="text-stone-400 hover:text-red-600" onClick={() => run(async () => { await api.delete(`/studio/watches/${w.id}/`); await refresh(); })}>
-                <Trash2 size={16} />
-              </button>
-            </li>
-          ))}
-        </ul>
-        {!watches.data?.length && <p className="mt-3 text-sm text-stone-400">Nenhum acompanhamento ativo.</p>}
+        {watches.data?.length ? (
+          <table className="w-full text-sm">
+            <thead>
+              <tr><th className={th}>Perfil</th><th className={th}>Aviso</th><th className={th}><span className="sr-only">Remover</span></th></tr>
+            </thead>
+            <tbody>
+              {watches.data.map((w) => (
+                <tr key={w.id}>
+                  <td className={`${td} font-semibold`}>{names[w.team ?? w.player ?? ""] ?? "Perfil acompanhado"}</td>
+                  <td className={td}>{w.kind === "metric" ? `${nomeMetrica(config.kind, w.metric_key)} · limite ${w.threshold}` : w.kind === "lineup" ? "Escalações" : "Resultados finais"}</td>
+                  <td className={`${td} text-right`}>
+                    <button aria-label="Remover acompanhamento" title="Remover" className="inline-flex h-7 w-7 items-center justify-center text-stone-700 hover:text-red-700" onClick={() => run(async () => { await api.delete(`/studio/watches/${w.id}/`); await refresh(); })}>
+                      <Trash2 size={15} />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="text-sm text-stone-600">Nenhum acompanhamento ativo.</p>
+        )}
       </section>
 
-      <section>
-        <h2 className="font-serif text-xl font-semibold">Avisos</h2>
-        {!notices.data?.length && <p className="mt-3 text-sm text-stone-500">Nenhum aviso novo.</p>}
-        <ul className="mt-3 space-y-3">
-          {notices.data?.map((n) => (
-            <li key={n.id} className={`border p-4 ${n.read_at ? "border-stone-200 opacity-60" : "border-stone-900"}`}>
-              <Link to={n.target} className="font-semibold hover:underline">{n.title}</Link>
-              <p className="my-1 text-sm text-stone-600">{n.body}</p>
-              {!n.read_at && (
-                <button className="text-xs font-semibold underline" onClick={() => run(async () => { await api.post(`/studio/notices/${n.id}/read/`); await refresh(); })}>
-                  Marcar como lido
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
+      <section className="space-y-2">
+        <h2 className="text-base font-semibold">Avisos</h2>
+        {!notices.data?.length ? (
+          <p className="text-sm text-stone-600">Nenhum aviso novo.</p>
+        ) : (
+          <ul className="border-t border-stone-200">
+            {notices.data.map((n) => (
+              <li key={n.id} className={`border-b border-stone-200 py-1.5 ${n.read_at ? "text-stone-600" : ""}`}>
+                <p className="text-sm">
+                  {!n.read_at && <span aria-label="Não lido" title="Não lido" className="mr-1">●</span>}
+                  <Link to={n.target} className={`hover:underline ${n.read_at ? "" : "font-semibold"}`}>{n.title}</Link>
+                </p>
+                <p className="text-[13px] text-stone-600">{n.body}</p>
+                {!n.read_at && (
+                  <button className="text-[13px] text-stone-700 underline hover:text-stone-900" onClick={() => run(async () => { await api.post(`/studio/notices/${n.id}/read/`); await refresh(); })}>
+                    Marcar como lido
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );

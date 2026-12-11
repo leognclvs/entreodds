@@ -176,7 +176,8 @@ class TrackedLeagueViewSet(ModelViewSet):
                 "standings", transform.standings,
             )
             from .live_overlay import provisional_standings
-            result['data'] = provisional_standings(result['data'], lg)
+            from .season_forecast import regulation_zones
+            result['data'] = regulation_zones(provisional_standings(result['data'], lg), lg)
             return Response(result)
         except SofascoreError as exc:
             return Response({"detail": str(exc)}, status=502)
@@ -397,10 +398,11 @@ class FixtureDetailView(APIView):
         local = selected_matches().filter(sofascore_id=rid).select_related("home_team", "away_team", "competition", "season").first()
         if local:
             from apps.catalog.premier_league import fixture_bundle
-            from .live_details import fixture_freshness
+            from .live_details import fixture_freshness, match_extras
             stamp, stale, resources = fixture_freshness(local)
             result = _wrap(fixture_bundle(local), stamp, stale)
             result["resources"] = resources
+            result["data"]["extras"] = match_extras(local.sofascore_id)
             return Response(result)
         from .live_overlay import LiveOverlay
         live = LiveOverlay().updates.get(str(rid))
@@ -440,10 +442,11 @@ class CatalogFixtureDetailView(APIView):
         from apps.catalog.premier_league import fixture_bundle
         from apps.catalog.profiles import selected_matches
         match = get_object_or_404(selected_matches().select_related("home_team", "away_team", "competition", "season"), pk=catalog_id)
-        from .live_details import fixture_freshness
+        from .live_details import fixture_freshness, match_extras
         stamp, stale, resources = fixture_freshness(match)
         result = _wrap(fixture_bundle(match), stamp, stale)
         result["resources"] = resources
+        result["data"]["extras"] = match_extras(match.sofascore_id)
         return Response(result)
 
 

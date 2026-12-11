@@ -389,7 +389,13 @@ class Collector:
             if event.get("tournament", {}).get("uniqueTournament", {}).get("id") != t or event.get("season", {}).get("id") != s:
                 raise pages.Unavailable("A rodada retornou partidas de outra competição/temporada.")
             merged[event["id"]] = event
-        ApiCache.objects.update_or_create(cache_key=key, defaults={"kind": "fixtures", "payload": list(merged.values()), "fetched_at": timezone.now()})
+        merged_payload = list(merged.values())
+        if previous and previous.payload == merged_payload:
+            # O calendário completo pode ter megabytes. Se só mudou a hora
+            # da consulta, não reenvia o JSON inteiro ao banco remoto.
+            ApiCache.objects.filter(pk=previous.pk).update(fetched_at=timezone.now())
+        else:
+            ApiCache.objects.update_or_create(cache_key=key, defaults={"kind": "fixtures", "payload": merged_payload, "fetched_at": timezone.now()})
         for event in events:
             row, _ = ApiCache.objects.update_or_create(cache_key=f"event:{event['id']}", defaults={"kind": "event", "payload": event, "fetched_at": timezone.now()})
             project_cache(row)

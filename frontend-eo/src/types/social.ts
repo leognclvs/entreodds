@@ -126,3 +126,39 @@ export interface Comment {
   updated_at: string | null;
   deleted_at: string | null;
 }
+
+/** Espelha `apps.social.serializers.FeedPostSerializer` — postagem ou enquete do Feed. */
+export interface FeedPollOption {
+  id: string;
+  label: string;
+  position: number;
+  votes: number;
+}
+
+export interface FeedPost {
+  id: string;
+  author: string;
+  author_name: string;
+  kind: "post" | "poll";
+  title: string;
+  body: string;
+  image_url: string;
+  pinned: boolean;
+  closes_at: string | null;
+  closed: boolean;
+  options: FeedPollOption[];
+  total_votes: number;
+  my_vote: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FeedPostInput {
+  kind: "post" | "poll";
+  title: string;
+  body: string;
+  image_url?: string;
+  pinned?: boolean;
+  closes_at?: string | null;
+  poll_options?: string[];
+}

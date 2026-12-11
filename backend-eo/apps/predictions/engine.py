@@ -139,6 +139,11 @@ class TeamAggregatedStats:
     #: monta este objeto (o decaimento em si é aplicado na coleta).
     weighted_xg: float = 0
     weighted_xga: float = 0
+    #: Regra "v0c-xg" (ver `collector.REGRA_ENV`): False = o time NÃO tem nenhum jogo com esse dado na amostra, e o motor desliga o componente
+    #: e redistribui o peso. O padrão (True) reproduz exatamente o v0 de sempre: quem monta o objeto sem a regra nunca mexe nestes campos.
+    xg_available: bool = True
+    shots_available: bool = True
+    possession_available: bool = True
 
 
 @dataclass
@@ -146,6 +151,9 @@ class LeagueAverages:
     goals_per_game: float = 2.7
     xg_per_game: float = 2.7
     shots_per_game: float = 24.0
+    #: Regra "v0c-xg": False = a liga não tem nenhum jogo com xG (ou finalizações) na amostra. Padrão True = v0 de sempre.
+    xg_available: bool = True
+    shots_available: bool = True
 
 
 @dataclass
@@ -286,21 +294,43 @@ def calculate_team_strength(
     goals_factor = _safe_div(goals_per_game, lg_goals)
     shots_factor = _safe_div(shots_per_game, lg_shots)
 
+    # Regra "v0c-xg" (só muda algo se o coletor marcou algum dado como indisponível; com os padrões True nada abaixo se aplica).
+    usar_xg = stats.xg_available and league_avg.xg_available
+    usar_chutes = stats.shots_available and league_avg.shots_available
+    usar_posse = stats.possession_available
+
     context_goals_per_game = context_stats.goals_scored / cmp_
     context_xg_per_game = context_stats.xg_total / cmp_
-    context_factor = _safe_div((context_goals_per_game + context_xg_per_game) / 2, lg_goals)
+    if usar_xg and context_stats.xg_available:
+        context_factor = _safe_div((context_goals_per_game + context_xg_per_game) / 2, lg_goals)
+    else:
+        context_factor = _safe_div(context_goals_per_game, lg_goals)       # sem xG no contexto: só gols (como o v0c B1)
 
     weighted_sum = sum(settings.decay_factor**i for i in range(stats.matches_played)) or 1
     weighted_xg_per_game = (stats.weighted_xg / weighted_sum) if stats.matches_played > 0 else xg_per_game
     weighted_xg_factor = _safe_div(weighted_xg_per_game, lg_xg)
 
+    w_xg, w_shots, w_poss = w.xg, w.shots, w.possession
+    w_goals, w_form, w_home = w.goals, w.recent_form, w.home_advantage
+    if not (usar_xg and usar_chutes and usar_posse):
+        # Componente sem nenhum dado: peso 0 e os demais pesos de ataque são divididos pela soma que sobrou (soma de novo = 1),
+        # igual ao `v0c.forca` (B1). Nunca entra zero no lugar do dado.
+        if not usar_xg:
+            w_xg = 0.0
+        if not usar_chutes:
+            w_shots = 0.0
+        if not usar_posse:
+            w_poss = 0.0
+        resto = (w_xg + w_goals + w_shots + w_form + w_home + w_poss) or 1.0
+        w_xg, w_goals, w_shots, w_form, w_home, w_poss = (v / resto for v in (w_xg, w_goals, w_shots, w_form, w_home, w_poss))
+
     attack_strength = (
-        w.xg * weighted_xg_factor
-        + w.goals * goals_factor
-        + w.shots * shots_factor
-        + w.recent_form * (form_points / 2.0)  # normaliza: máx 3.0 pontos → ~1.5
-        + w.home_advantage * context_factor
-        + w.possession * _safe_div(stats.possession_avg, 50)
+        w_xg * weighted_xg_factor
+        + w_goals * goals_factor
+        + w_shots * shots_factor
+        + w_form * (form_points / 2.0)  # normaliza: máx 3.0 pontos → ~1.5
+        + w_home * context_factor
+        + w_poss * _safe_div(stats.possession_avg, 50)
     )
 
     # Modificador de eficiência: times muito clínicos convertendo grandes
@@ -329,7 +359,13 @@ def calculate_team_strength(
         weighted_xga_per_game = stats.weighted_xga / weighted_sum
         weighted_xga_factor = min(_safe_div(lg_xga, max(weighted_xga_per_game, DEFENSE_EPSILON)), MAX_DEFENSE_FACTOR)
 
-    defense_strength = w.defense * ((goals_conceded_factor + xga_conceded_factor + weighted_xga_factor) / 3) + (1 - w.defense) * 1.0
+    if usar_xg:
+        defense_base = (goals_conceded_factor + xga_conceded_factor + weighted_xga_factor) / 3
+    else:
+        # Sem xG: a defesa usa só o fator de gols sofridos e o modificador de goleiro (que depende do xGA) fica neutro (1,0).
+        defense_base = goals_conceded_factor
+        xga_per_game = 0.0
+    defense_strength = w.defense * defense_base + (1 - w.defense) * 1.0
 
     # Goleiros que fazem muitas grandes defesas relativas ao xG sofrido
     # ganham um pequeno bônus de até +10% na força defensiva.

@@ -25,6 +25,23 @@ class HideSupersededTests(TestCase):
         self.assertEqual(ids, {new.pk})
         self.assertTrue(c.Match.objects.filter(pk=old.pk).exists())
 
+    def test_canceled_is_treated_like_postponed(self):
+        old = self.make(7, self.a, self.b, 2, "canceled")
+        new = self.make(8, self.a, self.b, 2, "finished", "finished")
+        self.assertEqual(set(hide_superseded(c.Match.objects.all()).values_list("pk", flat=True)), {new.pk})     # cancelada com remarcação: some
+        lone = self.make(9, self.a, self.d, 6, "canceled")
+        self.assertIn(lone.pk, set(hide_superseded(c.Match.objects.all()).values_list("pk", flat=True)))          # sem remarcação: continua visível
+        self.assertTrue(c.Match.objects.filter(pk=old.pk).exists())                                                # nada é apagado
+
+    def test_explicit_exception_list_keeps_a_cancellation_as_is(self):
+        from unittest.mock import patch
+        from apps.catalog import visibility
+        old = self.make(10, self.a, self.b, 3, "canceled")
+        new = self.make(11, self.a, self.b, 3, "finished", "finished")
+        with patch.object(visibility, "_POSTPONED", visibility.Q(source_coverage__provider_status__type__in=visibility.POSTPONED_LIKE_TYPES) & ~visibility.Q(sofascore_id__in={10})):
+            ids = set(visibility.hide_superseded(c.Match.objects.all()).values_list("pk", flat=True))
+        self.assertEqual(ids, {old.pk, new.pk})                                                                    # cancelamento definitivo: não é adiada
+
     def test_postponed_without_new_date_stays_visible(self):
         lone = self.make(3, self.a, self.d, 5, "postponed")
         other = self.make(4, self.b, self.d, 5)
@@ -54,3 +71,40 @@ class HideSupersededEventsTests(SimpleTestCase):
         self.assertEqual([e["id"] for e in kept], [2])
         self.assertEqual([e["id"] for e in hide_superseded_events([self.event(3, "postponed")])], [3])
         self.assertEqual(len(hide_superseded_events([self.event(4, "postponed", rnd=2), self.event(5, "finished", rnd=9)])), 2)
+        self.assertEqual([e["id"] for e in hide_superseded_events([self.event(6, "canceled"), self.event(7, "finished")])], [7])      # cancelada = adiada
+
+
+class PostponedLabelTests(TestCase):
+    """Rótulo "Adiada" (H61): adiada ou cancelada, sem exceção por id, aparece como `postponed` na API; só apresentação."""
+
+    def test_helper_follows_the_same_rule_as_hiding(self):
+        from apps.catalog.visibility import is_postponed_like
+        self.assertTrue(is_postponed_like("postponed", 1))
+        self.assertTrue(is_postponed_like("canceled", 1))
+        self.assertFalse(is_postponed_like("notstarted", 1))
+        self.assertFalse(is_postponed_like("finished", 1))
+        from unittest.mock import patch
+        from apps.catalog import visibility
+        with patch.object(visibility, "DEFINITIVE_CANCELLATION_IDS", frozenset({7})):
+            self.assertFalse(is_postponed_like("canceled", 7))                   # exceção por id: não vira "Adiada"
+            self.assertTrue(is_postponed_like("canceled", 8))
+
+    def test_catalog_list_exposes_postponed(self):
+        comp = c.Competition.objects.create(name="L", sofascore_id=77, format="liga")
+        season = c.Season.objects.create(competition=comp, name="2026", year_start=2026, year_end=2026, sofascore_id=78)
+        a, b = c.Team.objects.create(name="A", sofascore_id=1), c.Team.objects.create(name="B", sofascore_id=2)
+        def mk(sid, ptype):
+            return c.Match.objects.create(competition=comp, season=season, home_team=a, away_team=b, home_team_name="A", away_team_name="B", matchday=sid, date=timezone.now(),
+                                          status="scheduled", sofascore_id=sid, source_coverage={"provider_status": {"type": ptype}})
+        mk(1, "postponed"); mk(2, "canceled"); mk(3, "notstarted")
+        rows = APIClient().get("/api/catalog/matches/").json()
+        rows = rows.get("results", rows)
+        self.assertEqual({r["matchday"]: r["postponed"] for r in rows}, {1: True, 2: True, 3: False})
+
+    def test_sofascore_fixture_items_carry_the_flag(self):
+        from apps.sofascore.transform import fixtures
+        ev = lambda i, t: {"id": i, "homeTeam": {"id": 1, "name": "A"}, "awayTeam": {"id": 2, "name": "B"}, "status": {"type": t}, "startTimestamp": 1790000000,
+                           "roundInfo": {"round": 1}, "tournament": {"uniqueTournament": {"id": 1}}, "season": {"id": 1}}
+        out = {r["id"]: r for r in fixtures([ev(1, "postponed"), ev(2, "canceled"), ev(3, "notstarted"), ev(4, "finished")])}
+        self.assertEqual({k: v["postponed"] for k, v in out.items()}, {"1": True, "2": True, "3": False, "4": False})
+        self.assertTrue(all(v["status"] in ("scheduled", "finished") for v in out.values()))   # o status segue como antes

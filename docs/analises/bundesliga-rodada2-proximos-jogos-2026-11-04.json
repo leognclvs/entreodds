@@ -1,0 +1,87 @@
+{
+  "kind": "scheduled_research_cohort",
+  "observed_at": "2026-11-04T22:05:16.923262+00:00",
+  "rows": [
+    {
+      "source_id": 16434092,
+      "date": "2026-11-06T19:30:00+00:00",
+      "round": 9,
+      "home_id": 2676,
+      "away_id": 2527,
+      "home": "Hamburger SV",
+      "away": "Borussia M'gladbach"
+    },
+    {
+      "source_id": 16434091,
+      "date": "2026-11-07T14:30:00+00:00",
+      "round": 9,
+      "home_id": 2556,
+      "away_id": 2672,
+      "home": "1. FSV Mainz 05",
+      "away": "FC Bayern München"
+    },
+    {
+      "source_id": 16434089,
+      "date": "2026-11-07T14:30:00+00:00",
+      "round": 9,
+      "home_id": 36360,
+      "away_id": 2600,
+      "home": "RB Leipzig",
+      "away": "FC Augsburg"
+    },
+    {
+      "source_id": 16434096,
+      "date": "2026-11-07T14:30:00+00:00",
+      "round": 9,
+      "home_id": 2561,
+      "away_id": 2674,
+      "home": "SC Paderborn 07",
+      "away": "Eintracht Frankfurt"
+    },
+    {
+      "source_id": 16434086,
+      "date": "2026-11-07T14:30:00+00:00",
+      "round": 9,
+      "home_id": 2673,
+      "away_id": 2598,
+      "home": "Borussia Dortmund",
+      "away": "SV 07 Elversberg"
+    },
+    {
+      "source_id": 16434090,
+      "date": "2026-11-07T17:30:00+00:00",
+      "round": 9,
+      "home_id": 2677,
+      "away_id": 2534,
+      "home": "VfB Stuttgart",
+      "away": "SV Werder Bremen"
+    },
+    {
+      "source_id": 16434095,
+      "date": "2026-11-08T14:30:00+00:00",
+      "round": 9,
+      "home_id": 2671,
+      "away_id": 2681,
+      "home": "1. FC Köln",
+      "away": "Bayer 04 Leverkusen"
+    },
+    {
+      "source_id": 16434093,
+      "date": "2026-11-08T16:30:00+00:00",
+      "round": 9,
+      "home_id": 2538,
+      "away_id": 2547,
+      "home": "SC Freiburg",
+      "away": "1. FC Union Berlin"
+    },
+    {
+      "source_id": 16434094,
+      "date": "2026-11-08T18:30:00+00:00",
+      "round": 9,
+      "home_id": 2569,
+      "away_id": 2530,
+      "home": "TSG Hoffenheim",
+      "away": "FC Schalke 04"
+    }
+  ]
+}

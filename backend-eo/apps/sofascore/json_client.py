@@ -1,14 +1,31 @@
 """Direct JSON transport authorized by the user, restricted to the chosen season."""
 import re
 import time
-from threading import Lock
+from threading import Lock, local
 from curl_cffi import requests
 from . import ratelimit, scope
 from .public_pages import NotProvided, Unavailable, PageBlocked
 
 _last_request = 0.0
 _request_slot = Lock()
+_transport = local()
 BASE = "https://www.sofascore.com/api/v1"
+
+
+def _request(url, **kwargs):
+    # Uma sessão por thread: reaproveita conexão/cookies sem compartilhá-los
+    # entre threads e sem trocar a identidade do cliente a cada pedido.
+    if not getattr(_transport, "session", None):
+        _transport.session = requests.Session(impersonate="chrome")
+    return _transport.session.get(url, **kwargs)
+
+
+def block_diagnostics(response):
+    """Metadados limitados; nunca grava cookies, tokens ou o corpo da resposta."""
+    headers = {k.lower(): v for k, v in getattr(response, "headers", {}).items()}
+    allowed = ("server", "content-type", "retry-after", "cf-mitigated", "cf-ray", "x-request-id")
+    return "; ".join(f"{k}={str(headers[k])[:160].replace(chr(10), ' ').replace(chr(13), ' ')}"
+                     for k in allowed if k in headers) or "sem cabeçalhos de diagnóstico"
 
 
 def read(path, params=None):
@@ -33,21 +50,25 @@ def read(path, params=None):
             permitted = permitted and scope.allows(int(match[2]), int(match[3]))
     if not permitted:
         raise Unavailable("Recurso JSON fora das ligas selecionadas no admin ou identificador ainda não verificado.")
-    if ratelimit.shared_block_until():
-        raise PageBlocked("Bloqueio recente do Sofascore neste computador: pedidos suspensos para não agravar o bloqueio.")
+    blocked_until = ratelimit.shared_block_until()
+    if blocked_until:
+        raise PageBlocked(f"Suspensão LOCAL até {blocked_until.isoformat()}: nenhum pedido HTTP enviado. Trocar o IP não encerra esta suspensão.")
     # Reserve request starts across score/detail threads; never hold this lock
     # during network I/O, so a slow resource cannot block the live feed.
     with _request_slot:
         time.sleep(max(0, ratelimit.interval() - (time.monotonic() - _last_request)))
+        # Um outro pedido pode ter recebido 403 enquanto esta thread esperava.
+        if ratelimit.shared_block_until():
+            raise PageBlocked("Suspensão LOCAL detectada após a espera: nenhum pedido HTTP enviado.")
         _last_request = time.monotonic()
     try:
-        response = requests.get(BASE + path, params=params, impersonate="chrome", timeout=30, allow_redirects=False,
+        response = _request(BASE + path, params=params, timeout=30, allow_redirects=False,
                                 headers={"Accept": "application/json", "Referer": "https://www.sofascore.com/football/tournament/england/premier-league/17"})
     except requests.RequestsError as exc:
         raise Unavailable(f"Falha ao buscar JSON do Sofascore: {exc}") from exc
     if response.status_code in (403, 429):
-        ratelimit.register_block()
-        raise PageBlocked(f"JSON do Sofascore: HTTP {response.status_code}. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados.")
+        ratelimit.register_block(getattr(response, "headers", {}).get("Retry-After"))
+        raise PageBlocked(f"JSON do Sofascore: HTTP {response.status_code}. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: {block_diagnostics(response)}")
     if response.status_code == 404 and re.fullmatch(r"/event/\d+/[a-z-]+(?:/[a-z]+)?|/team/\d+/players", path):
         raise NotProvided("A fonte não tem este recurso para a partida (HTTP 404).")
     # Copas de mata-mata puro não têm tabela nem artilharia: 404 aqui é "não existe", não falha.

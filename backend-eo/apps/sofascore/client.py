@@ -179,6 +179,11 @@ def load_event_incidents(event_id: int) -> list:
         raise
 
 
+def load_event_extra(event_id: int, suffix: str) -> dict:
+    """Finalizações, posições médias e momentum: mesmo payload bruto que a coleta pós-jogo grava em `event-extra`."""
+    return _get(f"/event/{event_id}/{suffix}")
+
+
 def load_h2h(event_id: int) -> list:
     row = ApiCache.objects.filter(cache_key=f"event:{event_id}").first()
     if not row:

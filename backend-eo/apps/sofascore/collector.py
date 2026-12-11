@@ -14,9 +14,11 @@ vice-versa.
 
 from __future__ import annotations
 
+from apps.predictions import collector as predictions_collector
 from apps.predictions import engine
 
 from . import client
+from .transform import regular_goals
 
 #: Quantas partidas recentes de cada time entram na amostra — mais que isso
 #: e o custo (uma chamada de rede por partida "fria") cresce rápido demais
@@ -76,6 +78,54 @@ def fetch_recent_finished_events(team_id: int, limit: int = MAX_PARTIDAS_AMOSTRA
     return finalizados[:limit]
 
 
+def _aplicar_regra_ausente(resultado: engine.TeamAggregatedStats, stats_por_jogo: list, decay_factor: float) -> engine.TeamAggregatedStats:
+    """Regra "v0c-xg" (mesma chave `PREDICTION_STATS_MISSING_RULE` e mesma regra de `apps.predictions.collector`, ver o bloco de comentário lá): estatística
+    ausente não vira zero. Jogo sem estatística coletada, ou com a soma dos dois lados = 0, não entra na média daquela estatística (amarelos 0×0 contam
+    como zero real só em jogo completo, com chutes e posse). A média de liga deste caminho só traz gols (xG e chutes da liga ficam nos padrões, como antes)."""
+    n = len(stats_por_jogo)
+    if not n:
+        return resultado
+    soma = dict.fromkeys(("xg", "xga", "shots", "sot", "corners", "yellow", "possession"), 0.0)
+    cont = dict.fromkeys(soma, 0)
+    wxg = wxga = wpeso = 0.0
+    for i, (t, a) in enumerate(stats_por_jogo):
+        def tem(chave):
+            return t.get(chave, 0.0) + a.get(chave, 0.0) > 0
+        peso = decay_factor**i
+        completo = tem("shots") and tem("possession")
+        if tem("xg"):
+            soma["xg"] += t.get("xg", 0.0)
+            soma["xga"] += a.get("xg", 0.0)
+            wxg += t.get("xg", 0.0) * peso
+            wxga += a.get("xg", 0.0) * peso
+            wpeso += peso
+            cont["xg"] += 1
+        for chave, campo, valido in (("shots", "shots", tem("shots")), ("sot", "shots_on_target", tem("shots_on_target")), ("corners", "corners", tem("corners")),
+                                     ("yellow", "yellow_cards", completo or tem("yellow_cards")), ("possession", "possession", tem("possession"))):
+            if valido:
+                soma[chave] += t.get(campo, 0.0)
+                cont[chave] += 1
+
+    def total(chave, base=None):
+        base = base or chave
+        return soma[chave] / cont[base] * n if cont[base] else 0.0
+
+    peso_total = sum(decay_factor**i for i in range(n)) or 1
+    resultado.xg_total = round(total("xg"), 2)
+    resultado.xga_total = round(total("xga", "xg"), 2)
+    resultado.weighted_xg = round(wxg / wpeso * peso_total, 2) if wpeso else 0.0
+    resultado.weighted_xga = round(wxga / wpeso * peso_total, 2) if wpeso else 0.0
+    resultado.shots_total = total("shots")
+    resultado.shots_on_target_total = total("sot")
+    resultado.corners_for = total("corners")
+    resultado.yellow_cards_total = total("yellow")
+    resultado.possession_avg = round(soma["possession"] / cont["possession"], 1) if cont["possession"] else 0
+    resultado.xg_available = cont["xg"] >= predictions_collector.MIN_JOGOS_XG
+    resultado.shots_available = cont["shots"] > 0
+    resultado.possession_available = cont["possession"] > 0
+    return resultado
+
+
 def collect_team_stats(events: list[dict], team_id: int, team_name: str, decay_factor: float = 0.90, stats_cache: dict | None = None) -> engine.TeamAggregatedStats:
     """Mesma forma de saída que `apps.predictions.collector.collect_team_stats`, só que a partir de eventos do Sofascore (já filtrados/ordenados pelo chamador — mais recente primeiro)."""
     resultado = engine.TeamAggregatedStats(team_name=team_name, matches_played=len(events))
@@ -89,6 +139,7 @@ def collect_team_stats(events: list[dict], team_id: int, team_name: str, decay_f
     zeros_sofridos = 0
     forma: list[str] = []
     xg_ponderado = xga_ponderado = 0.0
+    stats_por_jogo: list[tuple[dict, dict]] = []   # só lido pela regra `v0c-xg` (desligada: sem efeito)
 
     for i, ev in enumerate(events):
         home = ev.get("homeTeam") or {}
@@ -96,8 +147,9 @@ def collect_team_stats(events: list[dict], team_id: int, team_name: str, decay_f
         lado = "home" if em_casa else "away"
         adversario_lado = "away" if em_casa else "home"
 
-        gols_time = ((ev.get("homeScore") if em_casa else ev.get("awayScore")) or {}).get("current") or 0
-        gols_adv = ((ev.get("awayScore") if em_casa else ev.get("homeScore")) or {}).get("current") or 0
+        # `regular_goals`: tempo normal + prorrogação. O `current` da fonte soma os gols da disputa de pênaltis e não pode ser usado.
+        gols_time = regular_goals(ev.get("homeScore") if em_casa else ev.get("awayScore")) or 0
+        gols_adv = regular_goals(ev.get("awayScore") if em_casa else ev.get("homeScore")) or 0
 
         chave = f"event-stats:{ev['id']}"
         if stats_cache is not None and chave in stats_cache:
@@ -109,6 +161,7 @@ def collect_team_stats(events: list[dict], team_id: int, team_name: str, decay_f
                 stats_brutas = []
         stats_time = _extrair_stats_time(stats_brutas, lado)
         stats_adv = _extrair_stats_time(stats_brutas, adversario_lado)
+        stats_por_jogo.append((stats_time, stats_adv))
 
         xg_time = stats_time.get("xg", 0.0)
         xg_adv = stats_adv.get("xg", 0.0)
@@ -152,6 +205,8 @@ def collect_team_stats(events: list[dict], team_id: int, team_name: str, decay_f
     resultado.recent_form = forma[:5]
     resultado.weighted_xg = round(xg_ponderado, 2)
     resultado.weighted_xga = round(xga_ponderado, 2)
+    if predictions_collector.regra_ausente_ativa():
+        resultado = _aplicar_regra_ausente(resultado, stats_por_jogo, decay_factor)
     return resultado
 
 
@@ -161,5 +216,5 @@ def collect_league_averages(events_amostra: list[dict]) -> engine.LeagueAverages
     if not finalizados:
         return engine.LeagueAverages()
     n = len(finalizados)
-    gols = sum((e["homeScore"].get("current") or 0) + (e["awayScore"].get("current") or 0) for e in finalizados)
+    gols = sum((regular_goals(e["homeScore"]) or 0) + (regular_goals(e["awayScore"]) or 0) for e in finalizados)
     return engine.LeagueAverages(goals_per_game=round(gols / n, 2) or 2.7)

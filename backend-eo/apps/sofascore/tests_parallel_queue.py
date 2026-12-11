@@ -22,7 +22,7 @@ class BloqueioCompartilhadoTests(TestCase):
     def test_pedidos_sao_recusados_sem_ir_a_rede_enquanto_ha_bloqueio(self):
         TrackedLeague.objects.create(name='X', tournament_id=1, season_id=2, slug='x', is_active=True)
         ratelimit.register_block()
-        with patch.object(json_client.requests, 'get') as get:
+        with patch.object(json_client, '_request') as get:
             with self.assertRaises(PageBlocked):
                 json_client.read('/unique-tournament/1/season/2/standings/total')
             get.assert_not_called()

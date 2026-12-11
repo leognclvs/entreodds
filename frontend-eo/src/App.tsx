@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import type { ReactNode } from "react";
-import { legacyGamesEnabled } from "@/config/productFeatures";
+import { legacyGamesEnabled, legacyPagesEnabled } from "@/config/productFeatures";
 
 import { AdminLayout } from "@/layouts/AdminLayout";
 import { MainLayout } from "@/layouts/MainLayout";
@@ -10,6 +10,7 @@ import ArticleDetailByPath from "@/pages/ArticleDetailByPath";
 import BolaoPage from "@/pages/BolaoPage";
 import Comunidade from "@/pages/Comunidade";
 import CreateBolao from "@/pages/CreateBolao";
+import BroadcastOutput from "@/pages/BroadcastOutput";
 import Estatisticas from "@/pages/Estatisticas";
 import Feed from "@/pages/Feed";
 import Ferramentas from "@/pages/Ferramentas";
@@ -40,6 +41,7 @@ import AdminLiga from "@/pages/admin/AdminLiga";
 import AdminLoja from "@/pages/admin/AdminLoja";
 import AdminRanking from "@/pages/admin/AdminRanking";
 import AdminSofascore from "@/pages/admin/AdminSofascore";
+import AdminTransmissao from "@/pages/admin/AdminTransmissao";
 import AdminCatalog from "@/pages/admin/AdminCatalog";
 import AdminColeta from "@/pages/admin/AdminColeta";
 import AdminMatchForm from "@/pages/admin/AdminMatchForm";
@@ -51,10 +53,9 @@ function DormantFeature({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <Routes>
+      <Route path="transmissao/saida" element={<BroadcastOutput />} />
       <Route element={<MainLayout />}>
         <Route index element={<Home />} />
-        <Route path="noticias" element={<Noticias />} />
-        <Route path="analises" element={<Analises />} />
         <Route path="probabilidades" element={<Probabilidades />} />
         <Route path="odds" element={<Navigate to="/probabilidades" replace />} />
         <Route path="estatisticas" element={<Estatisticas />} />
@@ -63,24 +64,33 @@ export default function App() {
         <Route path="jogadores/:playerId" element={<PlayerPage />} />
         <Route path="arbitros/:refereeName" element={<RefereePage />} />
         <Route path="partidas/:matchId" element={<MatchPage />} />
+        <Route path="noticias" element={<Noticias />} />
+        <Route path="analises" element={<Analises />} />
         <Route path="artigo/:slug" element={<ArticleDetail />} />
         <Route path="football/:category/:competitionSlug/:number" element={<ArticleDetailByPath />} />
         <Route path="entrar" element={<Login />} />
+        <Route path="studio" element={<Studio />} />
+        <Route path="estudio" element={<Navigate to="/studio" replace />} />
+
         <Route path="cadastro" element={<Register />} />
         <Route path="convite/:code" element={<InvitePage />} />
         <Route path="perfil/:username" element={<Profile />} />
         <Route path="configuracoes" element={<Settings />} />
         <Route path="feed" element={<Feed />} />
-        <Route path="ferramentas" element={<Ferramentas />} />
-        <Route path="comunidade" element={<Comunidade />} />
-        <Route path="boloes/criar" element={<DormantFeature><CreateBolao /></DormantFeature>} />
-        <Route path="bolao/:id" element={<DormantFeature><BolaoPage /></DormantFeature>} />
         <Route path="premium" element={<Premium />} />
-        <Route path="studio" element={<Studio />} />
-        <Route path="estudio" element={<Navigate to="/studio" replace />} />
         <Route path="loja" element={<Loja />} />
-        <Route path="regulamento" element={<Regulamento />} />
-        <Route path="reputacao" element={<Reputacao />} />
+
+        {/* IDEIA FUTURA (legacyPagesEnabled): tudo ligado a apostas/palpites — comunidade (bolões, ranking e liga), regulamento e reputação; e "Minhas Ferramentas" (retirada do menu a pedido). */}
+        {legacyPagesEnabled && (
+          <>
+            <Route path="comunidade" element={<Comunidade />} />
+            <Route path="ferramentas" element={<Ferramentas />} />
+            <Route path="boloes/criar" element={<DormantFeature><CreateBolao /></DormantFeature>} />
+            <Route path="bolao/:id" element={<DormantFeature><BolaoPage /></DormantFeature>} />
+            <Route path="regulamento" element={<Regulamento />} />
+            <Route path="reputacao" element={<Reputacao />} />
+          </>
+        )}
 
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
@@ -95,10 +105,16 @@ export default function App() {
           <Route path="coleta/automatica" element={<Navigate to="/admin/sofascore" replace />} />
           <Route path="coleta/:id" element={<AdminMatchForm />} />
           <Route path="analises" element={<AdminAnalytics />} />
+          <Route path="transmissao" element={<AdminTransmissao />} />
           <Route path="loja" element={<AdminLoja />} />
-          <Route path="boloes" element={<DormantFeature><AdminBoloes /></DormantFeature>} />
-          <Route path="ranking" element={<AdminRanking />} />
-          <Route path="liga" element={<AdminLiga />} />
+          {/* IDEIA FUTURA (legacyPagesEnabled): bolões, ranking e liga. */}
+          {legacyPagesEnabled && (
+            <>
+              <Route path="boloes" element={<DormantFeature><AdminBoloes /></DormantFeature>} />
+              <Route path="ranking" element={<AdminRanking />} />
+              <Route path="liga" element={<AdminLiga />} />
+            </>
+          )}
         </Route>
 
         <Route path="*" element={<NotFound />} />

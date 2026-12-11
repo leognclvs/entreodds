@@ -1,7 +1,7 @@
 from django.contrib import admin
 from unfold.admin import ModelAdmin
 
-from .models import Achievement, ActivityEvent, Comment, Notification, UserAchievement, UserRelation, UserStats, XPEvent
+from .models import Achievement, ActivityEvent, Comment, FeedPost, Notification, UserAchievement, UserRelation, UserStats, XPEvent
 
 
 @admin.register(UserStats)
@@ -50,3 +50,10 @@ class NotificationAdmin(ModelAdmin):
 class CommentAdmin(ModelAdmin):
     list_display = ["user", "article", "created_at", "deleted_at"]
     search_fields = ["body"]
+
+
+@admin.register(FeedPost)
+class FeedPostAdmin(ModelAdmin):
+    list_display = ["__str__", "kind", "pinned", "created_at", "deleted_at"]
+    list_filter = ["kind", "pinned"]
+    search_fields = ["title", "body"]

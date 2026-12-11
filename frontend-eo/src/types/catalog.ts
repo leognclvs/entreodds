@@ -98,6 +98,9 @@ export interface BracketRoundDef {
 
 export interface MatchListItem {
   live_time?: string | null;
+  /** Só nos jogos ao vivo: a última confirmação é antiga (coleta parada ou fonte sem responder) e o minuto está congelado. */
+  live_stale?: boolean;
+  live_confirmed_at?: string | null;
   kickoff_tbc?: boolean;
   id: string;
   competition: string | null;
@@ -128,6 +131,10 @@ export interface MatchListItem {
   leg?: string | null;
   tie_start?: string | null;
   status: "scheduled" | "live" | "finished";
+  /** Adiada ou cancelada (sem nova data): a tela mostra "Adiada" no lugar de "Agendada". */
+  postponed?: boolean;
+  /** Resultado decretado (W.O.): a tela mostra o rótulo e o placar decretado; a partida NÃO é jogo disputado. */
+  walkover?: Walkover | null;
   group_name: string | null;
   oddspedia_url: string | null;
 }
@@ -329,6 +336,8 @@ export interface MatchDetail {
   date: string;
   matchday: number;
   status: "scheduled" | "live" | "finished";
+  postponed?: boolean;
+  walkover?: Walkover | null;
   home_formation: string | null;
   away_formation: string | null;
   referee_name: string | null;
@@ -431,3 +440,6 @@ export interface BracketRound { id: number; order: number; type: number | null; 
 /** `kind`: "chave" (mata-mata principal, decisão do título) ou "playoffs" (acesso/rebaixamento — menu próprio). */
 export interface BracketTree { name: string; title: string; kind?: string; rounds: BracketRound[] }
 export interface Bracket { name: string; /** Como os confrontos são decididos (regulamento), quando confirmado. */ rule_note?: string; rounds: BracketRound[]; /** Todas as chaves (ex.: mata-mata e playoffs de acesso). */ trees?: BracketTree[] }
+
+/** Resultado decretado por entidade (W.O.); ver `apps/catalog/decreed.py`. */
+export interface Walkover { home_score: number; away_score: number; label: string; decided_by: string; decided_on: string; reason: string }

@@ -53,7 +53,8 @@ class ProfileTests(TestCase):
             metrics = {m["key"]: m for m in response.data["groups"][0]["metrics"]}
             self.assertEqual(metrics["totalPass"]["average"], 20)
             self.assertEqual(metrics["newProviderMetric"]["average"], 3)
-            self.assertNotIn("goals", metrics)
+            self.assertEqual((metrics["goals"]["samples"], metrics["goals"]["total"]), (1, 0.0))   # contagem validada ausente em linha com estatísticas = 0 (CALCULOS 9.10)
+            self.assertNotIn("rating", metrics)                                                    # nota ausente continua "sem dado"
 
     def test_squad_member_without_match_statistics_has_empty_metrics(self):
         response = self.client.get("/api/catalog/profiles/players/101/")

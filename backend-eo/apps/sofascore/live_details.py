@@ -11,13 +11,19 @@ RESOURCES = (
     ("statistics", "event-stats", client.load_event_statistics, 30),
     ("lineups", "event-lineups", client.load_event_lineups, 60),
     ("incidents", "event-incidents", client.load_event_incidents, 30),
+    # Mesmos recursos do pós-jogo (sync.collect_json), agora também enquanto a bola rola.
+    ("shotmap", "event-extra", lambda eid: client.load_event_extra(eid, "shotmap"), 60),
+    ("momentum", "event-extra", lambda eid: client.load_event_extra(eid, "graph/momentum"), 60),
+    ("average_positions", "event-extra", lambda eid: client.load_event_extra(eid, "average-positions"), 120),
 )
+EXTRA_SUFFIX = {"shotmap": "shotmap", "momentum": "graph/momentum", "average_positions": "average-positions"}
 
 
 def refresh_fixture_resources(eid, *, force=False):
     coverage = {}
     for name, key, loader, ttl in RESOURCES:
-        previous = ApiCache.objects.filter(cache_key=f"{key}:{eid}").first()
+        cache_key = f"{key}:{eid}" + (f":{EXTRA_SUFFIX[name]}" if key == "event-extra" else "")
+        previous = ApiCache.objects.filter(cache_key=cache_key).first()
         if previous and not force and previous.fetched_at > timezone.now() - timedelta(seconds=ttl):
             coverage[name] = {"available": True, "fetched_at": previous.fetched_at.isoformat()}
             continue
@@ -29,9 +35,12 @@ def refresh_fixture_resources(eid, *, force=False):
                 raise Unavailable("Escalação ainda não publicada.")
             if name == "incidents" and not isinstance(data, list):
                 raise Unavailable("Eventos não publicados.")
+            if key == "event-extra" and not data:
+                raise Unavailable("Recurso ainda não publicado.")
             with transaction.atomic():
-                row, _ = ApiCache.objects.update_or_create(cache_key=f"{key}:{eid}", defaults={"kind": "event", "payload": data, "fetched_at": timezone.now()})
-                project_cache(row)
+                row, _ = ApiCache.objects.update_or_create(cache_key=cache_key, defaults={"kind": "event", "payload": data, "fetched_at": timezone.now()})
+                if key != "event-extra":
+                    project_cache(row)
             coverage[name] = {"available": True, "fetched_at": row.fetched_at.isoformat()}
         except Exception as exc:
             coverage[name] = {"available": bool(previous), "fetched_at": previous.fetched_at.isoformat() if previous else None, "error": str(exc)[:300]}
@@ -53,3 +62,21 @@ def fixture_freshness(match):
     details = ApiCache.objects.filter(cache_key=f"live-detail:{match.sofascore_id}").first() if match.sofascore_id else None
     resources = details.payload if details else {}
     return fetched_at, stale, resources
+
+
+def match_extras(sofascore_id):
+    """Finalizações e momentum já enxutos para a tela da partida (o payload bruto traz traduções e desenhos que o site não usa)."""
+    if not sofascore_id:
+        return {}
+    rows = {r.cache_key.split(":", 2)[2]: r for r in ApiCache.objects.filter(cache_key__in=[f"event-extra:{sofascore_id}:{s}" for s in ("shotmap", "graph/momentum")])}
+    out = {}
+    if (row := rows.get("shotmap")) and isinstance(row.payload, dict):
+        out["shotmap"] = [{
+            "id": s.get("id"), "minute": s.get("time"), "added": s.get("addedTime"), "is_home": bool(s.get("isHome")),
+            "player": (s.get("player") or {}).get("shortName") or (s.get("player") or {}).get("name"),
+            "type": s.get("shotType"), "situation": s.get("situation"), "body_part": s.get("bodyPart"),
+            "xg": s.get("xg"), "x": (s.get("playerCoordinates") or {}).get("x"), "y": (s.get("playerCoordinates") or {}).get("y"),
+        } for s in row.payload.get("shotmap") or [] if (s.get("playerCoordinates") or {}).get("x") is not None]
+    if (row := rows.get("graph/momentum")) and isinstance(row.payload, dict):
+        out["momentum"] = [{"minute": g.get("minute"), "value": g.get("value")} for g in row.payload.get("graphPoints") or []]
+    return out

@@ -267,6 +267,7 @@ export interface SofaMatchBundle {
   stats: MatchStatsComparison | null;
   lineups: PlayerMatchStatRow[];
   events: MatchEvent[];
+  extras?: import("@/components/match/MatchShotsMomentum").MatchExtras;
 }
 
 export function useSofaFixtureDetail(fixtureId: number | string | undefined) {

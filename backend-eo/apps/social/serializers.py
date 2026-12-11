@@ -139,3 +139,75 @@ class CommentSerializer(serializers.ModelSerializer):
         model = Comment
         fields = "__all__"
         read_only_fields = ["id", "user", "created_at", "updated_at", "deleted_at"]
+
+
+# ─── Feed (postagens e enquetes) ────────────────────────────────────────────
+from django.utils import timezone  # noqa: E402
+
+from .models import FeedPollOption, FeedPost  # noqa: E402
+
+
+class FeedPollOptionSerializer(serializers.ModelSerializer):
+    votes = serializers.SerializerMethodField()
+
+    def get_votes(self, obj):
+        return len(obj.votes.all())
+
+    class Meta:
+        model = FeedPollOption
+        fields = ["id", "label", "position", "votes"]
+
+
+class FeedPostSerializer(serializers.ModelSerializer):
+    author_name = serializers.SerializerMethodField()
+    options = FeedPollOptionSerializer(many=True, read_only=True)
+    #: Só na criação de uma enquete: lista de textos das alternativas (2 a 10).
+    poll_options = serializers.ListField(child=serializers.CharField(max_length=120), write_only=True, required=False)
+    total_votes = serializers.SerializerMethodField()
+    my_vote = serializers.SerializerMethodField()
+    closed = serializers.SerializerMethodField()
+
+    def get_author_name(self, obj):
+        profile = getattr(obj.author, "profile", None)
+        return (profile.name or profile.username) if profile else "EntreOdds"
+
+    def get_total_votes(self, obj):
+        return len(obj.votes.all())
+
+    def get_my_vote(self, obj):
+        user = self.context["request"].user
+        if not user.is_authenticated:
+            return None
+        return next((str(v.option_id) for v in obj.votes.all() if v.user_id == user.id), None)
+
+    def get_closed(self, obj):
+        return bool(obj.closes_at and obj.closes_at <= timezone.now())
+
+    def validate(self, attrs):
+        kind = attrs.get("kind", getattr(self.instance, "kind", FeedPost.Kind.POST))
+        if self.instance is None:
+            opcoes = [o.strip() for o in attrs.get("poll_options", []) if o.strip()]
+            if kind == FeedPost.Kind.POLL:
+                if not (2 <= len(opcoes) <= 10):
+                    raise serializers.ValidationError({"poll_options": "Uma enquete precisa de 2 a 10 alternativas."})
+                if len(set(o.lower() for o in opcoes)) != len(opcoes):
+                    raise serializers.ValidationError({"poll_options": "As alternativas não podem se repetir."})
+                if not (attrs.get("title") or "").strip():
+                    raise serializers.ValidationError({"title": "Informe a pergunta da enquete."})
+            elif not ((attrs.get("title") or "").strip() or (attrs.get("body") or "").strip()):
+                raise serializers.ValidationError({"body": "Escreva um título ou um texto."})
+            attrs["poll_options"] = opcoes
+        return attrs
+
+    def create(self, validated_data):
+        opcoes = validated_data.pop("poll_options", [])
+        post = super().create(validated_data)
+        if post.kind == FeedPost.Kind.POLL:
+            FeedPollOption.objects.bulk_create(FeedPollOption(post=post, label=o, position=i) for i, o in enumerate(opcoes))
+        return post
+
+    class Meta:
+        model = FeedPost
+        fields = ["id", "author", "author_name", "kind", "title", "body", "image_url", "pinned", "closes_at", "closed",
+                  "options", "poll_options", "total_votes", "my_vote", "created_at", "updated_at"]
+        read_only_fields = ["id", "author", "created_at", "updated_at"]

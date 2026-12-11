@@ -9,7 +9,7 @@ from django.conf import settings
 from django.core.cache import cache
 
 PUBLIC_PREFIXES = ("/api/catalog/", "/api/sofascore/", "/api/content/articles", "/api/content/authors")
-NEVER = ("/leagues/status", "/probe", "/image/")
+NEVER = ("/leagues/status", "/probe", "/image/", "/broadcast/")   # a saída da transmissão muda a cada segundo
 
 
 class ProductFeaturesMiddleware:

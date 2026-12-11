@@ -146,12 +146,23 @@ class StandingsAdjustmentSerializer(serializers.ModelSerializer):
 
 
 class MatchListSerializer(serializers.ModelSerializer):
+    postponed = serializers.SerializerMethodField()
+    walkover = serializers.SerializerMethodField()
+
+    def get_walkover(self, obj):
+        from .decreed import walkover_payload
+        return walkover_payload(obj.sofascore_id)
+
+    def get_postponed(self, obj):
+        from .visibility import is_postponed_like
+        return is_postponed_like(((obj.source_coverage or {}).get("provider_status") or {}).get("type"), obj.sofascore_id)
+
     class Meta:
         model = Match
         fields = [
             "id", "competition", "competition_name", "season", "home_team", "away_team",
             "home_team_name", "away_team_name", "home_score", "away_score", "date",
-            "matchday", "status", "group_name", "oddspedia_url",
+            "matchday", "status", "postponed", "walkover", "group_name", "oddspedia_url",
         ]
 
 

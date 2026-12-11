@@ -3,12 +3,14 @@ import hashlib
 import json
 import logging
 import re
+import time
 from collections import Counter
 from datetime import datetime, timezone as dt_timezone
 from decimal import Decimal, InvalidOperation
+from functools import cached_property
 
 from django.conf import settings
-from django.db import transaction
+from django.db import connection, transaction
 from django.utils import timezone
 
 from apps.catalog import models as c
@@ -58,12 +60,78 @@ def season_years(label):
     return start, end
 
 
+# Participantes permitidos por (campeonato, temporada). `scope.team_ids()` lê do banco as tabelas e os calendários de TODAS as
+# competições acompanhadas (megabytes) e era chamado a cada item importado (~4 s cada, a maior parte do tempo da coleta).
+# Aqui cada par só é recalculado quando a hora de gravação da sua tabela ou do seu calendário muda (consulta leve, sem o conteúdo).
+_TEAM_MEMO = {}
+_TEAM_MEMO_SEGUNDOS = 600
+
+
+def _allowed_team_ids():
+    pairs = scope.allowed_pairs()
+    if pairs is None:
+        return None
+    keys = [f"{kind}:{t}:{s}" for t, s in pairs for kind in ("standings", "fixtures")]
+    stamps = dict(ApiCache.objects.filter(cache_key__in=keys).values_list("cache_key", "fetched_at"))
+    agora = time.monotonic()
+    desatualizados, assinaturas = [], {}
+    for t, s in pairs:
+        assinaturas[(t, s)] = (stamps.get(f"standings:{t}:{s}"), stamps.get(f"fixtures:{t}:{s}"))
+        hit = _TEAM_MEMO.get((t, s))
+        if hit is None or hit[0] != assinaturas[(t, s)] or agora - hit[2] > _TEAM_MEMO_SEGUNDOS:
+            desatualizados.append((t, s))
+    if desatualizados:
+        for par, ids in scope.team_ids_por_par(desatualizados).items():
+            _TEAM_MEMO[par] = (assinaturas[par], ids, agora)
+    ids = set()
+    for par in pairs:
+        ids |= _TEAM_MEMO[par][1]
+    return ids
+
+
+# Registros de referência (competição, temporada, time, vínculo time-temporada) que já foram
+# gravados/conferidos com os MESMOS dados: evita reconsultar o banco remoto a cada jogo.
+# Só entram depois que a transação que os gravou confirma (ver `Projection.flush_settled`).
+_SETTLED = {}
+_SETTLED_SECONDS = 600
+
+
 class Projection:
     def __init__(self):
         self.counts = Counter()
+        self.pending_settled = {}
         self.objects = {}
         self.absent = set()  # chaves que já sabemos que não existem no banco (pré-carga em lote)
-        self.allowed_teams = scope.team_ids()
+
+    @cached_property
+    def allowed_teams(self):
+        # Recursos como estatísticas, finalizações e momentum não importam
+        # times/jogadores. Evita carregar participantes de todas as temporadas.
+        return _allowed_team_ids()
+
+    @staticmethod
+    def settled_key(kind, *parts):
+        return (kind, json.dumps(parts, sort_keys=True, default=str, ensure_ascii=True), timezone.localdate().isoformat())
+
+    @staticmethod
+    def settled(key):
+        hit = _SETTLED.get(key)
+        if hit and time.monotonic() - hit[0] < _SETTLED_SECONDS:
+            return hit[1]
+        return None
+
+    def settle(self, key, obj):
+        if obj is not None:
+            self.pending_settled[key] = obj
+        return obj
+
+    def flush_settled(self):
+        """Chamar só depois de a transação confirmar; dentro de uma transação externa, descarta."""
+        if not connection.in_atomic_block:
+            now = time.monotonic()
+            for key, obj in self.pending_settled.items():
+                _SETTLED[key] = (now, obj)
+        self.pending_settled = {}
 
     def prefetch(self, model, field, values):
         """Carrega de uma vez os registros existentes (1 consulta em vez de 1 por registro)."""
@@ -130,7 +198,9 @@ class Projection:
 
     def country(self, name):
         if name:
-            self.upsert(c.Country, {"name": name[:100]}, {})
+            key = self.settled_key("country", name)
+            if self.settled(key) is None:
+                self.settle(key, self.upsert(c.Country, {"name": name[:100]}, {}))
 
     def competition(self, raw):
         if not scope.allows(raw.get("id")):
@@ -138,6 +208,9 @@ class Projection:
         if not raw.get("id") or not raw.get("name"):
             return None
         country = (raw.get("category") or {}).get("name") or ""
+        key = self.settled_key("competition", raw.get("id"), raw.get("name"), raw.get("shortName"), country)
+        if (hit := self.settled(key)) is not None:
+            return hit
         self.country(country)
         name = getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(raw["id"], raw["name"])[:200]
         # Competition.name is globally unique in the existing schema.
@@ -146,15 +219,18 @@ class Projection:
         if conflict and (conflict.sofascore_id is not None or (conflict.country and conflict.country != country)):
             name = f"{name[:150]} ({country or raw['id']} · {raw['id']})"[:200]
             adopt = None
-        return self.upsert(c.Competition, {"sofascore_id": raw["id"]}, {
+        return self.settle(key, self.upsert(c.Competition, {"sofascore_id": raw["id"]}, {
             "name": name, "short_name": raw.get("shortName"), "country": country,
-        }, adopt=adopt)
+        }, adopt=adopt))
 
     def season(self, raw, competition):
         if not raw.get("id") or competition is None:
             return None
         if not scope.allows(competition.sofascore_id, raw["id"]):
             return None
+        key = self.settled_key("season", raw, competition.pk)
+        if (hit := self.settled(key)) is not None:
+            return hit
         existing = c.Season.objects.filter(sofascore_id=raw["id"]).first()
         if existing and existing.competition_id and existing.competition_id != competition.pk:
             raise ValueError("Uma temporada externa não pode pertencer a dois campeonatos.")
@@ -174,7 +250,7 @@ class Projection:
         obj = self.upsert(c.Season, {"sofascore_id": raw["id"]}, values,
                           adopt=c.Season.objects.filter(competition=competition, name=label, sofascore_id__isnull=True))
         self.upsert(c.CompetitionSeason, {"competition": competition, "season": obj}, {})
-        return obj
+        return self.settle(key, obj)
 
     def context(self, tid, sid):
         if not scope.allows(tid, sid):
@@ -196,16 +272,19 @@ class Projection:
         if self.allowed_teams is not None and raw["id"] not in self.allowed_teams:
             return None
         country = (raw.get("country") or {}).get("name") or (raw.get("category") or {}).get("name") or ""
+        key = self.settled_key("team", raw)
+        if (hit := self.settled(key)) is not None:
+            return hit
         self.country(country)
         venue = raw.get("venue") or {}
         foundation = timestamp(raw.get("foundationDateTimestamp"))
         colors = raw.get("teamColors") or {}
-        return self.upsert(c.Team, {"sofascore_id": raw["id"]}, {
+        return self.settle(key, self.upsert(c.Team, {"sofascore_id": raw["id"]}, {
             "name": raw["name"], "short_name": raw.get("shortName"), "country": country,
             "stadium": venue.get("name") or (venue.get("stadium") or {}).get("name"),
             "founded_year": foundation.year if foundation else None,
             "colors": ", ".join(str(colors[k]) for k in ("primary", "secondary") if colors.get(k)),
-        }, adopt=c.Team.objects.filter(sofascore_id__isnull=True, name=raw["name"], country=country) if country else None)
+        }, adopt=c.Team.objects.filter(sofascore_id__isnull=True, name=raw["name"], country=country) if country else None))
 
     def player(self, raw, current_team=None, season_team=None):
         if not isinstance(raw, dict) or not raw.get("id") or not raw.get("name"):
@@ -230,7 +309,10 @@ class Projection:
 
     def membership(self, team, season, competition, group=None):
         if team and season and competition:
-            return self.upsert(c.TeamSeason, {"team": team, "season": season, "competition": competition}, {"division": group})
+            key = self.settled_key("membership", team.pk, season.pk, competition.pk, group)
+            if (hit := self.settled(key)) is not None:
+                return hit
+            return self.settle(key, self.upsert(c.TeamSeason, {"team": team, "season": season, "competition": competition}, {"division": group}))
 
     def standings(self, tables, tid, sid):
         comp, season = self.context(tid, sid)
@@ -263,7 +345,9 @@ class Projection:
         if not raw.get("id"):
             return None
         when = timestamp(raw.get("startTimestamp"))
-        existing = c.Match.objects.filter(sofascore_id=raw["id"]).first()
+        existing = c.Match.objects.select_for_update().filter(sofascore_id=raw["id"]).first()
+        if existing:  # já lida e travada: o `upsert` abaixo não precisa reconsultar a mesma linha
+            self.objects[(c.Match._meta.label, (("sofascore_id", str(raw["id"])),))] = existing
         if not when and not existing:
             # Never invent a kickoff time using the collection timestamp.
             return None
@@ -560,7 +644,9 @@ def project_cache(row, *, force=False):
         projection = Projection()
         projection.dispatch(row.cache_key, row.payload)
         CatalogImportState.objects.update_or_create(cache=row, defaults={"fingerprint": digest, "counts": dict(projection.counts)})
-        return dict(projection.counts)
+        counts = dict(projection.counts)
+    projection.flush_settled()  # a transação confirmou: o que ela conferiu pode ser reaproveitado
+    return counts
 
 
 def backfill(*, force=False, report=None, cache_keys=None):

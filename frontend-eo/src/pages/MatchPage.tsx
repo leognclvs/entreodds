@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { BarChart3, Clock, History, Sparkles, Users } from "lucide-react";
+import { BarChart3, Clock, History, Sparkles, Target, Users } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
@@ -7,6 +7,7 @@ import { MatchEventsTimeline } from "@/components/match/MatchEventsTimeline";
 import { MatchHeadToHeadPanel } from "@/components/match/MatchHeadToHeadPanel";
 import { MatchLineups } from "@/components/match/MatchLineups";
 import { MatchPredictionsPanel } from "@/components/match/MatchPredictionsPanel";
+import { MatchShotsMomentum } from "@/components/match/MatchShotsMomentum";
 import { MatchStatsPanel } from "@/components/match/MatchStatsPanel";
 import { MatchFullStatistics } from "@/components/match/MatchFullStatistics";
 import { TeamLogo } from "@/components/ui/TeamLogo";
@@ -15,13 +16,14 @@ import { LoadingState } from "@/components/ui/LoadingState";
 import { useSofaFixtureDetail, useSofaFixtureH2H, useSofaFixturePrediction } from "@/hooks/useSofascore";
 import { formatDataBR, formatHoraBR } from "@/lib/format";
 
-type Aba = "estatisticas" | "previsoes" | "escalacoes" | "eventos" | "historico";
+type Aba = "estatisticas" | "previsoes" | "escalacoes" | "eventos" | "finalizacoes" | "historico";
 
 const ABAS: { id: Aba; label: string; icon: typeof BarChart3 }[] = [
   { id: "estatisticas", label: "Estatísticas", icon: BarChart3 },
   { id: "previsoes", label: "Previsões", icon: Sparkles },
   { id: "escalacoes", label: "Escalações", icon: Users },
   { id: "eventos", label: "Eventos", icon: Clock },
+  { id: "finalizacoes", label: "Finalizações", icon: Target },
   { id: "historico", label: "Histórico", icon: History },
 ];
 
@@ -70,7 +72,7 @@ export default function MatchPage() {
           <span className="text-stone-300">·</span>
           <span>Rodada {match.matchday}</span>
           <span className="text-stone-300">·</span>
-          <span className={match.status === "live" ? "text-red-600" : ""}>{STATUS_LABEL[match.status]}</span>
+          <span className={match.status === "live" ? "text-red-600" : ""}>{match.walkover ? match.walkover.label : match.postponed && match.status === "scheduled" ? "Adiada" : STATUS_LABEL[match.status]}</span>
           {match.status === "live" && match.live_time && <span className="live-clock-pulse font-mono tabular-nums text-red-600">{match.live_time}</span>}
         </div>
 
@@ -167,6 +169,8 @@ export default function MatchPage() {
       )}
 
       {aba === "eventos" && <MatchEventsTimeline events={events ?? []} />}
+
+      {aba === "finalizacoes" && <MatchShotsMomentum extras={bundle?.data.extras} home={match.home_team_name} away={match.away_team_name} />}
 
       {aba === "historico" &&
         (carregandoH2h ? (

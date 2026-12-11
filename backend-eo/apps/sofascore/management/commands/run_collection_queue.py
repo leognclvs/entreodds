@@ -169,6 +169,7 @@ class Command(BaseCommand):
         parser.add_argument("--between", type=int, default=10, help="Minutos de pausa entre ligas (padrão 10).")
         parser.add_argument("--max-blocks", type=int, default=6, help="Bloqueios seguidos tolerados por etapa antes de desistir.")
         parser.add_argument("--register-only", action="store_true", help="Só cadastra as ligas (consulta a temporada), sem coletar.")
+        parser.add_argument("--sem-fotos", action="store_true", help="Não baixa escudos nem fotos (ficam em arquivos locais do repositório): serve para um computador só de coleta; as fotos saem depois no PC principal.")
         parser.add_argument("--state", default="collection_queue_state.json", help="Arquivo de estado (JSON).")
 
     # ── infraestrutura ───────────────────────────────────────────────────
@@ -204,6 +205,7 @@ class Command(BaseCommand):
         year = item.get("year")  # temporada específica (início do ano); sem isso, a mais recente
         existing = None if year else TrackedLeague.objects.filter(tournament_id=item["tid"]).order_by("-season_id").first()
         meta = None
+        transient = 0
         for attempt in range(1, self.max_blocks + 1):
             try:
                 meta = client.tournament_meta(item["tid"], item["url"])
@@ -211,6 +213,11 @@ class Command(BaseCommand):
             except Exception as exc:  # bloqueio, rede ou página inesperada
                 if BLOCK.search(str(exc)):
                     self.cool_down(str(exc)[:80])
+                    continue
+                if re.search(r"timed out|timeout|Could not resolve|Connection (reset|refused)", str(exc), re.I) and transient < 5:
+                    transient += 1  # queda de rede passageira: espera e tenta de novo em vez de derrubar a fila
+                    self.log(f"Rede instável ao consultar a temporada ({transient}/5); nova tentativa em {30 * transient}s.")
+                    time.sleep(30 * transient)
                     continue
                 if existing:
                     self.log(f"Consulta de temporadas falhou ({str(exc)[:80]}); usando a liga já cadastrada.")
@@ -307,6 +314,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         self.cooldown, self.max_blocks = options["cooldown"], options["max_blocks"]
+        self.sem_fotos = options["sem_fotos"]
         self.state_path = options["state"]
         self.state = {"queue": [i["key"] for i in QUEUE], "done": [], "status": "iniciando"}
         todo = [i for i in QUEUE + CANDIDATES if (i["key"] in options["only"] if options["only"] else i in QUEUE)]
@@ -318,7 +326,8 @@ class Command(BaseCommand):
                 if options["register_only"]:
                     continue
                 self.collect(league)
-                self.assets()
+                if not self.sem_fotos:
+                    self.assets()
                 self.retry_db(TrackedLeague.objects.filter(pk=league.pk).update, is_active=True)
                 self.save_state(done=self.state["done"] + [item["key"]], status="liga-concluida", current=None)
                 self.log(f"=== {item['key']} CONCLUÍDA ===")

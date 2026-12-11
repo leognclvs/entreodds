@@ -5,6 +5,7 @@ from .views import (
     AchievementViewSet,
     ActivityEventViewSet,
     CommentViewSet,
+    FeedPostViewSet,
     GlobalRankingView,
     GrantRankingRewardsView,
     NotificationViewSet,
@@ -21,6 +22,7 @@ router.register("user-achievements", UserAchievementViewSet, basename="user-achi
 router.register("activity", ActivityEventViewSet, basename="activity-event")
 router.register("relations", UserRelationViewSet, basename="user-relation")
 router.register("notifications", NotificationViewSet, basename="notification")
+router.register("feed", FeedPostViewSet, basename="feed-post")
 router.register("comments", CommentViewSet, basename="comment")
 
 urlpatterns = [

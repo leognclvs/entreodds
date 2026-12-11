@@ -1,6 +1,6 @@
 import { Award, Calendar, Globe, Link2, Lock, MapPin, Shield, Target, Trophy, TrendingDown, TrendingUp, Zap } from "lucide-react";
 import { useMemo } from "react";
-import { legacyGamesEnabled } from "@/config/productFeatures";
+import { legacyGamesEnabled, legacyPagesEnabled } from "@/config/productFeatures";
 import { Link, useParams } from "react-router-dom";
 
 import { BarChart } from "@/components/charts/BarChart";
@@ -127,7 +127,7 @@ export default function Profile() {
             <div className="min-w-0 flex-1 pt-2">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-serif text-2xl font-bold text-stone-900">{p.name || p.username}</h1>
-                {stats.data && <ReputationBadge category={stats.data.reputation_category} reputation={stats.data.reputation} linkToExplainer />}
+                {legacyPagesEnabled && stats.data && <ReputationBadge category={stats.data.reputation_category} reputation={stats.data.reputation} linkToExplainer />}
               </div>
               <p className="text-xs text-stone-400">@{p.username}</p>
             </div>
@@ -179,7 +179,7 @@ export default function Profile() {
             )}
           </div>
 
-          {stats.data && <XPBar xp={stats.data.xp} level={stats.data.level} className="mt-4 max-w-xs" />}
+          {legacyPagesEnabled && stats.data && <XPBar xp={stats.data.xp} level={stats.data.level} className="mt-4 max-w-xs" />}
 
           <Link to="/configuracoes" className="mt-4 inline-block text-xs font-semibold text-stone-500 underline underline-offset-2 hover:text-stone-800">
             Editar meu perfil →
@@ -188,7 +188,7 @@ export default function Profile() {
       </div>
 
       {/* ── Carreira na Liga ── */}
-      {temCarreiraLiga && (
+      {legacyPagesEnabled && temCarreiraLiga && (
         <div className="mb-6 border border-stone-200 bg-paper p-5">
           <h2 className="mb-4 flex items-center gap-2 font-serif text-base font-bold text-stone-900">
             <Shield className="h-4 w-4 text-blue-600" /> Carreira na Liga
@@ -280,8 +280,8 @@ export default function Profile() {
         </>
       ))}
 
-      {/* ── Conquistas ── */}
-      {(achievements.data?.length ?? 0) > 0 && (
+      {/* ── Conquistas (ideia futura: XP, nível e conquistas — ver `legacyPagesEnabled`) ── */}
+      {legacyPagesEnabled && (achievements.data?.length ?? 0) > 0 && (
         <div className="mb-6 border border-stone-200 bg-paper p-5">
           <h2 className="mb-4 font-serif text-base font-bold text-stone-900">Conquistas ({achievements.data!.length})</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

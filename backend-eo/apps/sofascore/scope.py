@@ -28,25 +28,38 @@ def allows(tournament, season=None):
     return pairs is None or any(t == tournament and (season is None or s == season) for t, s in pairs)
 
 
+def team_ids_por_par(pairs):
+    """Participantes de cada (campeonato, temporada) em lote: 1 consulta às tabelas e outra aos calendários dos pares sem tabela."""
+    pairs = list(pairs)
+    # Tabelas em lote; calendários (maiores) só quando a tabela não informa participantes.
+    payloads = dict(ApiCache.objects.filter(cache_key__in=[f'standings:{t}:{s}' for t, s in pairs]).values_list('cache_key', 'payload'))
+    por_par, missing = {}, []
+    for t, s in pairs:
+        participant_ids = set()
+        standings = payloads.get(f"standings:{t}:{s}")
+        if standings:
+            participant_ids.update(r["team"]["id"] for table in standings for r in table.get("rows", []) if r.get("team", {}).get("id"))
+        por_par[(t, s)] = participant_ids
+        if not participant_ids:
+            missing.append((t, s))
+    if missing:
+        fixtures_payloads = dict(ApiCache.objects.filter(cache_key__in=[f'fixtures:{t}:{s}' for t, s in missing]).values_list('cache_key', 'payload'))
+        for t, s in missing:
+            for event in fixtures_payloads.get(f"fixtures:{t}:{s}") or []:
+                if event.get("tournament", {}).get("uniqueTournament", {}).get("id") == t and event.get("season", {}).get("id") == s:
+                    por_par[(t, s)].update(event[side]["id"] for side in ("homeTeam", "awayTeam") if event.get(side, {}).get("id"))
+    return por_par
+
+
 def team_ids(tournament=None, season=None):
     pairs = allowed_pairs()
     if pairs is None:
         return None
+    pairs = {(t, s) for t, s in pairs if tournament is None or (t == tournament and (season is None or s == season))}
+    # Não guarda resultados entre chamadas.
     ids = set()
-    for t, s in pairs:
-        if tournament is not None and (t != tournament or season is not None and s != season):
-            continue
-        participant_ids = set()
-        row = ApiCache.objects.filter(cache_key=f"standings:{t}:{s}").first()
-        if row:
-            participant_ids.update(r["team"]["id"] for table in row.payload for r in table.get("rows", []) if r.get("team", {}).get("id"))
-        if participant_ids:
-            ids.update(participant_ids)
-            continue
-        fixtures = ApiCache.objects.filter(cache_key=f"fixtures:{t}:{s}").first()
-        for event in fixtures.payload if fixtures else []:
-            if event.get("tournament", {}).get("uniqueTournament", {}).get("id") == t and event.get("season", {}).get("id") == s:
-                ids.update(event[side]["id"] for side in ("homeTeam", "awayTeam") if event.get(side, {}).get("id"))
+    for participants in team_ids_por_par(pairs).values():
+        ids |= participants
     return ids
 
 

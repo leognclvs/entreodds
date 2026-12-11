@@ -13,7 +13,8 @@ def prediction_for_match(match):
     from .live_overlay import match_header
     event = match_header(match)
     if event.get('status', {}).get('type') == 'notstarted':
-        return {**serialize_prediction(base), "mode": "prematch"}
+        from apps.predictions import hibrido      # só o placar exato, atrás da chave PREDICTION_EXACT_SCORE_ENGINE (desligada = v0)
+        return {**serialize_prediction(hibrido.aplicar_placar_exato(base, match.competition_id, match.date)), "mode": "prematch"}
     row = ApiCache.objects.filter(cache_key=f"event:{match.sofascore_id}").first() if match.sofascore_id else None
     _, stale, _ = fixture_freshness(match)
     xg = None

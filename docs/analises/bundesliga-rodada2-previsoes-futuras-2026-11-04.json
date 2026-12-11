@@ -1,0 +1,497 @@
+{
+  "kind": "prospective_research_forecasts_not_production",
+  "prepared_at": "2026-11-04T22:06:17.241854+00:00",
+  "known_results_snapshot": "2026-11-04T22:02:10.576363+00:00",
+  "known_results_sha256": "9976e1b4b9af40a8efa7a04a202f404e219cab50d00c4b0db326a97f3c1fa17c",
+  "cohort_source_sha256": "3cc2013f8849654e2e61c636168c7c0da180cc9f0224646ff6737c5d00752e31",
+  "classes": [
+    "home_win",
+    "draw",
+    "away_win"
+  ],
+  "selection_validation": "26/27 finished eligible games only",
+  "validation_count": 54,
+  "selection": {
+    "accuracy_selected": {
+      "model": "elo_K40.0_C0.8_N0.6",
+      "params": {
+        "K": 40.0,
+        "carry": 0.8,
+        "draw_nu": 0.6,
+        "home_elo": 40
+      },
+      "validation": {
+        "n": 54,
+        "correct": 28,
+        "accuracy": 0.5185185185185185,
+        "brier": 0.6194752158909296,
+        "log_loss": 1.0286304290354111,
+        "macro_recall": 0.4483333333333333,
+        "macro_f1": 0.3852258852258852,
+        "draws_actual": 13,
+        "draws_predicted": 0,
+        "draws_correct": 0,
+        "draw_recall": 0.0,
+        "draw_precision": 0,
+        "confusion_matrix": [
+          [
+            18,
+            0,
+            7
+          ],
+          [
+            7,
+            0,
+            6
+          ],
+          [
+            6,
+            0,
+            10
+          ]
+        ]
+      }
+    },
+    "balanced_selected": {
+      "model": "elo_K40.0_C0.8_N0.6",
+      "params": {
+        "K": 40.0,
+        "carry": 0.8,
+        "draw_nu": 0.6,
+        "home_elo": 40
+      },
+      "validation": {
+        "n": 54,
+        "correct": 28,
+        "accuracy": 0.5185185185185185,
+        "brier": 0.6194752158909296,
+        "log_loss": 1.0286304290354111,
+        "macro_recall": 0.4483333333333333,
+        "macro_f1": 0.3852258852258852,
+        "draws_actual": 13,
+        "draws_predicted": 0,
+        "draws_correct": 0,
+        "draw_recall": 0.0,
+        "draw_precision": 0,
+        "confusion_matrix": [
+          [
+            18,
+            0,
+            7
+          ],
+          [
+            7,
+            0,
+            6
+          ],
+          [
+            6,
+            0,
+            10
+          ]
+        ]
+      }
+    },
+    "draw_guard_selected": {
+      "model": "history_730d_goals_rho-0.1_draw1.5",
+      "params": {
+        "source": "history_730d_goals_rho-0.1",
+        "draw_boost": 1.5
+      },
+      "validation": {
+        "n": 54,
+        "correct": 25,
+        "accuracy": 0.46296296296296297,
+        "brier": 0.6240161489862907,
+        "log_loss": 1.03413913598378,
+        "macro_recall": 0.4002564102564103,
+        "macro_f1": 0.3926250812215724,
+        "draws_actual": 13,
+        "draws_predicted": 11,
+        "draws_correct": 3,
+        "draw_recall": 0.23076923076923078,
+        "draw_precision": 0.2727272727272727,
+        "confusion_matrix": [
+          [
+            18,
+            3,
+            4
+          ],
+          [
+            7,
+            3,
+            3
+          ],
+          [
+            7,
+            5,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "evaluation_rule": "All nine originally listed matches; a draw predicted as a win is an error; postponed/cancelled games retain explicit status. No replacing forecasts after kickoff. Evaluate after confirmed final outcomes; no automatic monitoring is configured.",
+  "cohort": [
+    {
+      "source_id": 16434092,
+      "date": "2026-11-06T19:30:00+00:00",
+      "round": 9,
+      "home_id": 2676,
+      "away_id": 2527,
+      "home": "Hamburger SV",
+      "away": "Borussia M'gladbach",
+      "actual_outcome": null,
+      "evaluation_status": "pending_result",
+      "predictions": {
+        "accuracy_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.4912527211639717,
+            0.2242908703137123,
+            0.28445640852231596
+          ],
+          "predicted_class": 0
+        },
+        "balanced_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.4912527211639717,
+            0.2242908703137123,
+            0.28445640852231596
+          ],
+          "predicted_class": 0
+        },
+        "draw_guard_selected": {
+          "model": "history_730d_goals_rho-0.1_draw1.5",
+          "probabilities": [
+            0.3525751448950216,
+            0.3635495532459503,
+            0.2838753018590282
+          ],
+          "predicted_class": 1
+        }
+      }
+    },
+    {
+      "source_id": 16434091,
+      "date": "2026-11-07T14:30:00+00:00",
+      "round": 9,
+      "home_id": 2556,
+      "away_id": 2672,
+      "home": "1. FSV Mainz 05",
+      "away": "FC Bayern München",
+      "actual_outcome": null,
+      "evaluation_status": "pending_result",
+      "predictions": {
+        "accuracy_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.13001750187276728,
+            0.17974302815103496,
+            0.6902394699761978
+          ],
+          "predicted_class": 2
+        },
+        "balanced_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.13001750187276728,
+            0.17974302815103496,
+            0.6902394699761978
+          ],
+          "predicted_class": 2
+        },
+        "draw_guard_selected": {
+          "model": "history_730d_goals_rho-0.1_draw1.5",
+          "probabilities": [
+            0.13883062206098762,
+            0.24193221586092595,
+            0.6192371620780863
+          ],
+          "predicted_class": 2
+        }
+      }
+    },
+    {
+      "source_id": 16434089,
+      "date": "2026-11-07T14:30:00+00:00",
+      "round": 9,
+      "home_id": 36360,
+      "away_id": 2600,
+      "home": "RB Leipzig",
+      "away": "FC Augsburg",
+      "actual_outcome": null,
+      "evaluation_status": "pending_result",
+      "predictions": {
+        "accuracy_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.5774337684019923,
+            0.2101392501710102,
+            0.21242698142699737
+          ],
+          "predicted_class": 0
+        },
+        "balanced_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.5774337684019923,
+            0.2101392501710102,
+            0.21242698142699737
+          ],
+          "predicted_class": 0
+        },
+        "draw_guard_selected": {
+          "model": "history_730d_goals_rho-0.1_draw1.5",
+          "probabilities": [
+            0.5400112887608346,
+            0.29453962506607567,
+            0.16544908617308982
+          ],
+          "predicted_class": 0
+        }
+      }
+    },
+    {
+      "source_id": 16434096,
+      "date": "2026-11-07T14:30:00+00:00",
+      "round": 9,
+      "home_id": 2561,
+      "away_id": 2674,
+      "home": "SC Paderborn 07",
+      "away": "Eintracht Frankfurt",
+      "actual_outcome": null,
+      "evaluation_status": "pending_result",
+      "predictions": {
+        "accuracy_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.41151420304278363,
+            0.2303416983399061,
+            0.35814409861731034
+          ],
+          "predicted_class": 0
+        },
+        "balanced_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.41151420304278363,
+            0.2303416983399061,
+            0.35814409861731034
+          ],
+          "predicted_class": 0
+        },
+        "draw_guard_selected": {
+          "model": "history_730d_goals_rho-0.1_draw1.5",
+          "probabilities": [
+            0.3476332625093137,
+            0.3712791938147019,
+            0.2810875436759845
+          ],
+          "predicted_class": 1
+        }
+      }
+    },
+    {
+      "source_id": 16434086,
+      "date": "2026-11-07T14:30:00+00:00",
+      "round": 9,
+      "home_id": 2673,
+      "away_id": 2598,
+      "home": "Borussia Dortmund",
+      "away": "SV 07 Elversberg",
+      "actual_outcome": null,
+      "evaluation_status": "pending_result",
+      "predictions": {
+        "accuracy_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.6325124918274198,
+            0.19701893495158937,
+            0.17046857322099088
+          ],
+          "predicted_class": 0
+        },
+        "balanced_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.6325124918274198,
+            0.19701893495158937,
+            0.17046857322099088
+          ],
+          "predicted_class": 0
+        },
+        "draw_guard_selected": {
+          "model": "history_730d_goals_rho-0.1_draw1.5",
+          "probabilities": [
+            0.5860910128326944,
+            0.27119606792396794,
+            0.14271291924333768
+          ],
+          "predicted_class": 0
+        }
+      }
+    },
+    {
+      "source_id": 16434090,
+      "date": "2026-11-07T17:30:00+00:00",
+      "round": 9,
+      "home_id": 2677,
+      "away_id": 2534,
+      "home": "VfB Stuttgart",
+      "away": "SV Werder Bremen",
+      "actual_outcome": null,
+      "evaluation_status": "pending_result",
+      "predictions": {
+        "accuracy_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.48813882449304646,
+            0.22465638477024408,
+            0.28720479073670946
+          ],
+          "predicted_class": 0
+        },
+        "balanced_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.48813882449304646,
+            0.22465638477024408,
+            0.28720479073670946
+          ],
+          "predicted_class": 0
+        },
+        "draw_guard_selected": {
+          "model": "history_730d_goals_rho-0.1_draw1.5",
+          "probabilities": [
+            0.5407944154674627,
+            0.2901090542864573,
+            0.16909653024608007
+          ],
+          "predicted_class": 0
+        }
+      }
+    },
+    {
+      "source_id": 16434095,
+      "date": "2026-11-08T14:30:00+00:00",
+      "round": 9,
+      "home_id": 2671,
+      "away_id": 2681,
+      "home": "1. FC Köln",
+      "away": "Bayer 04 Leverkusen",
+      "actual_outcome": null,
+      "evaluation_status": "pending_result",
+      "predictions": {
+        "accuracy_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.22715438157261397,
+            0.21381146126710748,
+            0.5590341571602786
+          ],
+          "predicted_class": 2
+        },
+        "balanced_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.22715438157261397,
+            0.21381146126710748,
+            0.5590341571602786
+          ],
+          "predicted_class": 2
+        },
+        "draw_guard_selected": {
+          "model": "history_730d_goals_rho-0.1_draw1.5",
+          "probabilities": [
+            0.24595153645824844,
+            0.32365224234403706,
+            0.43039622119771453
+          ],
+          "predicted_class": 2
+        }
+      }
+    },
+    {
+      "source_id": 16434093,
+      "date": "2026-11-08T16:30:00+00:00",
+      "round": 9,
+      "home_id": 2538,
+      "away_id": 2547,
+      "home": "SC Freiburg",
+      "away": "1. FC Union Berlin",
+      "actual_outcome": null,
+      "evaluation_status": "pending_result",
+      "predictions": {
+        "accuracy_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.5715730679766683,
+            0.2113472879709395,
+            0.2170796440523923
+          ],
+          "predicted_class": 0
+        },
+        "balanced_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.5715730679766683,
+            0.2113472879709395,
+            0.2170796440523923
+          ],
+          "predicted_class": 0
+        },
+        "draw_guard_selected": {
+          "model": "history_730d_goals_rho-0.1_draw1.5",
+          "probabilities": [
+            0.5154914165004677,
+            0.31533063819326557,
+            0.16917794530626656
+          ],
+          "predicted_class": 0
+        }
+      }
+    },
+    {
+      "source_id": 16434094,
+      "date": "2026-11-08T18:30:00+00:00",
+      "round": 9,
+      "home_id": 2569,
+      "away_id": 2530,
+      "home": "TSG Hoffenheim",
+      "away": "FC Schalke 04",
+      "actual_outcome": null,
+      "evaluation_status": "pending_result",
+      "predictions": {
+        "accuracy_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.4989446994663334,
+            0.22334397918267757,
+            0.27771132135098897
+          ],
+          "predicted_class": 0
+        },
+        "balanced_selected": {
+          "model": "elo_K40.0_C0.8_N0.6",
+          "probabilities": [
+            0.4989446994663334,
+            0.22334397918267757,
+            0.27771132135098897
+          ],
+          "predicted_class": 0
+        },
+        "draw_guard_selected": {
+          "model": "history_730d_goals_rho-0.1_draw1.5",
+          "probabilities": [
+            0.4364568519791874,
+            0.3670352181099655,
+            0.19650792991084706
+          ],
+          "predicted_class": 0
+        }
+      }
+    }
+  ]
+}

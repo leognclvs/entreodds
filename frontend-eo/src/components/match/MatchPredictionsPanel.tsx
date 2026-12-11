@@ -168,7 +168,7 @@ function BarraDePalpite({
         {criar.isPending ? "Registrando..." : "Confirmar palpite"}
       </button>
       <p className="mt-2 text-center text-[10px] text-stone-400">
-        Vale ~{Math.round(10 * Number(selecao.outcome.fair_odd))} pontos na sua <Link to="/comunidade" className="underline underline-offset-2">Liga</Link> se acertar — quanto menos provável, mais pontos. Sem dinheiro envolvido.
+        Probabilidade estatística do motor de previsão — sem dinheiro envolvido.
       </p>
     </div>
   );

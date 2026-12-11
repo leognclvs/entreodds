@@ -10,6 +10,9 @@ Nada aqui chama a API — recebe o payload já cacheado (ver `client.py`).
 
 import re
 import unicodedata
+
+from apps.catalog.decreed import walkover_payload
+from apps.catalog.visibility import is_postponed_like
 from datetime import datetime, timezone as dt_timezone
 
 from .client import player_photo_url, team_logo_url
@@ -170,10 +173,9 @@ def standings(payload: list) -> list[dict]:
 
 
 # ── Partidas ─────────────────────────────────────────────────────────────────
-def regular_goals(score: dict | None):
-    """Gols do jogo (tempo normal + prorrogação), sem os pênaltis. Em jogos decididos nos pênaltis a fonte soma a disputa
-    ao `current` (ex.: 1 gol + 4 pênaltis = 5; ou 0 gol + 5 pênaltis = 5); aí vale o `display`, ou o tempo normal."""
-    score = score or {}
+def _source_goals(score: dict):
+    """Gols do jogo como a fonte informa, sem validar. Em jogos decididos nos pênaltis a fonte soma a disputa ao `current`
+    (ex.: 1 gol + 4 pênaltis = 5; ou 0 gol + 5 pênaltis = 5); aí vale o `display`, ou o tempo normal."""
     current, penalties = score.get("current"), score.get("penalties")
     if penalties is None or current is None:
         return current
@@ -182,6 +184,71 @@ def regular_goals(score: dict | None):
     if score.get("normaltime") is not None:
         return score["normaltime"] + (score.get("extra1") or 0) + (score.get("extra2") or 0)
     return max(current - penalties, 0)
+
+
+def _goals_are_coherent(score: dict, goals) -> bool:
+    """Falso se o placar é negativo ou se, num jogo com pênaltis, é menor que o do tempo normal do MESMO bloco."""
+    if goals is None or goals < 0:
+        return False
+    normal = score.get("normaltime")
+    return not (score.get("penalties") is not None and normal is not None and goals < normal)
+
+
+def _normal_time_goals(score: dict):
+    """Tempo normal + prorrogação do bloco; `None` se o bloco não traz o tempo normal ou o valor é negativo."""
+    if score.get("normaltime") is None:
+        return None
+    goals = score["normaltime"] + (score.get("extra1") or 0) + (score.get("extra2") or 0)
+    return goals if goals >= 0 else None
+
+
+def regular_goals(score: dict | None):
+    """Gols do jogo (tempo normal + prorrogação), sem os pênaltis. Um valor inválido da fonte (negativo, ou menor que o tempo
+    normal do próprio bloco num jogo com pênaltis) nunca é devolvido: vale o tempo normal do bloco e, sem ele, `None`."""
+    score = score or {}
+    goals = _source_goals(score)
+    if goals is None or _goals_are_coherent(score, goals):
+        return goals
+    return _normal_time_goals(score)
+
+
+def goals_from_incidents(incidents) -> tuple[int, int] | None:
+    """Placar (casa, fora) segundo os incidentes da fonte, sem a disputa de pênaltis. Só devolve quando os DOIS sinais concordam:
+    o marcador do fim do jogo (período `ET`, se houve prorrogação, senão `FT`) e o marcador do último gol. Incidentes
+    incompletos ou contraditórios devolvem `None` (não servem de prova contra o placar)."""
+    items = [i for i in incidents or [] if isinstance(i, dict)]
+
+    def pair(item):
+        home, away = item.get("homeScore"), item.get("awayScore")
+        return (home, away) if isinstance(home, int) and isinstance(away, int) and home >= 0 and away >= 0 else None
+
+    periods = {i.get("text"): pair(i) for i in items if i.get("incidentType") == "period"}
+    final = periods.get("ET") or periods.get("FT")
+    if final is None:
+        return None
+    goals = [pair(i) for i in items if i.get("incidentType") == "goal"]
+    if any(g is None for g in goals):
+        return None
+    last = max(goals, key=sum) if goals else (0, 0)
+    return final if final == last else None
+
+
+def resolve_score(home_score: dict | None, away_score: dict | None, incidents=None):
+    """Placar a gravar e a ORIGEM dele: (casa, fora, origem). O bloco de placar da fonte vale, salvo se for inválido (negativo,
+    ausente, menor que o próprio tempo normal num jogo com pênaltis) ou contrariar incidentes que concordam entre si; nesse caso
+    valem os incidentes e, sem eles, o tempo normal do bloco. Sem nenhuma fonte válida devolve (None, None, "sem_placar_valido")."""
+    blocks = (home_score or {}, away_score or {})
+    informed = tuple(_source_goals(b) for b in blocks)
+    coherent = all(_goals_are_coherent(b, g) for b, g in zip(blocks, informed))
+    events = goals_from_incidents(incidents)
+    if coherent and (events is None or events == informed):
+        return (*informed, "placar_da_fonte")
+    if events is not None:
+        return (*events, "incidentes_da_fonte")
+    fallback = tuple(regular_goals(b) for b in blocks)
+    if None not in fallback:
+        return (*fallback, "tempo_normal_do_bloco")
+    return None, None, "sem_placar_valido"
 
 
 def _event_to_match_item(item: dict) -> dict:
@@ -210,6 +277,8 @@ def _event_to_match_item(item: dict) -> dict:
         "date": _iso(item.get("startTimestamp")),
         "matchday": (item.get("roundInfo") or {}).get("round") or 0,
         "status": _match_status(item.get("status")),
+        "postponed": is_postponed_like((item.get("status") or {}).get("type"), item.get("id")),
+        "walkover": walkover_payload(item.get("id")),
         "live_time": live_clock(item),
         "group_name": (item.get("roundInfo") or {}).get("name") or None,
         "round_label": f"Rodada {(item.get('roundInfo') or {}).get('round')}" if (item.get("roundInfo") or {}).get("round") else None,
@@ -508,6 +577,10 @@ def live_clock(item, now=None):
     return f"{boundary}+{minute - boundary}′" if boundary is not None and minute > boundary else f"{minute}′"
 
 
+#: Sem confirmação da fonte há mais que isso, o placar ao vivo é mostrado como parado (o coletor relê a lista a cada 15 a 30 s).
+LIVE_STALE_SECONDS = 120
+
+
 def live_matches(payload: list, allowed_tournament_ids: set | None = None) -> list[dict]:
     out = []
     for item in payload or []:
@@ -521,6 +594,8 @@ def live_matches(payload: list, allowed_tournament_ids: set | None = None) -> li
         from django.utils.dateparse import parse_datetime
         stamp = parse_datetime(item['_live_confirmed_at']) if item.get('_live_confirmed_at') else None
         row["live_time"] = live_clock(item, now=stamp.timestamp() if stamp else None)
+        row["live_confirmed_at"] = item.get('_live_confirmed_at')
+        row["live_stale"] = bool(stamp) and (datetime.now(dt_timezone.utc) - stamp).total_seconds() > LIVE_STALE_SECONDS
         out.append(row)
     return out
 
@@ -663,6 +738,8 @@ def match_bundle(event: dict, statistics: list, lineups: dict, incidents: list) 
         "date": _iso(event.get("startTimestamp")),
         "matchday": (event.get("roundInfo") or {}).get("round") or 0,
         "status": _match_status(event.get("status")),
+        "postponed": is_postponed_like((event.get("status") or {}).get("type"), event.get("id")),
+        "walkover": walkover_payload(event.get("id")),
         "home_formation": (lineups.get("home") or {}).get("formation"),
         "away_formation": (lineups.get("away") or {}).get("formation"),
         "referee_name": (event.get("referee") or {}).get("name"),

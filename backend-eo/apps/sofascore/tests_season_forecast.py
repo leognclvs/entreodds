@@ -210,3 +210,113 @@ class SeasonForecastTests(TestCase):
         cache.clear()
         with patch('apps.sofascore.season_forecast.simulate', side_effect=AssertionError('Should reuse the shared Neon result')):
             self.assertEqual(forecast(self.league)['teams'], result['teams'])
+
+
+class FastCacheTests(SeasonForecastTests):
+    """Cache rápido do resultado (chave barata, consultada antes das consultas pesadas). Herdar a classe repete os testes antigos com a chave nova."""
+
+    def calls(self, **kwargs):
+        from apps.sofascore import season_forecast as module
+        with patch('apps.sofascore.season_forecast.simulate', side_effect=module.simulate) as sim:
+            result = forecast(self.league, **kwargs)
+        return result, sim.call_count
+
+    def finished(self, hg=1, ag=0):
+        return c.Match.objects.create(competition=self.competition, season=self.season, home_team=self.teams[0], away_team=self.teams[1], home_team_name='Team 0',
+                                      away_team_name='Team 1', home_score=hg, away_score=ag, status='finished', date=timezone.now() - timedelta(days=2), sofascore_id=5001)
+
+    def test_identical_call_is_served_from_cache_with_few_queries(self):
+        _, first = self.calls()
+        self.assertEqual(first, 1)
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        with CaptureQueriesContext(connection) as queries:   # jogos encerrados, carimbos da fonte e jogo ao vivo: sem as consultas pesadas
+            result, again = self.calls()
+        self.assertLessEqual(len(queries), 4, [q['sql'][:70] for q in queries.captured_queries])
+        self.assertEqual(again, 0)
+        self.assertTrue(result['available'])
+
+    def test_new_final_result_invalidates_and_recalculates(self):
+        before, _ = self.calls()
+        self.assertEqual(before['remaining_matches'], 2)
+        self.finished()
+        after, recalculated = self.calls()
+        self.assertEqual(recalculated, 1)
+        self.assertEqual(after['remaining_matches'], 1)
+
+    def test_corrected_score_with_same_count_invalidates(self):
+        game = self.finished(1, 0)
+        _, first = self.calls()
+        self.assertEqual(first, 1)
+        game.home_score = 3
+        game.save()
+        _, again = self.calls()
+        self.assertEqual(again, 1)                           # mesmo nº de jogos e mesma data, mas a soma de gols mudou
+
+    def test_changed_live_game_invalidates_but_same_score_does_not(self):
+        self.live_snapshot(home=1, away=0, minute=50)
+        _, first = self.calls()
+        self.assertEqual(first, 1)
+        self.live_snapshot(home=1, away=0, minute=50)        # mesma confirmação do mesmo placar
+        _, same = self.calls()
+        self.assertEqual(same, 0)
+        self.live_snapshot(home=1, away=1, minute=50)        # gol
+        _, goal = self.calls()
+        self.assertEqual(goal, 1)
+
+    def test_new_standings_fetch_invalidates_the_fast_key_and_refreshes_the_stamp(self):
+        from apps.sofascore.season_forecast import fast_cache_key
+        first, _ = self.calls()
+        key_before = fast_cache_key(self.league, None)[0]
+        self.source.fetched_at = timezone.now() + timedelta(seconds=5)
+        self.source.save()
+        self.assertNotEqual(fast_cache_key(self.league, None)[0], key_before)       # a chave rápida muda
+        again, simulated = self.calls()
+        self.assertEqual(simulated, 0)                                              # mesmos dados: a simulação do cache lento é reaproveitada
+        self.assertNotEqual(again['fetched_at'], first['fetched_at'])               # e o carimbo da fonte é o novo
+
+    def test_rule_edit_invalidates_the_fast_cache(self):
+        self.calls()
+        c.CompetitionRule.objects.create(competition=self.competition, season=self.season, rule_type='promotion_playoff', position_from=1, position_to=1, description='Novo')
+        _, again = self.calls()
+        self.assertEqual(again, 1)
+
+    def test_scenario_scores_have_their_own_cache_entries(self):
+        scheduled = c.Match.objects.create(competition=self.competition, season=self.season, home_team=self.teams[0], away_team=self.teams[1], home_team_name='Team 0',
+                                           away_team_name='Team 1', status='scheduled', date=timezone.now() + timedelta(days=2), sofascore_id=5002)
+        base, n0 = self.calls(scenario_scores={}, persist=False)
+        _, n1 = self.calls(scenario_scores={str(scheduled.pk): [2, 0]}, persist=False)
+        _, n2 = self.calls(scenario_scores={str(scheduled.pk): [2, 0]}, persist=False)
+        _, n3 = self.calls(scenario_scores={str(scheduled.pk): [0, 3]}, persist=False)
+        self.assertEqual((n0, n1, n2, n3), (1, 1, 0, 1))
+
+    def test_validity_is_300_seconds(self):
+        self.calls()
+        key, _ = __import__('apps.sofascore.season_forecast', fromlist=['x']).fast_cache_key(self.league, None)
+        self.assertIsNotNone(cache.get(key))
+        from apps.sofascore.season_forecast import FAST_CACHE_SECONDS
+        self.assertEqual(FAST_CACHE_SECONDS, 300)
+
+
+class SimulationCountTests(SeasonForecastTests):
+    """Cenários do Studio usam 10.000 simulações; a projeção pública segue em 3.000; as chaves de cache distinguem os dois (nenhum resultado antigo é servido)."""
+
+    def test_scenario_uses_10000_and_public_forecast_keeps_3000(self):
+        from apps.sofascore.season_forecast import SCENARIO_SIMULATIONS, DEFAULT_SIMULATIONS
+        self.assertEqual((SCENARIO_SIMULATIONS, DEFAULT_SIMULATIONS), (10000, 3000))
+        scenario = forecast(self.league, scenario_scores={}, persist=False)
+        public = forecast(self.league)
+        self.assertEqual((scenario['simulations'], public['simulations']), (10000, 3000))
+
+    def test_cache_keys_distinguish_3000_from_10000(self):
+        from apps.sofascore.season_forecast import fast_cache_key
+        self.assertNotEqual(fast_cache_key(self.league, {}, 3000)[0], fast_cache_key(self.league, {}, 10000)[0])
+        self.assertNotEqual(fast_cache_key(self.league, None)[0], fast_cache_key(self.league, {})[0])      # padrões: 3.000 x 10.000
+
+    def test_old_3000_result_is_not_served_for_a_10000_request(self):
+        from apps.sofascore import season_forecast as module
+        with patch.object(module, 'SCENARIO_SIMULATIONS', 3000):
+            old = forecast(self.league, scenario_scores={}, persist=False)
+        self.assertEqual(old['simulations'], 3000)
+        new = forecast(self.league, scenario_scores={}, persist=False)         # constante de volta a 10.000: precisa recalcular
+        self.assertEqual(new['simulations'], 10000)

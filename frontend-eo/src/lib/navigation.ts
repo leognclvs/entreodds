@@ -11,6 +11,7 @@
  *   recentralizam sozinhos, e um link "Home" aparece separado à esquerda
  *   para voltar à página inicial.
  */
+
 export const NAV_LINKS = [
   { to: "/noticias", label: "Notícias" },
   { to: "/analises", label: "Análises" },

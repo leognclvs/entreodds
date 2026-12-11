@@ -3,7 +3,8 @@ from collections import Counter
 import math
 import random
 
-MODEL_VERSION = '4-live-conditioned-gamma-poisson'
+MODEL_VERSION = '5-live-conditioned-gamma-poisson-fixture-proofs'
+PROOFS_VERSION = '2-consistent-fixture-bounds'
 PRIOR_GAMES = 6
 
 
@@ -116,10 +117,17 @@ def rank_groups(rows, results, criteria, *, h2h_two_only=False):
     return groups
 
 
-def simulate(standings, results, remaining, columns, criteria, *, simulations=3000, seed=0, h2h_two_only=False, live_games=None):
+def simulate(standings, results, remaining, columns, criteria, *, simulations=3000, seed=0, h2h_two_only=False, live_games=None, resolver=None):
+    """`resolver` (opcional): objeto chamável `resolver(order) -> {id_da_coluna: {índices}}` com atributo `ids`; as colunas com esses ids
+    não usam faixas fixas de posição, e sim a regra aplicada à tabela final de cada simulação (ex.: vagas que dependem de títulos em outras
+    competições). Empates remanescentes, nesse caso, são desfeitos por sorteio (sem sorteio quando não há `resolver`)."""
     rng = random.Random(seed)
+    policy_ids = set(getattr(resolver, 'ids', ())) if resolver else set()
     model = fit_strengths(standings, results)
     totals = [Counter() for _ in standings]
+    for total in totals:
+        for column_id in policy_ids:
+            total[column_id] += 0   # todo time tem a chave (0 quando nunca entra): a tela mostra '—' para chave ausente
     unresolved = 0
     count = simulations if remaining else 1
     for _ in range(count):
@@ -149,10 +157,21 @@ def simulate(standings, results, remaining, columns, criteria, *, simulations=30
             if len(group) > 1:
                 unresolved += 1
             for column in columns:
+                if column['id'] in policy_ids:
+                    continue
                 share = len(slots.intersection(column['positions'])) / len(group)
                 for i in group:
                     totals[i][column['id']] += share
             position += len(group)
+        if resolver:
+            order = []
+            for group in groups:
+                group = list(group)
+                rng.shuffle(group)
+                order.extend(group)
+            for column_id, members in resolver(order).items():
+                for i in members:
+                    totals[i][column_id] += 1
     return [{k: v / count for k, v in total.items()} for total in totals], unresolved
 
 
@@ -162,6 +181,142 @@ def remaining_point_limits(standings, remaining):
     return [dict(games_remaining=games[i], points_current=s['points'],
                  points_remaining=3 * games[i], points_maximum=s['points'] + 3 * games[i])
             for i, s in enumerate(standings)]
+
+
+def worst_position_by_fixtures(standings, remaining, index, *, use_wins=True, max_coupled=10):
+    """Pior posição final possível de `index`, considerando COMBINAÇÕES de resultados entre os jogos restantes (que as cotas de pontos de
+    `mathematical_certainties` ignoram). `index` perde tudo; quem o enfrenta vence; empate em pontos (e em vitórias, se `use_wins`) conta contra
+    ele (saldo de gols/demais critérios não são previsíveis). Jogos entre dois clubes que ainda podem alcançá-lo são enumerados (3 resultados);
+    nos demais, o clube que ainda pode alcançá-lo vence. Devolve None se houver jogos acoplados demais para enumerar."""
+    import itertools
+    n = len(standings)
+    pts = [r['points'] for r in standings]
+    wins = [r.get('wins', 0) for r in standings] if use_wins else [0] * n
+    sx, wx = pts[index], wins[index]
+    p, w = list(pts), list(wins)
+    for h, a in remaining:
+        if index in (h, a):
+            o = a if h == index else h
+            p[o] += 3
+            w[o] += 1
+    def already(i):
+        return p[i] > sx or (p[i] == sx and w[i] >= wx)
+    def ceiling(i):
+        return p[i] + 3 * sum(1 for h, a in remaining if i in (h, a) and index not in (h, a))
+    def open_(i):
+        return i != index and not already(i) and ceiling(i) >= sx
+    coupled = []
+    for h, a in remaining:
+        if index in (h, a):
+            continue
+        oh, oa = open_(h), open_(a)
+        if oh and oa:
+            coupled.append((h, a))
+        elif oh:
+            p[h] += 3
+            w[h] += 1
+        elif oa:
+            p[a] += 3
+            w[a] += 1
+    if len(coupled) > max_coupled:
+        return None
+    worst = 0
+    for outcome in itertools.product((0, 1, 2), repeat=len(coupled)):
+        pp, ww = list(p), list(w)
+        for (h, a), r in zip(coupled, outcome):
+            if r == 0:
+                pp[h] += 3
+                ww[h] += 1
+            elif r == 1:
+                pp[h] += 1
+                pp[a] += 1
+            else:
+                pp[a] += 3
+                ww[a] += 1
+        above = sum(1 for i in range(n) if i != index and (pp[i] > sx or (pp[i] == sx and ww[i] >= wx)))
+        worst = max(worst, above + 1)
+    return worst
+
+
+def best_position_by_fixtures(standings, remaining, index, *, use_wins=True, max_coupled=10):
+    """Melhor posição final possível de `index` considerando combinações de resultados: ele vence tudo, quem o enfrenta perde; empate em pontos
+    (e em vitórias) conta a favor dele (otimista); clubes que já estão à frente ficam à frente; entre dois clubes que ainda podem alcançá-lo os
+    resultados são enumerados, e nos demais jogos quem ainda pode alcançá-lo perde. Devolve None se houver jogos acoplados demais."""
+    import itertools
+    n = len(standings)
+    pts = [r['points'] for r in standings]
+    wins = [r.get('wins', 0) for r in standings] if use_wins else [0] * n
+    p, w = list(pts), list(wins)
+    for h, a in remaining:
+        if index in (h, a):
+            if h == index:
+                p[h] += 3
+                w[h] += 1
+            else:
+                p[a] += 3
+                w[a] += 1
+    sx, wx = p[index], w[index]
+
+    def ahead(i, pp, ww):
+        return pp[i] > sx or (pp[i] == sx and ww[i] > wx)
+
+    def ceiling(i):
+        return p[i] + 3 * sum(1 for h, a in remaining if i in (h, a) and index not in (h, a))
+
+    def open_(i):
+        return i != index and not ahead(i, p, w) and ceiling(i) >= sx
+    coupled = [(h, a) for h, a in remaining if index not in (h, a) and open_(h) and open_(a)]
+    if len(coupled) > max_coupled:
+        return None
+    best = n
+    for outcome in itertools.product((0, 1, 2), repeat=len(coupled)):
+        pp, ww = list(p), list(w)
+        for (h, a), r in zip(coupled, outcome):
+            if r == 0:
+                pp[h] += 3
+                ww[h] += 1
+            elif r == 1:
+                pp[h] += 1
+                pp[a] += 1
+            else:
+                pp[a] += 3
+                ww[a] += 1
+        best = min(best, sum(1 for i in range(n) if i != index and ahead(i, pp, ww)) + 1)
+    return best
+
+
+def refine_with_fixtures(standings, remaining, columns, certainties, criteria):
+    """Refina limites das provas existentes e acrescenta provas de 0%/100% por combinação de
+    resultados (quem joga contra quem). Só vale com pontos e vitórias como 1º e 2º critérios. `certainties`: lista (um dict por clube)."""
+    if list(criteria[:2]) != ['points', 'wins']:
+        return certainties
+    for i, proofs in enumerate(certainties):
+        best = best_position_by_fixtures(standings, remaining, i)
+        worst = worst_position_by_fixtures(standings, remaining, i)
+        if best is None or worst is None:
+            continue
+        # As provas individuais continuam válidas, mas seus limites mais largos
+        # não podem sobreviver nos tooltips após considerar os confrontos.
+        for proof in proofs.values():
+            best = max(best, proof['best_position'])
+            worst = min(worst, proof['worst_position'])
+        for proof in proofs.values():
+            proof.update(best_position=best, worst_position=worst,
+                         reason=f'Considerando os confrontos restantes e os critérios de desempate, a posição final só pode ficar entre {best}º e {worst}º; esta faixa comprova o resultado desta coluna.')
+        span = set(range(best, worst + 1))
+        for column in columns:
+            if column['id'] in proofs or 'positions' not in column:
+                continue
+            target = set(column['positions'])
+            if not target & span:
+                value, why = 0, 'não alcança nenhuma das posições desta coluna'
+            elif span <= target:
+                value, why = 1, 'termina sempre dentro das posições desta coluna'
+            else:
+                continue
+            proofs[column['id']] = dict(value=value, best_position=best, worst_position=worst,
+                                        reason=f'Considerando quem joga contra quem (perder tudo com os adversários favoráveis, ou vencer tudo com os adversários desfavoráveis), a posição final só pode ficar entre {best}º e {worst}º e {why}.')
+    return certainties
 
 
 def mathematical_certainties(standings, results, remaining, columns, criteria, *, h2h_two_only=False):

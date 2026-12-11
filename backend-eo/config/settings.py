@@ -168,6 +168,8 @@ PUBLIC_CACHE_SECONDS = env.int("PUBLIC_CACHE_SECONDS", default=30)
 # Nome de exibição por torneio (ID do Sofascore). A coleta e as telas usam este nome no lugar do da fonte.
 # Pedidos por segundo ao Sofascore (1 = padrão seguro). Ao primeiro bloqueio o processo volta sozinho para 1.
 SOFASCORE_REQUESTS_PER_SECOND = env.float("SOFASCORE_REQUESTS_PER_SECOND", default=1.0)
+# Controle opcional por processo, usado na coleta finita para testar 1/2 pedidos/s.
+SOFASCORE_RATE_CONTROL_FILE = env("SOFASCORE_RATE_CONTROL_FILE", default="")
 COMPETITION_NAME_OVERRIDES = {
     325: "Brasileirão Série A", 390: "Brasileirão Série B", 1281: "Brasileirão Série C", 10326: "Brasileirão Série D",
     19: "FA Cup", 21: "EFL Cup", 217: "DFB Pokal", 336: "Taça de Portugal",

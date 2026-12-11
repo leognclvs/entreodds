@@ -242,6 +242,9 @@ class MatchPredictionView(APIView):
     def get(self, request, pk):
         match = get_object_or_404(Match, pk=pk)
         previsao = gerar_previsao_partida(match)
+        if previsao is not None:
+            from . import hibrido        # chave PREDICTION_EXACT_SCORE_ENGINE; desligada = nada muda
+            previsao = hibrido.aplicar_placar_exato(previsao, match.competition_id, match.date)
         if previsao is None:
             return Response(
                 {"detail": f"Histórico insuficiente para gerar uma previsão (mínimo {self.MINIMO_PARTIDAS} partidas encerradas de cada time)."},
@@ -265,6 +268,7 @@ class MatchPredictionView(APIView):
                         {"label": o.label, "probability": o.probability, "fair_odd": o.fair_odd}
                         for o in mkt.outcomes
                     ],
+                    **({"model": mkt.model} if getattr(mkt, "model", None) else {}),
                 }
                 for mkt in previsao.markets
             ],

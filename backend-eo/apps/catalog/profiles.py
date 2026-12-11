@@ -11,7 +11,7 @@ from rest_framework.views import APIView
 
 from . import models as c
 from .visibility import hide_superseded
-from .metrics import aggregate, metric, periods, player_metrics, team_metrics
+from .metrics import aggregate, metric, number, periods, player_metrics, team_metrics
 from .premier_league import match_event
 from .serializers import PlayerSerializer, TeamSerializer
 from apps.sofascore.transform import fixtures
@@ -104,6 +104,8 @@ class ProfileView(APIView):
     def get(self, request, kind, identifier):
         if kind not in {"players", "teams", "referees"}:
             raise ValidationError("Tipo de perfil inválido.")
+        from apps.studio.analysis import load_event_stats        # importação tardia: o Studio importa este módulo
+        from apps.studio.zeros import fill_player, fill_team
         base = selected_matches().select_related("season__competition", "home_team", "away_team")
         obj = None
         memberships = []
@@ -115,7 +117,8 @@ class ProfileView(APIView):
             rows = rows.filter(match__in=filter_matches(base, request.query_params))
             entity = {**PlayerSerializer(obj, context={"request": request}).data, "kind": "player", "team_name": obj.team.name if obj.team else None,
                       "slug": slug_for(obj), "team_route": slug_for(obj.team) if obj.team else None}
-            observations = [(r.match, player_metrics(r)) for r in rows if r.is_starter or r.minutes_played > 0 or r.extra_stats.get("minutesPlayed", 0) > 0]
+            observations = [(r.match, fill_player(r, player_metrics(r), number((r.extra_stats or {}).get("minutesPlayed", r.minutes_played)) or 0))     # contagem validada ausente = 0 (docs/CALCULOS.md 9.10)
+                            for r in rows if r.is_starter or r.minutes_played > 0 or r.extra_stats.get("minutesPlayed", 0) > 0]
             matches = [m for m, _ in observations]
         elif kind == "teams":
             obj = resolve(c.Team.objects.all(), identifier)
@@ -124,7 +127,9 @@ class ProfileView(APIView):
             available = context_options(memberships + [m.season for m in base])
             matches = list(filter_matches(base, request.query_params).order_by("date"))
             entity = {**TeamSerializer(obj, context={"request": request}).data, "kind": "team", "slug": slug_for(obj)}
-            observations = [(m, team_metrics(m, "home" if m.home_team_id == obj.pk else "away")) for m in matches if m.status == "finished"]
+            finished = [m for m in matches if m.status == "finished"]
+            stats_cache = load_event_stats(finished)                  # em lote: 1 consulta por 500 jogos (antes: 1 por jogo e por lado)
+            observations = [(m, fill_team(m, team_metrics(m, "home" if m.home_team_id == obj.pk else "away", stats_cache), stats_cache)) for m in finished]
         else:
             base = base.filter(referee_name__iexact=identifier)
             if not base.exists():

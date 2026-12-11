@@ -7,7 +7,22 @@ SEM remarcação continua visível.
 """
 from django.db.models import Exists, OuterRef, Q
 
-_POSTPONED = Q(source_coverage__provider_status__type="postponed")
+from .decreed import DECREED_RESULTS
+
+# Partida CANCELADA no provedor ("canceled") recebe o MESMO tratamento da adiada (decisão H53): por padrão, cancelada = adiada.
+# Exceções (cancelamento definitivo, W.O., jogo anulado ou abandonado que não será remarcado): ids Sofascore listados aqui; essas partidas
+# deixam de ser tratadas como adiadas. Lista vazia = todas as canceladas valem como adiadas. Para reverter a regra inteira, esvazie
+# POSTPONED_LIKE_TYPES e deixe só "postponed".
+POSTPONED_LIKE_TYPES = ("postponed", "canceled", "cancelled")
+DEFINITIVE_CANCELLATION_IDS = frozenset()      # ex.: frozenset({16421065})
+
+# Partida com resultado decretado (W.O., ver decreed.py) também não é "adiada": a tela mostra o resultado decretado.
+_POSTPONED = Q(source_coverage__provider_status__type__in=POSTPONED_LIKE_TYPES) & ~Q(sofascore_id__in=DEFINITIVE_CANCELLATION_IDS | frozenset(DECREED_RESULTS))
+
+
+def is_postponed_like(status_type, sofascore_id=None):
+    """Adiada ou cancelada (sem exceção por id): a tela mostra "Adiada" no lugar de "Agendada". Só apresentação."""
+    return status_type in POSTPONED_LIKE_TYPES and sofascore_id not in DEFINITIVE_CANCELLATION_IDS and sofascore_id not in DECREED_RESULTS
 
 
 def hide_superseded(queryset):
@@ -26,6 +41,6 @@ def hide_superseded_events(events):
                 (ev.get("homeTeam") or {}).get("id"), (ev.get("awayTeam") or {}).get("id"), (ev.get("roundInfo") or {}).get("round"))
 
     def postponed(ev):
-        return (ev.get("status") or {}).get("type") == "postponed"
+        return (ev.get("status") or {}).get("type") in POSTPONED_LIKE_TYPES and ev.get("id") not in DEFINITIVE_CANCELLATION_IDS and ev.get("id") not in DECREED_RESULTS
     played = {ident(ev) for ev in events or [] if not postponed(ev)}
     return [ev for ev in events or [] if not (postponed(ev) and ident(ev) in played)]

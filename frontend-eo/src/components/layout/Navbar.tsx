@@ -1,11 +1,12 @@
 import { clsx } from "clsx";
-import { ChevronDown, Crown, LayoutDashboard, LogOut, Menu, Moon, Rss, Search, Sun, Settings, ShoppingBag, Sliders, User, Users, X } from "lucide-react";
+import { ChevronDown, Crown, LayoutDashboard, LogOut, Menu, Moon, Rss, Search, Sun, Settings, ShoppingBag, User, Users, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import { SearchModal } from "@/components/layout/SearchModal";
 import { useAuth } from "@/hooks/useAuth";
 import { useTheme } from "@/hooks/useTheme";
+import { legacyPagesEnabled } from "@/config/productFeatures";
 import { isAdminEmail } from "@/lib/adminAccess";
 import { NAV_LINKS } from "@/lib/navigation";
 
@@ -111,7 +112,6 @@ export function Navbar() {
             >
               <Search className="h-4 w-4" />
               Buscar
-              <kbd className="rounded border border-stone-300 px-1.5 py-0.5 text-[10px] text-stone-400">Ctrl K</kbd>
             </button>
 
             <button
@@ -152,12 +152,11 @@ export function Navbar() {
                     <Link to="/feed" className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">
                       <Rss className="h-4 w-4" /> Feed
                     </Link>
+                    {legacyPagesEnabled && (
                     <Link to="/comunidade" className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">
                       <Users className="h-4 w-4" /> Comunidade
                     </Link>
-                    <Link to="/ferramentas" className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">
-                      <Sliders className="h-4 w-4" /> Minhas Ferramentas
-                    </Link>
+                    )}
                     <Link to="/premium" className="flex items-center gap-2 px-4 py-2 text-sm text-amber-700 hover:bg-stone-100">
                       <Crown className="h-4 w-4" /> Assinatura Premium
                     </Link>
@@ -236,12 +235,11 @@ export function Navbar() {
                 <Link to="/feed" className="flex items-center gap-2 px-2 py-1 text-sm font-semibold text-stone-600">
                   <Rss className="h-4 w-4" /> Feed
                 </Link>
+                {legacyPagesEnabled && (
                 <Link to="/comunidade" className="flex items-center gap-2 px-2 py-1 text-sm font-semibold text-stone-600">
                   <Users className="h-4 w-4" /> Comunidade
                 </Link>
-                <Link to="/ferramentas" className="flex items-center gap-2 px-2 py-1 text-sm font-semibold text-stone-600">
-                  <Sliders className="h-4 w-4" /> Minhas Ferramentas
-                </Link>
+                )}
                 <Link to="/premium" className="flex items-center gap-2 px-2 py-1 text-sm font-semibold text-amber-700">
                   <Crown className="h-4 w-4" /> Assinatura Premium
                 </Link>

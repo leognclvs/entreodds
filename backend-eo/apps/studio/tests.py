@@ -316,6 +316,24 @@ class StudioTests(TestCase):
         with self.assertRaises(ValidationError):
             forecast(self.league, scenario_scores={'foreign': [0, 0]}, persist=False)
 
+    def test_scenario_fixture_list_hides_played_pairs_and_old_duplicates(self):
+        # Remarcação: o mesmo confronto já disputado continua "agendado" com data antiga; e uma duplicata mais antiga do jogo ainda a disputar.
+        def jogo(home, away, status, days, sid):
+            return c.Match.objects.create(competition=self.competition, season=self.season, home_team=home, away_team=away, home_team_name=home.name,
+                                          away_team_name=away.name, date=timezone.now()+timedelta(days=days), status=status, sofascore_id=sid,
+                                          home_score=1 if status == 'finished' else 0, away_score=0)
+        jogo(self.away, self.home, 'finished', -10, 201)
+        velho = jogo(self.away, self.home, 'scheduled', -40, 202)     # confronto já disputado, resto de remarcação
+        antigo = jogo(self.home, self.away, 'scheduled', 5, 203)      # duplicata do jogo restante (self.game)
+        data = self.client.get('/api/studio/options/', {'league': 'estudo'}).data
+        ids = [f['id'] for f in data['fixtures']]
+        self.assertNotIn(str(velho.pk), ids)
+        self.assertEqual(len(ids), 1)
+        self.assertEqual(len(data['fixtures']), 1)
+        # Todo jogo oferecido é aceito pela projeção.
+        ApiCache.objects.create(cache_key='standings:999:888', kind='standings', fetched_at=timezone.now(), payload=[{'rows': [dict(position=i+1, team={'id': t.sofascore_id, 'name': t.name}, matches=1, points=3 if i else 0, wins=int(bool(i)), scoresFor=1 if i else 0, scoresAgainst=0 if i else 1) for i, t in enumerate((self.home, self.away))]}])
+        self.assertTrue(forecast(self.league, scenario_scores={str(ids[0]): [1, 1]}, persist=False)['available'])
+
     def test_staff_can_prepare_publish_and_read_round_without_public_activation(self):
         self.client.force_authenticate(self.staff)
         with override_settings(HONOR_LEAGUE_ENABLED=False):

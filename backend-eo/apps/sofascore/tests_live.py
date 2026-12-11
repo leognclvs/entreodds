@@ -47,14 +47,14 @@ class LiveScoresTests(TestCase):
     def test_global_live_response_is_filtered_before_it_can_be_persisted(self):
         from .json_client import read
         payload = {"events": [event(), event(2, season=1), event(3, tournament=325)]}
-        with patch("apps.sofascore.json_client.requests.get", return_value=SimpleNamespace(status_code=200, json=lambda: payload)), patch("apps.sofascore.json_client.time.sleep"):
+        with patch("apps.sofascore.json_client._request", return_value=SimpleNamespace(status_code=200, json=lambda: payload)), patch("apps.sofascore.json_client.time.sleep"):
             result = read("/sport/football/events/live")
         self.assertEqual([game["id"] for game in result["events"]], [1])
 
     def test_invalid_live_response_cannot_be_treated_as_an_empty_success(self):
         from .json_client import read
         from .public_pages import Unavailable
-        with patch("apps.sofascore.json_client.requests.get", return_value=SimpleNamespace(status_code=200, json=lambda: {"error": "unavailable"})), patch("apps.sofascore.json_client.time.sleep"):
+        with patch("apps.sofascore.json_client._request", return_value=SimpleNamespace(status_code=200, json=lambda: {"error": "unavailable"})), patch("apps.sofascore.json_client.time.sleep"):
             with self.assertRaises(Unavailable):
                 read("/sport/football/events/live")
 

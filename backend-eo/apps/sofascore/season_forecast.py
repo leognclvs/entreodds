@@ -3,13 +3,16 @@ from collections import Counter
 import hashlib
 import json
 import math
+from datetime import datetime
 from django.core.cache import cache
+from django.db.models import Count, Max, Sum
 from django.utils import timezone
 from apps.catalog import models as c
 from apps.catalog.standings import resolve_season_rules
-from apps.predictions.season_forecast import simulate, mathematical_certainties, remaining_point_limits, MODEL_VERSION
+from apps.predictions.season_forecast import simulate, mathematical_certainties, remaining_point_limits, refine_with_fixtures, MODEL_VERSION, PROOFS_VERSION
 from .models import ApiCache
 from .transform import standings as present_standings, _zone
+from . import qualification
 
 
 def live_forecast_games(league):
@@ -37,11 +40,53 @@ def live_forecast_revision(games):
     # Refreshing the same source score must not trigger another 3,000 simulations.
     return [{key: game[key] for key in ('event_id', 'home_id', 'away_id', 'home_score', 'away_score', 'remaining_minutes', 'clock_known')} for game in games]
 
+FAST_CACHE_SECONDS = 300
+# Simulações: 3.000 na projeção pública e no worker; 10.000 nos cenários do Studio (decisão H52: erro de Monte Carlo de ±1,0 p.p. perto de 50%, em vez de ±1,8).
+DEFAULT_SIMULATIONS = 3000
+SCENARIO_SIMULATIONS = 10000
+RULES_REVISION_KEY = 'season-forecast-rules-revision'
+
+
+def bump_rules_revision(**_kwargs):
+    """Sinal de salvar/excluir regras, formato e ajustes: muda a revisão que entra na chave rápida. O cache é por processo: em outro processo
+    a edição só vale quando o resultado guardado vence (no máximo 300 s)."""
+    cache.set(RULES_REVISION_KEY, timezone.now().timestamp(), None)
+
+
+def fast_cache_key(league, scenario_scores, simulations=None):
+    """Chave BARATA do resultado completo, consultada antes das consultas pesadas (≈ 4 consultas simples em vez de ≈ 8 e da tabela inteira).
+    Muda quando: sai um resultado novo ou um placar é corrigido (nº, data do último e soma de gols dos jogos encerrados), a classificação da fonte
+    é atualizada (hora da coleta), muda o jogo ao vivo (placar, tempo restante, jogos) ou mudam os placares hipotéticos do cenário.
+    Devolve (chave, jogos ao vivo lidos), para o chamador não repetir a leitura."""
+    live = live_forecast_games(league)
+    finished = c.Match.objects.filter(competition__sofascore_id=league.tournament_id, season__sofascore_id=league.season_id, status='finished').aggregate(
+        n=Count('pk'), last=Max('date'), home=Sum('home_score'), away=Sum('away_score'))
+    sources = dict(ApiCache.objects.filter(cache_key__in=[f'standings:{league.tournament_id}:{league.season_id}', 'premier-official:96668']).values_list('cache_key', 'fetched_at'))
+    scenario = None if scenario_scores is None else sorted((str(k), list(v)) for k, v in scenario_scores.items())
+    simulations = simulations or (SCENARIO_SIMULATIONS if scenario_scores is not None else DEFAULT_SIMULATIONS)
+    raw = json.dumps([MODEL_VERSION, PROOFS_VERSION, simulations, league.tournament_id, league.season_id, finished, sources, live_forecast_revision(live), scenario, cache.get(RULES_REVISION_KEY)], sort_keys=True, default=str)
+    return f'season-forecast-fast:{MODEL_VERSION}:{hashlib.sha256(raw.encode()).hexdigest()}', live
+
+
+def from_fast_cache(hit, live):
+    """Resultado guardado, com os campos que dependem do relógio refeitos (carimbo ao vivo confirmado e `stale`)."""
+    out = dict(hit['output'])
+    ids = set(hit['live_ids'])
+    out['live_updated_at'] = max((game['confirmed_at'] for game in live if game['event_id'] in ids), default=None)
+    fetched = out.get('fetched_at')
+    out['stale'] = not fetched or (timezone.now() - datetime.fromisoformat(fetched)).total_seconds() > 1800
+    return out
+
+
 CBF_A = 'https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2026_c984f8cf05.pdf'
 CBF_B = 'https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_B_2026_85d55b9f72.pdf'
 # Edition-specific defaults. Admin configuration takes precedence.
 PROFILES = {
-    (325, 87678): dict(round_robin_legs=2, tiebreak_criteria=['points', 'wins', 'goal_diff', 'goals_for', 'h2h_points', 'h2h_goal_diff'], h2h_two_only=True, regulation_url=CBF_A),
+    # Vagas à Libertadores/Sul-Americana 2027 pela regra do REC (Art. 6º a 8º), aplicada a cada tabela simulada (ver `qualification.py`).
+    # `copa_finalists`: ids Sofascore dos finalistas da Copa do Brasil 2026 (Grêmio e Palmeiras). `libertadores_winner` e `sudamericana_winner`
+    # (id do time brasileiro campeão, ou None = cenário-base sem título continental brasileiro) podem ser sobrescritos em `Season.format_config`.
+    (325, 87678): dict(round_robin_legs=2, tiebreak_criteria=['points', 'wins', 'goal_diff', 'goals_for', 'h2h_points', 'h2h_goal_diff'], h2h_two_only=True, regulation_url=CBF_A,
+                       qualification=dict(policy=qualification.POLICY_NAME, copa_finalists=['5926', '1963'], libertadores_winner=None, sudamericana_winner=None, relegated=4, devolve_rebaixado=False, finalista_desloca_sula=False)),
     (390, 89840): dict(round_robin_legs=2, tiebreak_criteria=['points', 'wins', 'goal_diff', 'goals_for', 'h2h_goal_diff'], h2h_two_only=True, regulation_url=CBF_B),
     (17, 96668): dict(round_robin_legs=2, tiebreak_criteria=['points', 'goal_diff', 'goals_for', 'h2h_points', 'h2h_away_goals']),
     (35, 97464): dict(round_robin_legs=2, tiebreak_criteria=['points', 'goal_diff', 'goals_for', 'h2h_goal_diff', 'h2h_away_goals', 'away_goals'], regulation_url='https://media.dfl.de/sites/2/2026/06/Spielordnung-SpOL-2026-06-11-Stand.pdf'),
@@ -78,10 +123,95 @@ def zone_columns(competition, season, payload, n):
     return columns
 
 
+def qualification_columns(n):
+    """Colunas da Série A com vagas pela regra do regulamento. `positions` é só informativo (faixas-base da liga): o cálculo usa a regra por simulação."""
+    colors = {text: _zone(text)[0] for text in ('Copa Libertadores', 'Copa Libertadores Qualification', 'Copa Sudamericana', 'Relegation')}
+    return [dict(id='champion', label='Campeão', positions=[1], color='#b8860b', kind='champion'),
+            dict(id=qualification.GROUPS, label='Libertadores', positions=[1, 2, 3, 4], color=colors['Copa Libertadores'], kind='qualification'),
+            dict(id=qualification.PRE, label='Pré-Libertadores', positions=[5, 6], color=colors['Copa Libertadores Qualification'], kind='qualification'),
+            dict(id=qualification.SULA, label='Sul-Americana', positions=list(range(7, 13)), color=colors['Copa Sudamericana'], kind='qualification'),
+            dict(id='zone-3', label='Rebaixamento direto', positions=list(range(max(1, n - 3), n + 1)), color=colors['Relegation'], kind='source_zone')]
+
+
+#: Faixas da Série A sem campeão continental brasileiro (as mesmas que a fonte pinta).
+AREA_TEXTS = {qualification.GROUPS: 'Copa Libertadores', qualification.PRE: 'Copa Libertadores Qualification',
+              qualification.SULA: 'Copa Sudamericana', qualification.REB: 'Relegation'}
+
+
+def regulation_zones(rows, league):
+    """Pinta a classificação pela regra do regulamento quando há campeão continental BRASILEIRO configurado: as faixas se deslocam e a
+    fonte pode demorar a refletir. Sem título brasileiro (ou em outra liga), devolve as linhas como a fonte mandou."""
+    competition = c.Competition.objects.filter(sofascore_id=league.tournament_id).first()
+    season = c.Season.objects.filter(sofascore_id=league.season_id).first()
+    config = {**PROFILES.get((league.tournament_id, league.season_id), {}), **((competition.format_config or {}) if competition else {}),
+              **((season.format_config or {}) if season else {})}
+    q = config.get('qualification') or {}
+    if q.get('policy') != qualification.POLICY_NAME or not (q.get('libertadores_winner') or q.get('sudamericana_winner')):
+        return rows
+    ordered = sorted(rows, key=lambda row: row.get('position') or 999)
+    try:
+        encerrada = all((row.get('played') or 0) >= 2 * (len(ordered) - 1) for row in ordered)
+        policy = qualification.from_config([row['team_id'] for row in ordered], q)
+        areas = qualification.area_positions(policy, encerrada)
+    except ValueError:
+        return rows
+    zones = {}
+    for column, positions in areas.items():
+        color, text = _zone(AREA_TEXTS[column])
+        zones.update({position: (color, 'Rebaixamento' if column == qualification.REB else text) for position in positions})
+    # O campeão continental brasileiro também é finalista da Copa: a vaga de grupos da Copa passa ao OUTRO finalista, em qualquer posição
+    # da tabela (decisão do usuário, 10/12/2026), desde que ele não esteja no rebaixamento. A posição de um time na lista = índice + 1.
+    if len(policy.continental) == 1 and policy.continental <= set(policy.finalists):
+        position = next(f for f in policy.finalists if f not in policy.continental) + 1
+        if position not in areas[qualification.GROUPS] and position not in areas[qualification.REB]:
+            color, text = _zone(AREA_TEXTS[qualification.GROUPS])
+            zones[position] = (color, f'{text} (vaga da Copa do Brasil)')
+    out = []
+    for position, row in enumerate(ordered, 1):
+        color, text = zones.get(position, (None, None))
+        out.append({**row, 'zone_color': color, 'zone_description': text})
+    return out
+
+
+def faixa(positions):
+    """[1, 2, 3, 4] -> 'do 1º ao 4º'."""
+    if not positions:
+        return 'nenhuma posição'
+    if len(positions) == 1:
+        return f'o {positions[0]}º'
+    if positions == list(range(positions[0], positions[-1] + 1)):
+        return f'do {positions[0]}º ao {positions[-1]}º'
+    return ', '.join(f'{p}º' for p in positions)
+
+
+def qualification_notes(q, rows, columns):
+    """Textos das vagas conforme o cenário configurado: antes das finais continentais, depois delas sem campeão brasileiro, ou com campeão."""
+    by_id = {str(row['team_id']): row.get('team_name') or str(row['team_id']) for row in rows}
+    titles = [f'{by_id[str(q[key])]} campeão da {name} 2026' for key, name in
+              (('libertadores_winner', 'Libertadores'), ('sudamericana_winner', 'Sul-Americana')) if q.get(key) and str(q[key]) in by_id]
+    base = ('Vagas à Libertadores 2027 pelo regulamento da CBF (Art. 6º a 8º): os 4 primeiros vão à fase de grupos; o 5º e o 6º, à preliminar (a Copa do Brasil dá a vaga de grupos a um finalista e a preliminar do outro volta à tabela, porque o Palmeiras já está entre os 4 primeiros). A vaga do Grêmio, finalista da Copa, não depende da posição na tabela: a chance dele de Libertadores é 1 menos a de rebaixamento e ele não disputa a Sul-Americana. Por enquanto o rebaixamento do Grêmio NÃO redistribui a vaga para outros clubes (o cenário ainda não existe); se ele cair de fato, a regra passa a devolver a vaga à tabela. A Sul-Americana é do 7º ao 12º colocado e o Grêmio está fora dessa conta: só entra nela (deslocando a faixa até o 13º) se, no fim do campeonato, ele não cair e terminar dentro da faixa.')
+    if titles:
+        positions = {column['id']: column['positions'] for column in columns}
+        return [f'Vagas à Libertadores 2027 pelo regulamento da CBF (Art. 6º a 8º), com {" e ".join(titles)}: o título continental ocupa uma vaga e libera a vaga nacional, que volta à tabela. Hoje, pela tabela: fase de grupos {faixa(positions[qualification.GROUPS])} (incluindo o campeão continental); preliminar {faixa(positions[qualification.PRE])}; Sul-Americana {faixa(positions[qualification.SULA])}.',
+                'A vaga do Grêmio, finalista da Copa do Brasil, não depende da posição na tabela: a chance dele de Libertadores é 1 menos a de rebaixamento e ele não disputa a Sul-Americana. ' + (
+                    'Se ele cair, perde a vaga e ela volta à tabela: isso já está nas simulações (nelas as faixas descem uma posição). As cores e posições mostradas supõem o Grêmio na Série A até a queda se confirmar.'
+                    if q.get('devolve_rebaixado') else
+                    'Por enquanto o rebaixamento do Grêmio NÃO redistribui a vaga para outros clubes; se ele cair de fato, a regra passa a devolver a vaga à tabela.'),
+                'Se o Grêmio terminar dentro da faixa da Sul-Americana sem cair, ela desce mais uma posição. Esse deslocamento só será aplicado quando se confirmar; até lá, as chances de Sul-Americana dos clubes logo abaixo da faixa estão um pouco subestimadas.']
+    if q.get('continental_definido'):
+        return [base, 'Libertadores e Sul-Americana de 2026 já decididas, sem campeão brasileiro: as vagas pela tabela são as descritas acima.']
+    return [base, 'As colunas de Libertadores, Pré e Sul-Americana supõem o cenário-base: nenhum time brasileiro campeão continental (Libertadores e Sul-Americana de 2026). Um título continental brasileiro libera vagas na tabela e muda esses percentuais.']
+
+
 def forecast(league, *, scenario_scores=None, persist=True):
     from .tournament_forecast import PROFILES as MIXED_PROFILES, forecast_mixed
     if league.tournament_id in MIXED_PROFILES:
         return forecast_mixed(league)
+    simulations = SCENARIO_SIMULATIONS if scenario_scores is not None else DEFAULT_SIMULATIONS
+    fast_key, live_now = fast_cache_key(league, scenario_scores, simulations)
+    fast_hit = cache.get(fast_key)
+    if fast_hit:
+        return from_fast_cache(fast_hit, live_now)
     competition = c.Competition.objects.filter(sofascore_id=league.tournament_id).first()
     season = c.Season.objects.filter(sofascore_id=league.season_id).first()
     if not competition or not season:
@@ -191,7 +321,22 @@ def forecast(league, *, scenario_scores=None, persist=True):
         return dict(available=False, reason='O total de jogos não corresponde ao formato configurado.')
     if config.get('points', {'win': 3, 'draw': 1, 'loss': 0}) != {'win': 3, 'draw': 1, 'loss': 0}:
         return dict(available=False, reason='Este sistema de pontuação ainda não é suportado pelo modelo.')
-    columns = zone_columns(competition, season, source_payload, n)
+    policy = None
+    if (config.get('qualification') or {}).get('policy') == qualification.POLICY_NAME:
+        q = config['qualification']
+        try:
+            policy = qualification.QualificationPolicy([row['team_id'] for row in rows], q.get('copa_finalists') or [], relegated=q.get('relegated', 4),
+                                                       libertadores_winner=q.get('libertadores_winner'), sudamericana_winner=q.get('sudamericana_winner'), devolve_rebaixado=q.get('devolve_rebaixado', False), finalista_desloca_sula=q.get('finalista_desloca_sula', False))
+        except ValueError:
+            return dict(available=False, reason='A configuração das vagas à Libertadores não confere com os times da tabela. Revise o cadastro da temporada.')
+        columns = qualification_columns(n)
+        if policy.continental:
+            # Com campeão continental brasileiro as faixas mudam; `rows` segue a ordem da classificação da fonte.
+            areas = qualification.area_positions(policy, not remaining)
+            columns = [{**column, 'positions': areas[column['id']]} if column['id'] in (qualification.GROUPS, qualification.PRE, qualification.SULA) else column
+                       for column in columns]
+    else:
+        columns = zone_columns(competition, season, source_payload, n)
     live_games = {}
     for game in live_snapshot:
         pair = (index.get(game['home_id']), index.get(game['away_id']))
@@ -231,8 +376,8 @@ def forecast(league, *, scenario_scores=None, persist=True):
         for group in ordered:
             position = len(scenario_table) + 1
             scenario_table.extend(dict(rows[i], position=position) for i in group)
-    baseline_fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, rows, results, remaining, config, columns, scenario_scores is not None], sort_keys=True, default=str).encode()).hexdigest()
-    fingerprint = hashlib.sha256(json.dumps([baseline_fingerprint, live_forecast_revision(live_snapshot)], sort_keys=True).encode()).hexdigest()
+    baseline_fingerprint = hashlib.sha256(json.dumps([MODEL_VERSION, rows, results, remaining, config, columns, scenario_scores is not None] + ([simulations] if simulations != DEFAULT_SIMULATIONS else []) + ([qualification.RULES_VERSION] if policy else []), sort_keys=True, default=str).encode()).hexdigest()
+    fingerprint = hashlib.sha256(json.dumps([baseline_fingerprint, live_forecast_revision(live_snapshot), PROOFS_VERSION], sort_keys=True).encode()).hexdigest()
     key = f'season-forecast:{MODEL_VERSION}:{fingerprint}'
     live_stamp = max((game['confirmed_at'] for game in live_snapshot), default=None)
     metadata = dict(model_version=MODEL_VERSION, experimental=True, live_matches=len(live_snapshot),
@@ -253,22 +398,35 @@ def forecast(league, *, scenario_scores=None, persist=True):
     if stored and stored.payload.get('fingerprint') == fingerprint:
         cache.set(key, stored.payload['data'], 300)
         return decorate(stored.payload['data'])
-    values, unresolved = simulate(rows, results, remaining, columns, criteria, seed=int(baseline_fingerprint[:12], 16), h2h_two_only=config.get('h2h_two_only', False), live_games=live_games)
-    certainties = mathematical_certainties(rows, results, remaining, columns, proof_criteria, h2h_two_only=config.get('h2h_two_only', False))
+    values, unresolved = simulate(rows, results, remaining, columns, criteria, seed=int(baseline_fingerprint[:12], 16), simulations=simulations, h2h_two_only=config.get('h2h_two_only', False), live_games=live_games, resolver=policy)
+    if policy:
+        reb = next(c for c in columns if c['id'] == 'zone-3')
+        aux = [dict(id='aux-top4', positions=[1, 2, 3, 4]), dict(id='aux-gar', positions=list(range(1, policy.guaranteed_depth + 1))), dict(id='aux-s12', positions=list(range(1, policy.depth_sula_atual + 1))), dict(id='aux-grp', positions=list(range(1, policy.depth_grupos + 1))), dict(id='aux-lib', positions=list(range(1, policy.depth_libertadores + 1))),
+               dict(id='aux-sula', positions=list(range(1, policy.depth_sula + 1))), dict(id='aux-reb', positions=reb['positions'])]
+        aux += qualification.champion_proof_columns(policy)
+        proofs_all = mathematical_certainties(rows, results, remaining, columns + aux, proof_criteria, h2h_two_only=config.get('h2h_two_only', False))
+        refine_with_fixtures(rows, remaining, columns + aux, proofs_all, proof_criteria)      # quem joga contra quem (posições exatas)
+        derived = qualification.policy_certainties(rows, proofs_all, policy)
+        certainties = [{**{k: v for k, v in proofs.items() if not k.startswith('aux-') and k not in (qualification.GROUPS, qualification.PRE, qualification.SULA)}, **extra}
+                       for proofs, extra in zip(proofs_all, derived)]
+    else:
+        certainties = mathematical_certainties(rows, results, remaining, columns, proof_criteria, h2h_two_only=config.get('h2h_two_only', False))
+        refine_with_fixtures(rows, remaining, columns, certainties, proof_criteria)
     for probabilities, proofs in zip(values, certainties):
         probabilities.update({key: proof['value'] for key, proof in proofs.items()})
     output = dict(available=True, supported=True, columns=columns, model_version=MODEL_VERSION,
                   teams=[dict(team_id=row['team_id'], probabilities=value, certainties=proof) for row, value, proof in zip(rows, values, certainties)],
-                  simulations=3000 if remaining else 1, remaining_matches=len(remaining),
+                  simulations=simulations if remaining else 1, remaining_matches=len(remaining),
                   sample_games_min=min(row['played'] for row in rows), sample_games_max=max(row['played'] for row in rows), season_games_per_team=legs * (n - 1),
                   fetched_at=stamp.isoformat() if stamp else None, generated_at=timezone.now().isoformat(),
                   stale=not stamp or (timezone.now() - stamp).total_seconds() > 1800,
                   notes=['Estimativas por simulação dos jogos restantes, com gols, desempenho da temporada e mando de campo. Não são garantias.',
                          'A força ofensiva e defensiva é ajustada pelos adversários enfrentados e varia entre as temporadas simuladas, considerando a incerteza da amostra. Não usamos reputação do clube nem resultados de outras temporadas.',
                          'Modelo Gamma-Poisson aproximado, ainda sem validação histórica de calibração. As porcentagens expressam estimativas deste modelo.',
-                         '0% e 100% só aparecem quando comprovados por limites matemáticos de pontos, vitórias e posições, considerando os resultados e ajustes atuais. Sem comprovação, extremos da amostra aparecem como <0,1% ou >99,9%. Alterações de regulamento ou novas punições podem modificar essas conclusões.',
+                         '0% e 100% só aparecem quando comprovados por limites matemáticos de pontos, vitórias e posições, inclusive pela combinação de resultados entre os jogos que faltam (quem joga contra quem), considerando os resultados e ajustes atuais. Sem comprovação, extremos da amostra aparecem como <0,1% ou >99,9%. Alterações de regulamento ou novas punições podem modificar essas conclusões.',
                          'No turno e returno, os confrontos restantes são reconstruídos a partir dos participantes e dos jogos encerrados, sem depender de datas já publicadas.',
-                         'Vagas em copas representam as faixas atuais da tabela e podem mudar por títulos em outras competições, elegibilidade e regulamento.',
+                         *(qualification_notes(config['qualification'], rows, columns) if policy else
+                           ['Vagas em copas representam as faixas atuais da tabela e podem mudar por títulos em outras competições, elegibilidade e regulamento.']),
                          'Playoffs indicam a chance de disputar a repescagem; não a chance de vencê-la.',
                          'Desempates por cartões, sorteio ou jogo extra não são previstos: empates remanescentes dividem a probabilidade entre os clubes.',
                          'Nos jogos ao vivo, o placar atual é preservado e só os gols do tempo restante são simulados. O cálculo acompanha gols, correções de placar e a passagem do tempo confirmado pela fonte. Sem relógio disponível, o tempo restante não é reduzido.',
@@ -276,6 +434,7 @@ def forecast(league, *, scenario_scores=None, persist=True):
                   regulation_url=config.get('regulation_url'), unresolved_ties=unresolved)
     output = decorate(output)
     cache.set(key, output, 300)
+    cache.set(fast_key, {'output': output, 'live_ids': [game['event_id'] for game in live_snapshot]}, FAST_CACHE_SECONDS)
     if persist:
         ApiCache.objects.update_or_create(cache_key=stored_key, defaults={'kind': 'forecast', 'fetched_at': timezone.now(), 'payload': {'fingerprint': fingerprint, 'data': output}})
     return output

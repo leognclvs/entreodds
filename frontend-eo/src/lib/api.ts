@@ -20,6 +20,12 @@ import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000";
 
+// No desenvolvimento local, o Vite encaminha /api ao Django por HTTP.
+// Isso evita redirecionamentos HTTPS antigos guardados para a porta 8000.
+// Um backend remoto configurado continua sendo acessado diretamente.
+const USE_LOCAL_API_PROXY = import.meta.env.DEV && /^http:\/\/(?:127\.0\.0\.1|localhost):8000\/?$/.test(API_BASE_URL);
+const API_REQUEST_BASE_URL = USE_LOCAL_API_PROXY ? "" : API_BASE_URL;
+
 const ACCESS_TOKEN_KEY = "eo_access_token";
 const REFRESH_TOKEN_KEY = "eo_refresh_token";
 
@@ -38,7 +44,7 @@ export const tokenStorage = {
 };
 
 export const api = axios.create({
-  baseURL: `${API_BASE_URL}/api`,
+  baseURL: `${API_REQUEST_BASE_URL}/api`,
 });
 
 // Anexa "Authorization: Bearer <token>" em toda requisição, se o usuário
@@ -46,6 +52,14 @@ export const api = axios.create({
 // notícias, análises) simplesmente ignoram esse header no backend, então
 // não tem problema em sempre tentar enviá-lo.
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  // A paginação do Django devolve `next` absoluto. Mantenha essas chamadas
+  // no mesmo proxy, inclusive quando o backend alterna localhost/127.0.0.1.
+  if (USE_LOCAL_API_PROXY && config.url && /^https?:\/\//.test(config.url)) {
+    const url = new URL(config.url);
+    if (url.protocol === "http:" && ["127.0.0.1", "localhost"].includes(url.hostname) && url.port === "8000" && url.pathname.startsWith("/api/")) {
+      config.url = `${url.pathname.slice(4)}${url.search}`;
+    }
+  }
   const token = tokenStorage.getAccess();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -65,7 +79,7 @@ async function refreshAccessToken(): Promise<string | null> {
 
   if (!refreshPromise) {
     refreshPromise = axios
-      .post(`${API_BASE_URL}/api/auth/token/refresh/`, { refresh })
+      .post(`${API_REQUEST_BASE_URL}/api/auth/token/refresh/`, { refresh })
       .then((res) => {
         // `SIMPLE_JWT.ROTATE_REFRESH_TOKENS=True` (backend) + `BLACKLIST_AFTER_ROTATION=True`:
         // toda renovação invalida o refresh token antigo e devolve um NOVO

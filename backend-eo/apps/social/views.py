@@ -3,18 +3,20 @@ from decimal import Decimal
 
 from django.db.models import Count, Q, Sum
 from django.utils import timezone
+from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 
-from apps.core.permissions import IsOwnerOrStaff, IsStaffOnly
+from apps.core.permissions import IsOwnerOrStaff, IsStaffOnly, IsStaffOrReadOnly
 
-from .models import Achievement, ActivityEvent, Comment, Notification, RelationType, UserAchievement, UserRelation, UserStats
+from .models import Achievement, ActivityEvent, Comment, FeedPollVote, FeedPost, Notification, RelationType, UserAchievement, UserRelation, UserStats
 from .serializers import (
     AchievementSerializer,
     ActivityEventSerializer,
     CommentSerializer,
+    FeedPostSerializer,
     GrantRankingRewardsSerializer,
     NotificationSerializer,
     RankingEntrySerializer,
@@ -304,3 +306,58 @@ class UserSuggestionsView(APIView):
                 item["avatar"] = request.build_absolute_uri(item["avatar"])
         serializer = UserSuggestionSerializer(sugestoes, many=True)
         return Response(serializer.data)
+
+
+class FeedPostViewSet(ModelViewSet):
+    """
+    Feed do site. Leitura pública; criar, editar, fixar e apagar só pela equipe (`is_staff`);
+    `POST /feed/<id>/vote/` com `{"option": "<id>"}` registra (ou troca) o voto de um usuário logado.
+    """
+
+    serializer_class = FeedPostSerializer
+    permission_classes = [IsStaffOrReadOnly]
+    filterset_fields = ["kind"]
+    http_method_names = ["get", "post", "patch", "delete", "head", "options"]
+
+    def get_queryset(self):
+        return (
+            FeedPost.objects.filter(deleted_at__isnull=True)
+            .select_related("author__profile")
+            .prefetch_related("options__votes", "votes")
+        )
+
+    def get_permissions(self):
+        if self.action == "vote":
+            return [IsAuthenticated()]
+        return super().get_permissions()
+
+    def perform_create(self, serializer):
+        serializer.save(author=self.request.user)
+
+    def perform_destroy(self, instance):
+        instance.deleted_at = timezone.now()
+        instance.save(update_fields=["deleted_at"])
+
+    @action(detail=True, methods=["post"])
+    def vote(self, request, pk=None):
+        post = self.get_object()
+        if post.kind != FeedPost.Kind.POLL:
+            return Response({"detail": "Esta publicação não é uma enquete."}, status=400)
+        if post.closes_at and post.closes_at <= timezone.now():
+            return Response({"detail": "Esta enquete já foi encerrada."}, status=400)
+        opcao = post.options.filter(pk=request.data.get("option")).first() if _uuid_ok(request.data.get("option")) else None
+        if opcao is None:
+            return Response({"detail": "Alternativa inválida."}, status=400)
+        FeedPollVote.objects.update_or_create(post=post, user=request.user, defaults={"option": opcao})
+        post = self.get_queryset().get(pk=post.pk)
+        return Response(self.get_serializer(post).data)
+
+
+def _uuid_ok(valor) -> bool:
+    import uuid
+
+    try:
+        uuid.UUID(str(valor))
+        return True
+    except (ValueError, TypeError):
+        return False

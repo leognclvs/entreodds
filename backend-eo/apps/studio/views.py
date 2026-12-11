@@ -14,6 +14,9 @@ from apps.catalog.profiles import selected_matches
 from apps.sofascore.models import TrackedLeague
 from .access import FEATURES, league_enabled, require_feature
 from .analysis import AnalysisInput, ScenarioInput, analyze, scenario, filter_competition_type
+from .ranking import RankingInput, ranking
+from .highlights import HighlightInput, competition_highlights
+from .correlation import CorrelationInput, correlate
 from .models import SavedStudy, SportsWatch, SportsNotice
 from .serializers import StudySerializer, WatchSerializer, NoticeSerializer
 from .seasons import filter_season, season_choices
@@ -24,6 +27,20 @@ from .seasons import filter_season, season_choices
 def capabilities(request):
     return Response({'features': {key: premium_feature(request.user, key) for key in FEATURES},
                      'league_enabled': league_enabled(), 'staff': bool(request.user.is_authenticated and request.user.is_staff)})
+
+
+def remaining_fixtures(league, fixtures):
+    """Só os jogos que a projeção aceita como restantes: confronto ainda não disputado e sem duplicata (remarcações antigas ficam de fora)."""
+    played = set(c.Match.objects.filter(competition__sofascore_id=league.tournament_id, season__sofascore_id=league.season_id, status='finished')
+                 .values_list('home_team_id', 'away_team_id'))
+    seen, rows = set(), []
+    for game in fixtures.order_by('-date').values('id', 'home_team_id', 'away_team_id', 'home_team_name', 'away_team_name', 'date'):
+        pair = (game['home_team_id'], game['away_team_id'])
+        if pair in played or pair in seen:
+            continue
+        seen.add(pair)
+        rows.append({k: game[k] for k in ('id', 'home_team_name', 'away_team_name', 'date')})
+    return sorted(rows, key=lambda r: r['date'])
 
 
 @api_view(['GET'])
@@ -67,13 +84,17 @@ def options(request):
     if request.query_params.get('league'):
         league = TrackedLeague.objects.filter(slug=request.query_params['league'], is_active=True).first()
         fixtures = fixtures.filter(competition__sofascore_id=league.tournament_id, season__sofascore_id=league.season_id) if league else fixtures.none()
+        if league:
+            fixtures = remaining_fixtures(league, fixtures)
     else:
         fixtures = fixtures.none()
+    if not isinstance(fixtures, list):
+        fixtures = list(fixtures.values('id', 'home_team_name', 'away_team_name', 'date')[:1600])
     return Response(dict(entities=entities,
                          competitions=list(competitions.values('id', 'name')),
                          seasons=seasons, selected_season=filters.get('season'), selected_competition=selected_competition,
                          leagues=list(TrackedLeague.objects.filter(is_active=True).values('slug', 'name')),
-                         fixtures=list(fixtures.values('id', 'home_team_name', 'away_team_name', 'date')[:1600])))
+                         fixtures=fixtures[:1600]))
 
 
 @api_view(['POST'])
@@ -82,7 +103,34 @@ def analysis(request):
     require_feature(request.user, 'studio_filters')
     data = AnalysisInput(data=request.data)
     data.is_valid(raise_exception=True)
-    return Response(analyze(data.validated_data))
+    return Response(analyze(data.validated_data, with_comparison=True))
+
+
+@api_view(['POST'])
+def ranking_view(request):
+    require_feature(request.user, 'studio_compare')
+    require_feature(request.user, 'studio_filters')
+    data = RankingInput(data=request.data)
+    data.is_valid(raise_exception=True)
+    return Response(ranking(data.validated_data))
+
+
+@api_view(['POST'])
+def highlights_view(request):
+    require_feature(request.user, 'studio_compare')
+    require_feature(request.user, 'studio_filters')
+    data = HighlightInput(data=request.data)
+    data.is_valid(raise_exception=True)
+    return Response(competition_highlights(data.validated_data))
+
+
+@api_view(['POST'])
+def correlation_view(request):
+    require_feature(request.user, 'studio_compare')
+    require_feature(request.user, 'studio_charts')
+    data = CorrelationInput(data=request.data)
+    data.is_valid(raise_exception=True)
+    return Response(correlate(data.validated_data))
 
 
 @api_view(['POST'])

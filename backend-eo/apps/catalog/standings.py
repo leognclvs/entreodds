@@ -28,7 +28,10 @@ from __future__ import annotations
 
 import dataclasses
 from dataclasses import dataclass, field
+
 from datetime import date
+
+from . import decreed
 
 #: Campos que, ao agregar várias partidas de um time, são MÉDIA por jogo —
 #: réplica exata de `AVERAGED_FIELDS` do projeto original. Tudo que NÃO está
@@ -240,10 +243,37 @@ def aggregate_standings(matches, adjustments=None) -> list[TeamStanding]:
             if stats_fora:
                 setattr(fora, campo, getattr(fora, campo) + (stats_fora[campo] or 0))
 
-    for standing in tabela.values():
-        if standing.played > 0:
+    # Resultados decretados (W.O.): contam em pontos, jogos, vitórias/derrotas e gols, mas NÃO nas médias por jogo (não foram disputados): ver `decreed.py`.
+    sem_estatistica: dict[str, int] = {}
+    for g in decreed.pseudo_matches(matches):
+        casa, fora = linha(g.home_team_id, g.home_team_name), linha(g.away_team_id, g.away_team_name)
+        casa.played += 1
+        fora.played += 1
+        casa.goals_for += g.home_score
+        casa.goals_against += g.away_score
+        fora.goals_for += g.away_score
+        fora.goals_against += g.home_score
+        if g.home_score > g.away_score:
+            casa.wins += 1
+            casa.points += 3
+            fora.losses += 1
+        elif g.home_score < g.away_score:
+            fora.wins += 1
+            fora.points += 3
+            casa.losses += 1
+        else:
+            casa.draws += 1
+            fora.draws += 1
+            casa.points += 1
+            fora.points += 1
+        for t in (casa, fora):
+            sem_estatistica[t.team_id or t.team_name] = sem_estatistica.get(t.team_id or t.team_name, 0) + 1
+
+    for chave, standing in tabela.items():
+        divisor = standing.played - sem_estatistica.get(chave, 0)
+        if divisor > 0:
             for campo in CAMPOS_MEDIA:
-                setattr(standing, campo, round(getattr(standing, campo) / standing.played, 2))
+                setattr(standing, campo, round(getattr(standing, campo) / divisor, 2))
 
     if adjustments:
         for adj in adjustments:
@@ -471,7 +501,7 @@ def compute_group_standings(matches, tiebreak_criteria: list[str] | None = None)
                     tabela.append(TeamStanding(team_id=str(team_id) if team_id else None, team_name=team_name))
                     times_ja_na_tabela.add(team_name)
 
-        tabela = sort_standings(tabela, finalizadas, tiebreak_criteria)
+        tabela = sort_standings(tabela, finalizadas + decreed.pseudo_matches(finalizadas), tiebreak_criteria)   # o W.O. também vale nos confrontos diretos
         resultado.append(GroupStandings(name=nome, standings=tabela))
 
     resultado.sort(key=lambda g: g.name)
