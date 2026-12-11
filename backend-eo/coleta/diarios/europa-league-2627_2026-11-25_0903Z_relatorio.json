@@ -1,0 +1,72 @@
+{
+ "liga": "europa-league-2627",
+ "status": "success",
+ "pedidos_http": 140,
+ "resumo": {
+  "rodadas": 12,
+  "partidas_lidas": 18,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 13,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "detalhes_partidas": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 69,
+   "unavailable": 0,
+   "detail": "matchevent: 19"
+  },
+  "incidentes": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 18
+  },
+  "posicoes_medias": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 18
+  },
+  "momentum": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 18
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\europa-league-2627_2026-11-25_0903Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\europa-league-2627_2026-11-25_0903Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [],
+ "agendadas_com_data_passada_apos_coleta": 0,
+ "agendadas_vencidas_por_status_da_fonte": {}
+}

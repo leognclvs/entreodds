@@ -1,0 +1,10 @@
+mercado,método,linhas ativas (ligas),ΔBrier do mercado [IC95],controle,veredito,controles com piora,ENTRA (R8)
+1x2,platt,2065,+0.0001 [-0.0028; +0.0030] ~,ΔRPS 1X2 -0.0000 [-0.0014; +0.0012] ~,sem evidência,nenhum,NÃO
+1x2,beta,1897,-0.0003 [-0.0028; +0.0024] ~,ΔRPS 1X2 -0.0002 [-0.0014; +0.0010] ~,sem evidência,nenhum,NÃO
+1x2,iso,1415,+0.0024 [-0.0010; +0.0064] ~,ΔRPS 1X2 +0.0011 [-0.0005; +0.0027] ~,sem evidência,nenhum,NÃO
+o25,platt,2065,+0.0003 [-0.0003; +0.0008] ~,ΔECE -0.0059 [-0.0117; +0.0059] ~,sem evidência,nenhum,NÃO
+o25,beta,1897,+0.0005 [-0.0002; +0.0013] ~,ΔECE +0.0041 [-0.0062; +0.0165] ~,sem evidência,nenhum,NÃO
+o25,iso,1415,+0.0010 [-0.0007; +0.0026] ~,ΔECE +0.0096 [-0.0090; +0.0214] ~,sem evidência,nenhum,NÃO
+btts,platt,2065,+0.0000 [-0.0015; +0.0015] ~,ΔECE +0.0127 [-0.0066; +0.0213] ~,sem evidência,nenhum,NÃO
+btts,beta,1897,+0.0004 [-0.0014; +0.0022] ~,ΔECE +0.0038 [-0.0076; +0.0145] ~,sem evidência,nenhum,NÃO
+btts,iso,1415,-0.0010 [-0.0027; +0.0006] ~,ΔECE -0.0006 [-0.0234; +0.0144] ~,sem evidência,nenhum,NÃO

@@ -1,0 +1,242 @@
+diff --git a/apps/sofascore/catalog_sync.py b/apps/sofascore/catalog_sync.py
+index fa03d69..652b57e 100644
+--- a/apps/sofascore/catalog_sync.py
++++ b/apps/sofascore/catalog_sync.py
+@@ -10,7 +10,7 @@ from decimal import Decimal, InvalidOperation
+ from functools import cached_property
+ 
+ from django.conf import settings
+-from django.db import transaction
++from django.db import connection, transaction
+ from django.utils import timezone
+ 
+ from apps.catalog import models as c
+@@ -89,9 +89,17 @@ def _allowed_team_ids():
+     return ids
+ 
+ 
++# Registros de referência (competição, temporada, time, vínculo time-temporada) que já foram
++# gravados/conferidos com os MESMOS dados: evita reconsultar o banco remoto a cada jogo.
++# Só entram depois que a transação que os gravou confirma (ver `Projection.flush_settled`).
++_SETTLED = {}
++_SETTLED_SECONDS = 600
++
++
+ class Projection:
+     def __init__(self):
+         self.counts = Counter()
++        self.pending_settled = {}
+         self.objects = {}
+         self.absent = set()  # chaves que já sabemos que não existem no banco (pré-carga em lote)
+ 
+@@ -101,6 +109,30 @@ class Projection:
+         # times/jogadores. Evita carregar participantes de todas as temporadas.
+         return _allowed_team_ids()
+ 
++    @staticmethod
++    def settled_key(kind, *parts):
++        return (kind, json.dumps(parts, sort_keys=True, default=str, ensure_ascii=True), timezone.localdate().isoformat())
++
++    @staticmethod
++    def settled(key):
++        hit = _SETTLED.get(key)
++        if hit and time.monotonic() - hit[0] < _SETTLED_SECONDS:
++            return hit[1]
++        return None
++
++    def settle(self, key, obj):
++        if obj is not None:
++            self.pending_settled[key] = obj
++        return obj
++
++    def flush_settled(self):
++        """Chamar só depois de a transação confirmar; dentro de uma transação externa, descarta."""
++        if not connection.in_atomic_block:
++            now = time.monotonic()
++            for key, obj in self.pending_settled.items():
++                _SETTLED[key] = (now, obj)
++        self.pending_settled = {}
++
+     def prefetch(self, model, field, values):
+         """Carrega de uma vez os registros existentes (1 consulta em vez de 1 por registro)."""
+         values = {v for v in values if v is not None}
+@@ -166,7 +198,9 @@ class Projection:
+ 
+     def country(self, name):
+         if name:
+-            self.upsert(c.Country, {"name": name[:100]}, {})
++            key = self.settled_key("country", name)
++            if self.settled(key) is None:
++                self.settle(key, self.upsert(c.Country, {"name": name[:100]}, {}))
+ 
+     def competition(self, raw):
+         if not scope.allows(raw.get("id")):
+@@ -174,6 +208,9 @@ class Projection:
+         if not raw.get("id") or not raw.get("name"):
+             return None
+         country = (raw.get("category") or {}).get("name") or ""
++        key = self.settled_key("competition", raw.get("id"), raw.get("name"), raw.get("shortName"), country)
++        if (hit := self.settled(key)) is not None:
++            return hit
+         self.country(country)
+         name = getattr(settings, "COMPETITION_NAME_OVERRIDES", {}).get(raw["id"], raw["name"])[:200]
+         # Competition.name is globally unique in the existing schema.
+@@ -182,15 +219,18 @@ class Projection:
+         if conflict and (conflict.sofascore_id is not None or (conflict.country and conflict.country != country)):
+             name = f"{name[:150]} ({country or raw['id']} · {raw['id']})"[:200]
+             adopt = None
+-        return self.upsert(c.Competition, {"sofascore_id": raw["id"]}, {
++        return self.settle(key, self.upsert(c.Competition, {"sofascore_id": raw["id"]}, {
+             "name": name, "short_name": raw.get("shortName"), "country": country,
+-        }, adopt=adopt)
++        }, adopt=adopt))
+ 
+     def season(self, raw, competition):
+         if not raw.get("id") or competition is None:
+             return None
+         if not scope.allows(competition.sofascore_id, raw["id"]):
+             return None
++        key = self.settled_key("season", raw, competition.pk)
++        if (hit := self.settled(key)) is not None:
++            return hit
+         existing = c.Season.objects.filter(sofascore_id=raw["id"]).first()
+         if existing and existing.competition_id and existing.competition_id != competition.pk:
+             raise ValueError("Uma temporada externa não pode pertencer a dois campeonatos.")
+@@ -210,7 +250,7 @@ class Projection:
+         obj = self.upsert(c.Season, {"sofascore_id": raw["id"]}, values,
+                           adopt=c.Season.objects.filter(competition=competition, name=label, sofascore_id__isnull=True))
+         self.upsert(c.CompetitionSeason, {"competition": competition, "season": obj}, {})
+-        return obj
++        return self.settle(key, obj)
+ 
+     def context(self, tid, sid):
+         if not scope.allows(tid, sid):
+@@ -232,16 +272,19 @@ class Projection:
+         if self.allowed_teams is not None and raw["id"] not in self.allowed_teams:
+             return None
+         country = (raw.get("country") or {}).get("name") or (raw.get("category") or {}).get("name") or ""
++        key = self.settled_key("team", raw)
++        if (hit := self.settled(key)) is not None:
++            return hit
+         self.country(country)
+         venue = raw.get("venue") or {}
+         foundation = timestamp(raw.get("foundationDateTimestamp"))
+         colors = raw.get("teamColors") or {}
+-        return self.upsert(c.Team, {"sofascore_id": raw["id"]}, {
++        return self.settle(key, self.upsert(c.Team, {"sofascore_id": raw["id"]}, {
+             "name": raw["name"], "short_name": raw.get("shortName"), "country": country,
+             "stadium": venue.get("name") or (venue.get("stadium") or {}).get("name"),
+             "founded_year": foundation.year if foundation else None,
+             "colors": ", ".join(str(colors[k]) for k in ("primary", "secondary") if colors.get(k)),
+-        }, adopt=c.Team.objects.filter(sofascore_id__isnull=True, name=raw["name"], country=country) if country else None)
++        }, adopt=c.Team.objects.filter(sofascore_id__isnull=True, name=raw["name"], country=country) if country else None))
+ 
+     def player(self, raw, current_team=None, season_team=None):
+         if not isinstance(raw, dict) or not raw.get("id") or not raw.get("name"):
+@@ -266,7 +309,10 @@ class Projection:
+ 
+     def membership(self, team, season, competition, group=None):
+         if team and season and competition:
+-            return self.upsert(c.TeamSeason, {"team": team, "season": season, "competition": competition}, {"division": group})
++            key = self.settled_key("membership", team.pk, season.pk, competition.pk, group)
++            if (hit := self.settled(key)) is not None:
++                return hit
++            return self.settle(key, self.upsert(c.TeamSeason, {"team": team, "season": season, "competition": competition}, {"division": group}))
+ 
+     def standings(self, tables, tid, sid):
+         comp, season = self.context(tid, sid)
+@@ -299,7 +345,9 @@ class Projection:
+         if not raw.get("id"):
+             return None
+         when = timestamp(raw.get("startTimestamp"))
+-        existing = c.Match.objects.filter(sofascore_id=raw["id"]).first()
++        existing = c.Match.objects.select_for_update().filter(sofascore_id=raw["id"]).first()
++        if existing:  # já lida e travada: o `upsert` abaixo não precisa reconsultar a mesma linha
++            self.objects[(c.Match._meta.label, (("sofascore_id", str(raw["id"])),))] = existing
+         if not when and not existing:
+             # Never invent a kickoff time using the collection timestamp.
+             return None
+@@ -596,7 +644,9 @@ def project_cache(row, *, force=False):
+         projection = Projection()
+         projection.dispatch(row.cache_key, row.payload)
+         CatalogImportState.objects.update_or_create(cache=row, defaults={"fingerprint": digest, "counts": dict(projection.counts)})
+-        return dict(projection.counts)
++        counts = dict(projection.counts)
++    projection.flush_settled()  # a transação confirmou: o que ela conferiu pode ser reaproveitado
++    return counts
+ 
+ 
+ def backfill(*, force=False, report=None, cache_keys=None):
+diff --git a/apps/sofascore/tests_collection_performance.py b/apps/sofascore/tests_collection_performance.py
+index 85bd182..0f78dd1 100644
+--- a/apps/sofascore/tests_collection_performance.py
++++ b/apps/sofascore/tests_collection_performance.py
+@@ -10,7 +10,7 @@ from django.test.utils import CaptureQueriesContext
+ from django.utils import timezone
+ 
+ from . import ratelimit
+-from .catalog_sync import _TEAM_MEMO, Projection
++from .catalog_sync import _SETTLED, _TEAM_MEMO, Projection
+ from .models import ApiCache, TrackedLeague
+ from .sync import Collector
+ 
+@@ -47,6 +47,59 @@ class ParticipantsMemoTests(TestCase):
+         self.assertEqual(Projection().allowed_teams, {3})
+ 
+ 
++class SettledReferencesTests(TestCase):
++    """Competição, temporada, time e vínculo já conferidos com os mesmos dados não voltam a consultar o banco."""
++
++    COMP = {'id': 17, 'name': 'Premier League', 'shortName': 'PL', 'category': {'name': 'England'}}
++    SEASON = {'id': 96668, 'year': '26/27'}
++    TEAM = {'id': 1, 'name': 'Arsenal', 'shortName': 'ARS', 'country': {'name': 'England'}}
++
++    def setUp(self):
++        _SETTLED.clear()
++        self.addCleanup(_SETTLED.clear)
++
++    def confirm(self, projection):
++        # Os testes rodam dentro de uma transação; simula a confirmação da transação do item.
++        with patch('apps.sofascore.catalog_sync.connection', SimpleNamespace(in_atomic_block=False)):
++            projection.flush_settled()
++
++    def run_all(self, projection):
++        comp = projection.competition(self.COMP)
++        season = projection.season(self.SEASON, comp)
++        team = projection.team(self.TEAM)
++        projection.membership(team, season, comp)
++        return comp, season, team
++
++    def test_second_projection_reuses_confirmed_references_without_queries(self):
++        with patch('apps.sofascore.catalog_sync.scope.allows', return_value=True), \
++                patch.object(Projection, 'allowed_teams', None):
++            first = Projection()
++            ids = [o.pk for o in self.run_all(first)]
++            self.confirm(first)
++            with CaptureQueriesContext(connection) as queries:
++                again = [o.pk for o in self.run_all(Projection())]
++            self.assertEqual(again, ids)
++            self.assertEqual(len(queries), 0, [q['sql'][:80] for q in queries])
++
++    def test_nothing_is_reused_before_the_transaction_confirms(self):
++        with patch('apps.sofascore.catalog_sync.scope.allows', return_value=True), \
++                patch.object(Projection, 'allowed_teams', None):
++            self.run_all(Projection())          # sem flush: transação ainda aberta / desfeita
++            self.assertFalse(_SETTLED)
++
++    def test_changed_data_is_written_again(self):
++        with patch('apps.sofascore.catalog_sync.scope.allows', return_value=True), \
++                patch.object(Projection, 'allowed_teams', None):
++            first = Projection()
++            self.run_all(first)
++            self.confirm(first)
++            renamed = {**self.TEAM, 'name': 'Arsenal FC'}
++            team = Projection().team(renamed)
++            self.assertEqual(team.name, 'Arsenal FC')
++            from apps.catalog import models as c
++            self.assertEqual(c.Team.objects.get(sofascore_id=1).name, 'Arsenal FC')
++
++
+ class CalendarWritesTests(TestCase):
+     def setUp(self):
+         self.league = TrackedLeague.objects.create(tournament_id=325, season_id=72034, slug='test-perf')

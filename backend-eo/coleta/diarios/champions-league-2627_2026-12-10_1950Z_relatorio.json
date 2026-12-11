@@ -1,0 +1,88 @@
+{
+ "liga": "champions-league-2627",
+ "status": "success",
+ "pedidos_http": 140,
+ "resumo": {
+  "rodadas": 12,
+  "partidas_lidas": 18,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 13,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 72,
+   "unavailable": 0,
+   "detail": "matchevent: 18"
+  },
+  "detalhes_partidas": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\champions-league-2627_2026-12-10_1950Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\champions-league-2627_2026-12-10_1950Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16938805,
+  16939045,
+  16939004,
+  16938894,
+  16938846,
+  16938799,
+  16939027,
+  16938871,
+  16939040,
+  16938986,
+  16939049,
+  16938782,
+  16938861,
+  16938873,
+  16938879,
+  16938850,
+  16938925,
+  16939023
+ ],
+ "agendadas_com_data_passada_apos_coleta": 0,
+ "agendadas_vencidas_por_status_da_fonte": {}
+}

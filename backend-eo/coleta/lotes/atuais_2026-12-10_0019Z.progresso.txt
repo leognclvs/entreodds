@@ -1,0 +1,4 @@
+ATUAIS 2026-12-10_0019Z: 1 ligas, uma por vez; para em 403/429 | progresso: C:\Users\leona\OneDrive\Área de Trabalho\Leonardo\2. Projetos\2.10 Previsão Esportiva\backend-eo\coleta\lotes\atuais_2026-12-10_0019Z.progresso.txt
+[00:19:33Z] serie-a: pedidos 40–166, teto 218
+[01:00:38Z] serie-a: rc=0 status=success pedidos=110 2375s (21.59 s/ped) lidas={'rodadas': 38, 'partidas_lidas': 10, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['média 21.6 s/pedido (> 8 s)']
+FIM ATUAIS (01:00:38Z) | concluído

@@ -1,0 +1,72 @@
+{
+ "liga": "conference-league-2627",
+ "status": "success",
+ "pedidos_http": 306,
+ "resumo": {
+  "rodadas": 10,
+  "partidas_lidas": 42,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 11,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "detalhes_partidas": {
+   "collected": 42,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 42,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 166,
+   "unavailable": 0,
+   "detail": "matchevent: 8"
+  },
+  "escalacoes": {
+   "collected": 42,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 42,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 29,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 13
+  },
+  "posicoes_medias": {
+   "collected": 29,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 13
+  },
+  "momentum": {
+   "collected": 29,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 13
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\conference-league-2627_2026-11-25_0914Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\conference-league-2627_2026-11-25_0914Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [],
+ "agendadas_com_data_passada_apos_coleta": 0,
+ "agendadas_vencidas_por_status_da_fonte": {}
+}

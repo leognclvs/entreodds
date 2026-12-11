@@ -1,0 +1,150 @@
+{
+  "fontes_de_forca": {
+    "elo (etapab_elo_todos)": {
+      "jogos": 7981,
+      "no_pool_O1_O3": 4853,
+      "periodo": "todo o histórico com ids de time"
+    },
+    "poisson_liga (etapab_lambdas)": {
+      "jogos": 6555,
+      "no_pool_O1_O3": 3493
+    },
+    "v1 (etapav1_lambdas)": {
+      "jogos": 4853,
+      "no_pool_O1_O3": 4853,
+      "periodo": "2025-08-01 a 2026-10-04 (SÓ os blocos O1 a O3)"
+    },
+    "v0 (etapav1_lambdas v0_lh)": {
+      "jogos": 3493,
+      "observacao": "ausente em 28% (v0 exige 2 jogos anteriores da mesma temporada)"
+    }
+  },
+  "achado_v1_so_no_pool": "A v1 só tem λ nos 4.853 jogos dos blocos O1 a O3. Um candidato de ML treinado antes do bloco O1 não tem v1 como variável nos jogos de treino: para usar a v1 como variável é preciso recalculá-la no walk-forward de todo o histórico (passo 2), ou treinar só dentro de O1 a O3.",
+  "pool_ids_dentro_de_partidas_csv": true,
+  "pool_jogos_em_partidas_csv_com_ids_de_time": 4853,
+  "pool_tipos": {
+    "liga": 2724,
+    "misto": 1395,
+    "copa": 734
+  },
+  "pool_xg_ausente": 1386,
+  "desvios_e_tamanhos": {
+    "liga": {
+      "n": 2724,
+      "1x2": {
+        "media_diferenca": -0.0088,
+        "desvio_por_jogo": 0.2029,
+        "n_min_4_testes": 4592,
+        "n_min_8_testes": 5266,
+        "poder_com_n_disponivel_8_testes": 0.435
+      },
+      "placar": {
+        "media_diferenca": -0.0511,
+        "desvio_por_jogo": 0.3569,
+        "n_min_4_testes": 3551,
+        "n_min_8_testes": 4072,
+        "poder_com_n_disponivel_8_testes": 0.575
+      },
+      "over25": {
+        "media_diferenca": -0.0024,
+        "desvio_por_jogo": 0.0542,
+        "n_min_4_testes": 3646,
+        "n_min_8_testes": 4182,
+        "poder_com_n_disponivel_8_testes": 0.56
+      },
+      "btts": {
+        "media_diferenca": 0.0001,
+        "desvio_por_jogo": 0.0451,
+        "n_min_4_testes": 2524,
+        "n_min_8_testes": 2894,
+        "poder_com_n_disponivel_8_testes": 0.769
+      },
+      "desvio_O1": {
+        "1x2": 0.1896,
+        "placar": 0.3507,
+        "over25": 0.046,
+        "btts": 0.0403
+      },
+      "desvio_O2": {
+        "1x2": 0.2069,
+        "placar": 0.3349,
+        "over25": 0.0405,
+        "btts": 0.0401
+      },
+      "desvio_O3": {
+        "1x2": 0.2062,
+        "placar": 0.3719,
+        "over25": 0.0638,
+        "btts": 0.0497
+      }
+    },
+    "todos": {
+      "n": 4853,
+      "1x2": {
+        "media_diferenca": -0.0113,
+        "desvio_por_jogo": 0.2171,
+        "n_min_4_testes": 5256,
+        "n_min_8_testes": 6027,
+        "poder_com_n_disponivel_8_testes": 0.682
+      },
+      "placar": {
+        "media_diferenca": -0.0466,
+        "desvio_por_jogo": 0.4249,
+        "n_min_4_testes": 5033,
+        "n_min_8_testes": 5771,
+        "poder_com_n_disponivel_8_testes": 0.707
+      },
+      "over25": {
+        "media_diferenca": -0.0027,
+        "desvio_por_jogo": 0.0581,
+        "n_min_4_testes": 4177,
+        "n_min_8_testes": 4790,
+        "poder_com_n_disponivel_8_testes": 0.806
+      },
+      "btts": {
+        "media_diferenca": 0.0011,
+        "desvio_por_jogo": 0.0498,
+        "n_min_4_testes": 3067,
+        "n_min_8_testes": 3518,
+        "poder_com_n_disponivel_8_testes": 0.929
+      }
+    }
+  },
+  "cobertura_variaveis_proprias": [
+    {
+      "variavel": "rest",
+      "cobertura_pool_liga_casa": 0.967,
+      "cobertura_todo_historico_casa": 0.888
+    },
+    {
+      "variavel": "n_prior",
+      "cobertura_pool_liga_casa": 1.0,
+      "cobertura_todo_historico_casa": 0.962
+    },
+    {
+      "variavel": "pts5",
+      "cobertura_pool_liga_casa": 0.967,
+      "cobertura_todo_historico_casa": 0.888
+    },
+    {
+      "variavel": "gf5",
+      "cobertura_pool_liga_casa": 0.967,
+      "cobertura_todo_historico_casa": 0.888
+    },
+    {
+      "variavel": "ga5",
+      "cobertura_pool_liga_casa": 0.967,
+      "cobertura_todo_historico_casa": 0.888
+    },
+    {
+      "variavel": "xgf5",
+      "cobertura_pool_liga_casa": 0.821,
+      "cobertura_todo_historico_casa": 0.649
+    },
+    {
+      "variavel": "shots5",
+      "cobertura_pool_liga_casa": 0.862,
+      "cobertura_todo_historico_casa": 0.737
+    }
+  ]
+}

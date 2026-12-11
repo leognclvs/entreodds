@@ -1,0 +1,13 @@
+{
+ "janela_selecao": [
+  "2026-07-01",
+  "2026-10-05"
+ ],
+ "hp": {
+  "lam_gamma": 6.0,
+  "lam_omega": 100000.0,
+  "meia_vida": 1500.0,
+  "alfa_xg": 0.25,
+  "kappa": 0.4
+ }
+}

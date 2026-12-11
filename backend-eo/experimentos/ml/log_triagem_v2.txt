@@ -1,0 +1,16 @@
+pré-registro v2 verificado: código, tabela, listas, parâmetros, adendo e validador conferem.
+{
+ "D4_valida": true,
+ "finalistas": [
+  {
+   "mercado": "1x2",
+   "candidato": "C-LR",
+   "z_padronizado": 0.6712127262774762,
+   "media": -0.003221018817034631,
+   "desvio": 0.2504589937389173,
+   "n_min_1_teste": 4924,
+   "n_min_2_testes": 5963
+  }
+ ],
+ "segundos": 141
+}

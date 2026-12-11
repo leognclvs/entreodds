@@ -1,0 +1,4 @@
+{"gerado_em": "2026-11-25T19:13:15.965671-03:00", "totais": {"partidas": 13777, "encerradas": 9393, "detalhes_pos_jogo": 9015, "eventos": 144082, "estatisticas_jogador": 315264}}
+{"gerado_em": "2026-11-25T19:43:25.454418-03:00", "totais": {"partidas": 13777, "encerradas": 9393, "detalhes_pos_jogo": 9023, "eventos": 144235, "estatisticas_jogador": 315673}}
+{"gerado_em": "2026-11-25T20:13:30.952065-03:00", "totais": {"partidas": 13777, "encerradas": 9393, "detalhes_pos_jogo": 9039, "eventos": 144489, "estatisticas_jogador": 316362}}
+{"gerado_em": "2026-11-25T20:43:38.171937-03:00", "totais": {"partidas": 13777, "encerradas": 9393, "detalhes_pos_jogo": 9048, "eventos": 144642, "estatisticas_jogador": 316818}}

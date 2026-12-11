@@ -1,0 +1,12 @@
+{
+  "weight_xg": 30,
+  "weight_goals": 25,
+  "weight_recent_form": 15,
+  "weight_home_advantage": 10,
+  "weight_head_to_head": 10,
+  "weight_defense": 5,
+  "weight_possession": 3,
+  "weight_shots": 2,
+  "decay_factor": 0.9,
+  "home_advantage_factor": 1.25
+}

@@ -1,0 +1,31 @@
+{
+ "liga": "champions-league-2627",
+ "status": "partial",
+ "pedidos_http": 14,
+ "resumo": {
+  "rodadas": 12,
+  "partidas_lidas": 0,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 0,
+   "unavailable": 1,
+   "detail": "Falha ao buscar JSON do Sofascore: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to www.sofascore.com:443. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  },
+  "rodadas": {
+   "collected": 8,
+   "unavailable": 5,
+   "detail": "Falha ao buscar JSON do Sofascore: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to www.sofascore.com:443. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\champions-league-2627_2026-12-10_1609Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\champions-league-2627_2026-12-10_1609Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [],
+ "agendadas_com_data_passada_apos_coleta": 18,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "notstarted": 18
+ }
+}

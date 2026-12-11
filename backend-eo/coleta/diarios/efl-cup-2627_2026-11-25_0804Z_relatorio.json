@@ -1,0 +1,75 @@
+{
+ "liga": "efl-cup-2627",
+ "status": "partial",
+ "pedidos_http": 23,
+ "resumo": {
+  "rodadas": 7,
+  "partidas_lidas": 2,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A competição não tem este recurso (HTTP 404).",
+   "absent": 1
+  },
+  "rodadas": {
+   "collected": 7,
+   "unavailable": 1,
+   "detail": "JSON do Sofascore: HTTP 404."
+  },
+  "catalogo": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "matchevent: 17"
+  },
+  "detalhes_partidas": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\efl-cup-2627_2026-11-25_0804Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\efl-cup-2627_2026-11-25_0804Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16316901,
+  16317127
+ ],
+ "agendadas_com_data_passada_apos_coleta": 1,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 1
+ }
+}

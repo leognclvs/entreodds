@@ -1,0 +1,94 @@
+{
+ "liga": "taca-de-portugal-2627",
+ "status": "success",
+ "pedidos_http": 119,
+ "resumo": {
+  "rodadas": 5,
+  "partidas_lidas": 16,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A competição não tem este recurso (HTTP 404).",
+   "absent": 1
+  },
+  "rodadas": {
+   "collected": 6,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 49,
+   "unavailable": 0,
+   "detail": "matchevent: 18"
+  },
+  "detalhes_partidas": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 15
+  },
+  "escalacoes": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 15
+  },
+  "posicoes_medias": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 15
+  },
+  "momentum": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 15
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\taca-de-portugal-2627_2026-11-25_0822Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\taca-de-portugal-2627_2026-11-25_0822Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  17417741,
+  17418043,
+  17418047,
+  17417747,
+  17417748,
+  17417745,
+  17417746,
+  17418045,
+  17417743,
+  17417740,
+  17418044,
+  17418046,
+  17418048,
+  17417749,
+  17417744,
+  17417742
+ ],
+ "agendadas_com_data_passada_apos_coleta": 5,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 3,
+  "canceled": 2
+ }
+}

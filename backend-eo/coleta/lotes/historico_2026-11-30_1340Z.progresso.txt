@@ -1,0 +1,25 @@
+HISTÓRICO 2026-11-30_1340Z: 15 temporadas, uma por vez | progresso: C:\Users\leona\OneDrive\Área de Trabalho\Leonardo\2. Projetos\2.10 Previsão Esportiva\backend-eo\coleta\lotes\historico_2026-11-30_1340Z.progresso.txt
+teste de 1 pedido: OK: pedido atendido em 0.1s; 38 rodadas; chaves: ['currentRound', 'rounds'] | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+[13:41:17Z] brasileirao-serie-b-2025: teto 3200 pedidos / 900 min (rodada 1)
+[13:58:48Z] brasileirao-serie-b-2025: rc=3 status=partial pedidos=621 1034s partidas=[0, 386] enc=[0, 380] eventos=[0, 1417] stats=[0, 3705] classif=[0, 0, 0, 0] avisos=['status partial: JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0']
+BLOQUEIO (403/429) em brasileirao-serie-b-2025 após 621 pedidos.
+  bloqueio: aguardando sem pedidos até 30/11 12:33 (teste 1/6)
+teste de 1 pedido: BLOQUEIO (403/429 ou bloqueio recente registrado): JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0 | Parei. Nenhuma nova tentativa. | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+Teste sem sucesso (rc=3): NADA iniciado.
+  bloqueio: aguardando sem pedidos até 30/11 14:03 (teste 2/6)
+teste de 1 pedido: BLOQUEIO (403/429 ou bloqueio recente registrado): JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0 | Parei. Nenhuma nova tentativa. | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+Teste sem sucesso (rc=3): NADA iniciado.
+  bloqueio: aguardando sem pedidos até 30/11 15:33 (teste 3/6)
+teste de 1 pedido: BLOQUEIO (403/429 ou bloqueio recente registrado): JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0 | Parei. Nenhuma nova tentativa. | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+Teste sem sucesso (rc=3): NADA iniciado.
+  bloqueio: aguardando sem pedidos até 30/11 17:03 (teste 4/6)
+teste de 1 pedido: BLOQUEIO (403/429 ou bloqueio recente registrado): JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0 | Parei. Nenhuma nova tentativa. | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+Teste sem sucesso (rc=3): NADA iniciado.
+  bloqueio: aguardando sem pedidos até 30/11 18:33 (teste 5/6)
+teste de 1 pedido: BLOQUEIO (403/429 ou bloqueio recente registrado): JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0 | Parei. Nenhuma nova tentativa. | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+Teste sem sucesso (rc=3): NADA iniciado.
+  bloqueio: aguardando sem pedidos até 30/11 20:03 (teste 6/6)
+teste de 1 pedido: BLOQUEIO (403/429 ou bloqueio recente registrado): JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0 | Parei. Nenhuma nova tentativa. | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+Teste sem sucesso (rc=3): NADA iniciado.
+INTERROMPIDO: a fonte não voltou a atender depois das esperas. Restaram: brasileirao-serie-b-2025, brasileirao-serie-c-2025, brasileirao-serie-d-2025, brasileirao-serie-a-2024, brasileirao-serie-b-2024, brasileirao-serie-c-2024, brasileirao-serie-d-2024, brasileirao-serie-a-2023, brasileirao-serie-b-2023, brasileirao-serie-c-2023, brasileirao-serie-d-2023, brasileirao-serie-a-2022, brasileirao-serie-b-2022, brasileirao-serie-c-2022, brasileirao-serie-d-2022
+FIM HISTÓRICO (23:03:56Z) | interrompido

@@ -1,0 +1,267 @@
+{
+ "observacao": "variância e efeito de DESENVOLVIMENTO; do lacrado só contagens por tipo",
+ "n_lacrado_por_tipo": {
+  "liga": 787,
+  "misto": 141,
+  "copa": 145
+ },
+ "n_lacrado_por_competicao": {
+  "EFL Championship": 73,
+  "EFL League One": 68,
+  "EFL League Two": 62,
+  "Brasileirão Série A": 56,
+  "Champions League": 54,
+  "Brasileirão Série B": 50,
+  "3. Liga": 50,
+  "Serie B": 50,
+  "Serie A": 50,
+  "FA Cup": 48,
+  "LaLiga 2": 44,
+  "Copa del Rey": 43,
+  "LaLiga": 40,
+  "Premier League": 40,
+  "Europa League": 37,
+  "2. Bundesliga": 36,
+  "Ligue 2": 36,
+  "Bundesliga": 36,
+  "Ligue 1": 36,
+  "Conference League": 36,
+  "Primeira Liga": 28,
+  "Segunda Liga": 27,
+  "Taça de Portugal": 27,
+  "DFB Pokal": 16,
+  "EFL Cup": 8,
+  "Brasileirão Série C": 6,
+  "Regionalliga Nord": 5,
+  "Sudamericana": 4,
+  "Libertadores": 4,
+  "Copa do Brasil": 2,
+  "Coupe de France": 1
+ },
+ "criterio_margem": "menor valor de (0.003, 0.004, 0.005, 0.006, 0.008, 0.01) com poder >= 0.8 no cenário otimista (Δ verdadeiro = Δ observado em desenvolvimento), para Brier E RPS",
+ "tipos": {
+  "liga": {
+   "n_dev": 2724,
+   "n_lacrado": 787,
+   "metricas": {
+    "brier": {
+     "delta_dev": -0.00642,
+     "dp_diferencas_dev": 0.13351,
+     "ep_esperado_no_lacrado": 0.00476,
+     "meia_largura_IC95_esperada": 0.00933,
+     "superioridade_detectavel_com_efeito_dev": false,
+     "poder_por_margem": {
+      "0.003": {
+       "poder_otimista": 0.508,
+       "poder_cetico": 0.092
+      },
+      "0.004": {
+       "poder_otimista": 0.591,
+       "poder_cetico": 0.131
+      },
+      "0.005": {
+       "poder_otimista": 0.67,
+       "poder_cetico": 0.182
+      },
+      "0.006": {
+       "poder_otimista": 0.742,
+       "poder_cetico": 0.242
+      },
+      "0.008": {
+       "poder_otimista": 0.858,
+       "poder_cetico": 0.39
+      },
+      "0.010": {
+       "poder_otimista": 0.932,
+       "poder_cetico": 0.556
+      }
+     },
+     "menor_margem_viavel": 0.008
+    },
+    "rps": {
+     "delta_dev": -0.00239,
+     "dp_diferencas_dev": 0.05988,
+     "ep_esperado_no_lacrado": 0.00213,
+     "meia_largura_IC95_esperada": 0.00418,
+     "superioridade_detectavel_com_efeito_dev": false,
+     "poder_por_margem": {
+      "0.003": {
+       "poder_otimista": 0.713,
+       "poder_cetico": 0.29
+      },
+      "0.004": {
+       "poder_otimista": 0.849,
+       "poder_cetico": 0.466
+      },
+      "0.005": {
+       "poder_otimista": 0.933,
+       "poder_cetico": 0.649
+      },
+      "0.006": {
+       "poder_otimista": 0.976,
+       "poder_cetico": 0.803
+      },
+      "0.008": {
+       "poder_otimista": 0.998,
+       "poder_cetico": 0.963
+      },
+      "0.010": {
+       "poder_otimista": 1.0,
+       "poder_cetico": 0.997
+      }
+     },
+     "menor_margem_viavel": 0.004
+    }
+   }
+  },
+  "misto": {
+   "n_dev": 1395,
+   "n_lacrado": 141,
+   "metricas": {
+    "brier": {
+     "delta_dev": -0.00802,
+     "dp_diferencas_dev": 0.15894,
+     "ep_esperado_no_lacrado": 0.01338,
+     "meia_largura_IC95_esperada": 0.02623,
+     "superioridade_detectavel_com_efeito_dev": false,
+     "poder_por_margem": {
+      "0.003": {
+       "poder_otimista": 0.128,
+       "poder_cetico": 0.041
+      },
+      "0.004": {
+       "poder_otimista": 0.144,
+       "poder_cetico": 0.048
+      },
+      "0.005": {
+       "poder_otimista": 0.162,
+       "poder_cetico": 0.056
+      },
+      "0.006": {
+       "poder_otimista": 0.181,
+       "poder_cetico": 0.065
+      },
+      "0.008": {
+       "poder_otimista": 0.223,
+       "poder_cetico": 0.087
+      },
+      "0.010": {
+       "poder_otimista": 0.27,
+       "poder_cetico": 0.113
+      }
+     },
+     "menor_margem_viavel": null
+    },
+    "rps": {
+     "delta_dev": -0.00305,
+     "dp_diferencas_dev": 0.07092,
+     "ep_esperado_no_lacrado": 0.00597,
+     "meia_largura_IC95_esperada": 0.01171,
+     "superioridade_detectavel_com_efeito_dev": false,
+     "poder_por_margem": {
+      "0.003": {
+       "poder_otimista": 0.172,
+       "poder_cetico": 0.072
+      },
+      "0.004": {
+       "poder_otimista": 0.218,
+       "poder_cetico": 0.098
+      },
+      "0.005": {
+       "poder_otimista": 0.27,
+       "poder_cetico": 0.131
+      },
+      "0.006": {
+       "poder_otimista": 0.328,
+       "poder_cetico": 0.17
+      },
+      "0.008": {
+       "poder_otimista": 0.456,
+       "poder_cetico": 0.267
+      },
+      "0.010": {
+       "poder_otimista": 0.589,
+       "poder_cetico": 0.388
+      }
+     },
+     "menor_margem_viavel": null
+    }
+   }
+  },
+  "copa": {
+   "n_dev": 734,
+   "n_lacrado": 145,
+   "metricas": {
+    "brier": {
+     "delta_dev": -0.01274,
+     "dp_diferencas_dev": 0.14467,
+     "ep_esperado_no_lacrado": 0.01201,
+     "meia_largura_IC95_esperada": 0.02355,
+     "superioridade_detectavel_com_efeito_dev": false,
+     "poder_por_margem": {
+      "0.003": {
+       "poder_otimista": 0.258,
+       "poder_cetico": 0.044
+      },
+      "0.004": {
+       "poder_otimista": 0.285,
+       "poder_cetico": 0.052
+      },
+      "0.005": {
+       "poder_otimista": 0.314,
+       "poder_cetico": 0.061
+      },
+      "0.006": {
+       "poder_otimista": 0.344,
+       "poder_cetico": 0.072
+      },
+      "0.008": {
+       "poder_otimista": 0.408,
+       "poder_cetico": 0.098
+      },
+      "0.010": {
+       "poder_otimista": 0.473,
+       "poder_cetico": 0.13
+      }
+     },
+     "menor_margem_viavel": null
+    },
+    "rps": {
+     "delta_dev": -0.00625,
+     "dp_diferencas_dev": 0.06883,
+     "ep_esperado_no_lacrado": 0.00572,
+     "meia_largura_IC95_esperada": 0.0112,
+     "superioridade_detectavel_com_efeito_dev": false,
+     "poder_por_margem": {
+      "0.003": {
+       "poder_otimista": 0.366,
+       "poder_cetico": 0.076
+      },
+      "0.004": {
+       "poder_otimista": 0.433,
+       "poder_cetico": 0.104
+      },
+      "0.005": {
+       "poder_otimista": 0.503,
+       "poder_cetico": 0.139
+      },
+      "0.006": {
+       "poder_otimista": 0.572,
+       "poder_cetico": 0.181
+      },
+      "0.008": {
+       "poder_otimista": 0.703,
+       "poder_cetico": 0.288
+      },
+      "0.010": {
+       "poder_otimista": 0.811,
+       "poder_cetico": 0.417
+      }
+     },
+     "menor_margem_viavel": 0.01
+    }
+   }
+  }
+ },
+ "margem_recomendada_ligas": 0.008
+}

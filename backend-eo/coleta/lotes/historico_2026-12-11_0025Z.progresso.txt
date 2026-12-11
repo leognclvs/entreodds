@@ -1,0 +1,7 @@
+HISTÓRICO FASE 1 2026-12-11_0025Z: 14 ligas, uma por vez; para em 403/429 | progresso: C:\Users\leona\OneDrive\Área de Trabalho\Leonardo\2. Projetos\2.10 Previsão Esportiva\backend-eo\coleta\lotes\historico_2026-12-11_0025Z.progresso.txt
+teste de 1 pedido: OK: pedido atendido em 0.3s; 38 rodadas; chaves: ['currentRound', 'rounds'] | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+[00:26:08Z] brasileirao-serie-c-2025: teto 2000 pedidos / 900 min (rodada 1)
+[01:15:54Z] brasileirao-serie-c-2025: rc=0 status=success pedidos=841 2950s partidas=[216, 216] enc=[216, 216] eventos=[1775, 3822] stats=[4435, 9561] classif=[0, 0, 0, 116] avisos=['classificação (c): 116 partidas']
+[01:17:09Z] brasileirao-serie-d-2025: teto 6000 pedidos / 900 min (rodada 1)
+[10:25:59Z] brasileirao-serie-d-2025: rc=1 status=None pedidos=None Nones partidas=None enc=None eventos=None stats=None classif=None avisos=None
+[10:27:12Z] brasileirao-serie-a-2024: teto 3200 pedidos / 900 min (rodada 1)

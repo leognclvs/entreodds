@@ -1,0 +1,154 @@
+{
+  "variantes": {
+    "v0": {
+      "descricao": "motor atual",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "iso_B1": {
+      "descricao": "só B1: xG ausente = None",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "iso_B2a": {
+      "descricao": "só B2a: eficiência neutra",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "iso_B2b": {
+      "descricao": "só B2b: forma reescalada",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "iso_B3": {
+      "descricao": "só B3: defesa com peso escolhido online",
+      "normaliza_matriz": false,
+      "grade_defesa": true
+    },
+    "iso_B4": {
+      "descricao": "só B4: mando equilibrado",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "iso_B5": {
+      "descricao": "só B5: matriz normalizada",
+      "normaliza_matriz": true,
+      "grade_defesa": false
+    },
+    "c1_B1": {
+      "descricao": "acumulada: B1",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "c2_B1_B2a": {
+      "descricao": "acumulada: + B2a",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "c3_B1_B2a_B2b": {
+      "descricao": "acumulada: + B2b",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "c4_B1_B2a_B2b_B3": {
+      "descricao": "acumulada: + B3",
+      "normaliza_matriz": false,
+      "grade_defesa": true
+    },
+    "c5_B1_B2a_B2b_B3_B4": {
+      "descricao": "acumulada: + B4",
+      "normaliza_matriz": false,
+      "grade_defesa": true
+    },
+    "c6_B1_B2a_B2b_B3_B4_B5": {
+      "descricao": "acumulada: + B5 (v0-corrigida completa)",
+      "normaliza_matriz": true,
+      "grade_defesa": true
+    },
+    "v0+E_glob": {
+      "descricao": "v0 com fator de escala E_glob",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "v0+E_comp": {
+      "descricao": "v0 com fator de escala E_comp",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "v0+E_jogo": {
+      "descricao": "v0 com fator de escala E_jogo",
+      "normaliza_matriz": false,
+      "grade_defesa": false
+    },
+    "c6+E_glob": {
+      "descricao": "c6_B1_B2a_B2b_B3_B4_B5 com fator de escala E_glob",
+      "normaliza_matriz": true,
+      "grade_defesa": false
+    },
+    "c6+E_comp": {
+      "descricao": "c6_B1_B2a_B2b_B3_B4_B5 com fator de escala E_comp",
+      "normaliza_matriz": true,
+      "grade_defesa": false
+    },
+    "c6+E_jogo": {
+      "descricao": "c6_B1_B2a_B2b_B3_B4_B5 com fator de escala E_jogo",
+      "normaliza_matriz": true,
+      "grade_defesa": false
+    }
+  },
+  "escolhas": {
+    "iso_B3": {
+      "banco(0,05)": 6555,
+      "0.25": 0,
+      "0.5": 0,
+      "0.75": 0,
+      "1.0": 0
+    },
+    "iso_B3_ultima": "None",
+    "c4_B1_B2a_B2b_B3": {
+      "banco(0,05)": 10,
+      "0.25": 364,
+      "0.5": 6180,
+      "0.75": 0,
+      "1.0": 1
+    },
+    "c4_B1_B2a_B2b_B3_ultima": "0.5",
+    "c5_B1_B2a_B2b_B3_B4": {
+      "banco(0,05)": 59,
+      "0.25": 801,
+      "0.5": 5691,
+      "0.75": 3,
+      "1.0": 1
+    },
+    "c5_B1_B2a_B2b_B3_B4_ultima": "0.5",
+    "c6_B1_B2a_B2b_B3_B4_B5": {
+      "banco(0,05)": 59,
+      "0.25": 799,
+      "0.5": 5693,
+      "0.75": 3,
+      "1.0": 1
+    },
+    "c6_B1_B2a_B2b_B3_B4_B5_ultima": "0.5",
+    "elo_config_ultima": "(20, 40)",
+    "elo_config_contagem": {
+      "(10, 40)": 15,
+      "(10, 70)": 53,
+      "(10, 100)": 28,
+      "(20, 40)": 7184,
+      "(20, 70)": 182,
+      "(20, 100)": 1,
+      "(30, 40)": 64,
+      "(30, 70)": 450,
+      "(30, 100)": 4
+    }
+  },
+  "grade_defesa": [
+    "None",
+    "0.25",
+    "0.5",
+    "0.75",
+    "1.0"
+  ],
+  "pool": 6555,
+  "total_jogos": 8367
+}

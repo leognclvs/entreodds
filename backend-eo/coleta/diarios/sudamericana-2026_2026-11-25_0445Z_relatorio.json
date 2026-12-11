@@ -1,0 +1,85 @@
+{
+ "liga": "sudamericana-2026",
+ "status": "partial",
+ "pedidos_http": 45,
+ "resumo": {},
+ "erro": "Parado pelo plano: Teto de 45 pedidos atingido.",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 13,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 19,
+   "unavailable": 0,
+   "detail": "match: 2, playermatchstat: 46, player: 2, playerseason: 21"
+  },
+  "detalhes_partidas": {
+   "collected": 5,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 5,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 5,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 4,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 4,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 4,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 4,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\sudamericana-2026_2026-11-25_0445Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\sudamericana-2026_2026-11-25_0445Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  17384552,
+  16251116,
+  16251112,
+  16251113,
+  16251115,
+  16251117,
+  16251111,
+  16251191,
+  16251114,
+  16251103,
+  16251101,
+  16251107,
+  16251108,
+  16251106,
+  16251105,
+  16251102,
+  16251104
+ ],
+ "agendadas_com_data_passada_apos_coleta": 1,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 1
+ }
+}

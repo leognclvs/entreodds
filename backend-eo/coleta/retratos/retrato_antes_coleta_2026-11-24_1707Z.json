@@ -1,0 +1,1602 @@
+{
+ "gerado_em_utc": "2026-11-24T17:07:41.402034+00:00",
+ "rotulo": "antes_coleta",
+ "somente_leitura": true,
+ "configuracao": {
+  "CATALOG_ALLOWED_SEASONS": [
+   [
+    17,
+    96668
+   ]
+  ],
+  "SOFASCORE_OFFLINE": true,
+  "SOFASCORE_JSON_ENABLED": true,
+  "SOFASCORE_REQUESTS_PER_SECOND": 1.0
+ },
+ "contagens_tabelas": {
+  "catalog.Competition": 41,
+  "catalog.Season": 53,
+  "catalog.Team": 1327,
+  "catalog.Player": 36920,
+  "catalog.Match": 13077,
+  "catalog.MatchEvent": 131489,
+  "catalog.PlayerMatchStat": 284931,
+  "sofascore.TrackedLeague": 53,
+  "sofascore.SyncRun": 159,
+  "sofascore.ApiCache": 80217
+ },
+ "partidas_por_status": {
+  "finished": 8367,
+  "scheduled": 4710
+ },
+ "apicache_por_tipo": {
+  "block": {
+   "n": 1,
+   "ultima_busca": "2026-11-08T00:47:07.204111+00:00"
+  },
+  "cuptrees": {
+   "n": 30,
+   "ultima_busca": "2026-11-07T00:12:34.956846+00:00"
+  },
+  "event": {
+   "n": 55787,
+   "ultima_busca": "2026-11-07T00:18:17.442406+00:00"
+  },
+  "fixtures": {
+   "n": 1227,
+   "ultima_busca": "2026-11-07T00:11:56.271322+00:00"
+  },
+  "forecast": {
+   "n": 13,
+   "ultima_busca": "2026-11-05T09:44:57.904182+00:00"
+  },
+  "forecast_status": {
+   "n": 45,
+   "ultima_busca": "2026-11-06T14:15:56.831079+00:00"
+  },
+  "live": {
+   "n": 1,
+   "ultima_busca": "2026-11-06T14:15:47.097111+00:00"
+  },
+  "live_status": {
+   "n": 67,
+   "ultima_busca": "2026-11-06T14:15:55.493223+00:00"
+  },
+  "official": {
+   "n": 53,
+   "ultima_busca": "2026-11-07T00:11:58.135292+00:00"
+  },
+  "page": {
+   "n": 930,
+   "ultima_busca": "2026-11-04T15:19:57.760554+00:00"
+  },
+  "photo-missing": {
+   "n": 1479,
+   "ultima_busca": "2026-11-06T14:27:43.868702+00:00"
+  },
+  "player": {
+   "n": 619,
+   "ultima_busca": "2026-11-02T03:38:21.897347+00:00"
+  },
+  "postmatch": {
+   "n": 8170,
+   "ultima_busca": "2026-11-07T00:18:19.240460+00:00"
+  },
+  "rounds": {
+   "n": 52,
+   "ultima_busca": "2026-11-07T00:09:32.296997+00:00"
+  },
+  "source": {
+   "n": 9190,
+   "ultima_busca": "2026-11-04T15:20:04.082245+00:00"
+  },
+  "standings": {
+   "n": 40,
+   "ultima_busca": "2026-11-06T23:21:34.179167+00:00"
+  },
+  "team": {
+   "n": 2466,
+   "ultima_busca": "2026-11-07T00:03:27.245831+00:00"
+  },
+  "topscorers": {
+   "n": 46,
+   "ultima_busca": "2026-11-07T00:11:58.538266+00:00"
+  },
+  "worker": {
+   "n": 1,
+   "ultima_busca": "2026-11-02T20:47:38.743901+00:00"
+  }
+ },
+ "syncrun_por_status": {
+  "failed": 3,
+  "success": 53,
+  "partial": 100,
+  "running": 3
+ },
+ "bloqueio_registrado": [
+  [
+   "sofascore:block:Leonardo",
+   {
+    "until": "2026-11-08T02:17:07.204056+00:00"
+   },
+   "2026-11-08T00:47:07.204111+00:00"
+  ]
+ ],
+ "ligas": [
+  {
+   "liga": "Premier League",
+   "temporada": "26/27",
+   "tournament_id": 17,
+   "season_id": 96668,
+   "slug": "premier-league-2627",
+   "ativa": true,
+   "sync_enabled": true,
+   "next_sync_at": "2026-11-03T23:16:36.610967+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-02T23:16:36.557639+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-02T23:14:34.981825+00:00",
+    "erro": ""
+   },
+   "partidas": 380,
+   "primeira_data": "2026-08-21T19:00:00+00:00",
+   "ultima_data": "2027-05-30T15:00:00+00:00",
+   "finalizadas": 90,
+   "ultima_finalizada": "2026-11-02T20:00:00+00:00",
+   "agendadas_com_data_passada": 20,
+   "agendadas_futuras": 270,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Brasileirão Série A",
+   "temporada": "2026",
+   "tournament_id": 325,
+   "season_id": 87678,
+   "slug": "serie-a",
+   "ativa": true,
+   "sync_enabled": true,
+   "next_sync_at": "2026-11-03T21:55:22.195125+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-02T21:55:22.156724+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-02T21:47:11.478185+00:00",
+    "erro": ""
+   },
+   "partidas": 388,
+   "primeira_data": "2026-01-28T22:00:00+00:00",
+   "ultima_data": "2026-12-02T18:00:00+00:00",
+   "finalizadas": 335,
+   "ultima_finalizada": "2026-11-05T00:30:00+00:00",
+   "agendadas_com_data_passada": 32,
+   "agendadas_futuras": 21,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Bundesliga",
+   "temporada": "26/27",
+   "tournament_id": 35,
+   "season_id": 97464,
+   "slug": "bundesliga-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T02:36:30.076285+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T02:36:30.022117+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T02:24:56.910622+00:00",
+    "erro": ""
+   },
+   "partidas": 288,
+   "primeira_data": "2026-08-28T18:30:00+00:00",
+   "ultima_data": "2027-05-22T13:30:00+00:00",
+   "finalizadas": 72,
+   "ultima_finalizada": "2026-11-01T16:30:00+00:00",
+   "agendadas_com_data_passada": 18,
+   "agendadas_futuras": 198,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "2. Bundesliga",
+   "temporada": "25/26",
+   "tournament_id": 44,
+   "season_id": 77354,
+   "slug": "bundesliga-2-2526",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T18:10:43.602007+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T18:10:43.589297+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T16:01:48.136739+00:00",
+    "erro": ""
+   },
+   "partidas": 308,
+   "primeira_data": "2025-08-01T18:30:00+00:00",
+   "ultima_data": "2026-05-26T18:30:00+00:00",
+   "finalizadas": 308,
+   "ultima_finalizada": "2026-05-26T18:30:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "2. Bundesliga",
+   "temporada": "26/27",
+   "tournament_id": 44,
+   "season_id": 97406,
+   "slug": "bundesliga-2-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T18:45:43.480709+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T18:45:43.417092+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T18:45:19.084249+00:00",
+    "erro": ""
+   },
+   "partidas": 306,
+   "primeira_data": "2026-08-07T18:30:00+00:00",
+   "ultima_data": "2027-05-23T13:30:00+00:00",
+   "finalizadas": 90,
+   "ultima_finalizada": "2026-11-01T12:30:00+00:00",
+   "agendadas_com_data_passada": 18,
+   "agendadas_futuras": 198,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "2. Bundesliga",
+   "temporada": "24/25",
+   "tournament_id": 44,
+   "season_id": 63514,
+   "slug": "bundesliga-2-2425",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T20:15:41.840303+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T20:15:41.821568+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T20:13:18.501194+00:00",
+    "erro": ""
+   },
+   "partidas": 308,
+   "primeira_data": "2024-08-02T18:30:00+00:00",
+   "ultima_data": "2025-05-27T18:30:00+00:00",
+   "finalizadas": 308,
+   "ultima_finalizada": "2025-05-27T18:30:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "2. Bundesliga",
+   "temporada": "23/24",
+   "tournament_id": 44,
+   "season_id": 52607,
+   "slug": "bundesliga-2-2324",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T22:21:17.064404+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T22:21:17.028630+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T20:29:41.902121+00:00",
+    "erro": ""
+   },
+   "partidas": 308,
+   "primeira_data": "2023-07-28T18:30:00+00:00",
+   "ultima_data": "2024-05-28T18:30:00+00:00",
+   "finalizadas": 308,
+   "ultima_finalizada": "2024-05-28T18:30:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "3. Liga",
+   "temporada": "23/24",
+   "tournament_id": 491,
+   "season_id": 52815,
+   "slug": "3-liga-2324",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-07T23:40:32.004560+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "partial",
+    "fim": "2026-11-06T23:40:31.988336+00:00"
+   },
+   "ultima_sync": {
+    "status": "partial",
+    "criada": "2026-11-06T23:21:33.737678+00:00",
+    "erro": ""
+   },
+   "partidas": 389,
+   "primeira_data": "2023-08-04T17:15:00+00:00",
+   "ultima_data": "2024-05-18T11:30:00+00:00",
+   "finalizadas": 380,
+   "ultima_finalizada": "2024-05-18T11:30:00+00:00",
+   "agendadas_com_data_passada": 9,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "3. Liga",
+   "temporada": "25/26",
+   "tournament_id": 491,
+   "season_id": 77744,
+   "slug": "3-liga-2526",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-06T01:22:00.468387+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-05T01:22:00.346830+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-05T01:16:47.699587+00:00",
+    "erro": ""
+   },
+   "partidas": 380,
+   "primeira_data": "2025-08-01T17:00:00+00:00",
+   "ultima_data": "2026-05-16T11:30:00+00:00",
+   "finalizadas": 380,
+   "ultima_finalizada": "2026-05-16T11:30:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "3. Liga",
+   "temporada": "24/25",
+   "tournament_id": 491,
+   "season_id": 63786,
+   "slug": "3-liga-2425",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-06T01:28:27.571073+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-05T01:28:27.488259+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-05T01:28:08.224436+00:00",
+    "erro": ""
+   },
+   "partidas": 382,
+   "primeira_data": "2024-08-02T17:00:00+00:00",
+   "ultima_data": "2025-05-17T11:30:00+00:00",
+   "finalizadas": 380,
+   "ultima_finalizada": "2025-05-17T11:30:00+00:00",
+   "agendadas_com_data_passada": 2,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "3. Liga",
+   "temporada": "26/27",
+   "tournament_id": 491,
+   "season_id": 98012,
+   "slug": "3-liga-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T21:21:51.819960+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T21:21:51.807256+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T21:10:39.437049+00:00",
+    "erro": ""
+   },
+   "partidas": 347,
+   "primeira_data": "2026-08-07T17:00:00+00:00",
+   "ultima_data": "2027-05-22T12:00:00+00:00",
+   "finalizadas": 120,
+   "ultima_finalizada": "2026-11-01T18:30:00+00:00",
+   "agendadas_com_data_passada": 17,
+   "agendadas_futuras": 210,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Brasileirão Série B",
+   "temporada": "2026",
+   "tournament_id": 390,
+   "season_id": 89840,
+   "slug": "brasileirao-serie-b-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T17:42:24.570599+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T17:42:24.526958+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T17:42:08.507710+00:00",
+    "erro": ""
+   },
+   "partidas": 383,
+   "primeira_data": "2026-03-21T20:00:00+00:00",
+   "ultima_data": "2026-11-14T19:30:00+00:00",
+   "finalizadas": 360,
+   "ultima_finalizada": "2026-11-02T23:30:00+00:00",
+   "agendadas_com_data_passada": 23,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Brasileirão Série C",
+   "temporada": "2026",
+   "tournament_id": 1281,
+   "season_id": 90642,
+   "slug": "brasileirao-serie-c-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T21:58:15.203560+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T21:58:15.186385+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T21:35:51.024652+00:00",
+    "erro": ""
+   },
+   "partidas": 217,
+   "primeira_data": "2026-04-04T20:00:00+00:00",
+   "ultima_data": "2026-10-24T20:00:00+00:00",
+   "finalizadas": 216,
+   "ultima_finalizada": "2026-10-24T20:00:00+00:00",
+   "agendadas_com_data_passada": 1,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Brasileirão Série D",
+   "temporada": "2026",
+   "tournament_id": 10326,
+   "season_id": 92447,
+   "slug": "brasileirao-serie-d-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T23:02:09.214117+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "partial",
+    "fim": null
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T22:47:16.115292+00:00",
+    "erro": ""
+   },
+   "partidas": 614,
+   "primeira_data": "2026-04-04T18:30:00+00:00",
+   "ultima_data": "2026-09-13T20:00:00+00:00",
+   "finalizadas": 610,
+   "ultima_finalizada": "2026-09-13T20:00:00+00:00",
+   "agendadas_com_data_passada": 4,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Bundesliga",
+   "temporada": "24/25",
+   "tournament_id": 35,
+   "season_id": 63516,
+   "slug": "bundesliga-2425",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-06T01:24:26.143864+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-05T01:24:26.104215+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-05T01:24:06.345008+00:00",
+    "erro": ""
+   },
+   "partidas": 308,
+   "primeira_data": "2024-08-23T18:30:00+00:00",
+   "ultima_data": "2025-05-26T18:30:00+00:00",
+   "finalizadas": 308,
+   "ultima_finalizada": "2025-05-26T18:30:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Bundesliga",
+   "temporada": "25/26",
+   "tournament_id": 35,
+   "season_id": 77333,
+   "slug": "bundesliga-2526",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-06T01:16:59.778221+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-05T01:16:59.635841+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-05T01:16:34.008368+00:00",
+    "erro": ""
+   },
+   "partidas": 311,
+   "primeira_data": "2025-08-22T18:30:00+00:00",
+   "ultima_data": "2026-05-25T18:30:00+00:00",
+   "finalizadas": 308,
+   "ultima_finalizada": "2026-05-25T18:30:00+00:00",
+   "agendadas_com_data_passada": 3,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Bundesliga",
+   "temporada": "23/24",
+   "tournament_id": 35,
+   "season_id": 52608,
+   "slug": "bundesliga-2324",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-06T01:30:50.706591+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-05T01:30:50.663218+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-05T01:30:34.774726+00:00",
+    "erro": ""
+   },
+   "partidas": 308,
+   "primeira_data": "2023-08-18T18:30:00+00:00",
+   "ultima_data": "2024-05-27T18:30:00+00:00",
+   "finalizadas": 308,
+   "ultima_finalizada": "2024-05-27T18:30:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "CONMEBOL Recopa",
+   "temporada": "2026",
+   "tournament_id": 490,
+   "season_id": 87761,
+   "slug": "recopa-sul-americana-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-07T14:27:12.503044+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-06T14:27:12.481129+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-06T14:25:08.498163+00:00",
+    "erro": ""
+   },
+   "partidas": 2,
+   "primeira_data": "2026-02-20T00:30:00+00:00",
+   "ultima_data": "2026-02-27T00:30:00+00:00",
+   "finalizadas": 2,
+   "ultima_finalizada": "2026-02-27T00:30:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Campeonato Paranaense",
+   "temporada": "2026",
+   "tournament_id": 382,
+   "season_id": 86658,
+   "slug": "paranaense-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T15:28:59.749551+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T15:28:59.736467+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T15:21:58.764605+00:00",
+    "erro": ""
+   },
+   "partidas": 54,
+   "primeira_data": "2026-01-06T23:00:00+00:00",
+   "ultima_data": "2026-03-07T19:00:00+00:00",
+   "finalizadas": 54,
+   "ultima_finalizada": "2026-03-07T19:00:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Champions League",
+   "temporada": "26/27",
+   "tournament_id": 7,
+   "season_id": 96518,
+   "slug": "champions-league-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T10:10:45.802508+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T10:10:45.785796+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T10:09:21.605168+00:00",
+    "erro": ""
+   },
+   "partidas": 220,
+   "primeira_data": "2026-07-07T16:00:00+00:00",
+   "ultima_data": "2027-01-27T20:00:00+00:00",
+   "finalizadas": 148,
+   "ultima_finalizada": "2026-11-04T20:00:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 72,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Conference League",
+   "temporada": "26/27",
+   "tournament_id": 17015,
+   "season_id": 96529,
+   "slug": "conference-league-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T10:32:39.191187+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T10:32:39.178921+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T10:31:58.122926+00:00",
+    "erro": ""
+   },
+   "partidas": 318,
+   "primeira_data": "2026-07-07T17:15:00+00:00",
+   "ultima_data": "2026-12-17T20:00:00+00:00",
+   "finalizadas": 246,
+   "ultima_finalizada": "2026-10-22T19:00:00+00:00",
+   "agendadas_com_data_passada": 18,
+   "agendadas_futuras": 54,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Copa Sul-Sudeste ",
+   "temporada": "2026",
+   "tournament_id": 33495,
+   "season_id": 91673,
+   "slug": "copa-sul-sudeste-2026",
+   "ativa": false,
+   "sync_enabled": false,
+   "next_sync_at": null,
+   "sync_daily_time": null,
+   "ultima_sync_ok": null,
+   "ultima_sync": {
+    "status": "running",
+    "criada": "2026-11-06T14:41:56.816400+00:00",
+    "erro": ""
+   },
+   "partidas": 22,
+   "primeira_data": "2026-03-24T22:00:00+00:00",
+   "ultima_data": "2026-04-15T23:00:00+00:00",
+   "finalizadas": 22,
+   "ultima_finalizada": "2026-04-15T23:00:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Copa del Rey",
+   "temporada": "26/27",
+   "tournament_id": 329,
+   "season_id": 104108,
+   "slug": "copa-del-rey-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T12:01:10.781058+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T12:01:10.763321+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T11:55:37.357527+00:00",
+    "erro": ""
+   },
+   "partidas": 94,
+   "primeira_data": "2026-09-26T16:00:00+00:00",
+   "ultima_data": "2026-11-13T20:00:00+00:00",
+   "finalizadas": 61,
+   "ultima_finalizada": "2026-10-29T20:00:00+00:00",
+   "agendadas_com_data_passada": 33,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Coppa Italia",
+   "temporada": "26/27",
+   "tournament_id": 328,
+   "season_id": 97028,
+   "slug": "coppa-italia-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T10:50:06.031671+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T10:50:06.019938+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T10:49:32.537025+00:00",
+    "erro": ""
+   },
+   "partidas": 36,
+   "primeira_data": "2026-08-08T18:00:00+00:00",
+   "ultima_data": "2027-01-26T20:00:00+00:00",
+   "finalizadas": 28,
+   "ultima_finalizada": "2026-09-15T19:00:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 8,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Coupe de France",
+   "temporada": "26/27",
+   "tournament_id": 335,
+   "season_id": 107644,
+   "slug": "coupe-de-france-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T11:23:30.856958+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T11:23:30.838800+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T11:02:54.995914+00:00",
+    "erro": ""
+   },
+   "partidas": 87,
+   "primeira_data": "2026-10-31T18:00:00+00:00",
+   "ultima_data": "2026-11-15T12:00:00+00:00",
+   "finalizadas": 1,
+   "ultima_finalizada": "2026-10-31T18:00:00+00:00",
+   "agendadas_com_data_passada": 86,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "DFB Pokal",
+   "temporada": "24/25",
+   "tournament_id": 217,
+   "season_id": 61132,
+   "slug": "dfb-pokal-2425",
+   "ativa": false,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-09T00:47:07.297124+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "partial",
+    "fim": "2026-11-08T00:47:07.280912+00:00"
+   },
+   "ultima_sync": {
+    "status": "partial",
+    "criada": "2026-11-08T00:47:06.953235+00:00",
+    "erro": "JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados."
+   },
+   "partidas": 63,
+   "primeira_data": "2024-08-16T16:00:00+00:00",
+   "ultima_data": "2025-05-24T18:00:00+00:00",
+   "finalizadas": 63,
+   "ultima_finalizada": "2025-05-24T18:00:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "DFB Pokal",
+   "temporada": "25/26",
+   "tournament_id": 217,
+   "season_id": 76910,
+   "slug": "dfb-pokal-2526",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-08T00:03:29.040669+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-07T00:03:29.027466+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-06T23:46:41.024584+00:00",
+    "erro": ""
+   },
+   "partidas": 63,
+   "primeira_data": "2025-08-15T16:00:00+00:00",
+   "ultima_data": "2026-05-23T18:00:00+00:00",
+   "finalizadas": 63,
+   "ultima_finalizada": "2026-05-23T18:00:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "DFB Pokal",
+   "temporada": "26/27",
+   "tournament_id": 217,
+   "season_id": 95860,
+   "slug": "dfb-pokal-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T01:31:44.517527+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "partial",
+    "fim": "2026-11-04T01:31:44.504790+00:00"
+   },
+   "ultima_sync": {
+    "status": "partial",
+    "criada": "2026-11-04T01:31:42.897425+00:00",
+    "erro": ""
+   },
+   "partidas": 56,
+   "primeira_data": "2026-08-21T16:00:00+00:00",
+   "ultima_data": "2026-12-01T13:00:00+00:00",
+   "finalizadas": 48,
+   "ultima_finalizada": "2026-10-28T19:45:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 8,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "EFL Championship",
+   "temporada": "26/27",
+   "tournament_id": 18,
+   "season_id": 97037,
+   "slug": "efl-championship-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T19:36:08.103172+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T19:36:08.013081+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T19:25:26.953314+00:00",
+    "erro": ""
+   },
+   "partidas": 554,
+   "primeira_data": "2026-08-14T19:00:00+00:00",
+   "ultima_data": "2027-05-01T11:30:00+00:00",
+   "finalizadas": 168,
+   "ultima_finalizada": "2026-11-04T20:00:00+00:00",
+   "agendadas_com_data_passada": 26,
+   "agendadas_futuras": 360,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "EFL Cup",
+   "temporada": "26/27",
+   "tournament_id": 21,
+   "season_id": 96185,
+   "slug": "efl-cup-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T09:53:43.959786+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T09:53:43.945457+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T09:53:07.455353+00:00",
+    "erro": ""
+   },
+   "partidas": 87,
+   "primeira_data": "2026-08-06T18:45:00+00:00",
+   "ultima_data": "2026-12-15T16:00:00+00:00",
+   "finalizadas": 82,
+   "ultima_finalizada": "2026-10-29T19:45:00+00:00",
+   "agendadas_com_data_passada": 1,
+   "agendadas_futuras": 4,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "EFL League One",
+   "temporada": "26/27",
+   "tournament_id": 24,
+   "season_id": 97077,
+   "slug": "efl-league-one-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T20:04:33.431878+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T20:04:33.359721+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T20:02:38.914380+00:00",
+    "erro": ""
+   },
+   "partidas": 559,
+   "primeira_data": "2026-08-15T11:30:00+00:00",
+   "ultima_data": "2027-05-08T11:30:00+00:00",
+   "finalizadas": 158,
+   "ultima_finalizada": "2026-11-04T19:45:00+00:00",
+   "agendadas_com_data_passada": 44,
+   "agendadas_futuras": 357,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "EFL League Two",
+   "temporada": "26/27",
+   "tournament_id": 25,
+   "season_id": 97078,
+   "slug": "efl-league-two-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T21:16:48.336661+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T21:16:48.322857+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T21:09:50.899443+00:00",
+    "erro": ""
+   },
+   "partidas": 547,
+   "primeira_data": "2026-08-15T11:30:00+00:00",
+   "ultima_data": "2027-05-08T14:00:00+00:00",
+   "finalizadas": 164,
+   "ultima_finalizada": "2026-11-03T19:45:00+00:00",
+   "agendadas_com_data_passada": 31,
+   "agendadas_futuras": 352,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Europa League",
+   "temporada": "26/27",
+   "tournament_id": 679,
+   "season_id": 96522,
+   "slug": "europa-league-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T10:21:54.952715+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T10:21:54.932956+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T10:20:47.319385+00:00",
+    "erro": ""
+   },
+   "partidas": 200,
+   "primeira_data": "2026-07-09T16:00:00+00:00",
+   "ultima_data": "2027-01-28T20:00:00+00:00",
+   "finalizadas": 111,
+   "ultima_finalizada": "2026-11-04T15:30:00+00:00",
+   "agendadas_com_data_passada": 17,
+   "agendadas_futuras": 72,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "FA Cup",
+   "temporada": "26/27",
+   "tournament_id": 19,
+   "season_id": 102079,
+   "slug": "fa-cup-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T00:37:34.952921+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "partial",
+    "fim": "2026-11-04T00:37:34.937111+00:00"
+   },
+   "ultima_sync": {
+    "status": "partial",
+    "criada": "2026-11-04T00:26:49.933109+00:00",
+    "erro": ""
+   },
+   "partidas": 367,
+   "primeira_data": "2026-09-04T18:45:00+00:00",
+   "ultima_data": "2026-11-09T19:30:00+00:00",
+   "finalizadas": 326,
+   "ultima_finalizada": "2026-10-20T18:45:00+00:00",
+   "agendadas_com_data_passada": 41,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Franz Beckenbauer Supercup",
+   "temporada": "26/27",
+   "tournament_id": 799,
+   "season_id": 95403,
+   "slug": "dfl-supercup-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-07T14:27:03.794753+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-06T14:27:03.775507+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-06T14:25:33.268505+00:00",
+    "erro": ""
+   },
+   "partidas": 1,
+   "primeira_data": "2026-08-22T18:30:00+00:00",
+   "ultima_data": "2026-08-22T18:30:00+00:00",
+   "finalizadas": 1,
+   "ultima_finalizada": "2026-08-22T18:30:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "LaLiga",
+   "temporada": "26/27",
+   "tournament_id": 8,
+   "season_id": 97268,
+   "slug": "laliga-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T06:15:43.098116+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T06:15:43.077601+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T05:23:18.024346+00:00",
+    "erro": ""
+   },
+   "partidas": 381,
+   "primeira_data": "2026-08-15T17:30:00+00:00",
+   "ultima_data": "2027-05-30T19:00:00+00:00",
+   "finalizadas": 109,
+   "ultima_finalizada": "2026-11-02T20:00:00+00:00",
+   "agendadas_com_data_passada": 22,
+   "agendadas_futuras": 250,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "LaLiga 2",
+   "temporada": "26/27",
+   "tournament_id": 54,
+   "season_id": 97280,
+   "slug": "laliga-2-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T07:32:52.748919+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T07:32:52.732690+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T06:33:34.093240+00:00",
+    "erro": ""
+   },
+   "partidas": 463,
+   "primeira_data": "2026-08-14T18:30:00+00:00",
+   "ultima_data": "2027-06-06T19:00:00+00:00",
+   "finalizadas": 131,
+   "ultima_finalizada": "2026-11-02T20:00:00+00:00",
+   "agendadas_com_data_passada": 35,
+   "agendadas_futuras": 297,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Libertadores",
+   "temporada": "2026",
+   "tournament_id": 384,
+   "season_id": 87760,
+   "slug": "libertadores-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T01:54:46.898801+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T01:54:46.879497+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T01:51:14.991787+00:00",
+    "erro": ""
+   },
+   "partidas": 155,
+   "primeira_data": "2026-02-04T00:30:00+00:00",
+   "ultima_data": "2026-11-28T20:00:00+00:00",
+   "finalizadas": 153,
+   "ultima_finalizada": "2026-10-23T00:30:00+00:00",
+   "agendadas_com_data_passada": 1,
+   "agendadas_futuras": 1,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Ligue 1",
+   "temporada": "26/27",
+   "tournament_id": 34,
+   "season_id": 96127,
+   "slug": "ligue-1-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T04:14:30.488727+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T04:14:30.474961+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T03:45:22.479489+00:00",
+    "erro": ""
+   },
+   "partidas": 306,
+   "primeira_data": "2026-08-21T18:45:00+00:00",
+   "ultima_data": "2027-05-29T19:00:00+00:00",
+   "finalizadas": 81,
+   "ultima_finalizada": "2026-11-02T19:45:00+00:00",
+   "agendadas_com_data_passada": 18,
+   "agendadas_futuras": 207,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Ligue 2",
+   "temporada": "26/27",
+   "tournament_id": 182,
+   "season_id": 96109,
+   "slug": "ligue-2-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T05:01:58.807911+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T05:01:58.792073+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T04:30:51.022879+00:00",
+    "erro": ""
+   },
+   "partidas": 310,
+   "primeira_data": "2026-08-08T18:45:00+00:00",
+   "ultima_data": "2027-05-22T16:45:00+00:00",
+   "finalizadas": 99,
+   "ultima_finalizada": "2026-11-02T19:45:00+00:00",
+   "agendadas_com_data_passada": 22,
+   "agendadas_futuras": 189,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Paranaense 2ª Divisão",
+   "temporada": "2026",
+   "tournament_id": 20096,
+   "season_id": 89491,
+   "slug": "paranaense-2-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T15:51:36.847189+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T15:51:36.823930+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T15:39:42.596746+00:00",
+    "erro": ""
+   },
+   "partidas": 59,
+   "primeira_data": "2026-02-27T23:00:00+00:00",
+   "ultima_data": "2026-06-06T18:30:00+00:00",
+   "finalizadas": 59,
+   "ultima_finalizada": "2026-06-06T18:30:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Paulistão Série A1",
+   "temporada": "2026",
+   "tournament_id": 372,
+   "season_id": 86993,
+   "slug": "paulista-a1-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T13:17:55.760209+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T13:17:55.744727+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T13:02:41.238267+00:00",
+    "erro": ""
+   },
+   "partidas": 73,
+   "primeira_data": "2026-01-10T18:00:00+00:00",
+   "ultima_data": "2026-03-08T23:30:00+00:00",
+   "finalizadas": 72,
+   "ultima_finalizada": "2026-03-08T23:30:00+00:00",
+   "agendadas_com_data_passada": 1,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Paulistão Série A2",
+   "temporada": "2026",
+   "tournament_id": 1234,
+   "season_id": 87118,
+   "slug": "paulista-a2-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T15:02:47.793681+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T15:02:47.776594+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T14:01:35.918917+00:00",
+    "erro": ""
+   },
+   "partidas": 151,
+   "primeira_data": "2026-01-09T23:00:00+00:00",
+   "ultima_data": "2026-05-13T22:15:00+00:00",
+   "finalizadas": 150,
+   "ultima_finalizada": "2026-05-13T22:15:00+00:00",
+   "agendadas_com_data_passada": 1,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Primeira Liga",
+   "temporada": "25/26",
+   "tournament_id": 238,
+   "season_id": 77806,
+   "slug": "primeira-liga-2526",
+   "ativa": false,
+   "sync_enabled": false,
+   "next_sync_at": null,
+   "sync_daily_time": null,
+   "ultima_sync_ok": null,
+   "ultima_sync": {
+    "status": "running",
+    "criada": "2026-11-05T11:34:27.559459+00:00",
+    "erro": ""
+   },
+   "partidas": 0,
+   "primeira_data": null,
+   "ultima_data": null,
+   "finalizadas": 0,
+   "ultima_finalizada": null,
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Primeira Liga",
+   "temporada": "26/27",
+   "tournament_id": 238,
+   "season_id": 97436,
+   "slug": "primeira-liga-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T03:50:03.056748+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T03:50:02.946882+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T02:56:34.728330+00:00",
+    "erro": ""
+   },
+   "partidas": 307,
+   "primeira_data": "2026-08-07T19:15:00+00:00",
+   "ultima_data": "2027-05-15T11:00:00+00:00",
+   "finalizadas": 90,
+   "ultima_finalizada": "2026-11-02T20:15:00+00:00",
+   "agendadas_com_data_passada": 10,
+   "agendadas_futuras": 207,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Regionalliga Nord",
+   "temporada": "26/27",
+   "tournament_id": 42,
+   "season_id": 98000,
+   "slug": "regionalliga-nord-2627",
+   "ativa": false,
+   "sync_enabled": false,
+   "next_sync_at": null,
+   "sync_daily_time": null,
+   "ultima_sync_ok": null,
+   "ultima_sync": {
+    "status": "running",
+    "criada": "2026-11-06T14:33:44.944321+00:00",
+    "erro": ""
+   },
+   "partidas": 117,
+   "primeira_data": "2026-07-31T17:00:00+00:00",
+   "ultima_data": "2026-12-02T17:00:00+00:00",
+   "finalizadas": 108,
+   "ultima_finalizada": "2026-11-22T14:00:00+00:00",
+   "agendadas_com_data_passada": 8,
+   "agendadas_futuras": 1,
+   "finalizadas_desde_2026_11_08": 1
+  },
+  {
+   "liga": "Segunda Liga",
+   "temporada": "26/27",
+   "tournament_id": 239,
+   "season_id": 97470,
+   "slug": "segunda-liga-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T21:33:37.461143+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-03T21:33:37.450376+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-03T21:33:35.361373+00:00",
+    "erro": ""
+   },
+   "partidas": 308,
+   "primeira_data": "2026-08-08T10:00:00+00:00",
+   "ultima_data": "2027-05-15T11:00:00+00:00",
+   "finalizadas": 81,
+   "ultima_finalizada": "2026-11-02T18:00:00+00:00",
+   "agendadas_com_data_passada": 20,
+   "agendadas_futuras": 207,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Serie A",
+   "temporada": "26/27",
+   "tournament_id": 23,
+   "season_id": 95836,
+   "slug": "serie-a-italia-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T02:21:18.760906+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T02:21:18.748987+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T01:54:17.284730+00:00",
+    "erro": ""
+   },
+   "partidas": 380,
+   "primeira_data": "2026-08-22T16:30:00+00:00",
+   "ultima_data": "2027-05-29T13:00:00+00:00",
+   "finalizadas": 100,
+   "ultima_finalizada": "2026-11-02T19:45:00+00:00",
+   "agendadas_com_data_passada": 20,
+   "agendadas_futuras": 260,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Serie B",
+   "temporada": "26/27",
+   "tournament_id": 53,
+   "season_id": 99067,
+   "slug": "serie-b-italia-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T03:22:20.138131+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T03:22:20.126370+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T02:48:10.771008+00:00",
+    "erro": ""
+   },
+   "partidas": 380,
+   "primeira_data": "2026-08-21T18:30:00+00:00",
+   "ultima_data": "2027-05-14T15:00:00+00:00",
+   "finalizadas": 100,
+   "ultima_finalizada": "2026-11-01T18:30:00+00:00",
+   "agendadas_com_data_passada": 20,
+   "agendadas_futuras": 260,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Sudamericana",
+   "temporada": "2026",
+   "tournament_id": 480,
+   "season_id": 87770,
+   "slug": "sudamericana-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T02:47:18.881233+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-04T02:47:18.867771+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-04T02:47:13.697694+00:00",
+    "erro": ""
+   },
+   "partidas": 142,
+   "primeira_data": "2026-03-03T22:00:00+00:00",
+   "ultima_data": "2026-11-21T22:30:00+00:00",
+   "finalizadas": 140,
+   "ultima_finalizada": "2026-10-21T22:00:00+00:00",
+   "agendadas_com_data_passada": 2,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Supercopa do Brasil",
+   "temporada": "2026",
+   "tournament_id": 14602,
+   "season_id": 88072,
+   "slug": "supercopa-do-brasil-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-07T14:35:30.046205+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "success",
+    "fim": "2026-11-06T14:35:29.990167+00:00"
+   },
+   "ultima_sync": {
+    "status": "success",
+    "criada": "2026-11-06T14:33:45.202896+00:00",
+    "erro": ""
+   },
+   "partidas": 1,
+   "primeira_data": "2026-02-01T19:00:00+00:00",
+   "ultima_data": "2026-02-01T19:00:00+00:00",
+   "finalizadas": 1,
+   "ultima_finalizada": "2026-02-01T19:00:00+00:00",
+   "agendadas_com_data_passada": 0,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Taça de Portugal",
+   "temporada": "26/27",
+   "tournament_id": 336,
+   "season_id": 100051,
+   "slug": "taca-de-portugal-2627",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-05T02:27:45.225528+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "partial",
+    "fim": "2026-11-04T02:27:45.203496+00:00"
+   },
+   "ultima_sync": {
+    "status": "partial",
+    "criada": "2026-11-04T02:23:15.667566+00:00",
+    "erro": ""
+   },
+   "partidas": 135,
+   "primeira_data": "2026-08-28T19:00:00+00:00",
+   "ultima_data": "2026-11-22T20:45:00+00:00",
+   "finalizadas": 114,
+   "ultima_finalizada": "2026-10-18T18:45:00+00:00",
+   "agendadas_com_data_passada": 21,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  },
+  {
+   "liga": "Copa do Brasil",
+   "temporada": "2026",
+   "tournament_id": 373,
+   "season_id": 89353,
+   "slug": "copa-do-brasil-2026",
+   "ativa": true,
+   "sync_enabled": false,
+   "next_sync_at": "2026-11-04T23:43:44.606055+00:00",
+   "sync_daily_time": null,
+   "ultima_sync_ok": {
+    "status": "partial",
+    "fim": "2026-11-03T23:43:44.570404+00:00"
+   },
+   "ultima_sync": {
+    "status": "partial",
+    "criada": "2026-11-03T23:41:08.697175+00:00",
+    "erro": ""
+   },
+   "partidas": 154,
+   "primeira_data": "2026-02-17T23:00:00+00:00",
+   "ultima_data": "2026-11-08T20:00:00+00:00",
+   "finalizadas": 152,
+   "ultima_finalizada": "2026-11-01T21:30:00+00:00",
+   "agendadas_com_data_passada": 2,
+   "agendadas_futuras": 0,
+   "finalizadas_desde_2026_11_08": 0
+  }
+ ]
+}

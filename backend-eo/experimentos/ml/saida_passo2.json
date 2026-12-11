@@ -1,0 +1,87 @@
+{
+  "jogos_dev_com_nomes": 6908,
+  "periodo": [
+    "2023-07-28T18:30:00+00:00",
+    "2026-10-04T19:00:00+00:00"
+  ],
+  "paridade_v1_3h_contra_publicado": {
+    "jogos_comparados": 4853,
+    "diferenca_maxima": 0.0,
+    "diferenca_media": 0.0
+  },
+  "paridade_poisson_liga": {
+    "jogos": 6908,
+    "diferenca_maxima": 0.0
+  },
+  "v1_1dia": {
+    "jogos_com_lambda": 6852,
+    "sem_lambda_por_pouco_treino": 56,
+    "jogos_hp_so_passado": 4853,
+    "jogos_hp_com_olhar_adiante": 2055
+  },
+  "v1_1dia_contra_3h_nos_blocos": {
+    "jogos": 4853,
+    "dif_media_lambda_casa": 0.0347031338766966,
+    "dif_maxima": 1.0994420698666583
+  },
+  "auditoria_poisson_liga_truncamento": {
+    "amostra": 60,
+    "falhas": 0
+  },
+  "auditoria_variaveis_proprias": {
+    "truncamento_falhas": 0,
+    "truncamento_amostra": 60,
+    "embaralhar_antes_do_corte_mudaram": 0,
+    "jogos_antes": 2842,
+    "controle_positivo_depois_mudaram": 3659,
+    "controle_negativo_vazamento_7d_mudaram": 44
+  },
+  "auditoria_v1_embaralhar": {
+    "jogos_na_janela": 332,
+    "jogos_antes_do_corte_mais_1_dia": 253,
+    "lambdas_identicos_antes_do_corte": true,
+    "controle_positivo_jogos_posteriores_que_mudaram": 77,
+    "controle_negativo_atraso_-7d_jogos_anteriores_que_mudaram": 48
+  },
+  "tabela_final": {
+    "linhas": 6908,
+    "linhas_com_ids_de_time": 6908,
+    "pool_O1_O3": 4853,
+    "pool_liga": 2724,
+    "linhas_treino_antes_de_O1": 2055,
+    "cobertura_pool_liga": {
+      "home_score": 1.0,
+      "away_score": 1.0,
+      "home_rest": 0.967,
+      "home_n_prior": 1.0,
+      "home_pts5": 0.967,
+      "home_gf5": 0.967,
+      "home_ga5": 0.967,
+      "home_xgf5": 0.821,
+      "home_shots5": 0.862,
+      "home_pts5_loc": 0.916,
+      "home_gf5_loc": 0.916,
+      "home_ga5_loc": 0.916,
+      "away_rest": 0.966,
+      "away_n_prior": 1.0,
+      "away_pts5": 0.966,
+      "away_gf5": 0.966,
+      "away_ga5": 0.966,
+      "away_xgf5": 0.822,
+      "away_shots5": 0.862,
+      "away_pts5_loc": 0.912,
+      "away_gf5_loc": 0.912,
+      "away_ga5_loc": 0.912,
+      "pl1d_lh": 1.0,
+      "pl1d_la": 1.0,
+      "v1d_lh": 1.0,
+      "v1d_la": 1.0,
+      "v1d_n_jogos": 1.0,
+      "elo_c": 1.0,
+      "elo_e": 1.0,
+      "elo_f": 1.0
+    }
+  },
+  "tudo_aprovado": true,
+  "segundos": 676
+}

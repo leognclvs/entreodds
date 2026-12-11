@@ -1,0 +1,3 @@
+componente,contra,ΔLogLoss placar [IC95],veredito principal,ΔBrier 1X2,ΔRPS 1X2,"ΔECE Over2,5",ΔECE BTTS,controles com piora,ENTRA (R8)
+Dixon-Coles,S,-0.0000 [-0.0015; +0.0015] ~,sem evidência,-0.0002 [-0.0008; +0.0003] ~,-0.0000 [-0.0001; +0.0001] ~,+0.0000 [-0.0000; +0.0000] ~,-0.0055 [-0.0113; +0.0035] ~,nenhum,NÃO
+Descanso,S,-0.0010 [-0.0033; +0.0012] ~,sem evidência,-0.0008 [-0.0020; +0.0003] ~,-0.0004 [-0.0009; +0.0002] ~,-0.0004 [-0.0061; +0.0097] ~,-0.0009 [-0.0089; +0.0095] ~,nenhum,NÃO

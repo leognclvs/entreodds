@@ -1,0 +1,12 @@
+{
+ "definicao": {
+  "C1": "S (v1 simples + flags)",
+  "C2": "= C1 (Dixon-Coles NÃO passou em R8)",
+  "C3": "= C2 (nenhuma recalibração passou em R8)",
+  "C4": "híbrido: Elo (1X2) + Poisson-liga (totais, placar)"
+ },
+ "primario": "C1",
+ "dc_ok": false,
+ "descanso_ok": false,
+ "recal_escolha": {}
+}

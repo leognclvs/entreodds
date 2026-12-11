@@ -1,0 +1,117 @@
+{
+ "liga": "fa-cup-2627",
+ "status": "partial",
+ "pedidos_http": 294,
+ "resumo": {
+  "rodadas": 12,
+  "partidas_lidas": 40,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A competição não tem este recurso (HTTP 404).",
+   "absent": 1
+  },
+  "rodadas": {
+   "collected": 7,
+   "unavailable": 6,
+   "detail": "JSON do Sofascore: HTTP 404."
+  },
+  "catalogo": {
+   "collected": 128,
+   "unavailable": 0,
+   "detail": "matchevent: 15"
+  },
+  "detalhes_partidas": {
+   "collected": 40,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 32
+  },
+  "escalacoes": {
+   "collected": 40,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 40,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 32
+  },
+  "posicoes_medias": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 32
+  },
+  "momentum": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 32
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\fa-cup-2627_2026-11-25_0746Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\fa-cup-2627_2026-11-25_0746Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  17364669,
+  17364660,
+  17364642,
+  17376117,
+  17376119,
+  17364661,
+  17376125,
+  17364652,
+  17364656,
+  17376114,
+  17376115,
+  17364665,
+  17364667,
+  17376116,
+  17364653,
+  17364641,
+  17364654,
+  17364664,
+  17364659,
+  17364650,
+  17364666,
+  17376121,
+  17376120,
+  17364657,
+  17376122,
+  17376123,
+  17364646,
+  17364644,
+  17364645,
+  17364662,
+  17364663,
+  17376118,
+  17364648,
+  17364658,
+  17364668,
+  17364643,
+  17364649,
+  17364647,
+  17364651,
+  17364655
+ ],
+ "agendadas_com_data_passada_apos_coleta": 1,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 1
+ }
+}

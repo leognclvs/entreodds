@@ -1,0 +1,97 @@
+{
+ "liga": "fa-cup-2627",
+ "status": "partial",
+ "pedidos_http": 154,
+ "resumo": {
+  "rodadas": 12,
+  "partidas_lidas": 20,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A competição não tem este recurso (HTTP 404).",
+   "absent": 1
+  },
+  "rodadas": {
+   "collected": 8,
+   "unavailable": 5,
+   "detail": "JSON do Sofascore: HTTP 404."
+  },
+  "catalogo": {
+   "collected": 68,
+   "unavailable": 0,
+   "detail": "matchevent: 14"
+  },
+  "detalhes_partidas": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 12
+  },
+  "escalacoes": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 12
+  },
+  "posicoes_medias": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 12
+  },
+  "momentum": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 12
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\fa-cup-2627_2026-12-10_1846Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\fa-cup-2627_2026-12-10_1846Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  17510407,
+  17510429,
+  17510421,
+  17510426,
+  17510427,
+  17510428,
+  17510424,
+  17510417,
+  17510412,
+  17510425,
+  17510419,
+  17510430,
+  17510423,
+  17510414,
+  17510422,
+  17510408,
+  17510416,
+  17510420,
+  17510409,
+  17510418
+ ],
+ "agendadas_com_data_passada_apos_coleta": 1,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 1
+ }
+}

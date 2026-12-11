@@ -1,0 +1,8 @@
+ATUAIS 2026-12-10_1942Z: 3 ligas, uma por vez; para em 403/429 | progresso: C:\Users\leona\OneDrive\Área de Trabalho\Leonardo\2. Projetos\2.10 Previsão Esportiva\backend-eo\coleta\lotes\atuais_2026-12-10_1942Z.progresso.txt
+[19:42:34Z] primeira-liga-2627: pedidos 36–127, teto 169
+[19:49:11Z] primeira-liga-2627: rc=0 status=success pedidos=113 381s (3.37 s/ped) lidas={'rodadas': 34, 'partidas_lidas': 11, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[19:50:23Z] champions-league-2627: pedidos 14–140, teto 185
+[19:58:30Z] champions-league-2627: rc=0 status=success pedidos=140 473s (3.38 s/ped) lidas={'rodadas': 12, 'partidas_lidas': 18, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['duplicatas', 'órfãs/sem id']
+[19:59:42Z] europa-league-2627: pedidos 14–77, teto 107
+[20:04:40Z] europa-league-2627: rc=0 status=success pedidos=77 284s (3.69 s/ped) lidas={'rodadas': 12, 'partidas_lidas': 9, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['duplicatas', 'órfãs/sem id']
+FIM ATUAIS (20:04:40Z) | concluído

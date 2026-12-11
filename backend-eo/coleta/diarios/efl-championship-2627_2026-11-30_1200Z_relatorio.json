@@ -1,0 +1,88 @@
+{
+ "liga": "efl-championship-2627",
+ "status": "success",
+ "pedidos_http": 160,
+ "resumo": {
+  "rodadas": 46,
+  "partidas_lidas": 16,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 47,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 64,
+   "unavailable": 0,
+   "detail": "matchevent: 18"
+  },
+  "detalhes_partidas": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\efl-championship-2627_2026-11-30_1200Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\efl-championship-2627_2026-11-30_1200Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16391225,
+  16391232,
+  16391214,
+  16391236,
+  16391228,
+  16391209,
+  16391218,
+  16391206,
+  16391207,
+  16391210,
+  16391216,
+  16391221,
+  16391203,
+  16391201,
+  16391205,
+  16391200
+ ],
+ "agendadas_com_data_passada_apos_coleta": 2,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 2
+ }
+}

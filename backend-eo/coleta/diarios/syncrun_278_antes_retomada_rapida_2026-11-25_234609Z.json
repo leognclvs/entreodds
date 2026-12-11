@@ -1,0 +1,67 @@
+[
+  {
+    "id": 278,
+    "league_id": "dc78ad97-1b71-4c3e-b487-c8392e36a743",
+    "status": "running",
+    "created_at": "2026-11-25 21:44:52.898654+00:00",
+    "started_at": "2026-11-25 21:44:53.161262+00:00",
+    "heartbeat_at": "2026-11-25 23:45:54.426911+00:00",
+    "finished_at": null,
+    "progress": 287,
+    "total": 1650,
+    "current": "event-lineups:13472683",
+    "coverage": {
+      "rodadas": {
+        "detail": "",
+        "collected": 39,
+        "unavailable": 0
+      },
+      "catalogo": {
+        "detail": "match: 2, playermatchstat: 46, player: 4, playerseason: 1",
+        "collected": 143,
+        "unavailable": 0
+      },
+      "momentum": {
+        "detail": "",
+        "collected": 35,
+        "unavailable": 0
+      },
+      "escalacoes": {
+        "detail": "",
+        "collected": 35,
+        "unavailable": 0
+      },
+      "incidentes": {
+        "detail": "",
+        "collected": 35,
+        "unavailable": 0
+      },
+      "estatisticas": {
+        "detail": "",
+        "collected": 36,
+        "unavailable": 0
+      },
+      "finalizacoes": {
+        "detail": "",
+        "collected": 35,
+        "unavailable": 0
+      },
+      "classificacao": {
+        "detail": "",
+        "collected": 1,
+        "unavailable": 0
+      },
+      "posicoes_medias": {
+        "detail": "",
+        "collected": 35,
+        "unavailable": 0
+      },
+      "detalhes_partidas": {
+        "detail": "",
+        "collected": 36,
+        "unavailable": 0
+      }
+    },
+    "error": ""
+  }
+]

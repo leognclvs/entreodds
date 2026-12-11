@@ -1,0 +1,4 @@
+HISTÓRICO FASE 1 2026-12-11_0024Z: 14 ligas, uma por vez; para em 403/429 | progresso: C:\Users\leona\OneDrive\Área de Trabalho\Leonardo\2. Projetos\2.10 Previsão Esportiva\backend-eo\coleta\lotes\historico_2026-12-11_0024Z.progresso.txt
+teste de 1 pedido: BLOQUEIO (403/429 ou bloqueio recente registrado): JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0 | Parei. Nenhuma nova tentativa. | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+Teste sem sucesso (rc=3): NADA iniciado.
+FIM HISTÓRICO | INTERROMPIDO: teste de 1 pedido sem sucesso

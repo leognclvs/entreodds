@@ -1,0 +1,1 @@
+{"gerado_em": "2026-11-25T18:48:41.616216-03:00", "totais": {"partidas": 13777, "encerradas": 9393, "detalhes_pos_jogo": 9015, "eventos": 144082, "estatisticas_jogador": 315264}}

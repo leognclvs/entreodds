@@ -1,0 +1,53 @@
+comp_id,competicao,temporada,n,n_com_dado,cobertura,passa
+ba7f31ca-b578-4328-be7a-aca7626e4227,2. Bundesliga,23/24,308,308,1.0,True
+ba7f31ca-b578-4328-be7a-aca7626e4227,2. Bundesliga,24/25,308,308,1.0,True
+ba7f31ca-b578-4328-be7a-aca7626e4227,2. Bundesliga,25/26,308,308,1.0,True
+ba7f31ca-b578-4328-be7a-aca7626e4227,2. Bundesliga,26/27,90,90,1.0,True
+e0cefc61-e15c-4df1-898f-9b5eafed2f63,3. Liga,23/24,380,379,0.9974,True
+e0cefc61-e15c-4df1-898f-9b5eafed2f63,3. Liga,24/25,380,376,0.9895,True
+e0cefc61-e15c-4df1-898f-9b5eafed2f63,3. Liga,25/26,380,380,1.0,True
+e0cefc61-e15c-4df1-898f-9b5eafed2f63,3. Liga,26/27,120,120,1.0,True
+9483b625-5e60-47da-ba60-7a5e989d4a7e,Brasileirão Série A,2026,335,335,1.0,True
+3af2d3db-c2f8-497b-b826-ce41f6feda50,Brasileirão Série B,2026,360,360,1.0,True
+40a3a215-266b-4d50-845a-598c6ac3c89d,Brasileirão Série C,2026,216,216,1.0,True
+52dc4719-3fac-449d-a6ac-f75cfda1812d,Brasileirão Série D,2026,610,607,0.9951,True
+8ec95fa0-a604-48d1-8894-2406afd17a2d,Bundesliga,23/24,308,308,1.0,True
+8ec95fa0-a604-48d1-8894-2406afd17a2d,Bundesliga,24/25,308,307,0.9968,True
+8ec95fa0-a604-48d1-8894-2406afd17a2d,Bundesliga,25/26,308,308,1.0,True
+8ec95fa0-a604-48d1-8894-2406afd17a2d,Bundesliga,26/27,72,71,0.9861,True
+568c3a3a-5416-45d2-8973-3f4647d8a69f,CONMEBOL Recopa,2026,2,2,1.0,True
+88a76304-1dde-482a-bc30-0517ca94cf74,Campeonato Paranaense,2026,54,54,1.0,True
+3293862e-2061-479e-842d-5fee43a70d4c,Champions League,26/27,72,72,1.0,True
+507621d4-11f1-44ec-a8c0-f5e604868ef8,Conference League,26/27,36,36,1.0,True
+5a136d6d-a1dc-4fda-a90d-af7cd4957d72,Copa Sul-Sudeste ,2026,22,0,0.0,False
+f2141316-312d-4002-97c9-460aa61bf2ab,Copa del Rey,26/27,61,41,0.6721,False
+8c12b66e-1a9c-43b8-b53b-adf12e9a124d,Copa do Brasil,2026,152,152,1.0,True
+6df8db7e-1ef5-432e-b861-a0e04a18ba96,Coppa Italia,26/27,28,24,0.8571,False
+65143b5a-746a-4534-a624-143778a84414,Coupe de France,26/27,1,0,0.0,False
+7dec5a00-0d3e-44ec-ae81-daa686c3ce88,DFB Pokal,24/25,63,23,0.3651,False
+7dec5a00-0d3e-44ec-ae81-daa686c3ce88,DFB Pokal,25/26,63,63,1.0,True
+7dec5a00-0d3e-44ec-ae81-daa686c3ce88,DFB Pokal,26/27,48,48,1.0,True
+f7a9acab-4bf2-45f6-8aad-255aa209998d,EFL Championship,26/27,168,168,1.0,True
+bb107f0e-4867-424c-afa7-67ff256b6668,EFL Cup,26/27,82,82,1.0,True
+bf7fd340-d6f1-4312-af91-5fe112a0833d,EFL League One,26/27,158,158,1.0,True
+182eb8a1-f983-46db-b08a-b226a4885676,EFL League Two,26/27,164,162,0.9878,True
+467f76da-2a96-4a39-a7db-ae8a8c2980b4,Europa League,26/27,55,55,1.0,True
+f22e341f-918d-4bde-bce8-bdc405308f75,FA Cup,26/27,326,19,0.0583,False
+f52917e6-c809-4752-b53c-87e20ebcb660,Franz Beckenbauer Supercup,26/27,1,1,1.0,True
+dcb02a94-c0f2-469f-9590-472aa422dfe6,LaLiga,26/27,109,109,1.0,True
+d2f892cb-88f8-446d-9cd4-88b39507058e,LaLiga 2,26/27,131,131,1.0,True
+916d15a1-27c7-47a7-a889-886268ca503e,Libertadores,2026,125,125,1.0,True
+baf75b2a-eeec-4a63-9937-df7be6af826e,Ligue 1,26/27,81,81,1.0,True
+02475b48-7684-400f-a115-e12f2df2ffe0,Ligue 2,26/27,99,99,1.0,True
+766c6f7d-72a5-4f9b-a8b7-9d6a33b74121,Paranaense 2ª Divisão,2026,59,3,0.0508,False
+5e0b9c95-e3c5-41d8-9ae9-1051811d8dbf,Paulistão Série A1,2026,72,72,1.0,True
+49fe4fe9-00f1-46be-bf90-92a36bbb182e,Paulistão Série A2,2026,150,150,1.0,True
+d6619b07-fc74-41af-8073-bcff737adb70,Premier League,26/27,90,90,1.0,True
+f14190e7-8aca-4dd7-88b5-48762df69f69,Primeira Liga,26/27,90,90,1.0,True
+cfd41855-063a-4fd8-a230-706c4a306698,Regionalliga Nord,26/27,108,0,0.0,False
+53dd2b7c-2e29-4f40-b123-70374fa6785d,Segunda Liga,26/27,81,76,0.9383,True
+61b76152-09b5-4cda-84f3-db45547a0872,Serie A,26/27,100,100,1.0,True
+593e1446-1cdf-47c2-a746-9c20c77097a5,Serie B,26/27,100,100,1.0,True
+46ad0c8c-fdea-4af8-b077-55c5e8345346,Sudamericana,2026,124,124,1.0,True
+d5afe5b9-e88c-487a-90b6-7b23e6ad2ae4,Supercopa do Brasil,2026,1,1,1.0,True
+f2e648d2-6305-4d1c-b06e-d74595c7cb4f,Taça de Portugal,26/27,114,1,0.0088,False

@@ -1,0 +1,10 @@
+tipo,team_id,nome_na_partida,nome_oficial,partidas
+nome_diferente_da_chave,d6e30643-729e-4412-8a1d-17544ecbb902,Lille,LOSC Lille,5
+nome_diferente_da_chave,0f3d0e43-7eb2-400a-9854-aab6ea2c2212,Auxerre,AJ Auxerre,4
+nome_diferente_da_chave,afec4d67-a5f7-4294-85ce-5aaac6f4b49c,Nice,OGC Nice,4
+nome_diferente_da_chave,d6e30643-729e-4412-8a1d-17544ecbb902,Lille,LOSC Lille,5
+nome_diferente_da_chave,0f3d0e43-7eb2-400a-9854-aab6ea2c2212,Auxerre,AJ Auxerre,4
+nome_diferente_da_chave,afec4d67-a5f7-4294-85ce-5aaac6f4b49c,Nice,OGC Nice,4
+time_duplicado,7307717a-6200-4f55-a420-8fa38864c77d,Athletic Club,Athletic Club,43
+time_duplicado,5fae3084-fd58-409b-9ef3-503b6b7d6232,Athletic Club,Athletic Club,40
+partidas_com_nome_vazio,,,,320

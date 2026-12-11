@@ -1,0 +1,96 @@
+{
+ "liga": "serie-b-italia-2627",
+ "status": "success",
+ "pedidos_http": 222,
+ "resumo": {
+  "rodadas": 38,
+  "partidas_lidas": 26,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 39,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 104,
+   "unavailable": 0,
+   "detail": "matchevent: 13"
+  },
+  "detalhes_partidas": {
+   "collected": 26,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 26,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 26,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 26,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 26,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 26,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 26,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\serie-b-italia-2627_2026-11-25_0658Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\serie-b-italia-2627_2026-11-25_0658Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16607667,
+  16607666,
+  16607673,
+  16607675,
+  16607670,
+  16607669,
+  16607656,
+  16607658,
+  16607661,
+  16607660,
+  16607662,
+  16607659,
+  16607664,
+  16607657,
+  16607663,
+  16607665,
+  16607652,
+  16607648,
+  16607650,
+  16607647,
+  16607653,
+  16607655,
+  16607654,
+  16607649,
+  16607651,
+  16607646
+ ],
+ "agendadas_com_data_passada_apos_coleta": 0,
+ "agendadas_vencidas_por_status_da_fonte": {}
+}

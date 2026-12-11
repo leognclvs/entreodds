@@ -1,0 +1,4 @@
+ATUAIS 2026-12-10_1036Z: 29 ligas, uma por vez; para em 403/429 | progresso: C:\Users\leona\OneDrive\Área de Trabalho\Leonardo\2. Projetos\2.10 Previsão Esportiva\backend-eo\coleta\lotes\atuais_2026-12-10_1036Z.progresso.txt
+[10:37:08Z] bundesliga-2627: pedidos 36–99, teto 134
+[11:40:40Z] bundesliga-2627: rc=0 status=success pedidos=99 3495s (35.3 s/ped) lidas={'rodadas': 34, 'partidas_lidas': 9, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['média 35.3 s/pedido (> 8 s)']
+[11:42:06Z] laliga-2627: pedidos 40–145, teto 192

@@ -1,0 +1,94 @@
+{
+ "liga": "brasileirao-serie-b-2026",
+ "status": "success",
+ "pedidos_http": 195,
+ "resumo": {
+  "rodadas": 39,
+  "partidas_lidas": 22,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "catalogo": {
+   "collected": 89,
+   "unavailable": 0,
+   "detail": "matchevent: 20"
+  },
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 40,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "detalhes_partidas": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\brasileirao-serie-b-2026_2026-11-24_1915Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\brasileirao-serie-b-2026_2026-11-24_1915Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  17568798,
+  17568799,
+  15526388,
+  15526391,
+  15526387,
+  15526384,
+  15526390,
+  15526386,
+  15526389,
+  15526383,
+  15526382,
+  15526385,
+  15526377,
+  15526376,
+  15526374,
+  15526379,
+  15526381,
+  15526380,
+  15526373,
+  15526378,
+  15526375,
+  15526372
+ ],
+ "agendadas_com_data_passada_apos_coleta": 3,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 3
+ }
+}

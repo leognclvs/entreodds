@@ -1,0 +1,5 @@
+escanteios L0_liga: 12 pontos de grade, 12s
+escanteios L1_time: 45 pontos de grade, 77s
+escanteios L2_time_rival: 45 pontos de grade, 154s
+escanteios L3_time_rival_arbitro: 180 pontos de grade, 525s
+ok escanteios 525s

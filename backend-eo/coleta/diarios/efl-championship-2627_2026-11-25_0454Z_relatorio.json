@@ -1,0 +1,104 @@
+{
+ "liga": "efl-championship-2627",
+ "status": "partial",
+ "pedidos_http": 356,
+ "resumo": {
+  "rodadas": 46,
+  "partidas_lidas": 44,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "catalogo": {
+   "collected": 156,
+   "unavailable": 0,
+   "detail": "playermatchstat: 31"
+  },
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 47,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "detalhes_partidas": {
+   "collected": 44,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 43,
+   "unavailable": 1,
+   "detail": "Falha ao buscar JSON do Sofascore: Failed to perform, curl: (28) Failed to connect to www.sofascore.com:443 after 21058 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  },
+  "escalacoes": {
+   "collected": 44,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 44,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 44,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 44,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 44,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\efl-championship-2627_2026-11-25_0454Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\efl-championship-2627_2026-11-25_0454Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16391637,
+  16391636,
+  16391634,
+  16391633,
+  16391630,
+  16391632,
+  16391631,
+  16391635,
+  16391619,
+  16391620,
+  16391618,
+  16391628,
+  16391629,
+  16391626,
+  16391627,
+  16391624,
+  16391621,
+  16391622,
+  16391623,
+  16391625,
+  16391615,
+  16391614,
+  16391610,
+  16391607,
+  16391609,
+  16391606,
+  16391613,
+  16391616,
+  16391612,
+  16391617,
+  16391608,
+  16391611
+ ],
+ "agendadas_com_data_passada_apos_coleta": 2,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 2
+ }
+}

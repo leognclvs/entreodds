@@ -1,0 +1,28 @@
+pr√©-registro verificado: c√≥digo, tabela, listas, par√¢metros e adendo conferem.
+Traceback (most recent call last):
+  File "C:\Users\leona\OneDrive\¡rea de Trabalho\Leonardo\2. Projetos\2.10 Previs„o Esportiva\backend-eo\experimentos\ml\passo3_triagem.py", line 584, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\leona\OneDrive\¡rea de Trabalho\Leonardo\2. Projetos\2.10 Previs„o Esportiva\backend-eo\experimentos\ml\passo3_triagem.py", line 579, in main
+    r = triagem(d, a.saida)
+  File "C:\Users\leona\OneDrive\¡rea de Trabalho\Leonardo\2. Projetos\2.10 Previs„o Esportiva\backend-eo\experimentos\ml\passo3_triagem.py", line 469, in triagem
+    pred, hps, periodos = walk_forward(d, X, tuple(BLOCOS))
+                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\¡rea de Trabalho\Leonardo\2. Projetos\2.10 Previs„o Esportiva\backend-eo\experimentos\ml\passo3_triagem.py", line 269, in walk_forward
+    te, sai, info = um_periodo(d, X, Y, t, fim, b, hp, so_hp_passado, so_lr_gb)
+                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\¡rea de Trabalho\Leonardo\2. Projetos\2.10 Previs„o Esportiva\backend-eo\experimentos\ml\passo3_triagem.py", line 251, in um_periodo
+    sai = ajustar_prever(X[tr], {k: v[tr.values] for k, v in Y.items()}, X[te], hp, so_lr_gb=so_lr_gb)
+  File "C:\Users\leona\OneDrive\¡rea de Trabalho\Leonardo\2. Projetos\2.10 Previs„o Esportiva\backend-eo\experimentos\ml\passo3_triagem.py", line 201, in ajustar_prever
+    sai["LR_lam"] = np.stack([lr_pois(A, ytr["hs"], B, hp["lr_C_placar"]), lr_pois(A, ytr["as"], B, hp["lr_C_placar"])], axis=1)
+                                                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\¡rea de Trabalho\Leonardo\2. Projetos\2.10 Previs„o Esportiva\backend-eo\experimentos\ml\passo3_triagem.py", line 183, in lr_pois
+    return np.clip(PoissonRegressor(alpha=1.0 / (C * len(A)), max_iter=2000).fit(A, y).predict(B), 0.05, 8.0)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\leona\ambientes\ml_experimentos\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\Users\leona\ambientes\ml_experimentos\Lib\site-packages\sklearn\linear_model\_glm\glm.py", line 233, in fit
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Some value(s) of y are out of the valid range of the loss 'HalfPoissonLoss'.

@@ -1,0 +1,7 @@
+HISTÓRICO FASE 1 2026-12-10_2143Z: 15 ligas, uma por vez; para em 403/429 | progresso: C:\Users\leona\OneDrive\Área de Trabalho\Leonardo\2. Projetos\2.10 Previsão Esportiva\backend-eo\coleta\lotes\historico_2026-12-10_2143Z.progresso.txt
+teste de 1 pedido: OK: pedido atendido em 0.2s; 38 rodadas; chaves: ['currentRound', 'rounds'] | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+[21:43:21Z] brasileirao-serie-b-2025: teto 3200 pedidos / 900 min (rodada 1)
+[22:38:43Z] brasileirao-serie-b-2025: rc=0 status=success pedidos=964 3293s partidas=[386, 386] enc=[380, 380] eventos=[4288, 6524] stats=[11161, 17003] classif=[0, 0, 0, 132] avisos=['classificação (c): 132 partidas']
+[22:40:00Z] brasileirao-serie-c-2025: teto 2000 pedidos / 900 min (rodada 1)
+[23:20:55Z] brasileirao-serie-c-2025: rc=3 status=partial pedidos=722 2429s partidas=[0, 216] enc=[0, 216] eventos=[0, 1775] stats=[0, 4435] classif=[0, 0, 0, 0] avisos=['status partial: JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0']
+FIM HISTÓRICO (23:20:55Z) | INTERROMPIDO: BLOQUEIO (403/429) em brasileirao-serie-c-2025

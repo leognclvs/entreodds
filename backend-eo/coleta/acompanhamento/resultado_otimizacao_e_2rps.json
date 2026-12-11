@@ -1,0 +1,15 @@
+{
+  "inicio_2rps": "2026-11-26T00:15:42.868225+00:00",
+  "fim_2rps": "2026-11-26T00:20:42.868225+00:00",
+  "pedidos_ok_2rps": 63,
+  "bloqueios_2rps": 0,
+  "outros_resultados_2rps": [],
+  "partidas_gravadas_2rps": 9,
+  "partidas_gravadas_total_execucao": 13,
+  "mediana_antes_otimizacao_s": 98.61,
+  "mediana_otimizado_1rps_s": 30.84,
+  "mediana_otimizado_2rps_s": 33.68,
+  "amostra_1rps": 3,
+  "ultimo_pedido": "2026-11-26T00:20:55.510186+00:00",
+  "ganho_vs_lento": 2.93
+}

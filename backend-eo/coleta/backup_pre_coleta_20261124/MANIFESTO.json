@@ -1,0 +1,101 @@
+{
+ "gerado_em_utc": "2026-11-24T18:02:03.605345+00:00",
+ "banco": "entreodds",
+ "somente_leitura": true,
+ "ligas": [
+  "brasileirao-serie-b-2026",
+  "serie-a",
+  "brasileirao-serie-c-2026",
+  "brasileirao-serie-d-2026",
+  "premier-league-2627",
+  "bundesliga-2627",
+  "laliga-2627",
+  "serie-a-italia-2627",
+  "ligue-1-2627",
+  "primeira-liga-2627",
+  "efl-championship-2627",
+  "efl-league-one-2627",
+  "efl-league-two-2627",
+  "bundesliga-2-2627",
+  "3-liga-2627",
+  "laliga-2-2627",
+  "serie-b-italia-2627",
+  "ligue-2-2627",
+  "segunda-liga-2627",
+  "fa-cup-2627",
+  "efl-cup-2627",
+  "dfb-pokal-2627",
+  "copa-del-rey-2627",
+  "coppa-italia-2627",
+  "coupe-de-france-2627",
+  "taca-de-portugal-2627",
+  "copa-do-brasil-2026",
+  "supercopa-do-brasil-2026",
+  "dfl-supercup-2627",
+  "champions-league-2627",
+  "europa-league-2627",
+  "conference-league-2627",
+  "libertadores-2026",
+  "sudamericana-2026",
+  "recopa-sul-americana-2026"
+ ],
+ "partidas_candidatas": {
+  "agendadas_com_data_passada": 626,
+  "encerradas_nunca_lidas": 32,
+  "total": 658
+ },
+ "arquivos": {
+  "trackedleague.jsonl.gz": {
+   "linhas": 35,
+   "bytes": 3158,
+   "sha256": "a94a32fc1a01f8f175d6c8b89ff313fa503af7c34bd6d22018b2641ca336d638"
+  },
+  "catalog_match.jsonl.gz": {
+   "linhas": 9473,
+   "bytes": 7815348,
+   "sha256": "77ebcab0964432e7291aa9cb278cf0bd5aceb71349e9baab2c230c45bf577813"
+  },
+  "catalog_competition.jsonl.gz": {
+   "linhas": 35,
+   "bytes": 3076,
+   "sha256": "530ed613210b5521e18d2c654c432c847b424e48e07afc280b1a26679878bccd"
+  },
+  "catalog_season.jsonl.gz": {
+   "linhas": 35,
+   "bytes": 3061,
+   "sha256": "c4a99474c8ca837663c4768b07c0738db1f80852f31115fc5f863f8f4d1f8eb6"
+  },
+  "catalog_team.jsonl.gz": {
+   "linhas": 1261,
+   "bytes": 107719,
+   "sha256": "20f485c955ecb531db5628237daec063b69bfdcb8889360cca9804c1db23049c"
+  },
+  "catalog_player.jsonl.gz": {
+   "linhas": 32254,
+   "bytes": 2435786,
+   "sha256": "4a1b6ad34dded770519f7df536dd5667706b4f6ad7ce2c27cb8940470be4c2dc"
+  },
+  "catalog_matchevent_candidatas.jsonl.gz": {
+   "linhas": 502,
+   "bytes": 42468,
+   "sha256": "309922070f293994a1c0fbef45a45d8e2a14e07bbd4cb5bf678d5dee1e0b3008"
+  },
+  "catalog_playermatchstat_candidatas.jsonl.gz": {
+   "linhas": 1345,
+   "bytes": 297586,
+   "sha256": "eded7aea174e811778238f18c7806da336b71188f9a757dad654b1e0834cd3eb"
+  },
+  "sofascore_apicache.jsonl.gz": {
+   "linhas": 10525,
+   "bytes": 14576614,
+   "sha256": "0fe9dbb40cb2521921686b10a88cf9893f6cc6e6c216c7abb2c913c1b3aab3bc"
+  },
+  "sofascore_catalogimportstate.jsonl.gz": {
+   "linhas": 10446,
+   "bytes": 727628,
+   "sha256": "5b122faa17abc6e9872f4b345c8d3330bba228c88795fc4bf635308a8864e2fd"
+  }
+ },
+ "total_bytes": 26012444,
+ "total_linhas": 65911
+}

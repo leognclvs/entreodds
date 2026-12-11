@@ -1,0 +1,56 @@
+diff --git a/backend-eo/apps/sofascore/catalog_sync.py b/backend-eo/apps/sofascore/catalog_sync.py
+index 0e15b58..474d39c 100644
+--- a/backend-eo/apps/sofascore/catalog_sync.py
++++ b/backend-eo/apps/sofascore/catalog_sync.py
+@@ -14,7 +14,7 @@ from django.utils import timezone
+ 
+ from apps.catalog import models as c
+ from .models import ApiCache, CatalogImportState, TrackedLeague
+-from .transform import _STAT_KEY_MAP, regular_goals
++from .transform import _STAT_KEY_MAP, _source_goals, regular_goals, resolve_score
+ from . import scope
+ 
+ VERSION = 2
+@@ -302,6 +302,19 @@ class Projection:
+             values[f"{side}_score"] = regular_goals(score)
+             values[f"{side}_penalties"] = score.get("penalties")
+             values[f"{side}_coach"] = ((raw.get(f"{side}Team") or {}).get("manager") or {}).get("name")
++        blocks = [raw.get(f"{side}Score") or {} for side in ("home", "away")]
++        if existing and existing.source_coverage.get("score_origin") == "incidentes_da_fonte":
++            # Placar já corrigido pelos incidentes: o cabeçalho do jogo não o regrava.
++            values["home_score"], values["away_score"] = existing.home_score, existing.away_score
++        elif any(_source_goals(block) != regular_goals(block) for block in blocks):
++            if None in (values["home_score"], values["away_score"]):
++                coverage["score_origin"] = "sem_placar_valido"
++                if status == "finished" and (not existing or existing.status != "finished"):
++                    # Sem placar válido o jogo novo não entra como encerrado (viraria 0 x 0).
++                    status = None
++                    values["status"] = existing.status if existing else c.MatchStatus.SCHEDULED
++            else:
++                coverage["score_origin"] = "tempo_normal_do_bloco"
+         if existing and existing.source_coverage.get("result_verified") and status != "finished":
+             for key in ("status", "date", "home_score", "away_score"):
+                 values[key] = getattr(existing, key)
+@@ -456,6 +469,22 @@ class Projection:
+             })
+         c.MatchEvent.objects.filter(match=match, source_key__startswith=f"sofascore:{eid}:incident:").exclude(source_key__in=source_keys).delete()
+         self.mark(match, "incidents")
++        self.reconcile_score(match, eid, incidents)
++
++    def reconcile_score(self, match, eid, incidents):
++        """Jogo encerrado cujo bloco de placar é inválido ou contraria os incidentes: grava o placar dos incidentes e registra a origem."""
++        if match.status != c.MatchStatus.FINISHED:
++            return
++        header = ApiCache.objects.filter(cache_key=f"event:{eid}").first()
++        if not header:
++            return
++        raw = header.payload.get("event", header.payload)
++        home, away, origin = resolve_score(raw.get("homeScore"), raw.get("awayScore"), incidents)
++        if origin != "incidentes_da_fonte":
++            return
++        match.home_score, match.away_score = home, away
++        match.source_coverage = {**match.source_coverage, "score_origin": origin}
++        match.save(update_fields=["home_score", "away_score", "source_coverage"])
+ 
+     def transfers(self, rows, default_player=None):
+         if scope.allowed_pairs() is not None:

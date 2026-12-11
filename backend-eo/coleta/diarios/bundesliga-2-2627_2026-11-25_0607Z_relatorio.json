@@ -1,0 +1,88 @@
+{
+ "liga": "bundesliga-2-2627",
+ "status": "success",
+ "pedidos_http": 162,
+ "resumo": {
+  "rodadas": 34,
+  "partidas_lidas": 18,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "catalogo": {
+   "collected": 73,
+   "unavailable": 0,
+   "detail": "matchevent: 8"
+  },
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 35,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "detalhes_partidas": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 18,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\bundesliga-2-2627_2026-11-25_0607Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\bundesliga-2-2627_2026-11-25_0607Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16429247,
+  16429225,
+  16429224,
+  16429207,
+  16429216,
+  16429208,
+  16429228,
+  16429226,
+  16429219,
+  16429194,
+  16429195,
+  16429271,
+  16429197,
+  16429202,
+  16429201,
+  16429215,
+  16429205,
+  16429204
+ ],
+ "agendadas_com_data_passada_apos_coleta": 0,
+ "agendadas_vencidas_por_status_da_fonte": {}
+}

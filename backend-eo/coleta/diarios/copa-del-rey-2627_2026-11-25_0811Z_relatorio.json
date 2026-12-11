@@ -1,0 +1,92 @@
+{
+ "liga": "copa-del-rey-2627",
+ "status": "partial",
+ "pedidos_http": 122,
+ "resumo": {
+  "rodadas": 8,
+  "partidas_lidas": 16,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A competição não tem este recurso (HTTP 404).",
+   "absent": 1
+  },
+  "rodadas": {
+   "collected": 4,
+   "unavailable": 5,
+   "detail": "JSON do Sofascore: HTTP 404."
+  },
+  "catalogo": {
+   "collected": 64,
+   "unavailable": 0,
+   "detail": "matchevent: 18"
+  },
+  "detalhes_partidas": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 16,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 5,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 11
+  },
+  "posicoes_medias": {
+   "collected": 5,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 11
+  },
+  "momentum": {
+   "collected": 9,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 7
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\copa-del-rey-2627_2026-11-25_0811Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\copa-del-rey-2627_2026-11-25_0811Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  17508706,
+  17508707,
+  17502349,
+  17512317,
+  17531144,
+  17499647,
+  17431948,
+  17502276,
+  17431947,
+  17508705,
+  17431946,
+  17431943,
+  17499646,
+  17457392,
+  17498570,
+  17499645
+ ],
+ "agendadas_com_data_passada_apos_coleta": 28,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 28
+ }
+}

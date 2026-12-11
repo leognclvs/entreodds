@@ -1,0 +1,90 @@
+{
+ "liga": "segunda-liga-2627",
+ "status": "success",
+ "pedidos_http": 141,
+ "resumo": {
+  "rodadas": 34,
+  "partidas_lidas": 15,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "catalogo": {
+   "collected": 61,
+   "unavailable": 0,
+   "detail": "matchevent: 20"
+  },
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 35,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "detalhes_partidas": {
+   "collected": 15,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 15,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 15,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 15,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 14,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 1
+  },
+  "posicoes_medias": {
+   "collected": 14,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 1
+  },
+  "momentum": {
+   "collected": 10,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 5
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\segunda-liga-2627_2026-11-25_0733Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\segunda-liga-2627_2026-11-25_0733Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  17510693,
+  16472620,
+  16472619,
+  16472621,
+  16472622,
+  16472616,
+  16472612,
+  16472610,
+  16472608,
+  16472613,
+  16472615,
+  16472746,
+  16472609,
+  16472614,
+  16472611
+ ],
+ "agendadas_com_data_passada_apos_coleta": 6,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 6
+ }
+}

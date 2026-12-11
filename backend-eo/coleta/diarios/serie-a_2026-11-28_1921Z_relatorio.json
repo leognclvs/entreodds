@@ -1,0 +1,28 @@
+{
+ "liga": "serie-a",
+ "status": "partial",
+ "pedidos_http": 38,
+ "resumo": {},
+ "erro": "Parado pelo plano: Teto de tempo atingido.",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 37,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\serie-a_2026-11-28_1921Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\serie-a_2026-11-28_1921Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [],
+ "agendadas_com_data_passada_apos_coleta": 10,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "notstarted": 2,
+  "postponed": 8
+ }
+}

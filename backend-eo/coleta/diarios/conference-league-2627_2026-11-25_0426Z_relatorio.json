@@ -1,0 +1,135 @@
+{
+ "liga": "conference-league-2627",
+ "status": "partial",
+ "pedidos_http": 183,
+ "resumo": {},
+ "erro": "Parado pelo plano: Teto de 183 pedidos atingido.",
+ "cobertura": {
+  "catalogo": {
+   "collected": 100,
+   "unavailable": 0,
+   "detail": "match: 2, playermatchstat: 24, playerseason: 5"
+  },
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 11,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "detalhes_partidas": {
+   "collected": 25,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 25,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 25,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 24,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 2
+  },
+  "posicoes_medias": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 2
+  },
+  "momentum": {
+   "collected": 22,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 2
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\conference-league-2627_2026-11-25_0426Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\conference-league-2627_2026-11-25_0426Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16945676,
+  16945621,
+  16945651,
+  16945654,
+  16945624,
+  16945660,
+  16945630,
+  16945683,
+  16945700,
+  16945634,
+  16945722,
+  16945650,
+  16945716,
+  16945665,
+  16945728,
+  16945633,
+  16945689,
+  16945607,
+  16796039,
+  16823068,
+  16717101,
+  16821980,
+  16717100,
+  16717243,
+  16823061,
+  16717088,
+  16823073,
+  16823112,
+  16717092,
+  16796599,
+  16823153,
+  16822948,
+  16823081,
+  16717246,
+  16809019,
+  16823162,
+  16823042,
+  16821936,
+  16823222,
+  16822047,
+  16823150,
+  16809018,
+  16717097,
+  16717082,
+  16717080,
+  16708810,
+  16717096,
+  16717095,
+  16717079,
+  16717085,
+  16717090,
+  16717094,
+  16717102,
+  16708809,
+  16717098,
+  16717076,
+  16717078,
+  16717099,
+  16717084,
+  16717086,
+  16717077,
+  16717081,
+  16717093,
+  16717091,
+  16717087,
+  16717083
+ ],
+ "agendadas_com_data_passada_apos_coleta": 0,
+ "agendadas_vencidas_por_status_da_fonte": {}
+}

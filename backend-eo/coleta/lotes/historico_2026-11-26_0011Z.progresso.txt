@@ -1,0 +1,8 @@
+HISTÓRICO 2026-11-26_0011Z: 16 ligas, uma por vez; para só em 403/429
+teste de 1 pedido: OK: pedido atendido em 0.3s; 38 rodadas; chaves: ['currentRound', 'rounds'] | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+  brasileirao-serie-a-2025: checagens do dry-run não passaram; aguardo 70 s e tento de novo
+[00:13:37Z] brasileirao-serie-a-2025: teto 3200 pedidos / 900 min (rodada 1)
+[01:54:52Z] brasileirao-serie-a-2025: rc=0 status=success pedidos=1365 5946s partidas=[393, 393] enc=[380, 380] eventos=[3224, 6501] stats=[8482, 17349] classif=[0, 0, 0, 195] avisos=['classificação (c): 195 partidas']
+[01:56:01Z] brasileirao-serie-b-2025: teto 3200 pedidos / 900 min (rodada 1)
+[01:56:09Z] brasileirao-serie-b-2025: rc=3 status=partial pedidos=1 0s partidas=[0, 0] enc=[0, 0] eventos=[0, 0] stats=[0, 0] classif=[0, 0, 0, 0] avisos=['status partial: JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0']
+BLOQUEIO (403/429) em brasileirao-serie-b-2025: INTERROMPIDO, sem nova tentativa.

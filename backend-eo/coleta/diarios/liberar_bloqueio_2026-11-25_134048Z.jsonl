@@ -1,0 +1,2 @@
+{"seq": 1, "t": "2026-11-25T13:40:48.348998+00:00", "op": "cabecalho", "acao": "liberar_bloqueio"}
+{"seq": 2, "t": "2026-11-25T13:40:48.784328+00:00", "op": "queryset_update", "tabela": "sofascore.ApiCache", "pk": "19d8188c-7d8a-42a5-9e67-25438199df2f", "novo": {"payload": "{'until': '2026-11-25T13:40:48.351355+00:00'}"}, "antigo": {"payload": {"until": "2026-11-25T14:01:05.168289+00:00"}}}

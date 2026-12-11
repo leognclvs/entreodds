@@ -1,0 +1,12 @@
+{
+ "id": "189",
+ "league": "primeira-liga-2526",
+ "status": "running",
+ "created_at": "2026-11-05 11:34:27.559459+00:00",
+ "started_at": "2026-11-05 11:34:27.846640+00:00",
+ "heartbeat_at": "2026-11-05 11:34:47.597513+00:00",
+ "progress": 0,
+ "total": 2,
+ "current": "standings:238:77806",
+ "error": ""
+}

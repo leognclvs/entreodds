@@ -1,0 +1,15 @@
+métrica,c6 menos,ligas (n≥300),Δ macro [IC95]
+Brier 1X2,v0,5,-0.0062 [-0.0106; -0.0012] ✔
+RPS 1X2,v0,5,-0.0017 [-0.0035; +0.0003] ~
+"Brier Over2,5",v0,5,-0.0324 [-0.0380; -0.0270] ✔
+LogLoss placar,v0,5,-0.1243 [-0.1422; -0.1059] ✔
+Brier 1X2,poisson_liga,5,-0.0204 [-0.0282; -0.0128] ✔
+RPS 1X2,poisson_liga,5,-0.0105 [-0.0144; -0.0066] ✔
+"Brier Over2,5",poisson_liga,5,+0.0048 [+0.0011; +0.0086] ✘
+LogLoss placar,poisson_liga,5,-0.0137 [-0.0314; +0.0045] ~
+Brier 1X2,freq_liga,5,-0.0219 [-0.0298; -0.0137] ✔
+RPS 1X2,freq_liga,5,-0.0107 [-0.0146; -0.0067] ✔
+"Brier Over2,5",freq_liga,5,+0.0045 [+0.0007; +0.0082] ✘
+LogLoss placar,freq_liga,5,-0.3452 [-0.3706; -0.3220] ✔
+Brier 1X2,elo,5,+0.0005 [-0.0052; +0.0063] ~
+RPS 1X2,elo,5,+0.0004 [-0.0024; +0.0031] ~

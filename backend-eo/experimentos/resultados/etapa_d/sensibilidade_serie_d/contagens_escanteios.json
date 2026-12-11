@@ -1,0 +1,26 @@
+{
+ "leitura": {
+  "total_no_arquivo": 8367,
+  "excluidos_data_lacrado_d": 0,
+  "excluidos_nome_vazio_ou_igual": 386
+ },
+ "elegibilidade": {
+  "entrada": 7981,
+  "fora_por_cobertura_da_competicao_temporada": 934,
+  "fora_por_sem_dado": 93,
+  "elegiveis": 6954,
+  "competicoes_temporadas_fora": [
+   "Brasileirão Série D 2026 (n=610, cobertura 89%)",
+   "Copa Sul-Sudeste  2026 (n=22, cobertura 0%)",
+   "Copa del Rey 26/27 (n=61, cobertura 18%)",
+   "Copa do Brasil 2026 (n=152, cobertura 60%)",
+   "Coppa Italia 26/27 (n=28, cobertura 86%)",
+   "Coupe de France 26/27 (n=1, cobertura 0%)",
+   "DFB Pokal 24/25 (n=63, cobertura 37%)",
+   "FA Cup 26/27 (n=326, cobertura 1%)",
+   "Paranaense 2ª Divisão 2026 (n=59, cobertura 5%)",
+   "Regionalliga Nord 26/27 (n=108, cobertura 0%)",
+   "Taça de Portugal 26/27 (n=114, cobertura 1%)"
+  ]
+ }
+}

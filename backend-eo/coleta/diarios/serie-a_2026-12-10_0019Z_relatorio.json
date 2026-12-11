@@ -1,0 +1,82 @@
+{
+ "liga": "serie-a",
+ "status": "success",
+ "pedidos_http": 110,
+ "resumo": {
+  "rodadas": 38,
+  "partidas_lidas": 10,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 39,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 40,
+   "unavailable": 0,
+   "detail": "matchevent: 14"
+  },
+  "detalhes_partidas": {
+   "collected": 10,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 10,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 10,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 10,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 10,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 10,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 10,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\serie-a_2026-12-10_0019Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\serie-a_2026-12-10_0019Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  15235688,
+  15235681,
+  15235686,
+  15235682,
+  15235687,
+  15235685,
+  15235689,
+  15235690,
+  15235683,
+  15235684
+ ],
+ "agendadas_com_data_passada_apos_coleta": 8,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 8
+ }
+}

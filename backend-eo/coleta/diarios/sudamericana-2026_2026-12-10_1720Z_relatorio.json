@@ -1,0 +1,31 @@
+{
+ "liga": "sudamericana-2026",
+ "status": "success",
+ "pedidos_http": 14,
+ "resumo": {
+  "rodadas": 12,
+  "partidas_lidas": 0,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 13,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\sudamericana-2026_2026-12-10_1720Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\sudamericana-2026_2026-12-10_1720Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [],
+ "agendadas_com_data_passada_apos_coleta": 1,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 1
+ }
+}

@@ -1,0 +1,16 @@
+v1 menos,métrica,ligas,Δ macro [IC95],veredito
+elo,Brier 1X2,3,-0.0059 [-0.0138; +0.0014] ~,EMPATE (IC inclui 0)
+elo,RPS 1X2,3,-0.0027 [-0.0067; +0.0009] ~,EMPATE (IC inclui 0)
+poisson_liga,"Brier Over2,5",3,-0.0034 [-0.0059; -0.0008] ✔,v1 melhor
+poisson_liga,Brier BTTS,3,+0.0004 [-0.0020; +0.0030] ~,EMPATE (IC inclui 0)
+poisson_liga,LogLoss placar,3,-0.0754 [-0.0981; -0.0551] ✔,v1 melhor
+hibrido,Brier 1X2,3,-0.0059 [-0.0142; +0.0020] ~,EMPATE (IC inclui 0)
+hibrido,RPS 1X2,3,-0.0027 [-0.0066; +0.0011] ~,EMPATE (IC inclui 0)
+hibrido,"Brier Over2,5",3,-0.0034 [-0.0059; -0.0007] ✔,v1 melhor
+hibrido,Brier BTTS,3,+0.0004 [-0.0021; +0.0029] ~,EMPATE (IC inclui 0)
+hibrido,LogLoss placar,3,-0.0754 [-0.0992; -0.0544] ✔,v1 melhor
+v0cf,Brier 1X2,3,-0.0164 [-0.0261; -0.0068] ✔,v1 melhor
+v0cf,RPS 1X2,3,-0.0076 [-0.0122; -0.0032] ✔,v1 melhor
+v0cf,"Brier Over2,5",3,-0.0162 [-0.0232; -0.0089] ✔,v1 melhor
+v0cf,Brier BTTS,3,-0.0109 [-0.0169; -0.0045] ✔,v1 melhor
+v0cf,LogLoss placar,3,-0.0644 [-0.0889; -0.0392] ✔,v1 melhor

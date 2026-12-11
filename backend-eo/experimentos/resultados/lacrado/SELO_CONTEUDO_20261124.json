@@ -1,0 +1,30 @@
+{
+ "n_lacrados": 1073,
+ "hash_ids": "5d0dd6dd9776944d127db6bf4f1f0d3578aed24085b49c79795d92b738ee63d4",
+ "hash_conteudo_lacrados": "51d0944e45fdcc71ad6619c06bc4c4c700514995d2ced9ef5c9fdb66a261a8b2",
+ "por_arquivo": {
+  "partidas.csv": {
+   "linhas_lacradas": 1073,
+   "sha256_conteudo": "ae3ae0b27af89926ccd068879c0a2c8f83b8cb8b8a5acd3b0deb3092daf8a5b7"
+  },
+  "lados_jogadores.csv": {
+   "linhas_lacradas": 1974,
+   "sha256_conteudo": "f0d9a144b4a0d4aa0670416dd3ad24425d3b2cb745059e1177fb9e956d84eb96"
+  },
+  "gols_por_tempo.csv": {
+   "linhas_lacradas": 2026,
+   "sha256_conteudo": "2acd48e1eb49329c9562350b72b112f636e0bf7379cc023809c586cf02ed563c"
+  },
+  "xg_status.csv": {
+   "linhas_lacradas": 1073,
+   "sha256_conteudo": "bd955b173e7043a82a6ab4b5f5c4d0d1e66558e5fa4ff4c98b96eea6039c4011"
+  }
+ },
+ "hash_arquivos_inteiros": {
+  "partidas.csv": "fbe3cb683d0e791d4081c1973884dda8e9a3bc5995a02e1d2004c85206f2574a",
+  "lados_jogadores.csv": "c90971dd9c1c5ad51247a652c44f853e8bc0af4996e08c7f341b28eb2356f1fb",
+  "gols_por_tempo.csv": "ede12c00134c78e5781a0eaace7c0231a8f46443c2dbcbaf70c4d82ef3fbbdae",
+  "xg_status.csv": "f6e97547c112d64cf95434f1ca0eaa2755cb85c438b9d0fda1e5c6a720ca1319"
+ },
+ "observacao": "Selo de conteúdo do snapshot do lacrado (H21). O hash de ids registrado em ABERTURA_TRAVA.json não foi alterado. Avaliações do lacrado leem só dos arquivos de experimentos/dados e verificam este selo."
+}

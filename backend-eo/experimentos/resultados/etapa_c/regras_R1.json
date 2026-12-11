@@ -1,0 +1,52 @@
+{
+ "versao": 2,
+ "descricao": "Constantes da regra de decisão R1 (docs/DECISOES.md). Gerado a partir de resultados/etapa_c/poder_lacrado.json (variância e efeito de DESENVOLVIMENTO).",
+ "margem_nao_inferioridade_1x2": {
+  "brier": 0.005,
+  "rps": 0.005
+ },
+ "margem_original_aprovada": 0.003,
+ "n_lacrado_por_tipo_esperado": {
+  "liga": 787,
+  "misto": 141,
+  "copa": 145
+ },
+ "delta_dev_c1_menos_elo": {
+  "liga": {
+   "brier": -0.00642,
+   "rps": -0.00239
+  },
+  "misto": {
+   "brier": -0.00802,
+   "rps": -0.00305
+  },
+  "copa": {
+   "brier": -0.01274,
+   "rps": -0.00625
+  }
+ },
+ "tipos_com_regra_de_inconclusivo": [
+  "misto",
+  "copa"
+ ],
+ "regra_inconclusivo": "Para misto e copa: se 1,96 × EP observado do Δ de Brier (C1 − Elo) for maior que |Δ_dev do tipo|, o tipo é INCONCLUSIVO e o padrão é o híbrido (C4).",
+ "regra_global": "A decisão global é a das ligas (R1 aplicada às ligas); a regra do inconclusivo NÃO se aplica às ligas.",
+ "condicao_a": "limite superior do IC95 pareado do Δ (C1 − Elo) < margem, para o Brier E para o RPS do 1X2 (agregado por partidas)",
+ "condicao_b": "Over 2,5 (Brier) e placar exato (log loss) do C1 MELHORES que o Poisson-liga: limite superior do IC95 pareado do Δ < 0 (emenda H9 do usuário, 24/11/2026). Se (a) passar e (b) não, o veredito é o híbrido.",
+ "condicao_c": "ECE de Over 2,5 e de Ambos Marcam do C1 contra o Poisson-liga: Δ pontual <= 0 ou IC95 do Δ contém 0",
+ "bootstrap": {
+  "reamostragens": 2000,
+  "reamostragens_ece": 400,
+  "semente_base": 20261124
+ },
+ "hiperparametros_bloco_final": {
+  "lam_gamma": 6.0,
+  "lam_omega": 100000.0,
+  "meia_vida": 1500.0,
+  "alfa_xg": 0.25,
+  "kappa": 0.4
+ },
+ "emendas": [
+  "H9 (24/11/2026): condição (b) passa de 'não pior' para 'melhora com evidência'."
+ ]
+}

@@ -1,0 +1,550 @@
+{
+ "arquivos": {
+  "partidas.csv": "fbe3cb683d0e791d4081c1973884dda8e9a3bc5995a02e1d2004c85206f2574a",
+  "variaveis_finais.csv": "9c345d95ec35be7c63a2e1870b79f27338cafc723b546bdf220602e6a3ae8255"
+ },
+ "linhas": {
+  "partidas": 8367,
+  "tabela_ml": 6908
+ },
+ "placar_invalido_partidas": [
+  {
+   "id": "48111b11-6cad-4a7a-b8a6-474896030668",
+   "competicao": "Brasileirão Série D",
+   "temporada": "2026",
+   "data": "2026-06-27T17:30:00+00:00",
+   "jogo": "Blumenau EC x São Luiz",
+   "placar": "0 x -1",
+   "penaltis": "1 x 3",
+   "motivo": "fora:negativo",
+   "na_tabela_ml": true
+  }
+ ],
+ "placar_invalido_tabela_ml": [
+  {
+   "id": "48111b11-6cad-4a7a-b8a6-474896030668",
+   "data": "2026-06-27T17:30:00+00:00",
+   "tipo": "misto",
+   "bloco": "O2",
+   "placar": "0 x -1",
+   "motivo": "fora:negativo"
+  }
+ ],
+ "placar_maximo_partidas": 13.0,
+ "penaltis_campo_invalido": [],
+ "penaltis_so_um_lado": [],
+ "id_duplicado_partidas": [],
+ "id_duplicado_tabela_ml": [],
+ "sofascore_id_duplicado": [],
+ "mesmo_confronto_mesmo_mando_em_36h (duplicata provável)": [
+  [
+   {
+    "id": "1b16e178-6db5-479f-8c3e-5daf581e7996",
+    "competicao": "Copa del Rey",
+    "temporada": "26/27",
+    "data": "2026-10-11T14:00:00+00:00",
+    "jogo": "AE Prat x CF Sant Rafel",
+    "placar": "5 x 0",
+    "penaltis": " x "
+   },
+   {
+    "id": "d791b452-faf8-42f4-8e6d-cbe723e006da",
+    "competicao": "Copa del Rey",
+    "temporada": "26/27",
+    "data": "2026-10-11T14:00:00+00:00",
+    "jogo": "AE Prat x CF Sant Rafel",
+    "placar": "5 x 0",
+    "penaltis": " x "
+   }
+  ]
+ ],
+ "mesmo_confronto_mando_trocado_em_36h (mando invertido provável)": [],
+ "mesmo_time_nos_dois_lados": [],
+ "sem_id_de_time": {
+  "jogos": 386,
+  "na_tabela_ml": 0
+ },
+ "mesmo_time_dois_jogos_em_menos_de_40h": [
+  [
+   {
+    "id": "1b16e178-6db5-479f-8c3e-5daf581e7996",
+    "competicao": "Copa del Rey",
+    "temporada": "26/27",
+    "data": "2026-10-11T14:00:00+00:00",
+    "jogo": "AE Prat x CF Sant Rafel",
+    "placar": "5 x 0",
+    "penaltis": " x "
+   },
+   {
+    "id": "d791b452-faf8-42f4-8e6d-cbe723e006da",
+    "competicao": "Copa del Rey",
+    "temporada": "26/27",
+    "data": "2026-10-11T14:00:00+00:00",
+    "jogo": "AE Prat x CF Sant Rafel",
+    "placar": "5 x 0",
+    "penaltis": " x "
+   }
+  ]
+ ],
+ "liga_mesmo_mando_repetido_na_temporada (pares; pode ser formato legítimo)": {
+  "Paranaense 2ª Divisão 2026": 7
+ },
+ "data_ilegivel": [],
+ "data_posterior_a_extracao": [],
+ "data_fora_da_janela_da_temporada": [],
+ "status_nas_partidas": {
+  "finished": 8367
+ },
+ "status_nao_encerrado": [],
+ "tabela_ml_difere_de_partidas": [],
+ "placar_contra_eventos": {
+  "jogos_com_eventos_de_gol": 7641,
+  "divergentes": 8,
+  "divergentes_com_penaltis": 1,
+  "lista": [
+   {
+    "id": "9cba07d0-05bb-4117-98ab-67b17cfa7bbd",
+    "competicao": "3. Liga",
+    "temporada": "23/24",
+    "data": "2023-08-23T17:00:00+00:00",
+    "jogo": "Erzgebirge Aue x SV Sandhausen",
+    "placar": "2 x 1",
+    "penaltis": " x ",
+    "gols_nos_eventos": "1 x 0",
+    "na_tabela_ml": true,
+    "tem_penaltis": false
+   },
+   {
+    "id": "9a085238-9216-432a-9f73-e0410c21a465",
+    "competicao": "3. Liga",
+    "temporada": "24/25",
+    "data": "2024-09-14T12:00:00+00:00",
+    "jogo": "FC Hansa Rostock x SV Waldhof Mannheim",
+    "placar": "1 x 1",
+    "penaltis": " x ",
+    "gols_nos_eventos": "0 x 1",
+    "na_tabela_ml": true,
+    "tem_penaltis": false
+   },
+   {
+    "id": "b5b6d5c1-37ed-4f81-9c9e-b210cf289a56",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-04-05T19:00:00+00:00",
+    "jogo": "Brasiliense x Primavera AC",
+    "placar": "1 x 1",
+    "penaltis": " x ",
+    "gols_nos_eventos": "2 x 1",
+    "na_tabela_ml": true,
+    "tem_penaltis": false
+   },
+   {
+    "id": "a0ed5421-7aa6-4281-8aae-ebd424f0ad91",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-04-18T18:30:00+00:00",
+    "jogo": "Blumenau EC x Azuriz",
+    "placar": "1 x 0",
+    "penaltis": " x ",
+    "gols_nos_eventos": "1 x 1",
+    "na_tabela_ml": true,
+    "tem_penaltis": false
+   },
+   {
+    "id": "f4a4f788-32fa-4748-b26f-3af1f524e4b1",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-05-17T19:00:00+00:00",
+    "jogo": "Trem x Oratório RC",
+    "placar": "4 x 2",
+    "penaltis": " x ",
+    "gols_nos_eventos": "2 x 4",
+    "na_tabela_ml": true,
+    "tem_penaltis": false
+   },
+   {
+    "id": "48111b11-6cad-4a7a-b8a6-474896030668",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-06-27T17:30:00+00:00",
+    "jogo": "Blumenau EC x São Luiz",
+    "placar": "0 x -1",
+    "penaltis": "1 x 3",
+    "gols_nos_eventos": "1 x 1",
+    "na_tabela_ml": true,
+    "tem_penaltis": true
+   },
+   {
+    "id": "5ea98d62-375b-471f-afd6-9cfb3a293a46",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-07-18T20:00:00+00:00",
+    "jogo": "Uberlândia EC x Portuguesa",
+    "placar": "2 x 0",
+    "penaltis": " x ",
+    "gols_nos_eventos": "1 x 0",
+    "na_tabela_ml": true,
+    "tem_penaltis": false
+   },
+   {
+    "id": "e8cf10b5-7fe9-4428-a203-8b113e0e40f8",
+    "competicao": "Taça de Portugal",
+    "temporada": "26/27",
+    "data": "2026-08-30T16:00:00+00:00",
+    "jogo": "Oliveira Hospital x GD Sourense",
+    "placar": "1 x 0",
+    "penaltis": " x ",
+    "gols_nos_eventos": "2 x 0",
+    "na_tabela_ml": true,
+    "tem_penaltis": false
+   }
+  ]
+ },
+ "jogos_com_penaltis": {
+  "total": 148,
+  "empate_no_placar_gravado": 117,
+  "placar_gravado_sem_empate": [
+   {
+    "id": "bf4f043c-720c-4094-a2cb-0d0d647ab1b5",
+    "competicao": "Bundesliga",
+    "temporada": "23/24",
+    "data": "2024-05-27T18:30:00+00:00",
+    "jogo": "Fortuna Düsseldorf x VfL Bochum 1848",
+    "placar": "0 x 3",
+    "penaltis": "5 x 6",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "0 x 3"
+   },
+   {
+    "id": "0f18ca30-15b7-4ca4-95b8-eef7641245db",
+    "competicao": "Libertadores",
+    "temporada": "2026",
+    "data": "2026-02-11T00:30:00+00:00",
+    "jogo": " x ",
+    "placar": "1 x 0",
+    "penaltis": "5 x 3",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "1 x 0"
+   },
+   {
+    "id": "af06faf3-c52e-44b5-93f3-fbf39b1d813d",
+    "competicao": "Libertadores",
+    "temporada": "2026",
+    "data": "2026-02-13T00:30:00+00:00",
+    "jogo": " x ",
+    "placar": "3 x 4",
+    "penaltis": "3 x 4",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "3 x 4"
+   },
+   {
+    "id": "ed806bed-e6d3-47f5-bb07-dfdcdca1bb36",
+    "competicao": "Libertadores",
+    "temporada": "2026",
+    "data": "2026-02-25T22:00:00+00:00",
+    "jogo": "Bahia x ",
+    "placar": "2 x 1",
+    "penaltis": "3 x 4",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "2 x 1"
+   },
+   {
+    "id": "47f3b4f6-a6d6-4c17-9f38-cd823b36285b",
+    "competicao": "Libertadores",
+    "temporada": "2026",
+    "data": "2026-02-26T00:30:00+00:00",
+    "jogo": " x Barcelona SC Guayaquil",
+    "placar": "0 x 1",
+    "penaltis": "4 x 5",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "0 x 1"
+   },
+   {
+    "id": "8c9be21a-9c0f-4785-a55e-f9d6fb5cbfc9",
+    "competicao": "Libertadores",
+    "temporada": "2026",
+    "data": "2026-02-27T00:30:00+00:00",
+    "jogo": "Deportes Tolima x ",
+    "placar": "0 x 1",
+    "penaltis": "3 x 0",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "0 x 1"
+   },
+   {
+    "id": "baa147bf-3147-4ae9-9b3e-6b7b3979f59e",
+    "competicao": "Libertadores",
+    "temporada": "2026",
+    "data": "2026-03-11T22:00:00+00:00",
+    "jogo": "Club Sporting Cristal x ",
+    "placar": "1 x 2",
+    "penaltis": "3 x 2",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "1 x 2"
+   },
+   {
+    "id": "8a1e3f98-3704-435f-a4bb-600f03098957",
+    "competicao": "Copa do Brasil",
+    "temporada": "2026",
+    "data": "2026-05-14T00:30:00+00:00",
+    "jogo": "Ceará x Atlético Mineiro",
+    "placar": "2 x 1",
+    "penaltis": "2 x 4",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "2 x 1"
+   },
+   {
+    "id": "77c1ab2b-ec54-457d-8035-fd74b727e16f",
+    "competicao": "Paranaense 2ª Divisão",
+    "temporada": "2026",
+    "data": "2026-05-24T18:30:00+00:00",
+    "jogo": "Patriotas FC x AC Paranavaí",
+    "placar": "0 x 1",
+    "penaltis": "2 x 3",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "0 x 1"
+   },
+   {
+    "id": "48111b11-6cad-4a7a-b8a6-474896030668",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-06-27T17:30:00+00:00",
+    "jogo": "Blumenau EC x São Luiz",
+    "placar": "0 x -1",
+    "penaltis": "1 x 3",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "1 x 1"
+   },
+   {
+    "id": "b241b816-9b20-4fe5-bbfe-59459f0f5cc6",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-06-28T19:00:00+00:00",
+    "jogo": "Cianorte x Independente São Joseense",
+    "placar": "0 x 1",
+    "penaltis": "5 x 4",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "0 x 1"
+   },
+   {
+    "id": "a755e410-5b51-4cdc-aa6f-e518ac6c3cf8",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-07-12T18:30:00+00:00",
+    "jogo": "São Luiz x AE Velo Clube",
+    "placar": "2 x 1",
+    "penaltis": "5 x 3",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "2 x 1"
+   },
+   {
+    "id": "a5d40954-945a-49f0-98be-84bdb591c7c4",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-07-12T19:00:00+00:00",
+    "jogo": "Manauara EC x Goiatuba EC",
+    "placar": "1 x 2",
+    "penaltis": "3 x 4",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "1 x 2"
+   },
+   {
+    "id": "de748392-16aa-4b5e-a826-51f0f8789d9a",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-07-12T19:00:00+00:00",
+    "jogo": "Gama x Gazin Porto Velho",
+    "placar": "2 x 0",
+    "penaltis": "5 x 4",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "2 x 0"
+   },
+   {
+    "id": "715f9753-75db-4ee3-a7ee-624f2e987188",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-07-12T20:00:00+00:00",
+    "jogo": "Treze x CRAC",
+    "placar": "1 x 0",
+    "penaltis": "4 x 3",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "1 x 0"
+   },
+   {
+    "id": "77e08694-e282-4c07-85d4-43fad1b55695",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-07-12T20:00:00+00:00",
+    "jogo": "Capital CF x Nacional-AM",
+    "placar": "1 x 0",
+    "penaltis": "5 x 6",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "1 x 0"
+   },
+   {
+    "id": "9181febe-e9b4-43b7-8892-2e9b974b6abb",
+    "competicao": "Conference League",
+    "temporada": "26/27",
+    "data": "2026-07-16T18:00:00+00:00",
+    "jogo": " x ",
+    "placar": "0 x 1",
+    "penaltis": "5 x 6",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "0 x 1"
+   },
+   {
+    "id": "978f82ca-4c68-4b2e-b2c0-3e61dbc29576",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-07-26T19:00:00+00:00",
+    "jogo": "Gama x América-RN",
+    "placar": "3 x 2",
+    "penaltis": "4 x 3",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "3 x 2"
+   },
+   {
+    "id": "36c976f1-c562-4e3e-bb76-4ee19d878eef",
+    "competicao": "Brasileirão Série D",
+    "temporada": "2026",
+    "data": "2026-07-26T20:00:00+00:00",
+    "jogo": "Treze x EC São José",
+    "placar": "1 x 0",
+    "penaltis": "0 x 3",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "1 x 0"
+   },
+   {
+    "id": "9f3ec365-2bb9-4133-b394-93fa9d464ea0",
+    "competicao": "Champions League",
+    "temporada": "26/27",
+    "data": "2026-07-29T15:00:00+00:00",
+    "jogo": " x ",
+    "placar": "1 x 0",
+    "penaltis": "6 x 5",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "1 x 0"
+   },
+   {
+    "id": "5e5df640-b3d8-4386-8afe-e5995f4051cf",
+    "competicao": "Champions League",
+    "temporada": "26/27",
+    "data": "2026-07-29T17:00:00+00:00",
+    "jogo": " x ",
+    "placar": "1 x 4",
+    "penaltis": "3 x 4",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "1 x 4"
+   },
+   {
+    "id": "a4efbd3d-10c9-4112-9f7c-14c9fdc536a1",
+    "competicao": "Conference League",
+    "temporada": "26/27",
+    "data": "2026-07-30T16:00:00+00:00",
+    "jogo": " x ",
+    "placar": "2 x 1",
+    "penaltis": "5 x 4",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "2 x 1"
+   },
+   {
+    "id": "6dabc15d-f141-4c44-b75f-09788221e335",
+    "competicao": "Conference League",
+    "temporada": "26/27",
+    "data": "2026-07-30T17:30:00+00:00",
+    "jogo": " x ",
+    "placar": "1 x 0",
+    "penaltis": "2 x 4",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "1 x 0"
+   },
+   {
+    "id": "98d4e744-5c79-4d38-9f2e-3e7c511284ff",
+    "competicao": "Conference League",
+    "temporada": "26/27",
+    "data": "2026-07-30T17:30:00+00:00",
+    "jogo": " x ",
+    "placar": "2 x 3",
+    "penaltis": "4 x 3",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "2 x 3"
+   },
+   {
+    "id": "13192af3-3e9d-42b0-ae39-09c346d19fa3",
+    "competicao": "Conference League",
+    "temporada": "26/27",
+    "data": "2026-07-30T18:00:00+00:00",
+    "jogo": " x ",
+    "placar": "3 x 2",
+    "penaltis": "4 x 5",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "3 x 2"
+   },
+   {
+    "id": "a667b91c-af36-43cd-af25-04c07886bc6e",
+    "competicao": "Conference League",
+    "temporada": "26/27",
+    "data": "2026-07-30T18:45:00+00:00",
+    "jogo": " x ",
+    "placar": "1 x 3",
+    "penaltis": "3 x 4",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "1 x 3"
+   },
+   {
+    "id": "d322bdd0-785e-46c0-b2c3-18c6e086476a",
+    "competicao": "Conference League",
+    "temporada": "26/27",
+    "data": "2026-08-13T17:00:00+00:00",
+    "jogo": " x FK Borac Banja Luka",
+    "placar": "2 x 1",
+    "penaltis": "2 x 4",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "2 x 1"
+   },
+   {
+    "id": "880883a2-ba15-4911-9f83-11bd64ca8a19",
+    "competicao": "Conference League",
+    "temporada": "26/27",
+    "data": "2026-08-13T18:30:00+00:00",
+    "jogo": " x ",
+    "placar": "1 x 2",
+    "penaltis": "4 x 2",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "1 x 2"
+   },
+   {
+    "id": "76c5d755-50e6-4e31-ac29-854b05518972",
+    "competicao": "Sudamericana",
+    "temporada": "2026",
+    "data": "2026-09-16T22:00:00+00:00",
+    "jogo": "Atlético Mineiro x Santos",
+    "placar": "4 x 2",
+    "penaltis": "3 x 1",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "4 x 2"
+   },
+   {
+    "id": "a417cabd-012d-4c9b-bbcc-404440422531",
+    "competicao": "Libertadores",
+    "temporada": "2026",
+    "data": "2026-09-16T22:00:00+00:00",
+    "jogo": "LDU x Palmeiras",
+    "placar": "3 x 2",
+    "penaltis": "3 x 4",
+    "na_tabela_ml": true,
+    "gols_nos_eventos": "3 x 2"
+   },
+   {
+    "id": "0e1db316-d2f0-4095-a31c-ac0feec354f6",
+    "competicao": "Libertadores",
+    "temporada": "2026",
+    "data": "2026-10-22T00:30:00+00:00",
+    "jogo": "Palmeiras x Fluminense",
+    "placar": "0 x 1",
+    "penaltis": "5 x 3",
+    "na_tabela_ml": false,
+    "gols_nos_eventos": "0 x 1"
+   }
+  ]
+ }
+}

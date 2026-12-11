@@ -1,0 +1,71 @@
+{
+ "liga": "brasileirao-serie-b-2025",
+ "status": "success",
+ "pedidos_http": 964,
+ "resumo": {
+  "rodadas": 38,
+  "partidas_lidas": 132,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 39,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 528,
+   "unavailable": 0,
+   "detail": "matchevent: 18"
+  },
+  "detalhes_partidas": {
+   "collected": 132,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 132,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 132,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 132,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 132,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 132,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 132,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\brasileirao-serie-b-2025_2026-12-10_2143Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\brasileirao-serie-b-2025_2026-12-10_2143Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [],
+ "agendadas_com_data_passada_apos_coleta": 6,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 6
+ }
+}

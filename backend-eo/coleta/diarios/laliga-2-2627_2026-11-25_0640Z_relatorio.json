@@ -1,0 +1,104 @@
+{
+ "liga": "laliga-2-2627",
+ "status": "success",
+ "pedidos_http": 261,
+ "resumo": {
+  "rodadas": 42,
+  "partidas_lidas": 31,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 43,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 123,
+   "unavailable": 0,
+   "detail": "matchevent: 25"
+  },
+  "detalhes_partidas": {
+   "collected": 31,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 31,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 31,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 31,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 31,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 31,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 31,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\laliga-2-2627_2026-11-25_0640Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\laliga-2-2627_2026-11-25_0640Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16418424,
+  16418326,
+  16418321,
+  16418331,
+  16418332,
+  16418423,
+  16418334,
+  16418327,
+  16418324,
+  16418325,
+  17424933,
+  16418309,
+  16418333,
+  16418314,
+  16418313,
+  16418316,
+  16418322,
+  16418319,
+  16418315,
+  16418328,
+  16418323,
+  16418320,
+  16418311,
+  16418312,
+  16418310,
+  16418318,
+  16418317,
+  16418308,
+  16418262,
+  16418260,
+  16418258
+ ],
+ "agendadas_com_data_passada_apos_coleta": 4,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "notstarted": 3,
+  "postponed": 1
+ }
+}

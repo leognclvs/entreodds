@@ -1,0 +1,47 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Legibilidade do Studio — mockups — mockup</title><style>
+:root{--paper:#fcfaf3;--ink:#1c1917;--s700:#44403c;--s600:#57534e;--s500:#78716c;--s300:#d6d3d1;--s200:#e7e5e4;--s100:#f5f5f4;
+--good:#047857;--goodbg:#d1fae5;--bad:#b91c1c;--badbg:#fee2e2;--warn:#92400e;--warnbg:#fef3c7;--info:#1d4ed8;}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 80px}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;margin:0}
+h1{font-size:30px}h2{font-size:22px;margin-bottom:8px}h3{font-size:17px}
+nav a{margin-right:16px;color:var(--ink)}.lead{color:var(--s600);max-width:70ch}
+.cmp{display:grid;grid-template-columns:1fr;gap:28px;margin-top:24px}@media(min-width:1560px){.cmp.wide{grid-template-columns:1fr 1fr}.wrap{max-width:1500px}}.scroll{overflow-x:auto}.panel{min-width:0}
+.panel{border:1px solid var(--s300);padding:18px;background:#fff}.tag{display:inline-block;font:600 12px/1 system-ui;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;margin-bottom:12px}
+.tag.old{background:var(--badbg);color:var(--bad)}.tag.new{background:var(--goodbg);color:var(--good)}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:600}
+.small{font-size:12px}.xs{font-size:10px}.g400{color:#a8a29e}.g500{color:var(--s500)}
+/* ---- ATUAL (réplica fiel dos tamanhos e cores de hoje) ---- */
+.old-seq{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 24px;font-size:12px}
+.old-seq div{display:flex;justify-content:space-between;border-top:1px solid var(--s100);padding:4px 0}
+.old-seq b{font-family:ui-monospace,monospace}.old-seq i{font-style:normal;color:var(--s500);margin-left:8px;font-family:ui-monospace,monospace}
+.old-cell{text-align:right;min-width:140px}.old-cell .v{font:14px ui-monospace,monospace}.old-cell .a{font-size:10px;color:var(--s500)}.old-cell .b{font-size:11px;color:var(--s700)}
+.old-cell .bar{height:4px;width:96px;background:var(--s200);margin:2px 0 0 auto}.old-cell .bar i{display:block;height:4px}.old-cell .c{font-size:10px;color:#a8a29e;margin-top:2px}
+.old-table th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--s500);background:#fafaf9;padding:8px}.old-table td{padding:6px 8px;border-top:1px solid var(--s100);font-size:14px;vertical-align:top}
+/* ---- PROPOSTO ---- */
+.ctx{font-size:15px;color:var(--s700);margin:2px 0 12px}
+.seq{font-size:16px}.seq th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--s600);padding:8px 10px;border-bottom:2px solid var(--ink)}
+.seq td{padding:10px;border-bottom:1px solid var(--s200);vertical-align:middle}
+.seq .now{font-size:20px;font-weight:700;white-space:nowrap}.seq .now small{font-size:14px;font-weight:500;color:var(--s600)}
+.seq .best{color:var(--s600);font-size:15px;white-space:nowrap}
+.seq tr.on-good td:first-child{border-left:5px solid var(--good)}.seq tr.on-bad td:first-child{border-left:5px solid var(--bad)}.seq tr.on-neutral td:first-child{border-left:5px solid var(--info)}
+.seq tr.off td:first-child{border-left:5px solid transparent}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.chip.good{background:var(--goodbg);color:var(--good)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.neutral{background:#dbeafe;color:var(--info)}
+.zero{color:var(--s600);font-weight:500}.rec{font-size:13px;color:var(--s700)}
+details{font-size:15px}summary{cursor:pointer;color:var(--ink);font-weight:600;padding:6px 0}details p{margin:4px 0;color:var(--s700)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.card{border:1px solid var(--s300);padding:14px;background:#fff}
+.card .t{font-size:14px;font-weight:600;color:var(--s700)}.card .n{font:700 28px/1.2 ui-monospace,monospace;margin:4px 0}.card .u{font:500 15px system-ui;color:var(--s600)}
+.card .o{font-size:16px;font-weight:600}.card .m{font-size:14px;color:var(--s600)}
+.cell{min-width:210px}.cell .big{font:700 26px/1.1 ui-monospace,monospace}.cell .un{font-size:14px;color:var(--s600);font-weight:500;margin-left:4px}
+.cell .lbl{font-size:14px;margin-top:6px;font-weight:600}.cell .lbl.g{color:var(--good)}.cell .lbl.b{color:var(--warn)}.cell .lbl.n{color:var(--s700)}
+.meter{position:relative;height:10px;background:var(--s200);margin:4px 0 2px;border-radius:5px}.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.meter b{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.i-g{background:var(--good)}.i-b{background:#d97706}.i-n{background:#78716c}
+.cell .help{font-size:13px;color:var(--s600)}
+.tbl th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--s600);padding:10px;border-bottom:2px solid var(--ink)}.tbl td{padding:12px 10px;border-bottom:1px solid var(--s200);vertical-align:top;font-size:16px}
+.rk td,.rk th{padding:10px}.rk .val{font:700 20px ui-monospace,monospace;text-align:right}.rk .pos{font:600 16px ui-monospace,monospace;color:var(--s600);width:40px}
+.rk input{width:20px;height:20px}.rk tr:nth-child(even) td{background:#faf9f6}
+.narrow{width:360px;border:1px dashed var(--s500);padding:10px;margin-top:10px;background:#fff}.narrow .seq{font-size:15px}.narrow .seq td{padding:8px 6px}.narrow .seq .now{font-size:18px}
+.note{font-size:15px;color:var(--s700);background:#fff;border-left:4px solid var(--s300);padding:8px 12px;margin:10px 0}
+</style></head><body><div class='wrap'><nav><a href='index.html'>← Índice</a><a href='destaques.html'>Destaques</a><a href='celula_comparacao.html'>Comparação com a liga</a><a href='rankings.html'>Rankings</a><a href='relacao.html'>Relação entre métricas</a></nav><h1 style='margin-top:14px'>Legibilidade do Studio — mockups</h1><p class='lead'>Páginas estáticas (nenhum código do projeto foi alterado), com dados reais da Série A 2026. Abra cada uma e compare “Atual” e “Proposto”. Nada aqui calcula nada: os números são os mesmos que o sistema já mostra.</p>
+<ul style='font-size:18px;line-height:2'><li><a href='destaques.html'>Destaques</a>: sequências por time e cartões da competição</li><li><a href='celula_comparacao.html'>Comparação com a liga</a>: a célula da tabela</li><li><a href='rankings.html'>Rankings</a>: times e jogadores</li><li><a href='relacao.html'>Relação entre métricas</a>: dispersão e correlação (Etapa 4)</li></ul></div></body></html>

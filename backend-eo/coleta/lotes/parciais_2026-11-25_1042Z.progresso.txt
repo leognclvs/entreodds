@@ -1,0 +1,20 @@
+PARCIAIS 2026-11-25_1042Z: 8 ligas; para só em 403/429
+[10:42:57Z] ligue-1-2627: pedidos 39–39, teto 59
+[10:49:47Z] ligue-1-2627: rc=0 status=partial pedidos=39 398s (10.22 s/ped) lidas={'rodadas': 37, 'partidas_lidas': 0, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['status partial: ', 'média 10.2 s/pedido (> 8 s)']
+[10:50:57Z] efl-championship-2627: pedidos 48–62, teto 88
+[11:04:24Z] efl-championship-2627: rc=0 status=success pedidos=48 780s (16.25 s/ped) lidas={'rodadas': 46, 'partidas_lidas': 0, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['média 16.2 s/pedido (> 8 s)']
+[11:05:35Z] fa-cup-2627: pedidos 14–21, teto 37
+[11:07:27Z] fa-cup-2627: rc=0 status=partial pedidos=14 103s (7.33 s/ped) lidas={'rodadas': 12, 'partidas_lidas': 0, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['status partial: ']
+[11:08:38Z] efl-cup-2627: pedidos 9–16, teto 30
+[11:09:06Z] efl-cup-2627: rc=0 status=partial pedidos=9 19s (2.09 s/ped) lidas={'rodadas': 7, 'partidas_lidas': 0, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['status partial: ']
+  dfb-pokal-2627: checagens do dry-run não passaram (1/3); aguardo 70 s
+[11:11:32Z] dfb-pokal-2627: pedidos 8–8, teto 20
+[11:11:52Z] dfb-pokal-2627: rc=0 status=partial pedidos=8 10s (1.25 s/ped) lidas={'rodadas': 6, 'partidas_lidas': 0, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['status partial: ']
+  copa-del-rey-2627: checagens do dry-run não passaram (1/3); aguardo 70 s
+[11:14:18Z] copa-del-rey-2627: pedidos 10–206, teto 268
+[11:15:10Z] copa-del-rey-2627: rc=0 status=partial pedidos=10 41s (4.12 s/ped) lidas={'rodadas': 8, 'partidas_lidas': 0, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['status partial: ', 'duplicatas']
+[11:16:20Z] coppa-italia-2627: pedidos 9–9, teto 22
+[11:16:43Z] coppa-italia-2627: rc=0 status=partial pedidos=9 12s (1.32 s/ped) lidas={'rodadas': 7, 'partidas_lidas': 0, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['status partial: ']
+[11:17:53Z] coupe-de-france-2627: pedidos 10–10, teto 23
+[11:21:11Z] coupe-de-france-2627: rc=0 status=partial pedidos=10 188s (18.76 s/ped) lidas={'rodadas': 8, 'partidas_lidas': 0, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['status partial: ', 'média 18.8 s/pedido (> 8 s)']
+PARCIAIS FIM (11:22:16Z)

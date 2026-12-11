@@ -1,0 +1,69 @@
+{
+  "jogos": 8367,
+  "periodo": [
+    "2023-07-28T18:30:00+00:00",
+    "2026-11-22T14:00:00+00:00"
+  ],
+  "tipos": {
+    "liga": 5503,
+    "misto": 1922,
+    "copa": 942
+  },
+  "sem_id_time": 386,
+  "xg_ausente": 2626,
+  "cobertura_estatisticas": {
+    "shots": 0.808,
+    "shots_on_target": 0.869,
+    "corners": 0.871,
+    "fouls": 0.819,
+    "passes": 0.807,
+    "possession": 0.871,
+    "xg": 0.686
+  },
+  "blocos_avaliaveis": {
+    "O1": {
+      "total": 768,
+      "liga": 581,
+      "misto": 131,
+      "copa": 56
+    },
+    "O2": {
+      "total": 1961,
+      "liga": 801,
+      "misto": 1024,
+      "copa": 136
+    },
+    "O3": {
+      "total": 2124,
+      "liga": 1342,
+      "misto": 240,
+      "copa": 542
+    },
+    "O1+O2+O3": {
+      "total": 4853,
+      "liga": 2724,
+      "misto": 1395,
+      "copa": 734
+    }
+  },
+  "variaveis_cobertura": {
+    "home_rest": 0.888,
+    "home_n_prior": 0.962,
+    "home_pts5": 0.888,
+    "home_gf5": 0.888,
+    "home_ga5": 0.888,
+    "home_xgf5": 0.649,
+    "home_shots5": 0.737
+  },
+  "teste_truncamento_falhas": 0,
+  "teste_truncamento_amostra": 60,
+  "embaralhar": {
+    "corte": "2026-02-01",
+    "mudaram_antes_do_corte": 0,
+    "jogos_antes": 2842,
+    "mudaram_depois_(controle_positivo)": 4796,
+    "jogos_depois": 5525
+  },
+  "controle_vazamento_deliberado_mudaram_antes_do_corte": 44,
+  "auditoria_aprovada": true
+}

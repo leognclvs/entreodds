@@ -1,0 +1,73 @@
+{
+ "liga": "copa-do-brasil-2026",
+ "status": "success",
+ "pedidos_http": 25,
+ "resumo": {
+  "rodadas": 9,
+  "partidas_lidas": 2,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A competição não tem este recurso (HTTP 404).",
+   "absent": 1
+  },
+  "rodadas": {
+   "collected": 10,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 8,
+   "unavailable": 0,
+   "detail": "matchevent: 16"
+  },
+  "detalhes_partidas": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 2,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\copa-do-brasil-2026_2026-11-25_0829Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\copa-do-brasil-2026_2026-11-25_0829Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  17166359,
+  17008798
+ ],
+ "agendadas_com_data_passada_apos_coleta": 0,
+ "agendadas_vencidas_por_status_da_fonte": {}
+}

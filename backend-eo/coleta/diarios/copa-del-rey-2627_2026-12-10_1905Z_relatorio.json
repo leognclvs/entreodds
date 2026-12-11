@@ -1,0 +1,104 @@
+{
+ "liga": "copa-del-rey-2627",
+ "status": "partial",
+ "pedidos_http": 206,
+ "resumo": {
+  "rodadas": 8,
+  "partidas_lidas": 28,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 0,
+   "unavailable": 0,
+   "detail": "A competição não tem este recurso (HTTP 404).",
+   "absent": 1
+  },
+  "rodadas": {
+   "collected": 5,
+   "unavailable": 4,
+   "detail": "JSON do Sofascore: HTTP 404."
+  },
+  "catalogo": {
+   "collected": 112,
+   "unavailable": 0,
+   "detail": "matchevent: 19"
+  },
+  "detalhes_partidas": {
+   "collected": 28,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 28,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 28,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 28,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 15,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 13
+  },
+  "posicoes_medias": {
+   "collected": 15,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 13
+  },
+  "momentum": {
+   "collected": 15,
+   "unavailable": 0,
+   "detail": "A fonte não tem este recurso para a partida (HTTP 404).",
+   "absent": 13
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\copa-del-rey-2627_2026-12-10_1905Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\copa-del-rey-2627_2026-12-10_1905Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  17619884,
+  17619870,
+  17619885,
+  17619876,
+  17619878,
+  17619886,
+  17619887,
+  17619869,
+  17619890,
+  17619880,
+  17619875,
+  17619868,
+  17619881,
+  17619874,
+  17619879,
+  17619882,
+  17619873,
+  17619866,
+  17619883,
+  17619888,
+  17619889,
+  17619864,
+  17619867,
+  17619891,
+  17619865,
+  17619872,
+  17619877,
+  17619871
+ ],
+ "agendadas_com_data_passada_apos_coleta": 28,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "postponed": 28
+ }
+}

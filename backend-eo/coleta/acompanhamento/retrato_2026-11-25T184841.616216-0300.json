@@ -1,0 +1,693 @@
+{
+  "gerado_em": "2026-11-25T18:48:41.616216-03:00",
+  "somente_leitura": true,
+  "ligas": [
+    {
+      "liga": "Premier League",
+      "temporada": "26/27",
+      "slug": "premier-league-2627",
+      "partidas": 380,
+      "encerradas": 110,
+      "detalhes_pos_jogo": 110,
+      "eventos": 1749,
+      "estatisticas_jogador": 4400
+    },
+    {
+      "liga": "Brasileirão Série A",
+      "temporada": "2022",
+      "slug": "brasileirao-serie-a-2022",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série A",
+      "temporada": "2023",
+      "slug": "brasileirao-serie-a-2023",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série A",
+      "temporada": "2024",
+      "slug": "brasileirao-serie-a-2024",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série A",
+      "temporada": "2025",
+      "slug": "brasileirao-serie-a-2025",
+      "partidas": 393,
+      "encerradas": 380,
+      "detalhes_pos_jogo": 150,
+      "eventos": 2647,
+      "estatisticas_jogador": 6836
+    },
+    {
+      "liga": "Brasileirão Série A",
+      "temporada": "2026",
+      "slug": "serie-a",
+      "partidas": 388,
+      "encerradas": 360,
+      "detalhes_pos_jogo": 360,
+      "eventos": 6142,
+      "estatisticas_jogador": 16495
+    },
+    {
+      "liga": "Bundesliga",
+      "temporada": "26/27",
+      "slug": "bundesliga-2627",
+      "partidas": 306,
+      "encerradas": 90,
+      "detalhes_pos_jogo": 90,
+      "eventos": 1488,
+      "estatisticas_jogador": 3599
+    },
+    {
+      "liga": "2. Bundesliga",
+      "temporada": "23/24",
+      "slug": "bundesliga-2-2324",
+      "partidas": 308,
+      "encerradas": 308,
+      "detalhes_pos_jogo": 308,
+      "eventos": 5056,
+      "estatisticas_jogador": 12242
+    },
+    {
+      "liga": "2. Bundesliga",
+      "temporada": "24/25",
+      "slug": "bundesliga-2-2425",
+      "partidas": 308,
+      "encerradas": 308,
+      "detalhes_pos_jogo": 308,
+      "eventos": 5193,
+      "estatisticas_jogador": 12245
+    },
+    {
+      "liga": "2. Bundesliga",
+      "temporada": "25/26",
+      "slug": "bundesliga-2-2526",
+      "partidas": 308,
+      "encerradas": 308,
+      "detalhes_pos_jogo": 308,
+      "eventos": 5187,
+      "estatisticas_jogador": 12278
+    },
+    {
+      "liga": "2. Bundesliga",
+      "temporada": "26/27",
+      "slug": "bundesliga-2-2627",
+      "partidas": 306,
+      "encerradas": 108,
+      "detalhes_pos_jogo": 108,
+      "eventos": 1772,
+      "estatisticas_jogador": 4317
+    },
+    {
+      "liga": "3. Liga",
+      "temporada": "23/24",
+      "slug": "3-liga-2324",
+      "partidas": 389,
+      "encerradas": 380,
+      "detalhes_pos_jogo": 380,
+      "eventos": 6270,
+      "estatisticas_jogador": 15054
+    },
+    {
+      "liga": "3. Liga",
+      "temporada": "24/25",
+      "slug": "3-liga-2425",
+      "partidas": 382,
+      "encerradas": 380,
+      "detalhes_pos_jogo": 380,
+      "eventos": 6432,
+      "estatisticas_jogador": 15107
+    },
+    {
+      "liga": "3. Liga",
+      "temporada": "25/26",
+      "slug": "3-liga-2526",
+      "partidas": 380,
+      "encerradas": 380,
+      "detalhes_pos_jogo": 380,
+      "eventos": 6574,
+      "estatisticas_jogador": 15124
+    },
+    {
+      "liga": "3. Liga",
+      "temporada": "26/27",
+      "slug": "3-liga-2627",
+      "partidas": 388,
+      "encerradas": 140,
+      "detalhes_pos_jogo": 140,
+      "eventos": 2461,
+      "estatisticas_jogador": 5591
+    },
+    {
+      "liga": "Brasileirão Série B",
+      "temporada": "2022",
+      "slug": "brasileirao-serie-b-2022",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série B",
+      "temporada": "2023",
+      "slug": "brasileirao-serie-b-2023",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série B",
+      "temporada": "2024",
+      "slug": "brasileirao-serie-b-2024",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série B",
+      "temporada": "2025",
+      "slug": "brasileirao-serie-b-2025",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série B",
+      "temporada": "2026",
+      "slug": "brasileirao-serie-b-2026",
+      "partidas": 387,
+      "encerradas": 382,
+      "detalhes_pos_jogo": 382,
+      "eventos": 6479,
+      "estatisticas_jogador": 17052
+    },
+    {
+      "liga": "Brasileirão Série C",
+      "temporada": "2022",
+      "slug": "brasileirao-serie-c-2022",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série C",
+      "temporada": "2023",
+      "slug": "brasileirao-serie-c-2023",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série C",
+      "temporada": "2024",
+      "slug": "brasileirao-serie-c-2024",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série C",
+      "temporada": "2025",
+      "slug": "brasileirao-serie-c-2025",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série C",
+      "temporada": "2026",
+      "slug": "brasileirao-serie-c-2026",
+      "partidas": 217,
+      "encerradas": 216,
+      "detalhes_pos_jogo": 216,
+      "eventos": 3768,
+      "estatisticas_jogador": 9593
+    },
+    {
+      "liga": "Brasileirão Série D",
+      "temporada": "2022",
+      "slug": "brasileirao-serie-d-2022",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série D",
+      "temporada": "2023",
+      "slug": "brasileirao-serie-d-2023",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série D",
+      "temporada": "2024",
+      "slug": "brasileirao-serie-d-2024",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série D",
+      "temporada": "2025",
+      "slug": "brasileirao-serie-d-2025",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Brasileirão Série D",
+      "temporada": "2026",
+      "slug": "brasileirao-serie-d-2026",
+      "partidas": 614,
+      "encerradas": 610,
+      "detalhes_pos_jogo": 610,
+      "eventos": 10597,
+      "estatisticas_jogador": 4749
+    },
+    {
+      "liga": "Bundesliga",
+      "temporada": "23/24",
+      "slug": "bundesliga-2324",
+      "partidas": 308,
+      "encerradas": 308,
+      "detalhes_pos_jogo": 308,
+      "eventos": 5104,
+      "estatisticas_jogador": 12232
+    },
+    {
+      "liga": "Bundesliga",
+      "temporada": "24/25",
+      "slug": "bundesliga-2425",
+      "partidas": 308,
+      "encerradas": 308,
+      "detalhes_pos_jogo": 308,
+      "eventos": 4980,
+      "estatisticas_jogador": 12248
+    },
+    {
+      "liga": "Bundesliga",
+      "temporada": "25/26",
+      "slug": "bundesliga-2526",
+      "partidas": 311,
+      "encerradas": 308,
+      "detalhes_pos_jogo": 308,
+      "eventos": 5033,
+      "estatisticas_jogador": 12299
+    },
+    {
+      "liga": "CONMEBOL Recopa",
+      "temporada": "2026",
+      "slug": "recopa-sul-americana-2026",
+      "partidas": 2,
+      "encerradas": 2,
+      "detalhes_pos_jogo": 2,
+      "eventos": 32,
+      "estatisticas_jogador": 92
+    },
+    {
+      "liga": "Campeonato Paranaense",
+      "temporada": "2026",
+      "slug": "paranaense-2026",
+      "partidas": 54,
+      "encerradas": 54,
+      "detalhes_pos_jogo": 54,
+      "eventos": 903,
+      "estatisticas_jogador": 2396
+    },
+    {
+      "liga": "Champions League",
+      "temporada": "26/27",
+      "slug": "champions-league-2627",
+      "partidas": 234,
+      "encerradas": 171,
+      "detalhes_pos_jogo": 171,
+      "eventos": 2863,
+      "estatisticas_jogador": 4617
+    },
+    {
+      "liga": "Conference League",
+      "temporada": "26/27",
+      "slug": "conference-league-2627",
+      "partidas": 366,
+      "encerradas": 312,
+      "detalhes_pos_jogo": 312,
+      "eventos": 5073,
+      "estatisticas_jogador": 4640
+    },
+    {
+      "liga": "Copa del Rey",
+      "temporada": "26/27",
+      "slug": "copa-del-rey-2627",
+      "partidas": 133,
+      "encerradas": 77,
+      "detalhes_pos_jogo": 77,
+      "eventos": 1139,
+      "estatisticas_jogador": 2420
+    },
+    {
+      "liga": "Coppa Italia",
+      "temporada": "26/27",
+      "slug": "coppa-italia-2627",
+      "partidas": 36,
+      "encerradas": 28,
+      "detalhes_pos_jogo": 28,
+      "eventos": 439,
+      "estatisticas_jogador": 1320
+    },
+    {
+      "liga": "Coupe de France",
+      "temporada": "26/27",
+      "slug": "coupe-de-france-2627",
+      "partidas": 143,
+      "encerradas": 90,
+      "detalhes_pos_jogo": 90,
+      "eventos": 296,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "DFB Pokal",
+      "temporada": "24/25",
+      "slug": "dfb-pokal-2425",
+      "partidas": 63,
+      "encerradas": 63,
+      "detalhes_pos_jogo": 23,
+      "eventos": 380,
+      "estatisticas_jogador": 919
+    },
+    {
+      "liga": "DFB Pokal",
+      "temporada": "25/26",
+      "slug": "dfb-pokal-2526",
+      "partidas": 63,
+      "encerradas": 63,
+      "detalhes_pos_jogo": 63,
+      "eventos": 1113,
+      "estatisticas_jogador": 2518
+    },
+    {
+      "liga": "DFB Pokal",
+      "temporada": "26/27",
+      "slug": "dfb-pokal-2627",
+      "partidas": 56,
+      "encerradas": 48,
+      "detalhes_pos_jogo": 48,
+      "eventos": 833,
+      "estatisticas_jogador": 1917
+    },
+    {
+      "liga": "EFL Championship",
+      "temporada": "26/27",
+      "slug": "efl-championship-2627",
+      "partidas": 554,
+      "encerradas": 200,
+      "detalhes_pos_jogo": 200,
+      "eventos": 3179,
+      "estatisticas_jogador": 7997
+    },
+    {
+      "liga": "EFL Cup",
+      "temporada": "26/27",
+      "slug": "efl-cup-2627",
+      "partidas": 89,
+      "encerradas": 84,
+      "detalhes_pos_jogo": 84,
+      "eventos": 1320,
+      "estatisticas_jogador": 3336
+    },
+    {
+      "liga": "EFL League One",
+      "temporada": "26/27",
+      "slug": "efl-league-one-2627",
+      "partidas": 574,
+      "encerradas": 179,
+      "detalhes_pos_jogo": 179,
+      "eventos": 2707,
+      "estatisticas_jogador": 6432
+    },
+    {
+      "liga": "EFL League Two",
+      "temporada": "26/27",
+      "slug": "efl-league-two-2627",
+      "partidas": 562,
+      "encerradas": 188,
+      "detalhes_pos_jogo": 188,
+      "eventos": 2788,
+      "estatisticas_jogador": 6686
+    },
+    {
+      "liga": "Europa League",
+      "temporada": "26/27",
+      "slug": "europa-league-2627",
+      "partidas": 224,
+      "encerradas": 152,
+      "detalhes_pos_jogo": 152,
+      "eventos": 2474,
+      "estatisticas_jogador": 4864
+    },
+    {
+      "liga": "FA Cup",
+      "temporada": "26/27",
+      "slug": "fa-cup-2627",
+      "partidas": 387,
+      "encerradas": 366,
+      "detalhes_pos_jogo": 366,
+      "eventos": 1751,
+      "estatisticas_jogador": 1610
+    },
+    {
+      "liga": "Franz Beckenbauer Supercup",
+      "temporada": "26/27",
+      "slug": "dfl-supercup-2627",
+      "partidas": 1,
+      "encerradas": 1,
+      "detalhes_pos_jogo": 1,
+      "eventos": 13,
+      "estatisticas_jogador": 40
+    },
+    {
+      "liga": "LaLiga",
+      "temporada": "26/27",
+      "slug": "laliga-2627",
+      "partidas": 381,
+      "encerradas": 129,
+      "detalhes_pos_jogo": 129,
+      "eventos": 2230,
+      "estatisticas_jogador": 5881
+    },
+    {
+      "liga": "LaLiga 2",
+      "temporada": "26/27",
+      "slug": "laliga-2-2627",
+      "partidas": 466,
+      "encerradas": 162,
+      "detalhes_pos_jogo": 162,
+      "eventos": 2956,
+      "estatisticas_jogador": 7224
+    },
+    {
+      "liga": "Libertadores",
+      "temporada": "2026",
+      "slug": "libertadores-2026",
+      "partidas": 155,
+      "encerradas": 153,
+      "detalhes_pos_jogo": 153,
+      "eventos": 2410,
+      "estatisticas_jogador": 6119
+    },
+    {
+      "liga": "Ligue 1",
+      "temporada": "26/27",
+      "slug": "ligue-1-2627",
+      "partidas": 306,
+      "encerradas": 99,
+      "detalhes_pos_jogo": 99,
+      "eventos": 1572,
+      "estatisticas_jogador": 3959
+    },
+    {
+      "liga": "Ligue 2",
+      "temporada": "26/27",
+      "slug": "ligue-2-2627",
+      "partidas": 311,
+      "encerradas": 117,
+      "detalhes_pos_jogo": 117,
+      "eventos": 1890,
+      "estatisticas_jogador": 4622
+    },
+    {
+      "liga": "Paranaense 2ª Divisão",
+      "temporada": "2026",
+      "slug": "paranaense-2-2026",
+      "partidas": 59,
+      "encerradas": 59,
+      "detalhes_pos_jogo": 59,
+      "eventos": 149,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Paulistão Série A1",
+      "temporada": "2026",
+      "slug": "paulista-a1-2026",
+      "partidas": 73,
+      "encerradas": 72,
+      "detalhes_pos_jogo": 72,
+      "eventos": 1259,
+      "estatisticas_jogador": 3292
+    },
+    {
+      "liga": "Paulistão Série A2",
+      "temporada": "2026",
+      "slug": "paulista-a2-2026",
+      "partidas": 151,
+      "encerradas": 150,
+      "detalhes_pos_jogo": 150,
+      "eventos": 2606,
+      "estatisticas_jogador": 6571
+    },
+    {
+      "liga": "Primeira Liga",
+      "temporada": "25/26",
+      "slug": "primeira-liga-2526",
+      "partidas": 0,
+      "encerradas": 0,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Primeira Liga",
+      "temporada": "26/27",
+      "slug": "primeira-liga-2627",
+      "partidas": 307,
+      "encerradas": 98,
+      "detalhes_pos_jogo": 98,
+      "eventos": 1649,
+      "estatisticas_jogador": 4441
+    },
+    {
+      "liga": "Regionalliga Nord",
+      "temporada": "26/27",
+      "slug": "regionalliga-nord-2627",
+      "partidas": 117,
+      "encerradas": 108,
+      "detalhes_pos_jogo": 0,
+      "eventos": 0,
+      "estatisticas_jogador": 0
+    },
+    {
+      "liga": "Segunda Liga",
+      "temporada": "26/27",
+      "slug": "segunda-liga-2627",
+      "partidas": 312,
+      "encerradas": 96,
+      "detalhes_pos_jogo": 96,
+      "eventos": 1667,
+      "estatisticas_jogador": 4202
+    },
+    {
+      "liga": "Serie A",
+      "temporada": "26/27",
+      "slug": "serie-a-italia-2627",
+      "partidas": 380,
+      "encerradas": 120,
+      "detalhes_pos_jogo": 120,
+      "eventos": 1934,
+      "estatisticas_jogador": 5749
+    },
+    {
+      "liga": "Serie B",
+      "temporada": "26/27",
+      "slug": "serie-b-italia-2627",
+      "partidas": 380,
+      "encerradas": 126,
+      "detalhes_pos_jogo": 126,
+      "eventos": 2070,
+      "estatisticas_jogador": 5717
+    },
+    {
+      "liga": "Sudamericana",
+      "temporada": "2026",
+      "slug": "sudamericana-2026",
+      "partidas": 158,
+      "encerradas": 157,
+      "detalhes_pos_jogo": 157,
+      "eventos": 2540,
+      "estatisticas_jogador": 6795
+    },
+    {
+      "liga": "Supercopa do Brasil",
+      "temporada": "2026",
+      "slug": "supercopa-do-brasil-2026",
+      "partidas": 1,
+      "encerradas": 1,
+      "detalhes_pos_jogo": 1,
+      "eventos": 17,
+      "estatisticas_jogador": 46
+    },
+    {
+      "liga": "Taça de Portugal",
+      "temporada": "26/27",
+      "slug": "taca-de-portugal-2627",
+      "partidas": 143,
+      "encerradas": 130,
+      "detalhes_pos_jogo": 130,
+      "eventos": 2290,
+      "estatisticas_jogador": 636
+    },
+    {
+      "liga": "Copa do Brasil",
+      "temporada": "2026",
+      "slug": "copa-do-brasil-2026",
+      "partidas": 155,
+      "encerradas": 154,
+      "detalhes_pos_jogo": 154,
+      "eventos": 2608,
+      "estatisticas_jogador": 6745
+    }
+  ],
+  "totais": {
+    "partidas": 13777,
+    "encerradas": 9393,
+    "detalhes_pos_jogo": 9015,
+    "eventos": 144082,
+    "estatisticas_jogador": 315264
+  }
+}

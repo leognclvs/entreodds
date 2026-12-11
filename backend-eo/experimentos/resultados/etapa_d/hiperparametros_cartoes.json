@@ -1,0 +1,186 @@
+{
+ "L0_liga": [
+  {
+   "bloco": "O1",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 8.0,
+    "lam_arb": 20.0,
+    "lam_comp": 5.0
+   },
+   "n_selecao": 439,
+   "logscore_selecao": 2.122303366946018
+  },
+  {
+   "bloco": "O2",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 8.0,
+    "lam_arb": 20.0,
+    "lam_comp": 100.0
+   },
+   "n_selecao": 768,
+   "logscore_selecao": 2.205470197319317
+  },
+  {
+   "bloco": "O3",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 8.0,
+    "lam_arb": 20.0,
+    "lam_comp": 100.0
+   },
+   "n_selecao": 1877,
+   "logscore_selecao": 2.2389020489409965
+  },
+  {
+   "bloco": "O4",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 8.0,
+    "lam_arb": 20.0,
+    "lam_comp": 5.0
+   },
+   "n_selecao": 1608,
+   "logscore_selecao": 2.131993869577921
+  }
+ ],
+ "L1_time": [
+  {
+   "bloco": "O1",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 300.0,
+    "lam_arb": 20.0,
+    "lam_comp": 5.0
+   },
+   "n_selecao": 439,
+   "logscore_selecao": 2.121682244624396
+  },
+  {
+   "bloco": "O2",
+   "hp": {
+    "meia_vida": 540.0,
+    "lam_time": 100.0,
+    "lam_arb": 20.0,
+    "lam_comp": 100.0
+   },
+   "n_selecao": 768,
+   "logscore_selecao": 2.2020755339791873
+  },
+  {
+   "bloco": "O3",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 100.0,
+    "lam_arb": 20.0,
+    "lam_comp": 100.0
+   },
+   "n_selecao": 1877,
+   "logscore_selecao": 2.2378304125303496
+  },
+  {
+   "bloco": "O4",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 100.0,
+    "lam_arb": 20.0,
+    "lam_comp": 5.0
+   },
+   "n_selecao": 1608,
+   "logscore_selecao": 2.1300809768512403
+  }
+ ],
+ "L2_time_rival": [
+  {
+   "bloco": "O1",
+   "hp": {
+    "meia_vida": 540.0,
+    "lam_time": 100.0,
+    "lam_arb": 20.0,
+    "lam_comp": 5.0
+   },
+   "n_selecao": 439,
+   "logscore_selecao": 2.1142549298412603
+  },
+  {
+   "bloco": "O2",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 100.0,
+    "lam_arb": 20.0,
+    "lam_comp": 100.0
+   },
+   "n_selecao": 768,
+   "logscore_selecao": 2.1997913796312036
+  },
+  {
+   "bloco": "O3",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 100.0,
+    "lam_arb": 20.0,
+    "lam_comp": 100.0
+   },
+   "n_selecao": 1877,
+   "logscore_selecao": 2.233800011916465
+  },
+  {
+   "bloco": "O4",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 100.0,
+    "lam_arb": 20.0,
+    "lam_comp": 5.0
+   },
+   "n_selecao": 1608,
+   "logscore_selecao": 2.1270860054479033
+  }
+ ],
+ "L3_time_rival_arbitro": [
+  {
+   "bloco": "O1",
+   "hp": {
+    "meia_vida": 1500.0,
+    "lam_time": 100.0,
+    "lam_arb": 80.0,
+    "lam_comp": 5.0
+   },
+   "n_selecao": 439,
+   "logscore_selecao": 2.108537008307227
+  },
+  {
+   "bloco": "O2",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 100.0,
+    "lam_arb": 20.0,
+    "lam_comp": 100.0
+   },
+   "n_selecao": 768,
+   "logscore_selecao": 2.184504021921783
+  },
+  {
+   "bloco": "O3",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 100.0,
+    "lam_arb": 80.0,
+    "lam_comp": 100.0
+   },
+   "n_selecao": 1877,
+   "logscore_selecao": 2.2295701713335343
+  },
+  {
+   "bloco": "O4",
+   "hp": {
+    "meia_vida": 180.0,
+    "lam_time": 100.0,
+    "lam_arb": 80.0,
+    "lam_comp": 5.0
+   },
+   "n_selecao": 1608,
+   "logscore_selecao": 2.12446835814745
+  }
+ ]
+}

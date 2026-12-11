@@ -1,0 +1,3 @@
+HISTÓRICO 2026-11-25_2351Z: 16 ligas, uma por vez; para só em 403/429
+teste de 1 pedido: OK: pedido atendido em 0.2s; 38 rodadas; chaves: ['currentRound', 'rounds'] | Pedidos HTTP feitos: no máximo 1. Nada foi gravado.
+[23:51:38Z] brasileirao-serie-a-2025: teto 3200 pedidos / 900 min (rodada 1)

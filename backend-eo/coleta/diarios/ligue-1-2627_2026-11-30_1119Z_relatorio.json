@@ -1,0 +1,78 @@
+{
+ "liga": "ligue-1-2627",
+ "status": "partial",
+ "pedidos_http": 102,
+ "resumo": {
+  "rodadas": 37,
+  "partidas_lidas": 9,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 35,
+   "unavailable": 3,
+   "detail": "JSON do Sofascore: HTTP 404."
+  },
+  "detalhes_partidas": {
+   "collected": 9,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "catalogo": {
+   "collected": 35,
+   "unavailable": 0,
+   "detail": "matchevent: 14"
+  },
+  "estatisticas": {
+   "collected": 9,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 9,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 9,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 9,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 9,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 9,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\ligue-1-2627_2026-11-30_1119Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\ligue-1-2627_2026-11-30_1119Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16311028,
+  16311021,
+  16311024,
+  16311023,
+  16311027,
+  16311026,
+  16311020,
+  16311022
+ ],
+ "agendadas_com_data_passada_apos_coleta": 0,
+ "agendadas_vencidas_por_status_da_fonte": {}
+}

@@ -1,0 +1,19 @@
+{
+ "temporada": "6e66579d-c002-4e22-bf66-005a7c33aaeb",
+ "antes": null,
+ "depois": {
+  "qualification": {
+   "policy": "brasileirao_a_2026",
+   "copa_finalists": [
+    "5926",
+    "1963"
+   ],
+   "libertadores_winner": "1963",
+   "sudamericana_winner": null,
+   "relegated": 4,
+   "devolve_rebaixado": false,
+   "finalista_desloca_sula": false,
+   "continental_definido": true
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "liga": "premier-league-2627",
+ "status": "success",
+ "pedidos_http": 180,
+ "resumo": {
+  "rodadas": 38,
+  "partidas_lidas": 20,
+  "partidas_protegidas": 0
+ },
+ "erro": "",
+ "cobertura": {
+  "catalogo": {
+   "collected": 81,
+   "unavailable": 0,
+   "detail": "matchevent: 16"
+  },
+  "classificacao": {
+   "collected": 1,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "rodadas": {
+   "collected": 39,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "detalhes_partidas": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "estatisticas": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "escalacoes": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "incidentes": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "finalizacoes": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "posicoes_medias": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  },
+  "momentum": {
+   "collected": 20,
+   "unavailable": 0,
+   "detail": ""
+  }
+ },
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\logs\\premier-league-2627_2026-11-25_0230Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.10 Previsão Esportiva\\backend-eo\\coleta\\diarios\\premier-league-2627_2026-11-25_0230Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [
+  16363656,
+  16363660,
+  16363659,
+  16363662,
+  16363655,
+  16363657,
+  16363654,
+  16363663,
+  16363658,
+  16363661,
+  16363918,
+  16363920,
+  16363916,
+  16363912,
+  16363913,
+  16363919,
+  16363911,
+  16363915,
+  16363917,
+  16363914
+ ],
+ "agendadas_com_data_passada_apos_coleta": 0,
+ "agendadas_vencidas_por_status_da_fonte": {}
+}

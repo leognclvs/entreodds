@@ -1,0 +1,18 @@
+{
+ "veredito_global": "híbrido (C4)",
+ "por_tipo": {
+  "liga": {
+   "n": 787,
+   "veredito": "híbrido (C4)"
+  },
+  "misto": {
+   "n": 141,
+   "veredito": "INCONCLUSIVO -> híbrido (C4)"
+  },
+  "copa": {
+   "n": 145,
+   "veredito": "INCONCLUSIVO -> híbrido (C4)"
+  }
+ },
+ "n_total": 1073
+}

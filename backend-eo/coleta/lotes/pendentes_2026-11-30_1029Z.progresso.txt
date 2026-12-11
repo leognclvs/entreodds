@@ -1,0 +1,41 @@
+PENDENTES 2026-11-30_1029Z: 19 ligas
+[10:29:20Z] coletor ao vivo encerrado; começando
+[10:30:33Z] brasileirao-serie-b-2026: pedidos 41–76, teto 105
+[10:38:01Z] brasileirao-serie-b-2026: rc=0 status=success pedidos=55 429s (7.81 s/ped) lidas={'rodadas': 39, 'partidas_lidas': 2, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[10:39:13Z] premier-league-2627: pedidos 40–110, teto 148
+[10:48:08Z] premier-league-2627: rc=0 status=success pedidos=110 517s (4.7 s/ped) lidas={'rodadas': 38, 'partidas_lidas': 10, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[10:49:20Z] laliga-2627: pedidos 47–110, teto 148
+[10:58:41Z] laliga-2627: rc=0 status=success pedidos=103 543s (5.28 s/ped) lidas={'rodadas': 38, 'partidas_lidas': 9, 'partidas_protegidas': 0} classif=[0, 0, 0, 1] avisos=['classificação (c): 1 partidas']
+[10:59:53Z] serie-a-italia-2627: pedidos 47–96, teto 130
+[11:09:11Z] serie-a-italia-2627: rc=0 status=success pedidos=96 537s (5.6 s/ped) lidas={'rodadas': 38, 'partidas_lidas': 8, 'partidas_protegidas': 0} classif=[0, 0, 0, 1] avisos=['classificação (c): 1 partidas']
+[11:10:23Z] bundesliga-2627: pedidos 36–99, teto 134
+[11:18:08Z] bundesliga-2627: rc=0 status=success pedidos=99 447s (4.52 s/ped) lidas={'rodadas': 34, 'partidas_lidas': 9, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[11:19:20Z] ligue-1-2627: pedidos 46–102, teto 138
+[11:26:56Z] ligue-1-2627: rc=0 status=partial pedidos=102 440s (4.31 s/ped) lidas={'rodadas': 37, 'partidas_lidas': 9, 'partidas_protegidas': 0} classif=[0, 0, 0, 1] avisos=['status partial: ', 'classificação (c): 1 partidas']
+[11:28:08Z] primeira-liga-2627: pedidos 43–99, teto 134
+[11:35:05Z] primeira-liga-2627: rc=0 status=success pedidos=85 400s (4.71 s/ped) lidas={'rodadas': 34, 'partidas_lidas': 7, 'partidas_protegidas': 0} classif=[0, 0, 0, 1] avisos=['classificação (c): 1 partidas']
+[11:36:17Z] champions-league-2627: pedidos 14–77, teto 107
+[11:42:07Z] champions-league-2627: rc=0 status=success pedidos=77 334s (4.34 s/ped) lidas={'rodadas': 12, 'partidas_lidas': 9, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['duplicatas', 'órfãs/sem id']
+[11:43:19Z] europa-league-2627: pedidos 14–140, teto 185
+[11:50:03Z] europa-league-2627: rc=0 status=success pedidos=140 387s (2.76 s/ped) lidas={'rodadas': 12, 'partidas_lidas': 18, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['duplicatas', 'órfãs/sem id']
+[11:51:14Z] conference-league-2627: pedidos 12–138, teto 183
+[11:59:38Z] conference-league-2627: rc=0 status=success pedidos=138 486s (3.52 s/ped) lidas={'rodadas': 10, 'partidas_lidas': 18, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['duplicatas', 'órfãs/sem id']
+[12:00:51Z] efl-championship-2627: pedidos 48–174, teto 228
+[12:14:22Z] efl-championship-2627: rc=0 status=success pedidos=160 794s (4.97 s/ped) lidas={'rodadas': 46, 'partidas_lidas': 16, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[12:15:34Z] efl-league-one-2627: pedidos 48–321, teto 412
+[12:28:24Z] efl-league-one-2627: rc=0 status=success pedidos=132 754s (5.71 s/ped) lidas={'rodadas': 46, 'partidas_lidas': 12, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[12:29:37Z] efl-league-two-2627: pedidos 48–195, teto 254
+[12:41:21Z] efl-league-two-2627: rc=0 status=success pedidos=132 689s (5.22 s/ped) lidas={'rodadas': 46, 'partidas_lidas': 12, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[12:42:34Z] laliga-2-2627: pedidos 51–142, teto 188
+[12:52:33Z] laliga-2-2627: rc=0 status=success pedidos=114 582s (5.11 s/ped) lidas={'rodadas': 42, 'partidas_lidas': 10, 'partidas_protegidas': 0} classif=[0, 0, 0, 1] avisos=['classificação (c): 1 partidas']
+[12:53:45Z] serie-b-italia-2627: pedidos 40–131, teto 174
+[13:03:44Z] serie-b-italia-2627: rc=0 status=success pedidos=131 583s (4.45 s/ped) lidas={'rodadas': 38, 'partidas_lidas': 13, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[13:04:56Z] bundesliga-2-2627: pedidos 36–99, teto 134
+[13:12:17Z] bundesliga-2-2627: rc=0 status=success pedidos=99 425s (4.29 s/ped) lidas={'rodadas': 34, 'partidas_lidas': 9, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[13:13:29Z] 3-liga-2627: pedidos 40–159, teto 209
+[13:22:33Z] 3-liga-2627: rc=0 status=success pedidos=110 527s (4.79 s/ped) lidas={'rodadas': 38, 'partidas_lidas': 10, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[13:23:45Z] segunda-liga-2627: pedidos 36–134, teto 178
+[13:30:24Z] segunda-liga-2627: rc=0 status=success pedidos=92 385s (4.18 s/ped) lidas={'rodadas': 34, 'partidas_lidas': 8, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=[]
+[13:31:35Z] coupe-de-france-2627: pedidos 10–332, teto 425
+[13:39:44Z] coupe-de-france-2627: rc=0 status=partial pedidos=332 476s (1.43 s/ped) lidas={'rodadas': 8, 'partidas_lidas': 46, 'partidas_protegidas': 0} classif=[0, 0, 0, 0] avisos=['status partial: ']
+FIM (13:39:44Z) | concluído | progresso: C:\Users\leona\OneDrive\Área de Trabalho\Leonardo\2. Projetos\2.10 Previsão Esportiva\backend-eo\coleta\lotes\pendentes_2026-11-30_1029Z.progresso.txt

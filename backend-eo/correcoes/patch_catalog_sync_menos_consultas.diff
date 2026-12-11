@@ -1,0 +1,170 @@
+diff --git a/apps/sofascore/catalog_sync.py b/apps/sofascore/catalog_sync.py
+index 0e15b58..fa03d69 100644
+--- a/apps/sofascore/catalog_sync.py
++++ b/apps/sofascore/catalog_sync.py
+@@ -3,6 +3,7 @@ import hashlib
+ import json
+ import logging
+ import re
++import time
+ from collections import Counter
+ from datetime import datetime, timezone as dt_timezone
+ from decimal import Decimal, InvalidOperation
+@@ -59,6 +60,35 @@ def season_years(label):
+     return start, end
+ 
+ 
++# Participantes permitidos por (campeonato, temporada). `scope.team_ids()` lê do banco as tabelas e os calendários de TODAS as
++# competições acompanhadas (megabytes) e era chamado a cada item importado (~4 s cada, a maior parte do tempo da coleta).
++# Aqui cada par só é recalculado quando a hora de gravação da sua tabela ou do seu calendário muda (consulta leve, sem o conteúdo).
++_TEAM_MEMO = {}
++_TEAM_MEMO_SEGUNDOS = 600
++
++
++def _allowed_team_ids():
++    pairs = scope.allowed_pairs()
++    if pairs is None:
++        return None
++    keys = [f"{kind}:{t}:{s}" for t, s in pairs for kind in ("standings", "fixtures")]
++    stamps = dict(ApiCache.objects.filter(cache_key__in=keys).values_list("cache_key", "fetched_at"))
++    agora = time.monotonic()
++    desatualizados, assinaturas = [], {}
++    for t, s in pairs:
++        assinaturas[(t, s)] = (stamps.get(f"standings:{t}:{s}"), stamps.get(f"fixtures:{t}:{s}"))
++        hit = _TEAM_MEMO.get((t, s))
++        if hit is None or hit[0] != assinaturas[(t, s)] or agora - hit[2] > _TEAM_MEMO_SEGUNDOS:
++            desatualizados.append((t, s))
++    if desatualizados:
++        for par, ids in scope.team_ids_por_par(desatualizados).items():
++            _TEAM_MEMO[par] = (assinaturas[par], ids, agora)
++    ids = set()
++    for par in pairs:
++        ids |= _TEAM_MEMO[par][1]
++    return ids
++
++
+ class Projection:
+     def __init__(self):
+         self.counts = Counter()
+@@ -69,7 +99,7 @@ class Projection:
+     def allowed_teams(self):
+         # Recursos como estatísticas, finalizações e momentum não importam
+         # times/jogadores. Evita carregar participantes de todas as temporadas.
+-        return scope.team_ids()
++        return _allowed_team_ids()
+ 
+     def prefetch(self, model, field, values):
+         """Carrega de uma vez os registros existentes (1 consulta em vez de 1 por registro)."""
+diff --git a/apps/sofascore/scope.py b/apps/sofascore/scope.py
+index 3c1958b..ab756e7 100644
+--- a/apps/sofascore/scope.py
++++ b/apps/sofascore/scope.py
+@@ -28,33 +28,38 @@ def allows(tournament, season=None):
+     return pairs is None or any(t == tournament and (season is None or s == season) for t, s in pairs)
+ 
+ 
++def team_ids_por_par(pairs):
++    """Participantes de cada (campeonato, temporada) em lote: 1 consulta às tabelas e outra aos calendários dos pares sem tabela."""
++    pairs = list(pairs)
++    # Tabelas em lote; calendários (maiores) só quando a tabela não informa participantes.
++    payloads = dict(ApiCache.objects.filter(cache_key__in=[f'standings:{t}:{s}' for t, s in pairs]).values_list('cache_key', 'payload'))
++    por_par, missing = {}, []
++    for t, s in pairs:
++        participant_ids = set()
++        standings = payloads.get(f"standings:{t}:{s}")
++        if standings:
++            participant_ids.update(r["team"]["id"] for table in standings for r in table.get("rows", []) if r.get("team", {}).get("id"))
++        por_par[(t, s)] = participant_ids
++        if not participant_ids:
++            missing.append((t, s))
++    if missing:
++        fixtures_payloads = dict(ApiCache.objects.filter(cache_key__in=[f'fixtures:{t}:{s}' for t, s in missing]).values_list('cache_key', 'payload'))
++        for t, s in missing:
++            for event in fixtures_payloads.get(f"fixtures:{t}:{s}") or []:
++                if event.get("tournament", {}).get("uniqueTournament", {}).get("id") == t and event.get("season", {}).get("id") == s:
++                    por_par[(t, s)].update(event[side]["id"] for side in ("homeTeam", "awayTeam") if event.get(side, {}).get("id"))
++    return por_par
++
++
+ def team_ids(tournament=None, season=None):
+     pairs = allowed_pairs()
+     if pairs is None:
+         return None
+     pairs = {(t, s) for t, s in pairs if tournament is None or (t == tournament and (season is None or s == season))}
+-    # Tabelas em lote; calendários (maiores) só quando a tabela não informa
+-    # participantes. Não guarda resultados entre chamadas.
+-    standings_keys = [f'standings:{t}:{s}' for t, s in pairs]
+-    payloads = dict(ApiCache.objects.filter(cache_key__in=standings_keys).values_list('cache_key', 'payload'))
++    # Não guarda resultados entre chamadas.
+     ids = set()
+-    missing = []
+-    for t, s in pairs:
+-        participant_ids = set()
+-        standings = payloads.get(f"standings:{t}:{s}")
+-        if standings:
+-            participant_ids.update(r["team"]["id"] for table in standings for r in table.get("rows", []) if r.get("team", {}).get("id"))
+-        if participant_ids:
+-            ids.update(participant_ids)
+-            continue
+-        missing.append((t, s))
+-    fixtures_keys = [f'fixtures:{t}:{s}' for t, s in missing]
+-    fixtures_payloads = dict(ApiCache.objects.filter(cache_key__in=fixtures_keys).values_list('cache_key', 'payload'))
+-    for t, s in missing:
+-        fixtures = fixtures_payloads.get(f"fixtures:{t}:{s}") or []
+-        for event in fixtures:
+-            if event.get("tournament", {}).get("uniqueTournament", {}).get("id") == t and event.get("season", {}).get("id") == s:
+-                ids.update(event[side]["id"] for side in ("homeTeam", "awayTeam") if event.get(side, {}).get("id"))
++    for participants in team_ids_por_par(pairs).values():
++        ids |= participants
+     return ids
+ 
+ 
+diff --git a/apps/sofascore/tests_collection_performance.py b/apps/sofascore/tests_collection_performance.py
+index 488ddf9..85bd182 100644
+--- a/apps/sofascore/tests_collection_performance.py
++++ b/apps/sofascore/tests_collection_performance.py
+@@ -10,7 +10,7 @@ from django.test.utils import CaptureQueriesContext
+ from django.utils import timezone
+ 
+ from . import ratelimit
+-from .catalog_sync import Projection
++from .catalog_sync import _TEAM_MEMO, Projection
+ from .models import ApiCache, TrackedLeague
+ from .sync import Collector
+ 
+@@ -22,12 +22,29 @@ class LazyParticipantsTests(SimpleTestCase):
+             projection.dispatch('event-extra:1:shotmap', {'shots': []})
+             participants.assert_not_called()
+ 
+-    def test_participants_are_loaded_once_when_needed(self):
+-        with patch('apps.sofascore.catalog_sync.scope.team_ids', return_value={1, 2}) as participants:
+-            projection = Projection()
+-            self.assertEqual(projection.allowed_teams, {1, 2})
+-            self.assertEqual(projection.allowed_teams, {1, 2})
+-            participants.assert_called_once()
++
++
++class ParticipantsMemoTests(TestCase):
++    """Os participantes permitidos são lidos inteiros uma vez; depois só se consulta a hora de gravação (sem o conteúdo)."""
++
++    def setUp(self):
++        _TEAM_MEMO.clear()
++        TrackedLeague.objects.create(tournament_id=17, season_id=96668, slug='memo')
++        self.row = ApiCache.objects.create(cache_key='standings:17:96668', kind='test', fetched_at=timezone.now(),
++                                           payload=[{'rows': [{'team': {'id': 1}}, {'team': {'id': 2}}]}])
++
++    def test_participants_are_loaded_once_and_reused_by_later_projections(self):
++        projection = Projection()
++        self.assertEqual(projection.allowed_teams, {1, 2})
++        self.assertEqual(projection.allowed_teams, {1, 2})
++        with CaptureQueriesContext(connection) as queries:
++            self.assertEqual(Projection().allowed_teams, {1, 2})
++        self.assertFalse([q for q in queries if '"payload"' in q['sql']], 'não deve reler o conteúdo das tabelas')
++
++    def test_changed_standings_are_picked_up(self):
++        self.assertEqual(Projection().allowed_teams, {1, 2})
++        ApiCache.objects.filter(pk=self.row.pk).update(payload=[{'rows': [{'team': {'id': 3}}]}], fetched_at=timezone.now())
++        self.assertEqual(Projection().allowed_teams, {3})
+ 
+ 
+ class CalendarWritesTests(TestCase):

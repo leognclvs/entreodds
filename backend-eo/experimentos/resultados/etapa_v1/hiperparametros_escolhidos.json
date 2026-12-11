@@ -1,0 +1,23 @@
+{
+ "O1": {
+  "lam_gamma": 3.0,
+  "lam_omega": 30.0,
+  "meia_vida": 180.0,
+  "alfa_xg": 0.0,
+  "kappa": 0.4
+ },
+ "O2": {
+  "lam_gamma": 0.7,
+  "lam_omega": 100000.0,
+  "meia_vida": 540.0,
+  "alfa_xg": 0.25,
+  "kappa": 0.4
+ },
+ "O3": {
+  "lam_gamma": 3.0,
+  "lam_omega": 10.0,
+  "meia_vida": 180.0,
+  "alfa_xg": 0.25,
+  "kappa": 1.0
+ }
+}

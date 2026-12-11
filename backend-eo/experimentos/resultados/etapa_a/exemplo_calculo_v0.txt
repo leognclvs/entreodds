@@ -1,0 +1,30 @@
+  Rodar: python experimentos\decompor_vies_ataque.py
+JOGO: SV Werder Bremen x Eintracht Frankfurt — Bundesliga 25/26 — 16/01/2026 — placar real 3 x 3
+Jogos anteriores usados: liga=150 | SV Werder Bremen=16 (em casa 7) | Eintracht Frankfurt=17 (fora 9)
+Média da liga (por jogo, dois times): gols=3.26 xG=2.99 finalizações=26.17
+
+MANDANTE SV Werder Bremen: forma(5 últimos)=LDLLD | gols/jogo=1.12 | xG ponderado/jogo=1.00
+   xG ponderado         peso 0.3529 × fator 0.6667 = 0.2353
+   gols                 peso 0.2941 × fator 0.6902 = 0.2030
+   finalizações         peso 0.0235 × fator 0.9075 = 0.0214
+   forma (pontos/2)     peso 0.1765 × fator 0.2000 = 0.0353
+   contexto casa/fora   peso 0.1176 × fator 0.7954 = 0.0936
+   posse                peso 0.0353 × fator 0.9740 = 0.0344
+   soma ponderada = 0.6229 | eficiência = 0.8000 | ATAQUE = 0.6229 × 0.8000 = 0.4983
+
+VISITANTE Eintracht Frankfurt: forma(5 últimos)=LDDWL | gols/jogo=2.06 | xG ponderado/jogo=1.36
+   xG ponderado         peso 0.3529 × fator 0.9079 = 0.3204
+   gols                 peso 0.2941 × fator 1.2631 = 0.3715
+   finalizações         peso 0.0235 × fator 0.9530 = 0.0224
+   forma (pontos/2)     peso 0.1765 × fator 0.5000 = 0.0882
+   contexto casa/fora   peso 0.1176 × fator 1.0869 = 0.1279
+   posse                peso 0.0353 × fator 1.0720 = 0.0378
+   soma ponderada = 0.9683 | eficiência = 0.8000 | ATAQUE = 0.9683 × 0.8000 = 0.7746
+
+DEFESA: mandante=0.9925 visitante=0.9960 (peso de defesa = 5%)
+λ_casa = 0.4983 × (1/0.9960=1.0040) × 1.630 × 1.25 = 1.0194
+λ_fora = 0.7746 × (1/0.9925=1.0075) × 1.630 = 1.2722
+1X2: casa 0.297 | empate 0.281 | fora 0.422  (soma 1.000000)
+Over 2.5 = 0.402 | BTTS sim = 0.460
+P(placar real 3x3) = 0.0061
+Massa total da matriz 0..10 gols = 0.99999988

@@ -1,0 +1,42 @@
+competition_id,competition,formato,n_jogos,temporadas,n_previstos,n_estaveis,pct_previsto,classe_amostra_1x2,motivo_se_nao_publicavel
+e0cefc61-e15c-4df1-898f-9b5eafed2f63,3. Liga,liga,1260,4,1180.0,1020.0,0.9365079365079365,publicavel,
+ba7f31ca-b578-4328-be7a-aca7626e4227,2. Bundesliga,liga,1014,4,936.0,792.0,0.9230769230769231,publicavel,
+8ec95fa0-a604-48d1-8894-2406afd17a2d,Bundesliga,liga,996,4,918.0,774.0,0.9216867469879518,publicavel,
+52dc4719-3fac-449d-a6ac-f75cfda1812d,Brasileirão Série D,misto,610,1,513.0,321.0,0.840983606557377,publicavel,
+3af2d3db-c2f8-497b-b826-ce41f6feda50,Brasileirão Série B,liga,360,1,340.0,300.0,0.9444444444444444,publicavel,
+9483b625-5e60-47da-ba60-7a5e989d4a7e,Brasileirão Série A,liga,335,1,314.0,271.0,0.9373134328358209,publicavel,
+40a3a215-266b-4d50-845a-598c6ac3c89d,Brasileirão Série C,liga,216,1,196.0,156.0,0.9074074074074074,indicativo,poucos jogos avaliáveis: temporada curta ou competição pequena
+507621d4-11f1-44ec-a8c0-f5e604868ef8,Conference League,misto,246,1,182.0,152.0,0.7398373983739838,indicativo,poucos jogos avaliáveis: temporada curta ou competição pequena
+f7a9acab-4bf2-45f6-8aad-255aa209998d,EFL Championship,liga,168,1,144.0,93.0,0.8571428571428571,indicativo,poucos jogos avaliáveis: temporada curta ou competição pequena
+182eb8a1-f983-46db-b08a-b226a4885676,EFL League Two,liga,164,1,140.0,92.0,0.8536585365853658,indicativo,poucos jogos avaliáveis: temporada curta ou competição pequena
+49fe4fe9-00f1-46be-bf90-92a36bbb182e,Paulistão Série A2,misto,150,1,134.0,102.0,0.8933333333333333,indicativo,poucos jogos avaliáveis: temporada curta ou competição pequena
+bf7fd340-d6f1-4312-af91-5fe112a0833d,EFL League One,liga,158,1,134.0,85.0,0.8481012658227848,indicativo,poucos jogos avaliáveis: temporada curta ou competição pequena
+d2f892cb-88f8-446d-9cd4-88b39507058e,LaLiga 2,liga,131,1,109.0,65.0,0.8320610687022901,indicativo,poucos jogos avaliáveis: temporada curta ou competição pequena
+916d15a1-27c7-47a7-a889-886268ca503e,Libertadores,misto,153,1,107.0,31.0,0.6993464052287581,indicativo,poucos jogos avaliáveis: temporada curta ou competição pequena
+3293862e-2061-479e-842d-5fee43a70d4c,Champions League,misto,148,1,100.0,55.0,0.6756756756756757,indicativo,poucos jogos avaliáveis: temporada curta ou competição pequena
+46ad0c8c-fdea-4af8-b077-55c5e8345346,Sudamericana,misto,140,1,91.0,18.0,0.65,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+dcb02a94-c0f2-469f-9590-472aa422dfe6,LaLiga,liga,109,1,89.0,48.0,0.8165137614678899,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+cfd41855-063a-4fd8-a230-706c4a306698,Regionalliga Nord,liga,108,1,89.0,54.0,0.8240740740740741,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+02475b48-7684-400f-a115-e12f2df2ffe0,Ligue 2,liga,99,1,81.0,45.0,0.8181818181818182,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+593e1446-1cdf-47c2-a746-9c20c77097a5,Serie B,liga,100,1,80.0,40.0,0.8,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+61b76152-09b5-4cda-84f3-db45547a0872,Serie A,liga,100,1,80.0,40.0,0.8,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+f14190e7-8aca-4dd7-88b5-48762df69f69,Primeira Liga,liga,90,1,71.0,35.0,0.7888888888888889,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+d6619b07-fc74-41af-8073-bcff737adb70,Premier League,liga,90,1,70.0,30.0,0.7777777777777778,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+53dd2b7c-2e29-4f40-b123-70374fa6785d,Segunda Liga,liga,81,1,63.0,27.0,0.7777777777777778,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+baf75b2a-eeec-4a63-9937-df7be6af826e,Ligue 1,liga,81,1,59.0,23.0,0.7283950617283951,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+467f76da-2a96-4a39-a7db-ae8a8c2980b4,Europa League,misto,111,1,56.0,25.0,0.5045045045045045,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+5e0b9c95-e3c5-41d8-9ae9-1051811d8dbf,Paulistão Série A1,misto,72,1,56.0,24.0,0.7777777777777778,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+f22e341f-918d-4bde-bce8-bdc405308f75,FA Cup,copa,326,1,51.0,0.0,0.15644171779141106,amostra_insuficiente,"poucos jogos avaliáveis: copa/mata-mata, cada time joga poucas partidas por temporada"
+766c6f7d-72a5-4f9b-a8b7-9d6a33b74121,Paranaense 2ª Divisão,liga,59,1,49.0,29.0,0.8305084745762712,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+88a76304-1dde-482a-bc30-0517ca94cf74,Campeonato Paranaense,misto,54,1,42.0,18.0,0.7777777777777778,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+8c12b66e-1a9c-43b8-b53b-adf12e9a124d,Copa do Brasil,copa,152,1,36.0,2.0,0.23684210526315788,amostra_insuficiente,"poucos jogos avaliáveis: copa/mata-mata, cada time joga poucas partidas por temporada"
+7dec5a00-0d3e-44ec-ae81-daa686c3ce88,DFB Pokal,copa,174,3,30.0,0.0,0.1724137931034483,amostra_insuficiente,"poucos jogos avaliáveis: copa/mata-mata, cada time joga poucas partidas por temporada"
+5a136d6d-a1dc-4fda-a90d-af7cd4957d72,Copa Sul-Sudeste ,misto,22,1,10.0,0.0,0.45454545454545453,amostra_insuficiente,poucos jogos avaliáveis: temporada curta ou competição pequena
+bb107f0e-4867-424c-afa7-67ff256b6668,EFL Cup,copa,82,1,5.0,0.0,0.06097560975609756,amostra_insuficiente,"poucos jogos avaliáveis: copa/mata-mata, cada time joga poucas partidas por temporada"
+6df8db7e-1ef5-432e-b861-a0e04a18ba96,Coppa Italia,copa,28,1,0.0,0.0,0.0,amostra_insuficiente,nenhuma previsão possível (poucos jogos por time na temporada ou sem nomes de time)
+568c3a3a-5416-45d2-8973-3f4647d8a69f,CONMEBOL Recopa,copa,2,1,0.0,0.0,0.0,amostra_insuficiente,nenhuma previsão possível (poucos jogos por time na temporada ou sem nomes de time)
+65143b5a-746a-4534-a624-143778a84414,Coupe de France,copa,1,1,0.0,0.0,0.0,amostra_insuficiente,nenhuma previsão possível (poucos jogos por time na temporada ou sem nomes de time)
+d5afe5b9-e88c-487a-90b6-7b23e6ad2ae4,Supercopa do Brasil,copa,1,1,0.0,0.0,0.0,amostra_insuficiente,nenhuma previsão possível (poucos jogos por time na temporada ou sem nomes de time)
+f2141316-312d-4002-97c9-460aa61bf2ab,Copa del Rey,copa,61,1,0.0,0.0,0.0,amostra_insuficiente,nenhuma previsão possível (poucos jogos por time na temporada ou sem nomes de time)
+f2e648d2-6305-4d1c-b06e-d74595c7cb4f,Taça de Portugal,copa,114,1,0.0,0.0,0.0,amostra_insuficiente,nenhuma previsão possível (poucos jogos por time na temporada ou sem nomes de time)
+f52917e6-c809-4752-b53c-87e20ebcb660,Franz Beckenbauer Supercup,copa,1,1,0.0,0.0,0.0,amostra_insuficiente,nenhuma previsão possível (poucos jogos por time na temporada ou sem nomes de time)

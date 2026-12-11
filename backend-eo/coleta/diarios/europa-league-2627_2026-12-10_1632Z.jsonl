@@ -1,0 +1,4 @@
+{"seq": 1, "t": "2026-12-10T16:32:22.002646+00:00", "op": "cabecalho", "liga": "europa-league-2627", "tetos": [28, 240]}
+{"seq": 2, "t": "2026-12-10T16:32:22.006986+00:00", "op": "create", "tabela": "sofascore.SyncRun", "pk": null, "novo": {"id": null, "league_id": "35bfd44f-7833-433d-a7be-c5f083d67a22", "status": "pending", "created_at": null, "started_at": null, "heartbeat_at": null, "finished_at": null, "progress": 0, "total": 0, "current": "", "coverage": {}, "error": ""}}
+{"seq": 3, "t": "2026-12-10T16:32:22.458370+00:00", "op": "pk_atribuida", "tabela": "sofascore.SyncRun", "pk": "323"}
+{"seq": 4, "t": "2026-12-10T16:32:35.573294+00:00", "op": "relatorio", "partidas_protegidas": [], "finished_at_assumido_pela_hora_da_coleta": [], "agendadas_com_data_passada_apos_coleta": 0, "agendadas_vencidas_por_status_da_fonte": {}}

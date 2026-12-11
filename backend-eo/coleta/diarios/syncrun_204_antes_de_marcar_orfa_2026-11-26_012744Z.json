@@ -1,0 +1,12 @@
+{
+ "id": "204",
+ "league": "regionalliga-nord-2627",
+ "status": "running",
+ "created_at": "2026-11-06 14:33:44.944321+00:00",
+ "started_at": "2026-11-06 14:33:45.080316+00:00",
+ "heartbeat_at": "2026-11-06 14:43:31.661953+00:00",
+ "progress": 13,
+ "total": 37,
+ "current": "json-round:42:98000:12",
+ "error": ""
+}

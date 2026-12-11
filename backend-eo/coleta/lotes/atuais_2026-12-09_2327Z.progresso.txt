@@ -1,0 +1,2 @@
+ATUAIS 2026-12-09_2327Z: 1 ligas, uma por vez; para em 403/429 | progresso: C:\Users\leona\OneDrive\Área de Trabalho\Leonardo\2. Projetos\2.10 Previsão Esportiva\backend-eo\coleta\lotes\atuais_2026-12-09_2327Z.progresso.txt
+[23:28:38Z] serie-a: pedidos 40–166, teto 218
