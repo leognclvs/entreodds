@@ -157,3 +157,7 @@ html.dark .prose {
   --tw-prose-th-borders: var(--color-stone-300);
   --tw-prose-td-borders: var(--color-stone-200);
 }
+
+/* Menu de campeonatos: troca de nível (países <-> campeonatos). */
+@keyframes entra-direita { from { opacity: 0; transform: translateX(12px); } }
+@keyframes entra-esquerda { from { opacity: 0; transform: translateX(-12px); } }

@@ -1,0 +1,17 @@
+{
+ "liga": "conference-league-2627",
+ "status": "partial",
+ "pedidos_http": 1,
+ "resumo": {},
+ "erro": "JSON do Sofascore: HTTP 403. A fonte bloqueou a coleta direta; os últimos dados válidos foram preservados. Diagnóstico: server=Varnish; content-type=application/json; retry-after=0",
+ "cobertura": {},
+ "log": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.8 EntreOdds\\backend-eo\\coleta\\logs\\conference-league-2627_2026-12-12_0021Z.jsonl",
+ "diario": "C:\\Users\\leona\\OneDrive\\Área de Trabalho\\Leonardo\\2. Projetos\\2.8 EntreOdds\\backend-eo\\coleta\\diarios\\conference-league-2627_2026-12-12_0021Z.jsonl",
+ "partidas_protegidas": [],
+ "finished_at_assumido_pela_hora_da_coleta": [],
+ "agendadas_com_data_passada_apos_coleta": 18,
+ "agendadas_vencidas_por_status_da_fonte": {
+  "notstarted": 17,
+  "inprogress": 1
+ }
+}
